@@ -1,0 +1,9 @@
+.auth-state-card{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.auth-welcome-card{display:grid;gap:8px}
+.auth-notice>.auth-field{margin-top:12px}
+.auth-check>div{min-width:0}
+.auth-check .auth-link{display:inline;font-size:inherit;line-height:inherit}
+.auth-modal{color:var(--lab-ink);max-height:calc(100dvh - 48px);overflow:auto}
+.auth-state-card>img{flex-shrink:0;border-radius:50%;object-fit:cover}
+.auth-sponsor-details{min-width:0;flex:1}
+.auth-sponsor-details [role=img]{margin-inline-start:4px}

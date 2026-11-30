@@ -1,0 +1,10 @@
+.auth-promo-carousel{background:linear-gradient(145deg,#183a48,#345c53 55%,#182c35)}
+.auth-promo-copy{margin-top:24px;max-width:460px}
+.auth-promo-copy h2{margin:0;font-size:clamp(24px,2.5vw,40px);line-height:1.1}
+.auth-promo-copy p{margin:12px 0 0;line-height:1.5}
+.auth-promo-more{display:inline-flex;gap:8px;margin-top:20px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.auth-promo-indicators{display:flex;gap:8px;margin-top:24px}
+.auth-promo-indicators button{position:relative;width:32px;height:24px;padding:0;border:0;background:transparent;cursor:pointer}
+.auth-promo-indicators button::after{content:'';display:block;height:3px;border-radius:2px;background:rgba(255,255,255,.5)}
+.auth-promo-indicators button[aria-current=true]::after{background:#fff}
+.auth-promo-carousel a:focus-visible,.auth-promo-indicators button:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:2px}

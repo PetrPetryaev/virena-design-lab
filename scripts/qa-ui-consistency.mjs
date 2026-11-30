@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const browser=await chromium.launch({channel:'chrome'}),page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];
 page.on('pageerror',e=>errors.push(e.message));
 const base=process.env.TEST_URL||'http://localhost:5174/';
-const go=async query=>{await page.goto(base+'?'+query);await page.getByRole('button',{name:'Настройки витрины',exact:true}).waitFor();};
+const go=async query=>{await page.goto(base+'?lab=1&'+query);await page.getByRole('button',{name:'Настройки витрины',exact:true}).waitFor();};
 const missing=[];
 for(const route of ['overview','participants','invitations','genealogy','finances','orders','shop','profile','cart']){
  await go('tab=cabinet&page='+route+'&member=partner');await page.locator('.cabinet').waitFor();
