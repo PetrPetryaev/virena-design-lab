@@ -9,7 +9,7 @@ try {
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
  await page.goto(url('tab=cabinet&page=overview'));
- await page.getByRole('heading',{name:'Обзор',exact:true}).first().waitFor().catch(async e=>{console.error('PAGE',await page.title(),(await page.locator('body').innerText()).slice(0,400),errors);throw e;});
+ await page.getByRole('heading',{name:/^Здравствуйте/}).first().waitFor();
  await page.getByRole('button',{name:'Тёмная тема',exact:true}).click();
  await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
  await page.goto(url('tab=flows&screen=onboard-1'));
@@ -19,15 +19,14 @@ try {
  await page.keyboard.type('12031990');
  assert.equal(await page.locator('.virena-date [data-type=year]').getAttribute('aria-valuenow'),'1990');
  await page.goto(url('tab=store&page=shop'));
- await page.getByRole('button',{name:'Добавить Expert в корзину'}).click();
- await page.getByRole('status').filter({hasText:'Expert добавлен в корзину'}).waitFor();
- assert.equal(await page.locator('.cart-added-preview, .cart-drawer-dialog').count(),0);
+ await page.getByRole('button',{name:'В корзину: Expert'}).click();
+ await page.getByRole('button',{name:'В корзине: Expert'}).waitFor();
  await page.getByRole('button',{name:/Корзина · 1 товаров/}).click();
- await page.locator('.cart-page-actions h1').waitFor();
- assert.equal(await page.locator('.cart-page-actions h1').innerText(),'Корзина');
- assert.equal(new URL(page.url()).searchParams.get('page'),'cart');
- await page.getByRole('button',{name:'Перейти к оформлению'}).click();
- assert.equal(new URL(page.url()).searchParams.get('page'),'checkout');
+ const cart=page.getByRole('dialog',{name:'Корзина'});
+ await cart.waitFor();
+ assert.ok(await cart.getByText('Expert',{exact:true}).count());
+ await cart.getByRole('button',{name:'Перейти к оформлению'}).click();
+ await page.waitForURL(url=>url.searchParams.get('page')==='checkout');
  assert.deepEqual(errors,[]);
- console.log('PASS cabinet, assets, dark theme, auth, date segments, cart page');
+ console.log('PASS cabinet, assets, dark theme, auth, date segments, cart and checkout');
 } finally { await browser.close(); }
