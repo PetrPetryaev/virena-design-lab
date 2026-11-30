@@ -32,7 +32,14 @@ try {
    await visit('/login');
   }
   await click('Войти');
-  await page.getByText('Укажите email, логин или ID',{exact:true}).waitFor();
+  await page.getByText('Укажите email, телефон или логин',{exact:true}).waitFor();
+  await field('Email, телефон или логин').fill('VR-100024');
+  await click('Войти');
+  await page.getByText('Укажите email, телефон или логин',{exact:true}).waitFor();
+  await field('Email, телефон или логин').fill('+7 12');
+  await click('Войти');
+  await page.getByText('Проверьте номер телефона',{exact:true}).waitFor();
+
   await visit('/r/100245');
   await field('Email').fill('tester@example.test');
   await field('Пароль').fill('Sample2026');
@@ -59,7 +66,7 @@ try {
   await step('/new-password');await field('Новый пароль').fill('Newpass2027');
   await click('Сохранить пароль');await step('/password-updated');
   await visit('/login');
-  await field('Email, логин или ID').fill('tester@example.test');await field('Пароль').fill('Newpass2027');
+  await field('Email, телефон или логин').fill('tester@example.test');await field('Пароль').fill('Newpass2027');
   await field('Пароль').press('Enter');await page.waitForURL('**/complete');
   await page.goto('/components');const library=page.locator('main > label select');
   const options=await library.locator('option').evaluateAll(nodes=>nodes.map(node=>node.value));

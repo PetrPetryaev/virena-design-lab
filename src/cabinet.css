@@ -10,6 +10,7 @@
 [data-theme=dark] .cab-brand img{filter:brightness(0) invert(1)}
 .cab-nav{display:flex;flex-direction:column;gap:8px}
 .cab-nav-item{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;margin:0!important;padding:12px 16px;border:0;border-radius:28px;background:transparent;color:var(--lab-ink);text-align:left;font-size:16px!important;justify-content:flex-start!important}
+.cab-nav-item>*{pointer-events:none}
 .cab-nav-item:hover{background:var(--lab-hover)}
 .cab-nav-item[aria-current=page]{background:var(--cab-nav-fill);color:var(--cab-nav-ink)}
 .cab-nav-item[aria-current=page] .demo-icon{filter:invert(42%) sepia(48%) saturate(836%) hue-rotate(190deg)}

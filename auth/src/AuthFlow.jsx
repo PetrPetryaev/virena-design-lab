@@ -22,7 +22,7 @@ const cities={'Россия':['Москва','Санкт-Петербург'],'�
 export default function AuthFlow({Shared,db,onEnter,onHome,settingsTarget}){
  const locale=useLocale();
  const goHome=e=>{if(e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(onHome)onHome();else onEnter?.('overview');};
- const pageRoot=useRef(null),transitionTimer=useRef(null);
+ const pageRoot=useRef(null),transitionTimer=useRef(null),nextDestination=useRef('overview');
  const [transitioning,setTransitioning]=useState(true);
  const [entry]=useState(()=>initialAuth({search:location.search,pathname:authPath(location.pathname)}));
  const [draft]=useState(readDraft);
@@ -49,11 +49,16 @@ export default function AuthFlow({Shared,db,onEnter,onHome,settingsTarget}){
  const screenLoading=transitioning||scenario==='loading';
  const skeletonPanel=useRef(null);
  usePageSkeleton(skeletonPanel,step,{loading:true,enabled:screenLoading});
- useEffect(()=>{if(step==='destination')onEnter?.(v.destination||'overview');},[step]);
+ useEffect(()=>{
+  if(step!=='destination')return;
+  const target=nextDestination.current;
+  nextDestination.current='overview';
+  onEnter?.(target);
+ },[step]);
  const modalTrigger=useRef(null);
  function openModal(name){modalTrigger.current=document.activeElement;setModal(name);}
  const form=useRef(null),language=useRef(null),timer=useRef(null),current=useRef(0),resendAt=useRef(0),codeIssued=useRef(Date.now()),codeAttempts=useRef(0),autoCode=useRef('');
- useEffect(()=>{const {password,newPassword,confirm,code,...safe}=v;try{sessionStorage.setItem(draftKey,JSON.stringify({step,values:safe,scenario,lock:{attempts,until:lockUntil.current}}));}catch{/* The form also works without session storage. */}},[step,v,attempts,scenario]);
+ useEffect(()=>{const {password,newPassword,confirm,code,destination,...safe}=v;try{sessionStorage.setItem(draftKey,JSON.stringify({step,values:safe,scenario,lock:{attempts,until:lockUntil.current}}));}catch{/* The form also works without session storage. */}},[step,v,attempts,scenario]);
  useEffect(()=>{if(!['verify','reset-code'].includes(step)||v.code?.length!==6){autoCode.current='';return;}const key=step+v.code;if(autoCode.current===key)return;autoCode.current=key;submit();},[step,v.code]);
  const group=name=>db.components.find(c=>c.name===name);
  const picture=group('Auth / Promo / Image').variants[0].children.find(n=>n.fills?.some(p=>p.type==='IMAGE')).fills.find(p=>p.type==='IMAGE');
@@ -96,7 +101,7 @@ export default function AuthFlow({Shared,db,onEnter,onHome,settingsTarget}){
  function submit(e){e?.preventDefault();if(busy||screenLoading)return;const er={};
   if(step==='login'){
    if(gate==='locked'||gate==='blocked'||gate==='google-only')return;
-   if(!v.login?.trim())er.login='Укажите email, логин или ID';else if(v.login.includes('@')&&!emailOK(v.login))er.login='Проверьте email';
+   if(!v.login?.trim())er.login='Укажите email, телефон или логин';else if(v.login.includes('@')&&!emailOK(v.login))er.login='Проверьте email';else if(/^\+/.test(v.login.trim())&&!validatePhoneNumber(v.login.trim()))er.login='Проверьте номер телефона';else if(/^VR-\d+$/i.test(v.login.trim()))er.login='Укажите email, телефон или логин';
    if(!v.password)er.password='Введите пароль';
    if(gate==='captcha'&&!captcha)er.captcha='Подтвердите проверку';
    if(Object.keys(er).length)return fail(er);
@@ -147,7 +152,7 @@ export default function AuthFlow({Shared,db,onEnter,onHome,settingsTarget}){
   if(complete)saveProgress('partner@example.com','onboard-1');
   go(complete?'onboard-1':'register');
  }
- function setDestination(destination){setV(x=>({...x,destination}));go('destination');}
+ function setDestination(destination){nextDestination.current=destination;go('destination');}
  function changeScenario(next){
   const state=initialAuth({search:new URLSearchParams({scenario:next}).toString(),pathname:'/'});
   const url=new URL(location.href);
@@ -173,7 +178,7 @@ export default function AuthFlow({Shared,db,onEnter,onHome,settingsTarget}){
  {step==='login'&&<><p>{t("Ваш бизнес, команда и вознаграждения – в одном месте")}</p>
  {gateCopy[gate]&&<div className="auth-notice"><div role="status">{t(gateCopy[gate])}</div>{gate==='locked'&&<p>{t('До следующей попытки')} {lockClock}</p>}</div>}
  {gate!=='blocked'&&gate!=='locked'&&button('Войти через Google',()=>openModal('google'),'Outline',group('Auth / Icon / Google')?.id)}
- {(!gate||gate==='captcha')&&<><div className="auth-divider">{t("или")}</div>{field('login','Email, логин или ID','Text','Введите email, логин или id')}{field('password','Пароль','Password','Введите пароль')}<div className="auth-between">{check('remember','Запомнить меня')}{actionLink('Забыли пароль?',()=>go('forgot'))}</div>
+ {(!gate||gate==='captcha')&&<><div className="auth-divider">{t("или")}</div>{field('login','Email, телефон или логин','Text','Введите email, телефон или логин основной ячейки')}{field('password','Пароль','Password','Введите пароль')}<div className="auth-between">{check('remember','Запомнить меня')}{actionLink('Забыли пароль?',()=>go('forgot'))}</div>
  {gate==='captcha'&&<div className="auth-notice"><label className="auth-check"><input type="checkbox" checked={captcha} onChange={e=>{setCaptcha(e.target.checked);setErrors(x=>({...x,captcha:undefined}));}} aria-invalid={!!errors.captcha}/>{t('Я не робот')}</label>{errors.captcha&&<small className="auth-error" role="alert">{t(errors.captcha)}</small>}</div>}
  {button('Войти')}</>}
  {gate==='locked'&&button('Восстановить пароль',()=>go('forgot'))}

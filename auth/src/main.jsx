@@ -13,7 +13,7 @@ import './style.css';
 import './theme.css';
 import './design-variants.css';
 import './live-catalog.css';
-import {authHref,authPath} from './auth-routes.js';
+import {authDestinationHref,authHref,authPath} from './auth-routes.js';
 import './handoff.css';
 const db=await (await fetch(import.meta.env.BASE_URL+'snapshot.json')).json();
 for(const asset of Object.values(db.assets))if(asset.url?.startsWith('/'))asset.url=import.meta.env.BASE_URL+asset.url.slice(1);
@@ -108,6 +108,6 @@ function App(){
  if(path==='/complete'){try{registeredAt=JSON.parse(sessionStorage.getItem('virena-auth-draft-v1'))?.values?.registeredAt;}catch{/* Storage is optional. */}}
  if(destination)return <main className="handoff-index"><h1>{t(destination)}</h1>{registeredAt&&<section className="auth-notice"><h2>{activationTitle(activationDays(registeredAt))}</h2><p>{t('Оплатите активность или покупку. Иначе регистрация будет удалена.')}</p><p><a href={authHref('/activity')}>{t('Оплатить активность')}</a> · <a href={authHref('/marketplace')}>{t('Перейти в магазин')}</a></p></section>}<p>Здесь приложение передаёт управление принимающему разделу.</p><a href={authHref('/login')}>Вернуться ко входу</a></main>;
  return <>{new URLSearchParams(location.search).has('lab')&&<details className="auth-settings"><summary>Настройки просмотра</summary><div ref={setSettings}/><a href={authHref('/handoff')}>Все экраны и компоненты</a></details>}
- <AuthFlow Shared={Shared} db={db} settingsTarget={settings} onHome={()=>location.assign(authHref('/login'))} onEnter={target=>location.assign(authHref(({activity:'/activity',marketplace:'/marketplace'})[target]||'/complete'))}/></>;
+ <AuthFlow Shared={Shared} db={db} settingsTarget={settings} onHome={()=>location.assign(authHref('/login'))} onEnter={target=>location.assign(authDestinationHref(target))}/></>;
 }
 createRoot(document.getElementById('root')).render(<App/>);
