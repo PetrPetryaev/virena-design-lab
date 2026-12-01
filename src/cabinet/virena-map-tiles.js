@@ -1,4 +1,5 @@
 import L from 'leaflet';
+import './virena-map-tiles.css';
 
 // OSM raster tiles are quantized independently. Match nearby ramp shades as well
 // as exact fills so antialiasing does not leave pink fringes along paths.
@@ -65,6 +66,6 @@ class VirenaTileLayer extends L.TileLayer {
 
 export function virenaStreetLayer() {
  return new VirenaTileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  className:'virena-street-tiles', maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
  });
 }

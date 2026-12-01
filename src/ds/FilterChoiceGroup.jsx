@@ -15,7 +15,7 @@ export function FilterChoiceHeading({Shared,label,open,panelId,summary,onToggle}
 
 export default function FilterChoiceGroup({
   Shared,db,label,options,selected,onChange,initialOpen=false,
-  optionLabel=String,accessibleLabel=optionLabel
+  optionLabel=String,accessibleLabel=optionLabel,renderOption=optionLabel
 }){
   const [open,setOpen]=useState(initialOpen);
   const [all,setAll]=useState(false);
@@ -32,11 +32,11 @@ export default function FilterChoiceGroup({
     <FilterChoiceHeading {...{Shared,label,open,panelId,summary}} onToggle={()=>setOpen(!open)}/>
     <div id={panelId} hidden={!open}>
       {open&&<div className="ds-filter-choice-options">
-        {searchable&&<ExpandingSearch {...{Shared,db}} value={query} onChange={setQuery} label={'Поиск значений: '+label}/>}
+        {searchable&&<ExpandingSearch {...{Shared,db}} size="40" value={query} onChange={setQuery} label={'Поиск значений: '+label}/>}
         {visible.map(value=><label key={value} className="ds-filter-choice-option">
           <Shared.Toggle group={checkbox} value={selected.includes(value)} ariaLabel={accessibleLabel(value)}
             onChange={checked=>onChange(checked?[...selected,value]:selected.filter(item=>item!==value))}/>
-          <span>{optionLabel(value)}</span>
+          <span>{renderOption(value)}</span>
         </label>)}
         {matching.length===0&&<span role="status">Ничего не найдено</span>}
         {long&&!term&&<Shared.Button group={db.components.find(component=>component.name==='Boris / Button')}

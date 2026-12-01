@@ -1,5 +1,5 @@
-:root{color-scheme:light;--lab-canvas:#f5f5f5;--lab-ink:#202124;--lab-surface:#fff;--lab-line:#ddd;--lab-muted:#6b6b6b;--lab-accent-soft:#e7ecf9;--lab-link:#1657ff;--lab-accent-line:#c9d3f4;--lab-hover:#eee;--lab-line-strong:#ccc;--lab-error:#bd303b;--lab-soft:#f4f4f4;--lab-success:#28734b;--lab-selected:#dedede;--lab-selected-hover:#d4d4d4;--lab-subtle:#85868b;--lab-success-surface:#edf5ef;}
-:root[data-theme=dark]{color-scheme:dark;--lab-canvas:#111318;--lab-ink:#f1f3f6;--lab-surface:#181b21;--lab-line:#414855;--lab-muted:#b2bac7;--lab-accent-soft:#23345c;--lab-link:#99b6ff;--lab-accent-line:#48669f;--lab-hover:#303641;--lab-line-strong:#596373;--lab-error:#ff929b;--lab-soft:#252932;--lab-success:#78d6a1;--lab-selected:#3b4452;--lab-selected-hover:#485365;--lab-subtle:#a2acbc;--lab-success-surface:#18382c;}
+:root{--chart-bar-height:16px;--chart-green:#20c67b;--cab-card-title:24px;--cab-card-outline:inset 0 0 0 1px var(--lab-line);--cab-card-inset:32px;--lab-badge-radius:8px;color-scheme:light;--lab-canvas:#f2f3f6;--lab-ink:#202124;--lab-surface:#ffffff;--lab-line:#d8d9de;--lab-muted:#616267;--lab-accent-soft:#e7ecf9;--lab-link:#1657ff;--lab-accent-line:#c9d3f4;--lab-hover:#e8e9ed;--lab-line-strong:#c5c6cc;--lab-error:#bd303b;--lab-soft:#eff0f4;--lab-success:#28734b;--lab-selected:#dcdde3;--lab-selected-hover:#d2d3d9;--lab-subtle:#85868b;--lab-success-surface:#edf5ef;}
+:root[data-theme=dark]{color-scheme:dark;--lab-canvas:#101117;--lab-ink:#f1f3f6;--lab-surface:#191a20;--lab-line:#40424b;--lab-muted:#b5b6c3;--lab-accent-soft:#23345c;--lab-link:#99b6ff;--lab-accent-line:#48669f;--lab-hover:#31323c;--lab-line-strong:#585a65;--lab-error:#ff929b;--lab-soft:#272830;--lab-success:#78d6a1;--lab-selected:#40414d;--lab-selected-hover:#4d4f5d;--lab-subtle:#a2acbc;--lab-success-surface:#18382c;}
 button,input,select{color:inherit}input,select{background-color:var(--lab-surface)}
 .theme-control{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}.theme-control select{padding:8px;border:1px solid var(--lab-line);border-radius:8px}
 :root{--auth-ink:var(--lab-ink);--auth-muted:var(--lab-muted);--auth-panel:var(--lab-soft);--auth-link:var(--lab-link)}
@@ -8,7 +8,8 @@ button,input,select{color:inherit}input,select{background-color:var(--lab-surfac
 @media(max-width:720px){header{height:auto;min-height:72px;flex-wrap:wrap;gap:12px;padding:12px}header small{display:none}.theme-control{margin-left:auto}}
 :root{--lab-error-surface:#fff0f0}[data-theme=dark]{--lab-error-surface:#45272e}
 
-[data-theme=dark]{--snapshot-surface:var(--lab-surface);--snapshot-soft:var(--lab-soft);--snapshot-selected:var(--lab-selected);--snapshot-ink:var(--lab-ink);--snapshot-muted:var(--lab-muted);--snapshot-line:var(--lab-line);--snapshot-error:var(--lab-error);--snapshot-success:var(--lab-success);--snapshot-error-surface:var(--lab-error-surface)}
+:root{--snapshot-soft:var(--lab-soft);--snapshot-selected:var(--lab-selected);--snapshot-muted:var(--lab-muted);--snapshot-line:var(--lab-line)}
+[data-theme=dark]{--snapshot-surface:var(--lab-surface);--snapshot-ink:var(--lab-ink);--snapshot-error:var(--lab-error);--snapshot-success:var(--lab-success);--snapshot-error-surface:var(--lab-error-surface)}
 input::placeholder{color:var(--lab-subtle);opacity:1}
 
 /* Quiet chrome; scrolling remains available with wheel, touch and keyboard. */
@@ -48,10 +49,38 @@ header .theme-control{position:relative;display:flex;align-items:center;justify-
 :root{--lab-warning-surface:#fbf2de;--lab-warning:#785714}
 :root[data-theme=dark]{--lab-warning-surface:#352b18;--lab-warning:#e5c179}
 
-/* Shared action surfaces, used by the live button in every screen and catalog. */
-:root{--button-soft:#eaeaea;--button-soft-hover:#e0e0e0;--button-soft-pressed:#d6d6d6;--button-on-surface:#ededed;--button-on-surface-hover:#e3e3e3;--button-on-surface-pressed:#d9d9d9}
-:root[data-theme=dark]{--button-soft:var(--lab-soft);--button-soft-hover:var(--lab-hover);--button-soft-pressed:var(--lab-selected);--button-on-surface:#363c47;--button-on-surface-hover:#414a58;--button-on-surface-pressed:#4c5869}
+/* Event categories shared by news and calendar. */
+:root{
+  --event-promotion:#00a983;
+  --event-webinar:#447cef;
+  --event-briefing:#129bb5;
+  --event-event:#9462e5;
+  --event-other:#d65396;
+}
+:root[data-theme=dark]{
+  --event-promotion:#52d9b6;
+  --event-webinar:#83a8ff;
+  --event-briefing:#55cde2;
+  --event-event:#bd9af6;
+  --event-other:#ed96c4;
+}
 
-/* White card/dialog surfaces opt into the stronger secondary action fill. */
+
+/* Shared action surfaces, used by the live button in every screen and catalog. */
+:root{--button-soft:#e8e9ee;--button-soft-hover:var(--lab-selected);--button-soft-pressed:var(--lab-selected-hover);--button-on-surface:var(--lab-canvas);--button-on-surface-hover:var(--lab-hover);--button-on-surface-pressed:var(--lab-selected)}
+:root[data-theme=dark]{--button-soft:var(--lab-soft);--button-soft-hover:var(--lab-hover);--button-soft-pressed:var(--lab-selected);--button-on-surface:var(--lab-hover);--button-on-surface-hover:#414a58;--button-on-surface-pressed:#4c5869}
+
+/* Cards and dialogs use secondary action colors for their surface. */
 :is([data-surface=white],.profile-card,.participant-dialog,.profile-dialog,.store-product,.partnership-dialog,.cab-placeholder){--button-soft:var(--button-on-surface);--button-soft-hover:var(--button-on-surface-hover);--button-soft-pressed:var(--button-on-surface-pressed)}
 [data-design] .overview-comparison :is(.overview-card,.overview-option,.overview-notice){--button-soft:var(--button-on-surface);--button-soft-hover:var(--button-on-surface-hover);--button-soft-pressed:var(--button-on-surface-pressed)}
+
+@media(max-width:800px){:root{--cab-card-inset:16px}}
+
+/* Checked and mixed Boris checkboxes share a fill across the catalog and product screens. */
+[data-checkbox]{--check-fill:var(--lab-ink);--check-mark:var(--lab-surface)}
+[data-checkbox=Hover]{--check-fill:color-mix(in srgb,var(--lab-ink) 88%,var(--lab-surface))}
+[data-checkbox=Pressed]{--check-fill:color-mix(in srgb,var(--lab-ink) 80%,var(--lab-surface))}
+[data-checkbox=Disabled]{--check-fill:var(--lab-selected);--check-mark:var(--lab-muted)}
+[data-checkbox] > [data-node]:first-child{background-color:var(--check-fill)!important}
+[data-checkbox] span[data-node]{background-color:var(--check-mark)!important}
+input[type=checkbox]{accent-color:var(--lab-ink)}

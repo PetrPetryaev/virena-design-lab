@@ -1,0 +1,23 @@
+.genealogy-metrics {container:leg-metrics / inline-size}
+.leg-count-short {display:none}
+.leg-count-short abbr {text-decoration:none}
+@container leg-metrics (max-width: 280px) {
+  .genealogy-stat-people {white-space:nowrap}
+  .leg-count-full {display:none}
+  .leg-count-short {display:inline}
+}
+.genealogy-metrics .genealogy-leg-stat {min-width:0;position:relative;overflow-wrap:anywhere}
+.genealogy-metrics .genealogy-leg-label {font-size:var(--profile-px-14,14px);color:var(--lab-muted);display:flex;align-items:center;flex-wrap:wrap;gap:var(--tree-xs) var(--tree-sm)}
+.genealogy-metrics .genealogy-leg-stat>b {font-size:var(--profile-px-20,20px);line-height:1.3;font-weight:600;letter-spacing:normal;font-variant-numeric:tabular-nums;white-space:normal;overflow-wrap:anywhere}
+.genealogy-member:not(.own-tree-card) .genealogy-leg-stat>b {font-size:var(--profile-px-18,18px)}
+.genealogy-metrics .genealogy-stat-people {font-size:var(--profile-px-14,14px);line-height:1.4;color:var(--lab-muted);margin-top:var(--tree-sm)}
+.genealogy-metrics .genealogy-stat-people strong {font:inherit;color:var(--lab-ink)}
+.genealogy-metrics .tree-leg-strength-label {display:inline-flex;align-self:flex-start;max-width:100%;white-space:normal;overflow-wrap:anywhere;font-size:var(--profile-px-14,14px);font-weight:400;line-height:1.4;color:var(--lab-muted);background:var(--lab-soft);padding:var(--tree-xs) var(--tree-sm);border-radius:var(--lab-badge-radius);margin-top:var(--tree-xs)}
+.genealogy-member .tree-leg-strength-label:not(.is-weaker) {color:var(--lab-ink);background:var(--lab-surface)}
+.genealogy-metrics .tree-leg-strength-label.is-weaker {color:var(--lab-warning);background:var(--lab-warning-surface);font-weight:400}
+.genealogy-metrics .fd-current-badge {font-size:var(--profile-px-14,14px);font-weight:400;color:var(--lab-link);background:var(--lab-accent-soft);padding:var(--tree-xs) var(--tree-sm);border-radius:var(--lab-badge-radius)}
+.genealogy-metrics .genealogy-leg-stat.is-selected {border:var(--tree-line) solid var(--lab-link);box-shadow:inset 0 0 0 var(--tree-line) var(--lab-link)}
+.genealogy-metrics .genealogy-leg-stat:has(input:focus-visible) {outline:var(--tree-focus) solid var(--lab-ink);outline-offset:var(--tree-xs)}
+
+.genealogy-metrics .genealogy-leg-stat:has(input:not(:disabled)) {cursor:pointer}
+@media (hover:hover) { .genealogy-metrics .genealogy-leg-stat:has(input:not(:disabled)):hover {background:var(--lab-soft)} }

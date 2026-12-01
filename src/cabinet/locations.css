@@ -2,6 +2,7 @@
 .cabinet .cab-main:has(>.locations-page){flex:1}
 .cab-main:has(>.locations-page)>:is(.cab-mobile-title,.cab-footer){flex:none}
 .locations-page.genealogy{display:flex;flex:1 0 0;gap:16px;padding-bottom:16px;min-width:0;min-height:min-content}
+.locations-page>:is(.cab-placeholder,.cabinet-error-state){flex:1}
 .locations-page>.catalog-toolbar-block{flex:none}
 .locations-city{min-width:0;max-width:100%}
 .locations-city>button{max-width:100%}
@@ -58,8 +59,6 @@
 .locations-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
 .locations-row-actions{display:grid;justify-items:start;gap:10px;margin:0 16px 16px;padding-top:10px;border-top:1px solid var(--lab-line)}
 .locations-row-actions :is(.locations-schedule,.locations-card-actions){margin:0}
-.locations-empty{display:grid;justify-items:center;align-content:center;gap:12px;min-height:300px;text-align:center;border:1px solid var(--lab-line);border-radius:16px}
-.locations-empty h2{margin:0 12px;font-size:20px}
 .locations-skeleton-count,.locations-skeleton-card span{display:block;background:var(--lab-skeleton)}
 .locations-skeleton-count{width:140px;height:12px;margin-block:2px;border-radius:6px}
 .locations-skeleton-map{height:100%;background:var(--lab-soft)}
@@ -97,10 +96,6 @@
 
 .locations-contacts{display:grid;justify-items:start;gap:8px;max-width:100%;margin-block:8px;color:var(--lab-ink)}
 .locations-contacts>div{display:flex;align-items:center;gap:8px}
-.locations-contacts a{display:inline-flex;align-items:center;gap:8px;box-sizing:border-box;max-width:100%;min-height:40px;padding:8px 14px;border-radius:999px;background:var(--lab-soft);color:var(--lab-ink);font:500 14px/1.4 Inter,system-ui,sans-serif;text-decoration:none;overflow-wrap:anywhere}
-.locations-contacts a .demo-icon,.locations-contacts a img{flex:none}
-.locations-contacts a:focus-visible{outline:2px solid var(--lab-link);outline-offset:2px}
-@media(hover:hover){.locations-contacts a:hover{background:var(--lab-accent-soft)}}
 .locations-contacts small{color:var(--lab-muted)}
 
 .locations-details-body{display:grid;gap:16px;width:100%;min-width:0}

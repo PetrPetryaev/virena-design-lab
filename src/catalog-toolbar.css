@@ -5,10 +5,12 @@
 .catalog-toolbar-block .catalog-toolbar-actions{flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
 .catalog-toolbar-actions:only-child{width:100%}
 .catalog-toolbar-actions:only-child>.catalog-toolbar-filters:first-child{margin-right:auto}
+.catalog-toolbar-actions .preview-control[data-kind=button]:not(.expanding-search .preview-control, .ds-action-popover *, .toolbar-filter-dialog *){height:48px!important}
+.catalog-toolbar-actions .preview-control[data-kind=button]:not(.expanding-search .preview-control, .ds-action-popover *, .toolbar-filter-dialog *)>.motion-surface{height:48px!important}
 @media(max-width:600px){
  .catalog-toolbar-block .catalog-toolbar-actions{width:100%}
  .catalog-toolbar-actions:has(>.expanding-search-frame[data-open=true])>:not(.expanding-search-frame){display:none}
  .catalog-toolbar-actions>.expanding-search-frame[data-open=true]{flex:1 1 100%}
- .catalog-toolbar-block .toolbar-filters>button>.motion-surface{width:40px!important;min-width:40px!important;height:40px!important;padding:0!important}
+ .catalog-toolbar-block .toolbar-filters>button>.motion-surface{width:48px!important;min-width:48px!important;height:48px!important;padding:0!important}
  .catalog-toolbar-block .toolbar-filters>button>.motion-surface>span:last-child{display:none!important}
 }

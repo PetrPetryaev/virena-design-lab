@@ -174,8 +174,10 @@ const messages={
 ,"Слишком много попыток. Запросите новый код.":"Too many attempts. Request a new code.","Если аккаунт с этим email существует, мы отправили на него код.":"If an account with this email exists, we have sent a code to it."
 };
 let locale='ru';
+try { if (localStorage.getItem('virena-locale') === 'en') locale='en'; } catch {}
+document.documentElement.lang=locale;
 const listeners=new Set();
-export function setLocale(value){locale=value==='en'?'en':'ru';document.documentElement.lang=locale;listeners.forEach(fn=>fn());}
+export function setLocale(value){locale=value==='en'?'en':'ru';document.documentElement.lang=locale;try { localStorage.setItem('virena-locale',locale); } catch {} listeners.forEach(fn=>fn());}
 export function useLocale(){return useSyncExternalStore(fn=>{listeners.add(fn);return()=>listeners.delete(fn);},()=>locale);}
 export function t(value){return locale==='en'?(messages[value]??value):value;}
 export function resendLabel(seconds){return locale==='en'?`Resend in ${seconds}s`:`Отправить повторно через ${seconds} с`;}

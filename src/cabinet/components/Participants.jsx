@@ -16,13 +16,13 @@ import './genealogy.css';
 import './participants.css';
 
 // List view of the same local tree fixtures; unplaced registrations are excluded.
-export default function Participants({Shared,db,onShowTree,scenario='ready',view,setView}){
+export default function Participants({intent='',Shared,db,onShowTree,scenario='ready',view,setView}){
  const {scope,side=[],state=[],pack=[],query,page=1,pageSize=10,sortKey='',sortDirection='desc'}=view;
  const update=(key,value)=>setView(p=>({...p,[key]:value,...(key==='page'?{}:{page:1})}));
  const setScope=v=>update('scope',v),setSide=v=>update('side',v),setState=v=>update('state',v),setPack=v=>update('pack',v),setQuery=v=>update('query',v);
  const states=memberStates;
  const reset=()=>{setQuery('');setScope('all');setSide([]);setState([]);setPack([]);};
- const [selected,setSelected]=useState(null),[recovered,setRecovered]=useState(false);
+ const [selected,setSelected]=useState(()=>genealogyCells.find(cell=>cell.path&&intent==='member:'+cell.path)||null),[recovered,setRecovered]=useState(false);
  const cells=scenario==='empty'?[]:scenario==='single'?genealogyCells.slice(1,2):scenario==='long'?genealogyCells.slice(1).map((c,i)=>i===0?{...c,name:'Александра Константинопольская-Воскресенская',login:'alexandra_konstantinopolskaya_voskresenskaya'}:c):genealogyCells.slice(1);
  const normalized=query.trim().toLocaleLowerCase('ru');
  const available=!['loading','error'].includes(scenario)||recovered;

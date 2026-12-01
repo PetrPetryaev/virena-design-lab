@@ -7,6 +7,6 @@ export default function ActionDropdown({Shared,db,label,items,triggerLabel,trigg
 }
 
 export function SortMenu({Shared,db,label,value,descending,items,disabled}){
- return <ActionDropdown {...{Shared,db,label,items,disabled}} triggerLabel={value} triggerTone="Ghost" triggerSize="40"
+ return <ActionDropdown {...{Shared,db,label,items,disabled}} triggerLabel={value} triggerTone="Ghost" triggerSize="48"
    triggerIcon={descending?'sort-from-top-to-bottom-linear':'sort-from-bottom-to-top-linear'}/>;
 }

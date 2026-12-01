@@ -1,3 +1,5 @@
+import {packageScenarios} from './packageData.js';
+import {ownerActivity} from './ownerActivity.js';
 // Preview fixtures, not backend/account state. Seven variants from TES-398.
 export const memberStates = {
  newcomer: {label:'Новичок',status:'Зарегистрирован'},
@@ -9,3 +11,13 @@ export const memberStates = {
  deactivated: {label:'Деактивация',status:'Клиент',deactivated:true},
 };
 export const normalizeMember = value => Object.hasOwn(memberStates,value) ? value : 'partner';
+export const currentPackage = (member,financeScenario) => {
+ const pack=memberStates[member]?.package;
+ return pack&&(Object.hasOwn(packageScenarios,financeScenario)?packageScenarios[financeScenario]:pack);
+};
+
+export function ownerActivityLabel(state){
+ if(ownerActivity[state]?.label)return ownerActivity[state].label;
+ if(state==='partner'||state==='partner-no-package')return 'Оплачена до 03.11.2027';
+ return memberStates[state]?.status;
+}

@@ -1,0 +1,12 @@
+.knowledge-page {container-type:inline-size;display:grid;gap:var(--cab-gap,24px);align-content:start}
+.knowledge-page > button {justify-self:start}
+#kb-results {display:grid;grid-template-columns:minmax(0,1fr);gap:var(--cab-gap,24px);align-items:start}
+.kb-group {min-width:0;--table-inset:0px;--table-divider:var(--lab-line)}
+.kb-group h2,.kb-article h3 {margin:0 0 16px}
+.kb-row {width:100%;display:flex;align-items:center;gap:12px;text-align:start;background:transparent;color:inherit;font:inherit;padding:16px 0;border:0;border-radius:0;cursor:pointer}
+.kb-row {position:relative;isolation:isolate;--table-hover-inset:-8px;--table-radius:12px}
+.kb-row > svg:last-child {width:16px;height:16px;flex:none;color:var(--lab-muted)}
+.kb-copy {flex:1;display:grid;gap:4px}
+.kb-copy small {color:var(--lab-muted);font-size:14px}
+.kb-article {line-height:1.5}
+.kb-article > img,.kb-article > svg {display:block;width:100%;height:240px;object-fit:contain;margin-bottom:24px}

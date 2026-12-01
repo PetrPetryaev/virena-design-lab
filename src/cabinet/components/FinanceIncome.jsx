@@ -20,7 +20,7 @@ function IncomeSector({payload:row,...props}){
 
 const incomeSectorShape=<IncomeSector/>;
 
-export default function FinanceIncome({Shared,db,income,total,comparison,kind,period,offset,periods,loading,active,onKind,onOffset,onSource,designVariant=0,idPrefix='finance',onUpgrade,displayMode='segments'}){
+export default function FinanceIncome({Shared,db,income,total,comparison,kind,period,offset,periods,loading,active,onKind,onOffset,onSource,designVariant=0,idPrefix='finance',onUpgrade,displayMode='segments',linkRowHighlight=true,onHistory}){
  const [hovered,setHover]=useState(null),[focused,setFocused]=useState(null),[reduced,setReduced]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
  const hover=focused||hovered;
  useEffect(()=>{const m=matchMedia('(prefers-reduced-motion: reduce)'),change=()=>setReduced(m.matches);m.addEventListener('change',change);return()=>m.removeEventListener('change',change);},[]);
@@ -41,7 +41,7 @@ export default function FinanceIncome({Shared,db,income,total,comparison,kind,pe
  {loading?<div className="finance-skeleton" aria-label="Загрузка начислений"><span/><span/><span/></div>:<>
  {designVariant>0&&<div className="fv-income-summary"><span>Начислено · {period.label}</span><strong>{euro(total)}</strong>{trend}</div>}
  {!designVariant?<>
- <div className={"finance-income-value"+(income.every(r=>!r.count)?" is-zero":"")}><div className="finance-income-value-top"><RollingMoney value={total}/>{kind!=='all'&&periodControl}</div>{comparison!==null&&<div className="finance-income-change"><span className={comparison===0?'finance-muted':comparison>0?'finance-positive':'finance-negative'}>{comparisonLabel}</span><small>к прошлому периоду</small></div>}</div>
+ <div className={"finance-income-value"+(income.every(r=>!r.count)?" is-zero":"")}><div className="finance-income-value-top">{displayMode==='summary'?<strong className="fd-section-total">{euro(total)}</strong>:<RollingMoney value={total}/>}{kind!=='all'&&periodControl}</div>{comparison!==null&&<div className="finance-income-change"><span className={comparison===0?'finance-muted':comparison>0?'finance-positive':'finance-negative'}>{comparisonLabel}</span><small>к прошлому периоду</small></div>}</div>
 
  <div className="finance-stacked-bar" role="group" aria-label={'Начисления по источникам: '+euro(total)}>{data.length?data.map(r=><button key={r.source} type="button" style={{flexGrow:r.amount,background:r.fill}} className={(hover&&hover!==r.source?'is-muted ':'')+(hover===r.source?'is-highlighted':'')} aria-label={`${r.source}: ${euro(r.amount)}, ${share(r)}`} title={`${r.source}: ${euro(r.amount)} · ${share(r)}`} onMouseEnter={()=>setHover(r.source)} onMouseLeave={()=>setHover(null)} onFocus={()=>setFocused(r.source)} onBlur={()=>setFocused(null)} onClick={()=>onSource(r.source)}/>):<span className="finance-stacked-empty" aria-label="Нет начислений за период"/>}</div>
  {income.some(r=>r.amount<0)&&<p className="finance-caption">Полоса показывает положительные суммы по источникам. Итог учитывает отрицательные корректировки.</p>}
@@ -53,7 +53,7 @@ export default function FinanceIncome({Shared,db,income,total,comparison,kind,pe
  </div></>}
 
  {designVariant>0&&periodControl}
- <div id={idPrefix+'-sources'} data-highlighted-source={hover||undefined} className="finance-source-list" role="tabpanel" aria-labelledby={!designVariant||[9,10].includes(designVariant)?undefined:idPrefix+'-period-'+kind} aria-label={!designVariant||[9,10].includes(designVariant)?'Источники начислений':undefined} onPointerOver={e=>{const row=e.target.closest('[data-row-key]');if(row)setHover(row.dataset.rowKey);}} onPointerLeave={()=>setHover(null)} onFocusCapture={e=>{const row=e.target.closest('[data-row-key]');if(row)setFocused(row.dataset.rowKey);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(null);}}>
+ <div id={idPrefix+'-sources'} data-highlighted-source={hover||undefined} className="finance-source-list" role="tabpanel" aria-labelledby={!designVariant||[9,10].includes(designVariant)?undefined:idPrefix+'-period-'+kind} aria-label={!designVariant||[9,10].includes(designVariant)?'Источники начислений':undefined} onPointerOver={e=>{if(!linkRowHighlight)return;const row=e.target.closest('[data-row-key]');if(row)setHover(row.dataset.rowKey);}} onPointerLeave={()=>setHover(null)} onFocusCapture={e=>{if(!linkRowHighlight)return;const row=e.target.closest('[data-row-key]');if(row)setFocused(row.dataset.rowKey);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(null);}}>
  <h3>По источникам</h3><DataTable Shared={Shared} layout="records" label="Источники начислений" rows={income} rowKey={r=>r.source} columns={[
  {key:'source',label:'Источник',width:'minmax(0,2fr)',render:r=><div className={"finance-source-name"+(!r.count?" is-zero":"")}>{designVariant?<span className={'fv-source-icon finance-source-'+r.index}><Shared.Icon name={['chart-square-linear','card-transfer-linear','users-group-rounded-linear','bolt-linear','refresh-circle-linear'][r.index]||'calendar-date-linear'}/></span>:<span className={'finance-source-dot finance-source-'+r.index}/>}<span><strong>{r.source}</strong><small>Начислений: {r.count}</small>{displayMode==='bars'&&<span className="finance-source-track" aria-hidden="true"><span style={{width:gross>0?Math.max(0,r.amount)/gross*100+'%':'0%',background:`var(--finance-source-${r.index})`}}/></span>}</span></div>},
  {key:'amount',label:'Сумма и доля',width:'minmax(0,1fr)',render:r=><div className={"finance-source-amount"+(!r.count?" is-zero":"")+(hover===r.source?" is-active":"")}><button type="button" className="finance-row-trigger" aria-label={`Операции: ${r.source}`} onClick={e=>{e.stopPropagation();onSource(r.source);}}>{euro(r.amount)}</button><small>{share(r)}</small></div>}
@@ -61,5 +61,6 @@ export default function FinanceIncome({Shared,db,income,total,comparison,kind,pe
  </div>
  {!designVariant&&onUpgrade&&<div className="finance-income-upgrade"><div><span className="finance-caption">Больше возможностей</span><h3>Перейдите на Профи</h3><p>С одной покупки засчитывается до 1 100 € вместо 693 €.</p><Button Shared={Shared} db={db} label="Посмотреть апгрейд" size="40" tone="Soft" onClick={onUpgrade}/></div><span className="finance-upgrade-symbol" aria-hidden="true"><Shared.Icon name="box-linear"/></span></div>}
  </>}
+ {onHistory&&<Button Shared={Shared} db={db} label="История операций" size="40" tone="Soft" onClick={onHistory}/>}
  </Card>;
 }

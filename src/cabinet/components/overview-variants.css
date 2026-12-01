@@ -2,6 +2,7 @@
 .overview-identity{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
 .overview-comparison .overview-profile,.overview-comparison .overview-sponsor{padding:32px 24px;box-shadow:inset 0 0 0 1px var(--lab-line);background:transparent;border-radius:24px}
 .overview-comparison .overview-person h2{font-size:24px}
+.overview-profile-initials{font-size:2em;line-height:1}
 .overview-comparison .overview-avatar{width:48px;height:48px;font-size:18px}
 .overview-comparison .overview-profile-meta{margin-top:16px;gap:16px}
 .overview-comparison .overview-deadline{flex-basis:100%;margin-left:0}

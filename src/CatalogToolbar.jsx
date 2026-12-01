@@ -8,7 +8,7 @@ export default function CatalogToolbar({Shared,db,items,value,onChange,label,idP
   return <div className="catalog-toolbar-block">
     <div className="store-toolbar shared-catalog-toolbar">
       {leading}
-      {items&&<SegmentedTabs className="store-category-tabs" {...{items,value,onChange,label,idPrefix,panelId}}/>}
+      {items&&<SegmentedTabs surface="page" className="store-category-tabs" {...{items,value,onChange,label,idPrefix,panelId}}/>}
       <div className="catalog-toolbar-actions">
         {actions&&<div className="catalog-toolbar-filters">{actions}</div>}
         {sort}

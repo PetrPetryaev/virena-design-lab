@@ -30,7 +30,7 @@ try{
   if(process.env.CHECK_HANDOFF==='1')await open('?tab=cabinet&page=overview&member=partner');
   const overview=page.locator('.overview[data-member=partner]');
   await overview.getByText('Александра Соколова',{exact:true}).waitFor();
-  await overview.getByText('Профиль',{exact:true}).click();
+  await overview.getByRole('link',{name:'Александра Соколова',exact:true}).click();
   await urlMatches('page','profile');
   const tabs=page.getByRole('tablist',{name:'Разделы профиля'});
   const tab=name=>tabs.getByRole('tab',{name,exact:true});
@@ -56,7 +56,8 @@ try{
   await root.getByRole('button',{name:/Подробная информация:|Информация об участнике/}).click();
   await page.getByRole('dialog').waitFor();
   await button('Закрыть информацию об участнике').click();
-  await button('Внизу слева').click();
+  if(width===390)await page.getByRole('navigation',{name:'Ветви выбранной ячейки'}).getByRole('button',{name:/Левая ветвь/}).click();
+  else await button('Внизу слева').click();
   await page.waitForFunction(({selector,initial})=>{
    const current=document.querySelector(selector)?.textContent;
    return current&&current!==initial;

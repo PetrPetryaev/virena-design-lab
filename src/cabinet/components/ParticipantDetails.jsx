@@ -1,6 +1,7 @@
 import React from 'react';
+import TreeLegMetrics from './TreeLegMetrics.jsx';
 import CabinetDialog from './CabinetDialog.jsx';
-import {activityLabel,formatPoints,legLabel,participantDetails,genealogyCells} from './genealogyData.js';
+import {activityLabel,legLabel,participantDetails,genealogyCells} from './genealogyData.js';
 import './participant-details.css';
 import {MemberRegistration,MemberTeam} from './MemberDirectoryFacts.jsx';
 import MemberAvatar from './MemberAvatar.jsx';
@@ -20,13 +21,13 @@ export default function ParticipantDetails({cell,Shared,db,onClose,onNavigate,ph
    <dl className="participant-facts">
     <div><dt>Ранг</dt><dd><MemberRank rank={person.rank}/></dd></div>
     <div><dt>Закрыто шагов</dt><dd>{person.steps}</dd></div>
-    <div><dt>Спонсор</dt><dd>{sponsor.login}</dd></div>
+    <div><dt>Спонсор</dt><dd>{sponsor.name||sponsor.login}</dd></div>
     <div><dt>Место в структуре</dt><dd>{legLabel(person.path)}{person.path&&` · уровень ${person.path.length} от вас`}</dd></div>
     <div><dt>Регистрация · вход</dt><dd><MemberRegistration cell={person}/></dd></div><div><dt>Команда и ВЗР</dt><dd><MemberTeam cell={person}/></dd></div>
     <div><dt>В структуре с</dt><dd>{person.placedAt}</dd></div>
     {person.location&&<div><dt>Страна и город</dt><dd>{person.location}</dd></div>}
    </dl>
-   <section className="participant-legs" aria-label="Ноги участника">{['Левая нога','Правая нога'].map((name,i)=><div key={name}><h3>{name}</h3><strong>{formatPoints(person.points[i])}</strong><span>баллов</span><p>Участников: {person.counts[i]}</p></div>)}</section>
+   <section aria-label="Ноги участника"><TreeLegMetrics points={person.points} counts={person.counts} showStrength unit="BV" valueLabel={person.own?"Остаток":""} className="participant-legs"/></section>
    <section className="drawer-section participant-contacts"><h3>Контакты</h3>
     {person.contacts?<><p className="participant-note">Вы видите контакты как спонсор участника</p><dl className="participant-facts">
      <div><dt>Email</dt><dd>{person.contacts.email}</dd></div><div><dt>Телефон</dt><dd>{person.contacts.phone||'Не указан'}</dd></div><div><dt>Мессенджер</dt><dd>{person.contacts.messenger||'Не указан'}</dd></div><div><dt>Язык общения</dt><dd>{person.contacts.language}</dd></div><div><dt>День рождения</dt><dd>{person.contacts.birthday}</dd></div>

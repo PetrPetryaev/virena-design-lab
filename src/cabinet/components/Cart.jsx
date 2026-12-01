@@ -1,4 +1,4 @@
-import React from 'react';
+import React,{useLayoutEffect,useRef} from 'react';
 import {products,AssetImage} from '../../Storefront.jsx';
 import {formatCents} from '../../numberFormat.js';
 import Button from './CabinetButton.jsx';
@@ -10,6 +10,26 @@ const quantityOf=value=>Number.isSafeInteger(value)&&value>0?value:1;
 
 import QuantityControl from '../../ds/QuantityControl.jsx';
 export {default as QuantityControl} from '../../ds/QuantityControl.jsx';
+
+function CartTotalAmount({value}){
+ const ref=useRef(null);
+ useLayoutEffect(()=>{
+  const amount=ref.current, row=amount.parentElement;let active=true;
+  const fit=()=>{
+   if(!active)return;
+   amount.style.fontSize='';
+   const size=parseFloat(getComputedStyle(amount).fontSize);
+   for(let current=size;amount.scrollWidth>amount.clientWidth+1&&current>10;){
+    current=Math.max(10,current*amount.clientWidth/amount.scrollWidth*.99);
+    amount.style.fontSize=current+'px';
+   }
+  };
+  const observer=new ResizeObserver(fit);observer.observe(row);fit();
+  document.fonts.ready.then(fit);
+  return ()=>{active=false;observer.disconnect();};
+ },[value]);
+ return <dd ref={ref}>{value}</dd>;
+}
 
 function CartLoading(){
  return <div className="cart-layout" role="status" aria-label="Загрузка корзины" aria-busy="true"><section className="cart-items cart-loading" aria-hidden="true">{[0,1,2].map(i=><div className="cart-skeleton-row" key={i}><span/><div><i/><i/><i/></div></div>)}</section><aside className="cart-summary cart-loading" aria-hidden="true"><i/><i/><i/><i/></aside></div>;
@@ -31,8 +51,8 @@ export default function Cart({Shared,db,lines=[],onQuantity,onRemove,onCheckout,
    </article>)}</section>
    <aside className="cart-summary" aria-label="Итог корзины">
     <h2>Ваш заказ</h2>
-    <dl><div><dt>Товары · {itemCount} шт.</dt><dd>{formatCents(totalCents)}</dd></div>
-     <div className="cart-total"><dt>Итого без доставки и налогов</dt><dd>{formatCents(totalCents)}</dd></div></dl>
+    <dl><div><dt>Товары · {itemCount} шт.</dt><CartTotalAmount value={formatCents(totalCents)}/></div>
+     <div className="cart-total"><dt>Итого без доставки и налогов</dt><CartTotalAmount value={formatCents(totalCents)}/></div></dl>
     <p className="cart-summary-details">Доставка и налоги — на следующих шагах.</p>
     <Button {...{Shared,db}} label="Перейти к оформлению" tone="Primary" onClick={onCheckout}/>
    </aside>

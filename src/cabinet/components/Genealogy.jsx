@@ -4,7 +4,7 @@ import MemberOwnBadge from './MemberOwnBadge.jsx';
 import MemberPackage from './MemberPackage.jsx';
 import {flushSync} from 'react-dom';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
-import {genealogyCells as defaultCells, formatPoints, activityLabel, legLabel, outermost, dataAsOf} from './genealogyData.js';
+import {genealogyCells as defaultCells, activityLabel, legLabel, outermost, dataAsOf} from './genealogyData.js';
 import './genealogy.css';
 import breadcrumbChevron from '../../assets/navigation/alt-arrow-right-linear.svg?raw';
 import starIcon from '../../assets/tree-icons/star-bold.svg?raw';
@@ -19,16 +19,11 @@ function TreeArrow({direction='right',Shared}){return <span className={`genealog
 function TreeNavIcon({Shared,direction}){return <span className={`genealogy-nav-icon nav-${direction}`} aria-hidden="true"><Shared.Icon name={direction==='home'?'Virena / Navigation icon / Home':'Auth / Icon / Back'}/></span>;}
 function Avatar({cell,photo,Shared}){return <MemberAvatar cell={cell} photo={photo} Shared={Shared} size={36}/>;}
 function OwnMemberCard({cell,photo,Shared,db,onDetails,side,disabled,onChange}){
- const weak=cell.points.every(Number.isFinite)&&cell.points[0]!==cell.points[1]?(cell.points[0]<cell.points[1]?0:1):null;
  return <div className="genealogy-node is-own"><section className={`genealogy-member own-tree-card state-${cell.state}`} aria-label="Ваша ячейка">
   <div className="own-card-header"><Avatar Shared={Shared} cell={cell} photo={photo}/><div className="genealogy-identity"><strong>{cell.name||cell.login}</strong><span>{cell.login}</span></div><Shared.Button group={db.components.find(c=>c.name==='Boris / Icon button')} choice={{Tone:'Ghost',Size:'40'}} ariaLabel={`Подробная информация: ${cell.login}`} iconContent={<Shared.Icon name="Auth / Icon / Info"/>} onClick={()=>onDetails(cell)}/></div>
   <div className="own-card-meta"><MemberPackage pack={cell.pack}/><MemberOwnBadge/><MemberRank rank={cell.rank}/></div>
   <div className="own-card-summary"><div className="tree-own-totals"><span><strong>{cell.counts[0]+cell.counts[1]}</strong> участников</span><span><strong>{cell.steps}</strong> шагов</span></div><span className="own-card-status">{activityLabel(cell)}</span></div>
-  <fieldset className="own-card-placement"><legend>Куда направлять новых приглашённых: <span aria-live="polite">выбрано {side==='L'?'лево':'право'}</span></legend><div className="own-card-legs">{['L','R'].map((leg,i)=>{const chosen=side===leg,parts=formatPoints(cell.points[i]).split(',');return <label key={leg} className={`own-leg ${chosen?'is-selected':''} ${disabled?'is-disabled':''}`}>
-   <input className="own-leg-radio" type="radio" name="own-card-placement" aria-label={i===0?'В левую ногу':'В правую ногу'} checked={chosen} disabled={disabled} onChange={()=>onChange(leg)}/>
-   <div className="own-leg-panel">{chosen&&<span className="own-leg-check" aria-hidden="true"><span data-source-node="27:41275" style={{maskImage:`url(${db.assets['27_41275'].url})`,WebkitMaskImage:`url(${db.assets['27_41275'].url})`}}/></span>}<div className="own-leg-heading">{weak===i&&!disabled&&<span className="own-leg-hint">Нужно усилить</span>}</div><strong className="own-leg-points" aria-label={`${formatPoints(cell.points[i])} баллов`}>{parts[0]}{parts[1]&&<small>,{parts[1]}</small>}</strong><span className="own-leg-people" aria-label={`${cell.counts[i]} участников`}><Shared.Icon name="users-group-rounded-linear"/><b>{cell.counts[i]}</b></span></div>
-   <span className="own-leg-choice">{i===0?'Левая нога':'Правая нога'}</span>
-  </label>;})}</div></fieldset>
+  <fieldset className="own-card-placement"><legend>Куда направлять новых приглашённых: <span aria-live="polite">выбрано {side==='L'?'лево':'право'}</span></legend><TreeLegMetrics points={cell.points} counts={cell.counts} unit="BV" valueLabel="Остаток" showStrength={!disabled} className="own-card-legs" placementSide={side} db={db} onSelect={onChange} disabled={disabled}/></fieldset>
  </section></div>;
 }
 
@@ -58,7 +53,7 @@ function MemberCard({cells,cell, compact, onOpen, root, onDetails, Shared, db, b
   </span>
   <span className="genealogy-card-meta"><MemberPackage pack={cell.pack} empty={cell.state==='client'?'Клиент':'Без пакета'}/>{cell.path===''&&<MemberOwnBadge/>}<MemberRank rank={cell.rank}/></span>
   {cell.path===''&&<span className="tree-own-totals"><span><strong>{cell.counts[0]+cell.counts[1]}</strong> участников</span><span><strong>{cell.steps}</strong> шагов</span></span>}
-  <TreeLegMetrics points={cell.points} counts={cell.counts} showStrength={cell.path===''}/>
+  <TreeLegMetrics points={cell.points} counts={cell.counts} unit="BV" showStrength compactStrength/>
 
  {cell.path===''&&cell.state==='partner'&&<span className="tree-own-activity">{activityLabel(cell)}</span>}
  </button>{cell.state!=='partner'&&<span className={`genealogy-card-state state-${cell.state}`}>{activityLabel(cell)}{cell.state==='frozen'&&<TreeLibraryIcon kind="frozen"/>}</span>}{boundary&&extraLevels>0&&<button type="button" className={`genealogy-more ${boundary}`} onClick={onOpen} aria-label={`Открыть следующие ${extraLevels} уровня под ${cell.login}`}>Ещё {extraLevels} ур. <TreeArrow Shared={Shared} direction="down"/></button>}<span className="genealogy-info"><Shared.Button group={db.components.find(c=>c.name==='Boris / Icon button')} choice={{Tone:'Ghost',Size:'40'}} ariaLabel={`Подробная информация: ${cell.login}`} iconContent={<Shared.Icon name="Auth / Icon / Info"/>} onClick={()=>onDetails(cell)}/></span></div>;
@@ -69,7 +64,10 @@ export default function Genealogy({Shared, db, photo, cells=defaultCells, placem
  const [viewSize,setViewSize]=useState('');
  const drilldown=parseInt(viewSize,10)<=700;
  const [highlight,setHighlight]=useState(null),completedNavigation=useRef(null),boardRef=useRef(null);
- const [selected,setSelected]=useState(null);
+ const [selected,setSelected]=useState(()=>{
+  const intent=new URLSearchParams(location.search).get('intent');
+  return cells.find(cell=>intent==='member:'+cell.path)||null;
+ });
  const [busy,setBusy]=useState(false);
  const [compactView,setCompactView]=useState(()=>window.innerHeight<1000);
  const scene=useRef(null),locked=useRef(false),alive=useRef(true),animations=useRef([]);

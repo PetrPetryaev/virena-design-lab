@@ -71,7 +71,7 @@
 .participants-check{display:flex;align-items:center;gap:var(--tree-md);font-size:var(--tree-body);cursor:pointer;min-height:var(--tree-gap)}
 .participants-check>span{flex:1}
 .participants-applied{display:flex;align-items:center;flex-wrap:wrap;gap:var(--tree-sm);margin-top:calc(-1 * var(--tree-md))}
-.participants-filter-chip{display:flex;align-items:center;gap:var(--tree-sm);border:0;border-radius:var(--tree-xl);background:var(--lab-surface);color:var(--lab-ink);padding:var(--tree-sm) var(--tree-md);font:inherit;font-size:var(--tree-body);cursor:pointer}
+.participants-filter-chip{display:flex;align-items:center;gap:var(--tree-sm);border:0;border-radius:var(--lab-badge-radius);background:var(--lab-surface);color:var(--lab-ink);padding:var(--tree-sm) var(--tree-md);font:inherit;font-size:var(--tree-body);cursor:pointer}
 .participants-filter-chip>svg,.participants-filter-chip>[data-node]{width:var(--tree-lg);height:var(--tree-lg)}
 .participants-filter-chip:hover{background:var(--lab-hover)}
 .participants-pagination{display:flex;align-items:center;gap:var(--tree-xl);min-height:var(--participants-row-height);padding:var(--tree-lg) var(--tree-gap);position:relative;color:var(--lab-muted);font-size:var(--tree-body)}

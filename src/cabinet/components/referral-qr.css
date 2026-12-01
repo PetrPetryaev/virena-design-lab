@@ -1,0 +1,17 @@
+.referral-qr .participant-heading {
+  display: grid;
+  grid-template-columns: minmax(40px, 1fr) minmax(0, auto) minmax(40px, 1fr);
+  align-items: center;
+}
+.referral-qr .participant-heading h2 { grid-column: 2; text-align: center; }
+.referral-qr .drawer-header-actions { justify-self: end; }
+.referral-qr .participant-scroll {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--tree-md);
+  text-align: center;
+}
+.referral-qr .participant-scroll p { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.referral-qr .participant-scroll img { max-width: 100%; height: auto; }
+.referral-qr .participant-actions { justify-content: center; }

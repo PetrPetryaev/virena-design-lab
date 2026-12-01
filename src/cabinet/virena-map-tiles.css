@@ -1,0 +1,9 @@
+[data-theme=dark] .virena-street-tiles {
+  filter: invert(1) hue-rotate(180deg) saturate(.65) brightness(.9) contrast(.82);
+}
+[data-theme=dark] .leaflet-container:has(.virena-street-tiles) :is(.leaflet-bar a,.leaflet-control-attribution) {
+  background:var(--lab-surface);
+  color:var(--lab-ink);
+  border-color:var(--lab-line);
+}
+[data-theme=dark] .leaflet-container:has(.virena-street-tiles) .leaflet-control-attribution a {color:var(--lab-link)}

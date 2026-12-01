@@ -36,7 +36,7 @@ const checkoutAccount=(draft,scenario)=>{
 export function CheckoutPaymentOptions({Shared,db,draft,setDraft,onChange,error,scenario='ready',quote}){
  const id=useId(),money=paymentMethod(draft),bonus=bonusSelected(draft);
  const balance=checkoutBalance(scenario),shortfall=balance==null?0:Math.max(0,(quote?.payableCents??0)-balance);
- const options=scenario==='payment-saved-card'?[paymentMethods[0],savedCardFixture,paymentMethods[1]]:paymentMethods;
+ const options=scenario==='payment-saved-card'?[savedCardFixture,...paymentMethods]:paymentMethods;
  const update=changes=>{setDraft(d=>({...d,...changes}));onChange?.();};
  return <>
   <fieldset className="checkout-payment-options" aria-describedby={error?id+'error':undefined}>
@@ -308,7 +308,12 @@ export default function Checkout({Shared,db,lines,draft,setDraft,navigate,onFixt
  },[]);
  const [errors,setErrors]=useState({}),[submitError,setSubmitError]=useState(false),[balanceReview,setBalanceReview]=useState(false);
  const [recipientLoading,setRecipientLoading]=useState(false),[fulfillmentLoading,setFulfillmentLoading]=useState(false);
- const [stage,setStage]=useState('buyer'),[applied,setApplied]=useState({});
+ const [entry]=useState(()=>{
+  const params=new URLSearchParams(location.search);
+  return !guest&&scenario!=='ready'&&params.get('commerceScenario')===scenario?params.get('checkoutStage'):null;
+ });
+ const [stage,setStage]=useState(()=>['fulfillment','pickup'].includes(entry)?'fulfillment':['payment','card'].includes(entry)?'payment':'buyer');
+ const [applied,setApplied]=useState(()=>['fulfillment','pickup','payment','card'].includes(entry)?{buyer:checkoutAccount(draft,scenario)}:{});
  const form=useRef(null),heading=useRef(null),focusHeading=useRef(false);
  const ui={Shared,db},quote=checkoutQuote(lines,products,draft);
  const {physical,payableCents}=quote;
@@ -321,7 +326,11 @@ export default function Checkout({Shared,db,lines,draft,setDraft,navigate,onFixt
  const summaryQuote=checkoutQuote(lines,products,{...draft,fulfillment:applied.fulfillment?.pickup?'showroom':'delivery',useBonus:current==='payment'&&bonusSelected(draft)});
  const busy=recipientLoading||physical&&fulfillmentLoading;
  const reviewingBalance=current==='payment'&&balanceReview&&method==='balance'&&balance!==null&&balance>=payableCents;
+ const appliedFixture=useRef(`${scenario}:${physical}`);
  useLayoutEffect(()=>{
+  const next=`${scenario}:${physical}`;
+  if(appliedFixture.current===next)return;
+  appliedFixture.current=next;
   setStage('buyer');
   setApplied({});
   setErrors({});

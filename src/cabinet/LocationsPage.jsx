@@ -9,6 +9,8 @@ import CatalogToolbar from '../CatalogToolbar.jsx';
 import shopMark from '../assets/navigation/shop-linear.svg?raw';
 import serviceMark from '../assets/directory-icons/wrench-outline.svg?raw';
 import Button from './components/CabinetButton.jsx';
+import CabinetErrorState from './components/CabinetErrorState.jsx';
+import EmptyIllustration from './components/EmptyIllustration.jsx';
 import Dialog from './components/CabinetDialog.jsx';
 import GeographyPicker from './components/GeographyPicker.jsx';
 import whatsappIcon from '../assets/location-offices/whatsapp.svg?raw';
@@ -146,32 +148,30 @@ function Schedule({groups}){
  })}</dl>;
 }
 
-function PlaceActions({place,ui}){
+function PlaceActions({place,ui,notify}){
  const contacts=place.contacts;
  const phone=contacts?.phone?.replace(/[^+0-9]/g,'');
- const [feedback,setFeedback]=useState('');
  const fullAddress=[place.country,place.city,place.address].join(', ');
  async function copyAddress(){
-  try{await navigator.clipboard.writeText(fullAddress);setFeedback('Адрес скопирован');}
-  catch{setFeedback('Не удалось скопировать адрес');}
+  try{await navigator.clipboard.writeText(fullAddress);notify('Адрес скопирован');}
+  catch{notify('Не удалось скопировать адрес');}
  }
  async function copyPhone(){
-  try{await navigator.clipboard.writeText(phone);setFeedback('Номер скопирован');}
-  catch{setFeedback('Не удалось скопировать. Выделите номер и скопируйте его вручную.');}
+  try{await navigator.clipboard.writeText(phone);notify('Номер скопирован');}
+  catch{notify('Не удалось скопировать. Выделите номер и скопируйте его вручную.');}
  }
  return <div className="locations-details-body"><div className="locations-card-actions"><span className="locations-route-address">{place.city}, {place.address}</span><div className="locations-route-buttons">
-   <Button {...ui} size="40" tone="Ghost" icon={copyIcon} label="Скопировать адрес" onClick={copyAddress}/>
+   <Button {...ui} size="40" icon={copyIcon} label="Скопировать адрес" onClick={copyAddress}/>
    <Button {...ui} size="40" tone="Primary" label="Маршрут" onClick={()=>window.open(`https://yandex.ru/maps/?rtext=~${place.point.join(',')}&rtt=auto`,'_blank','noopener,noreferrer')}/>
    </div>
   </div>
   <section className="locations-hours"><h3>Часы работы</h3><Schedule groups={place.schedule}/></section>
   {(phone||contacts?.whatsapp||contacts?.email)&&<section className="locations-contacts" aria-label="Контакты точки">
   <h3>Контакты</h3>
-  {phone&&<div><a href={'tel:'+phone} aria-label={'Позвонить: '+contacts.phone}><ui.Shared.Icon name="phone-linear"/><span>{contacts.phone}</span></a><Button {...ui} size="40" tone="Ghost" icon={copyIcon} label="Скопировать номер" onClick={copyPhone}/></div>}
-  {contacts.whatsapp&&<a href={'https://wa.me/'+contacts.whatsapp.replace(/[^0-9]/g,'')} target="_blank" rel="noopener noreferrer"><span className="locations-whatsapp-icon" aria-hidden="true" dangerouslySetInnerHTML={{__html:whatsappIcon}}/>Написать в WhatsApp</a>}
-  {contacts.email&&<a href={'mailto:'+contacts.email}><ui.Shared.Icon name="letter-linear"/><span>{contacts.email}</span></a>}
+  {phone&&<div><Button {...ui} size="40" href={'tel:'+phone} ariaLabel={'Позвонить: '+contacts.phone} label={contacts.phone} leadingIconContent={<ui.Shared.Icon name="phone-linear"/>}/><Button {...ui} size="40" icon={copyIcon} label="Скопировать номер" onClick={copyPhone}/></div>}
+  {contacts.whatsapp&&<Button {...ui} size="40" href={'https://wa.me/'+contacts.whatsapp.replace(/[^0-9]/g,'')} target="_blank" rel="noopener noreferrer" label="Написать в WhatsApp" leadingIconContent={<span className="locations-whatsapp-icon" aria-hidden="true" dangerouslySetInnerHTML={{__html:whatsappIcon}}/>}/>}
+  {contacts.email&&<Button {...ui} size="40" href={'mailto:'+contacts.email} label={contacts.email} leadingIconContent={<ui.Shared.Icon name="letter-linear"/>}/>}
  </section>}
- {feedback&&<small role="status">{feedback}</small>}
  </div>;
 }
 
@@ -179,13 +179,13 @@ function ServiceLabel({Shared}){
  return <span className="locations-service-label"><Shared.Icon name="wrench-outline"/>Есть сервис</span>;
 }
 
-function PlaceDetails({place,now,ui}){
+function PlaceDetails({place,now,ui,notify}){
  const {status,tone}=hours(place,now);
  return <>
    {place.hasService&&!place.serviceOnly&&<ServiceLabel Shared={ui.Shared}/>}
    <p className="locations-place-region">{place.city}, {place.country}</p>
    <p className="locations-status" data-tone={tone}><span/>{status}</p>
-  <PlaceActions key={place.id} {...{place,ui}}/>
+  <PlaceActions key={place.id} {...{place,ui,notify}}/>
  </>;
 }
 
@@ -350,7 +350,9 @@ export default function LocationsPage({Shared,db,service=false,navigate,scenario
  const [geographyOpen,setGeographyOpen]=useState(false);
  const [focusRequest,requestFocus]=useState(0);
  const [notice,setNotice]=useState('');
- useEffect(()=>{if(!notice)return;const timer=setTimeout(()=>setNotice(''),3000);return()=>clearTimeout(timer);},[notice]);
+ const noticeTimer=useRef();
+ const notify=message=>{setNotice(message);clearTimeout(noticeTimer.current);noticeTimer.current=setTimeout(()=>setNotice(''),3000);};
+ useEffect(()=>()=>clearTimeout(noticeTimer.current),[]);
  const [now,setNow]=useState(Date.now);
  const [narrow,setNarrow]=useState(()=>matchMedia(mobile).matches);
  const retry=useRef();
@@ -423,8 +425,8 @@ export default function LocationsPage({Shared,db,service=false,navigate,scenario
   url.search=new URLSearchParams({tab:'cabinet',page:'locations',point:place.id,view:'map',city:place.city});
   if(service)url.searchParams.set('intent','service');
   try{
-   if(await shareLink({title:place.name,text:place.city+', '+place.address,url:url.href})==='copied')setNotice('Ссылка на точку скопирована');
-  }catch(error){if(error.name!=='AbortError')setNotice('Не удалось отправить ссылку на точку');}
+   if(await shareLink({title:place.name,text:place.city+', '+place.address,url:url.href})==='copied')notify('Ссылка на точку скопирована');
+  }catch(error){if(error.name!=='AbortError')notify('Не удалось отправить ссылку на точку');}
  }
  const reset=()=>setRegion(emptyFilter);
  const hasFilters=Boolean(filter.country||filter.city);
@@ -445,8 +447,12 @@ export default function LocationsPage({Shared,db,service=false,navigate,scenario
      {geographyOpen&&<GeographyPicker {...ui} places={places} value={filter} allowAll onSelect={changeGeography} onClose={()=>setGeographyOpen(false)}/>}
     </div>
    </>}/>
-  {state==='error'?<div className="locations-empty" role="status"><h2>Не удалось загрузить точки</h2><Button {...ui} size="40" label="Повторить" onClick={()=>{setState('loading');retry.current=setTimeout(()=>setState('ready'),350);}}/></div>
-   :state==='empty'||(state!=='loading'&&!items.length)?<div className="locations-empty" role="status"><h2>{state==='empty'?`${service?'Сервисные центры':'Шоу-румы'} скоро появятся`:`По выбранным условиям пока нет ${noun}`}</h2>{hasFilters&&<Button {...ui} size="40" label="Сбросить фильтры" onClick={reset}/>}</div>
+  {state==='error'?<CabinetErrorState {...ui} illustration="locations" title="Не удалось загрузить точки" onRetry={()=>{setState('loading');retry.current=setTimeout(()=>setState('ready'),350);}}/>
+   :state==='empty'||(state!=='loading'&&!items.length)?<div className="cab-placeholder" role="status">
+    <EmptyIllustration kind={state==='empty'?'locations':'search'}/>
+    <h2>{state==='empty'?`${service?'Сервисные центры':'Шоу-румы'} скоро появятся`:`По выбранным условиям пока нет ${noun}`}</h2>
+    {hasFilters&&state!=='empty'&&<Button {...ui} label="Сбросить фильтры" onClick={reset}/>}
+   </div>
    :<>
     <div className="locations-result-bar">
      {state==='loading'?<span className="locations-skeleton-count" role="status" aria-label="Загрузка точек"/>:
@@ -464,7 +470,7 @@ export default function LocationsPage({Shared,db,service=false,navigate,scenario
        <span/><div><span/><span/><span/></div>
       </div>):Array.from(groups).map(([group,groupItems])=><section className="locations-group" key={group}>
        {group&&groups.size>1&&!filter.city&&<h2>{group} · {groupItems.length}</h2>}
-       {groupItems.map(place=>{const {status,tone}=hours(place,now);return <article className="locations-card" key={place.id} data-active={!narrow&&place.id===selected}>
+       {groupItems.map(place=>{const {status,tone}=hours(place,now);return <article className="locations-card" data-surface="white" key={place.id} data-active={!narrow&&place.id===selected}>
          <div className="locations-card-head"><button className="locations-card-select" type="button" aria-expanded={narrow?undefined:place.id===selected} aria-current={!narrow&&place.id===selected?'location':undefined}
           aria-label={`${place.name} · ${place.id===selected?'Вернуться к обзору карты':'Показать на карте'}`}
           onClick={()=>narrow?showOnMap(place.id):selected===place.id?clearSelection():selectPoint(place.id)}>
@@ -476,18 +482,18 @@ export default function LocationsPage({Shared,db,service=false,navigate,scenario
            <span className="locations-status" data-tone={tone}><span/>{status}</span>
           </span>
          </button>
-         {!narrow&&place.id===selected&&<Button {...ui} size="40" tone="Ghost" icon={shareIcon} label="Поделиться точкой" onClick={()=>share(place)}/>}</div>
+         {!narrow&&place.id===selected&&<Button {...ui} size="40" icon={shareIcon} label="Поделиться точкой" onClick={()=>share(place)}/>}</div>
          {!narrow&&place.id===selected&&<div className="locations-row-actions">
-          <PlaceActions place={place} ui={ui}/>
+          <PlaceActions place={place} ui={ui} notify={notify}/>
          </div>}
        </article>;})}
       </section>)}
      </div>}
     </div>
    </>}
-  {narrow&&view==='map'&&active&&state==='ready'&&<Dialog {...ui} title={active.name} className="locations-point-sheet" headerActions={<Button {...ui} size="40" tone="Ghost" icon={shareIcon} label="Поделиться точкой" onClick={()=>share(active)}/>} onClose={()=>setSelected('')}>
-   <PlacePhoto place={active}/><PlaceDetails place={active} {...{now,ui}}/>
+  {narrow&&view==='map'&&active&&state==='ready'&&<Dialog {...ui} title={active.name} className="locations-point-sheet" notification={notice} headerActions={<Button {...ui} size="40" icon={shareIcon} label="Поделиться точкой" onClick={()=>share(active)}/>} onClose={()=>setSelected('')}>
+   <PlacePhoto place={active}/><PlaceDetails place={active} {...{now,ui,notify}}/>
   </Dialog>}
-  {notice&&createPortal(<div className="auth-toast" role="status">{notice}</div>,document.body)}
+  {notice&&!(narrow&&view==='map'&&active&&state==='ready')&&createPortal(<div className="auth-toast" role="status">{notice}</div>,document.body)}
  </section>;
 }

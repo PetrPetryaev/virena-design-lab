@@ -36,11 +36,13 @@
 [data-account-state=deactivated] .ds-data-table{filter:grayscale(1)}
 
 /* One presentation for existing account warnings across cabinet sections. */
-.overview-comparison .overview-notice.is-attention:not(.card-loading){display:grid;grid-template-columns:minmax(0,1fr) auto 64px;align-items:center;gap:24px;background:var(--lab-warning-surface);color:var(--lab-ink);box-shadow:none;border:0}
+.overview-comparison .overview-notice.is-attention:not(.card-loading){display:grid;grid-template-columns:minmax(0,1fr) auto 64px;align-items:center;gap:24px;background:#ffe69c;color:#252018;box-shadow:none;border:0}
 .overview-comparison .overview-notice.is-attention .banner-copy{grid-column:1;grid-row:1;min-width:0}
-.overview-comparison .overview-notice.is-attention .overview-notice-icon{grid-column:3;grid-row:1;width:64px;height:64px;display:flex;align-items:center;justify-content:center;padding:16px;border-radius:50%;background:var(--lab-surface);color:var(--lab-ink)}
-.overview-comparison .overview-notice.is-attention .banner-copy h3{margin:0;color:var(--lab-ink)}
-.overview-comparison .overview-notice.is-attention .banner-copy p{margin:8px 0 0;color:var(--lab-ink)}
+.overview-comparison .overview-notice.is-attention .overview-notice-icon{grid-column:3;grid-row:1;width:64px;height:64px;display:flex;align-items:center;justify-content:center;padding:16px;border-radius:50%;background:#fff;color:#c25c00}
+.overview-comparison .overview-notice.is-attention [data-tone=White] .motion-surface{background:#fff!important;color:#252018!important;box-shadow:none}
+.overview-comparison .overview-notice.is-attention [data-tone=White] .motion-surface>span{color:inherit!important}
+.overview-comparison .overview-notice.is-attention .banner-copy h3{margin:0;color:inherit}
+.overview-comparison .overview-notice.is-attention .banner-copy p{margin:8px 0 0;color:inherit}
 .overview-comparison .overview-notice.is-attention > :not(.banner-copy):not(.overview-notice-icon){grid-column:2;grid-row:1;margin:0}
 @media(max-width:700px){
  .overview-comparison .overview-notice.is-attention:not(.card-loading){grid-template-columns:minmax(0,1fr) 48px;gap:16px;padding:24px 20px}
@@ -57,3 +59,4 @@
  .overview-comparison .overview-notice.is-attention .banner-copy{grid-column:2}
  .overview-comparison .overview-notice.is-attention > :not(.banner-copy):not(.overview-notice-icon){grid-column:2;grid-row:2}
 }
+.overview-comparison .overview-notice.is-attention .overview-time-ring .time-remaining{stroke:currentColor}

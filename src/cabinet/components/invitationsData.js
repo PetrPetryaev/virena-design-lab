@@ -1,4 +1,5 @@
 import {formatMoney} from '../../numberFormat.js';
+import portraits from '../../assets/networking-avatars.png';
 import {genealogyCells} from './genealogyData.js';
 // Fixed API-shaped demo snapshot, 05.11.2026. Not a marketing-plan calculation engine.
 export const invitationAsOf='05.11.2026, 14:05 МСК';
@@ -11,12 +12,13 @@ export const invitationFixtures=[
  base('irina_demo','Ирина Васильева','registered',{registered:'2026-11-01',new:true,attention:[1],deadline:'Удалится через 2 дн. · 07.11',deadlineOrder:2,plannedLeg:'L',lastLogin:'Не входил',loginDays:99,placed:null}),
  base('pavel_demo','Павел Лебедев','registered',{registered:'2026-11-03',new:true,attention:[4],reminders:{4:{sent:'04.11.2026, 14:05 МСК',next:'06.11.2026, 14:05 МСК'}},deadline:'Удалится через 5 дн. · 10.11',deadlineOrder:5,plannedLeg:'R',placed:null}),
  base('olga_demo','Ольга Новикова','client',{path:'LLR',country:'Казахстан',city:'Алматы',attention:[8],deadline:'Покупка 12.09.2026',purchases:2,purchaseSum:600,lastPurchase:'12.09.2026',activationPack:'Начальный'}),
- base('denis_demo','Денис Орлов','grace',{path:'RLR',pack:'ВИП',rank:2,attention:[2],deadline:'Продлить за 240 € · 2 дн.',deadlineOrder:2,history:['04.11.2026 – льготное окно','04.11.2025 – оплата активности']}),
+ base('denis_demo','Денис Орлов','grace',{photo:{src:portraits,size:'800% 600%',position:'23.4% 16%'},path:'RLR',pack:'ВИП',rank:2,attention:[2],deadline:'Продлить за 240 € · 2 дн.',deadlineOrder:2,history:['04.11.2026 – льготное окно','04.11.2025 – оплата активности']}),
  base('natalia_demo','Наталья Белова','frozen',{path:'RRL',pack:'Стандарт',attention:[3],deadline:'Заморожен с 04.10 · до деактивации 68 дн.',deadlineOrder:68,lastLogin:'29.09.2026, 09:12 МСК',loginDays:37}),
  base('roman_demo','Роман Павлов','deactivated',{path:'LLLR',deadline:'Неактивна с 14.08.2026',lastLogin:'12.08.2026, 10:00 МСК',loginDays:85}),
  base('alexandra92_extra','Александра Петрова','partner',{path:'RRRL',own:true,pack:'Начальный',deadline:'Активна до 02.03.2027 · 117 дн.'}),
 ];
 export const funnel=[['all','Все'],['attention','Требуют внимания'],['registered','Ждут оплаты'],['client','Клиенты'],['no-package','Без пакета'],['package','С пакетом'],['grace','Льготное окно'],['frozen','Заморожены'],['deactivated','Неактивны']];
+export const isDirectInvitee=cell=>!cell.own&&cell.sponsor?.path==='';
 export const inFunnel=(c,key)=>key==='all'||(!c.own&&(key==='attention'?c.attention.length>0:key==='no-package'?c.state==='partner'&&!c.pack:key==='package'?c.state==='partner'&&!!c.pack:c.state===key));
 export const money=formatMoney;
 export const date=s=>s?new Date(s+'T12:00:00+03:00').toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'}):'—';

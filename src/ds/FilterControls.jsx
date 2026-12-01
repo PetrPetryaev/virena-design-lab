@@ -2,9 +2,9 @@ import React from 'react';
 import './filter-controls.css';
 import ToolbarReset from '../ToolbarReset.jsx';
 
-export function FilterTrigger({Shared,db,count=0,onClick,expanded,controls}){
-  return <Shared.Button group={db.components.find(c=>c.name==='Boris / Button')}
-    choice={{Tone:'Ghost',Size:'40'}} label="Фильтры" ariaLabel={count?'Фильтры · '+count:'Фильтры'}
+export function FilterTrigger({Shared,db,count=0,onClick,expanded,controls,iconOnly=false}){
+  return <Shared.Button group={db.components.find(c=>c.name===(iconOnly?'Boris / Icon button':'Boris / Button'))}
+    choice={{Tone:'Ghost',Size:'48'}} label="Фильтры" ariaLabel={count?'Фильтры · '+count:'Фильтры'}
     ariaExpanded={expanded} ariaControls={controls} onClick={onClick}
     iconContent={count?<span className="cab-nav-count">{count}</span>:<Shared.Icon name="filter-sliders-linear"/>}/>;
 }

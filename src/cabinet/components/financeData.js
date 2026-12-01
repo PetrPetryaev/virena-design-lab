@@ -1,10 +1,11 @@
+import {packageScenarios} from './packageData.js';
 import {formatCents,formatValue} from '../../numberFormat.js';
 // Synthetic ledger. Snapshot 05.11.2026, Moscow time. Integer cents throughout.
 export const AS_OF='2026-11-05';
-export const financeSnapshot={available:128460,lowBalance:3240,longBalance:123456789012,debt:5400,repaidDebt:1800,steps:33,cycles:1,cycleNeeded:140,expiryBV:210,expiryDate:'2026-12-01',upgradeDaysLeft:41,demoPassword:'Virena123',statusThreshold:693,statusBV:104,targetThresholds:[1100,3000,6000]};
+export const financeSnapshot={available:128460,lowBalance:3240,longBalance:123456789012,debt:5400,repaidDebt:1800,steps:33,cycles:1,cycleNeeded:140,expiryBV:210,expiryDate:'2026-12-01',upgradeDaysLeft:41,demoPassword:'Virena123'};
 export const sources=['Бинарный бонус','ВЗР','Наставнический','Премия за скорость','ВЗР с подписок'];
 export const operationTypes=[...sources,'Годовой бонус','Сторно','Корректировка','Вывод'];
-export const financeScenarios={ready:'Готово','review-withdraw':'Проверка заявки',empty:'Пусто',single:'Одна операция',many:'Много операций',long:'Длинные данные',loading:'Загрузка блоков',error:'Ошибка истории','action-error':'Ошибка отправки','low-balance':'Меньше 50 €',window:'Ограничение подачи',verification:'Нужна проверка',processing:'Заявка в работе','no-requisites':'Нет реквизитов',debt:'Задолженность',expiring:'Скоро продление',supervip:'Супер ВИП','upgrade-150':'Апгрейд: 91–180 дней','upgrade-300':'Апгрейд: после 180 дней'};
+export const financeScenarios={ready:'Готово','review-withdraw':'Проверка заявки',empty:'Пусто',single:'Одна операция',many:'Много операций',long:'Длинные данные',loading:'Загрузка блоков',error:'Ошибка истории','action-error':'Ошибка отправки','low-balance':'Меньше 50 €',window:'Ограничение подачи',verification:'Нужна проверка',processing:'Заявка в работе','no-requisites':'Нет реквизитов',debt:'Задолженность',expiring:'Скоро продление',...packageScenarios,'upgrade-150':'Апгрейд: 91–180 дней','upgrade-300':'Апгрейд: после 180 дней'};
 export const euro=formatCents;
 export const bv=formatValue;
 export const displayDate=value=>value?new Date(value+'T12:00:00Z').toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'}):'—';
@@ -12,12 +13,12 @@ const op=(id,date,source,amount,basis,detail,extra={})=>({id,date,time:'09:40',s
 const base=[
  op('F-annual','2026-11-05','Годовой бонус',1200,'Расчётный год 25.10.2026–24.10.2027','Бонус копится. В итог начислений попадёт после закрытия расчётного года.',{accruing:true,state:'Начислено',unlock:'2027-10-25'}),
  op('F-mentor','2026-11-05','Наставнический',2600,'Неделя 02.11–08.11','anna_m: ВЗР 260 € × 10% = 26 € · первая ступень.',{login:'anna_m',state:'Начислено',unlock:'2026-11-09'}),
- op('F-1105','2026-11-05','ВЗР',12474,'anna_m · Expert · №100245','1 800 € → засчитано 693 € (пакет Стандарт) × 18% = 124,74 €. Недополучено 199,26 €.',{login:'anna_m',capped:true,lost:19926,order:'100245'}),
+ op('F-1105','2026-11-05','ВЗР',12474,'anna_m · Expert · №100245','1 800 € → засчитано 693 € (пакет Стандарт) × 18% = 124,74 €. Недополучено 199,26 €.',{login:'anna_m',capped:true,lost:19926,order:'100245',purchaseAmount:1800,rate:0.18}),
  op('F-1104','2026-11-05','Бинарный бонус',10000,'За 04.11 · 1 цикл','1 × 600/300: списано 600 BV из левой ноги и 300 BV из правой.',{state:'Начислено',unlock:'2026-12-01'}),
  op('F-1103','2026-11-04','ВЗР с подписок',720,'anna_m · Virena Pulse · №100244','Платёж 40 € × 18% = 7,20 €.',{login:'anna_m',order:'100244'}),
  op('F-1102','2026-11-03','ВЗР',-5400,'Возврат · №100231','Сторно операции F-1028: возврат 300 €. Отменены ВЗР 54 € и 45 BV покупки.',{kind:'Сторно',state:'Сторно',order:'100231',login:'denis_demo',original:'F-1028'}),
  op('F-1101','2026-11-02','Наставнический',1860,'Неделя 26.10–01.11','anna_m: ВЗР 186 € × 10% = 18,60 € · первая ступень.',{login:'anna_m'}),
- op('F-1100','2026-11-02','Премия за скорость',5000,'Ранг ★ · 01.10–02.11','Бинарный чек 1 000 € × 5% = 50 €.',{state:'Начислено',unlock:'2026-12-01'}),
+ op('F-1100','2026-11-02','Премия за скорость',5000,'Ранг 1 · 01.10–02.11','Бинарный чек 1 000 € × 5% = 50 €.',{state:'Начислено',unlock:'2026-12-01'}),
  op('F-1099','2026-11-05','Бинарный бонус',-1500,'По правилам маркетинг-плана','Корректировка начисления F-1104 по правилам маркетинг-плана.',{kind:'Корректировка',state:'Начислено',unlock:'2026-12-01'}),
  op('F-1031','2026-10-31','Бинарный бонус',20000,'За 30.10 · 2 цикла','2 × 450/450: списано 900 BV из каждой ноги.'),
  op('F-1028','2026-10-28','ВЗР',5400,'denis_demo · BioLife · №100231','Покупка 300 € × 18% = 54 €. Возврат отражён отдельной операцией F-1102.',{login:'denis_demo',order:'100231'}),
@@ -28,6 +29,7 @@ const base=[
 export function ledgerFor(scenario,member){
  if(scenario==='empty'||['newcomer','client','partner-no-package','deactivated'].includes(member))return [];
  if(scenario==='single')return [base[0]];
+ if(scenario==='package-vip')return base.filter(r=>!['F-1031','F-1025','F-1015'].includes(r.id)).map(r=>({...r}));
  if(scenario==='many')return [...base,...Array.from({length:35},(_,i)=>op('F-extra-'+i,`2026-10-${String(1+i%14).padStart(2,'0')}`,'ВЗР',1800,`partner_${i+1} · BioLife · №${200000+i}`,'Покупка 100 € × 18% = 18 €.',{login:`partner_${i+1}`}))];
  if(scenario==='long')return [{...base[0],id:'F-long',amount:123456789012,basis:'alexandra_very_long_partner_login · Комплект продуктов и оборудования Virena · №100245',detail:'1 234 567 890,12 €.'},...base.slice(1)];
  return base.map(r=>({...r}));
@@ -40,6 +42,7 @@ export const pointBatches=[
  {id:'BV-old',date:'2025-12-01',login:'partner_2',order:'98007',leg:'Левая',purchase:210,credited:210,remainder:210,expires:'2026-12-01',note:'Сгорает в ближайшие 30 дней.'},
  {id:'BV-burned',date:'2025-11-01',login:'partner_1',order:'97001',leg:'Правая',purchase:45,credited:45,remainder:0,expires:'2026-11-01',note:'Сгорело 01.11.2026.',burned:true},
 ];
+export const remainingLegPoints=(batches=pointBatches)=>['Левая','Правая'].map(leg=>batches.filter(p=>p.leg===leg).reduce((sum,p)=>sum+p.remainder,0));
 export const initialRequests=[{id:'1024',date:'2026-10-15',amount:30000,requisite:'Банковский счёт ••4821',status:'Выплачена',paid:'2026-10-20'},{id:'1023',date:'2026-10-10',amount:10000,requisite:'Банковский счёт ••4821',status:'Отклонена',paid:'',reason:'Получатель не совпадает с владельцем счёта. Сумма возвращена в доступный остаток.'}];
 export function makeFinanceSession(scenario='ready') {return {requests:scenario==='empty'?[]:scenario==='processing'?[{id:'1042',date:AS_OF,amount:50000,requisite:'Банковский счёт ••4821',status:'В обработке',paid:''},...initialRequests]:initialRequests.map(r=>({...r})),reserved:scenario==='processing'?50000:0};}
 const iso=d=>d.toISOString().slice(0,10);

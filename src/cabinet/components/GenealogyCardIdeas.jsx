@@ -1,3 +1,4 @@
+import MemberRank from './MemberRank.jsx';
 import peopleIcon from '../../assets/directory-icons/users-group-rounded-linear.svg';
 import dismissOnBackdrop from './dismissOnBackdrop.js';
 import React,{useEffect,useRef,useState} from 'react';
@@ -90,7 +91,7 @@ export default function GenealogyCardIdeas({Shared,db,photo}){
  <div className={`ci-grid ${polish?'ci-polished-grid':''} ${broad?'ci-broad-grid':''}`}>{concepts.map(([name,description,kind],id)=><article className="ci-example" key={kind}>
  <header className="ci-concept-heading"><span className="ci-number">{broad?String(id+1).padStart(2,'0'):polish?`${refined?'Н': '04'}${id+1}`:`0${id+1}`}</span><div><h3>{name}{!polish&&id===0&&<small>Исходный вариант</small>}</h3><p>{description}</p></div></header>
  <div className="ci-stage"><div className={`ci-card ci-tile-family ${kind.startsWith('footer')?'ci-design-footer':''} ${broad?'ci-design-footer-light ci-exploration':''} ci-design-${kind}`} data-concept={id+1}>
- <div className="ci-profile"><img src={photo} alt=""/><div><strong>Александра Петрова</strong><span>alexandra92</span></div><span className="ci-rank" aria-label="Ранг 3">★ <b>3</b></span></div>
+ <div className="ci-profile"><img src={photo} alt=""/><div><strong>Александра Петрова</strong><span>alexandra92</span></div><MemberRank rank={3}/></div>
  <div className="ci-status"><span className="ci-package">{scenario==='package'?'Без пакета':'ВИП'}</span><span>{data.locked?'Заморожено':scenario==='grace'?'Пора продлить':'Активна до 02.03.2027'}</span></div>
  <div className="ci-totals"><span><strong>{data.people.reduce((a,b)=>a+b,0)}</strong> участников</span><span><strong>{data.steps??12}</strong> шагов</span></div>
  {data.note&&<p className="ci-notice">{data.note}</p>}
@@ -125,8 +126,8 @@ function ReferenceGallery({Shared,db,photo,data,scenario,sides,radio,strength,su
  <div className={`ri-gallery ${previous?'':'ri-proposal-gallery'}`}>{designs.map(([title,description,kind],id)=><article className="ri-example" key={kind}>
  <header className="ci-concept-heading"><span className="ci-number">0{id+1}</span><div><h3>{title}</h3><p>{description}</p></div></header>
  <div className="ri-stage"><div className={`ri-card ri-${kind} ${kind==='proposal'?'ri-color':''}`} data-concept={id+1}>
- <div className="ri-header"><div className="ri-person"><img src={photo} alt=""/><div><strong>Александра Петрова</strong><span>alexandra92 <span className="ri-you">· Ваша ячейка</span></span></div></div>{kind!=='proposal'&&<span className="ci-rank" aria-label="Ранг 3">★ <b>3</b></span>}</div>
- <div className="ri-status"><span className="ri-package">{scenario==='package'?'Без пакета':'ВИП'}</span>{kind==='proposal'&&<span className="ri-own-badge">Вы</span>}<span>{data.locked?'Партнёрство заморожено':scenario==='grace'?'Пора продлить':'Активна до 02.03.2027'}</span>{kind==='proposal'&&<span className="ci-rank" aria-label="Ранг 3">★ <b>3</b></span>}</div>
+ <div className="ri-header"><div className="ri-person"><img src={photo} alt=""/><div><strong>Александра Петрова</strong><span>alexandra92 <span className="ri-you">· Ваша ячейка</span></span></div></div>{kind!=='proposal'&&<MemberRank rank={3}/>}</div>
+ <div className="ri-status"><span className="ri-package">{scenario==='package'?'Без пакета':'ВИП'}</span>{kind==='proposal'&&<span className="ri-own-badge">Вы</span>}<span>{data.locked?'Партнёрство заморожено':scenario==='grace'?'Пора продлить':'Активна до 02.03.2027'}</span>{kind==='proposal'&&<MemberRank rank={3}/>}</div>
  <div className="ri-summary"><span><strong>{data.people.reduce((a,b)=>a+b,0)}</strong> участников в структуре</span><span><strong>{data.steps??12}</strong> шагов</span></div>
  {data.note&&<p className="ci-notice">{data.note}</p>}
  <div className="ri-heading"><h4>Куда направлять новых приглашённых</h4>{kind==='radio'&&<span>Выберите сторону</span>}</div>

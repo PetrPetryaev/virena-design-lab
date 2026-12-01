@@ -4,7 +4,7 @@ import Button from './CabinetButton.jsx';
 import {ProfileField as Field} from './Profile.jsx';
 
 export default function GuestCheckout({Shared,db,scenario,onSignIn,onVerified}){
- const [tab,setTab]=useState('login'),[values,setValues]=useState({}),[errors,setErrors]=useState({}),[codeStep,setCodeStep]=useState(false);
+ const [tab,setTab]=useState(()=>scenario.startsWith('guest-')&&new URLSearchParams(location.search).get('checkoutStage')==='register'?'register':'login'),[values,setValues]=useState({}),[errors,setErrors]=useState({}),[codeStep,setCodeStep]=useState(false);
  const ui={Shared,db},body=useRef(null);
  const focusInvalid=()=>requestAnimationFrame(()=>body.current?.querySelector('[aria-invalid="true"]')?.focus());
  const field=(key,label,type='Text')=><Field {...ui} label={label} type={type} value={values[key]} error={errors[key]} onChange={value=>{setValues(v=>({...v,[key]:value}));setErrors(e=>({...e,[key]:''}));}}/>;

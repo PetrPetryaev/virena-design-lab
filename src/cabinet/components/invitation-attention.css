@@ -1,0 +1,5 @@
+.inv-attention-copy{display:grid;justify-items:start;gap:4px;min-width:0;max-width:100%;text-align:start}
+.inv-attention-name{font-size:var(--tree-body);line-height:1.4;font-weight:600;overflow-wrap:anywhere}
+.inv-attention-title{font-size:var(--tree-body);line-height:1.5;color:var(--lab-ink)}
+.inv-attention-copy>small{font-size:var(--tree-caption);line-height:1.4;color:var(--lab-muted)}
+.inv-attention-copy [data-ui=Status]{max-width:100%;white-space:normal}

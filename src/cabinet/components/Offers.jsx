@@ -1,8 +1,10 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import CatalogToolbar from '../../CatalogToolbar.jsx';
 import Button from './CabinetButton.jsx';
+import MemberRank from './MemberRank.jsx';
 import EmptyIllustration from './EmptyIllustration.jsx';
 import { getOffers } from './offersData.js';
+import logo from '../../assets/virena-logo.svg';
 import './offers.css';
 
 const tabs = ['active', 'upcoming', 'archive'];
@@ -40,7 +42,7 @@ function OfferCover({ offer }) {
   const [failed, setFailed] = useState('');
   return offer.cover && failed !== offer.cover
     ? <img className="offers-cover-image" src={offer.cover} alt="" onError={() => setFailed(offer.cover)} />
-    : <div className="offers-cover-fallback" aria-hidden="true"><EmptyIllustration kind="offers" /></div>;
+    : <div className="offers-cover-fallback"><img src={logo} alt="" /></div>;
 }
 
 function OfferMeta({ offer, unread, labels }) {
@@ -51,17 +53,20 @@ function OfferMeta({ offer, unread, labels }) {
   </div>;
 }
 
-function OfferConditions({ offer, labels }) {
+function OfferConditions({ offer, labels, locale }) {
+  const rankTerm = reason => <span className="offers-rank-condition">{locale === 'en' ? (reason ? 'Requires' : 'From') : (reason ? 'Нужно от' : 'От')} <MemberRank rank={offer.stars} locale={locale}/>{locale === 'en' && reason && ' or more'}</span>;
+  const otherReasons = offer.reasons.map((reason, index) => ({reason, index})).filter(({index}) => index !== offer.reasonCountryIndex);
   if (!offer.metTerms.length && !offer.reasons.length) return null;
   return <div className="offers-conditions">
-    {offer.metTerms.length > 0 && <div className="offers-labels">
-      {offer.metTerms.map(term => <span className="offers-label" key={term}>{term}</span>)}
+    {(offer.metTerms.length > 0 || offer.reasonCountryIndex >= 0) && <div className="offers-labels">
+      {offer.metTerms.map((term, index) => <span className={index === offer.metRankIndex ? undefined : "offers-label"} key={term}>{index === offer.metRankIndex ? rankTerm(false) : term}</span>)}
+      {offer.reasonCountryIndex >= 0 && <span className="offers-label is-restricted">{offer.reasons[offer.reasonCountryIndex]}</span>}
     </div>}
-    {offer.reasons.length > 0 && <p className="offers-reasons"><strong>{labels.restricted}</strong> · {offer.reasons.join(' · ')}</p>}
+    {otherReasons.length > 0 && <p className="offers-reasons"><strong>{labels.restricted}</strong> · {otherReasons.map(({reason, index}, position) => <React.Fragment key={reason}>{position > 0 && ' · '}{index === offer.reasonRankIndex ? rankTerm(true) : reason}</React.Fragment>)}</p>}
   </div>;
 }
 
-function OfferCard({ offer, tab, unread, onOpen, button, labels }) {
+function OfferCard({ offer, tab, unread, onOpen, button, labels, locale }) {
   const openLink = event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
@@ -75,7 +80,7 @@ function OfferCard({ offer, tab, unread, onOpen, button, labels }) {
       <h3 className="offers-title"><a href={offerHref(offer.id)} onClick={openLink}>{offer.title}</a></h3>
       <OfferMeta offer={offer} unread={unread} labels={labels} />
       <p className="offers-description">{offer.description}</p>
-      <OfferConditions offer={offer} labels={labels} />
+      <OfferConditions offer={offer} labels={labels} locale={locale} />
       <div className="offers-card-action">{button(labels.details, onOpen, { size: '40' })}</div>
     </div>
   </article>;
@@ -87,7 +92,7 @@ export default function Offers({
 }) {
   const locale = /^(en(?:-|$)|english$|английский$)/i.test(language) ? 'en' : 'ru';
   const labels = copy[locale];
-  const [tab, setTab] = useState('active');
+  const [tab, setTab] = useState(()=>{const value=new URLSearchParams(location.search).get('offersTab');return tabs.includes(value)?value:'active';});
   const [limit, setLimit] = useState(pageSize);
   const [pagination, setPagination] = useState('ready');
   const [failedMore, setFailedMore] = useState(false);
@@ -168,7 +173,7 @@ export default function Offers({
   const restricted = showUnavailable ? byTab[tab].filter(offer => offer.reasons.length) : [];
   const visibleLimit = tab === 'archive' ? limit : Infinity;
   const visibleRestricted = restricted.slice(0, Math.max(0, visibleLimit - available.length));
-  const card = offer => <OfferCard key={offer.id} offer={offer} tab={tab} unread={tab === 'active' && isUnread(offer.id)} button={button} labels={labels} onOpen={() => openOffer(offer.id)} />;
+  const card = offer => <OfferCard locale={locale} key={offer.id} offer={offer} tab={tab} unread={tab === 'active' && isUnread(offer.id)} button={button} labels={labels} onOpen={() => openOffer(offer.id)} />;
 
   function feedback(title, action, error = false) {
     return <div className="offers-feedback">
@@ -196,7 +201,7 @@ export default function Offers({
       <div className="offers-cover"><OfferCover offer={detail} /></div>
       <h2 ref={detailTitle} tabIndex={-1}>{detail.title}</h2>
       <OfferMeta offer={detail} labels={labels} />
-      <OfferConditions offer={detail} labels={labels} />
+      <OfferConditions offer={detail} labels={labels} locale={locale} />
       <p className="offers-detail-description">{detail.description}</p>
       {detail.details?.filter(paragraph => paragraph !== detail.description).map(paragraph => (
         <p className="offers-detail-description" key={paragraph}>{paragraph}</p>

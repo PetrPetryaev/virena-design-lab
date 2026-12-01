@@ -3,8 +3,8 @@ import {validatePhoneNumber} from '../../phone-utils.js';
 
 // Same searchable demo geography as auth. Production supplies the full directory.
 const cities={'Россия':['Москва','Санкт-Петербург'],'Казахстан':['Астана','Алматы'],'Германия':['Берлин','Мюнхен'],'США':['Нью-Йорк','Чикаго']};
-export default function GenealogyRegistration({Shared,db,owner,side,slots,extraAllowed,registered,onComplete,fail,collision,Button}){
- const [kind,setKind]=useState('Новый участник');
+export default function GenealogyRegistration({Shared,db,owner,side,slots,extraAllowed,initialExtra=false,registered,onComplete,fail,collision,Button}){
+ const [kind,setKind]=useState(initialExtra&&extraAllowed?'Моя дополнительная ячейка':'Новый участник');
  const [v,setV]=useState({language:'Русский',country:'Россия',city:'',first:'',last:'',email:'',login:'',phone:'',messenger:'Не указан',messengerPhone:'',consent:false,slot:slots.includes('L')?'Слева':'Справа'});
  const [availableSlots,setAvailableSlots]=useState(slots),[collisionSeen,setCollisionSeen]=useState(false);
  const [errors,setErrors]=useState({}),[requestError,setRequestError]=useState('');

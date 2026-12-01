@@ -1,3 +1,4 @@
+import {videos} from './videoData.js';
 import {shareIcon, shareLink} from '../ds/linkActions.js';
 import React, { useState } from 'react';
 import CatalogToolbar from '../CatalogToolbar.jsx';
@@ -7,26 +8,9 @@ import EmptyIllustration from './components/EmptyIllustration.jsx';
 import { ProfileSelect } from './components/Profile.jsx';
 import './video-library.css';
 
-const media = import.meta.glob('../assets/library-video/*.{jpg,mp4}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-});
-
 const categories = ['Все', 'Презентации', 'Обучение', 'Отзывы'];
 const tabs = categories.map(value => ({ value, label: value }));
 const allLanguages = 'Все языки';
-const videos = [
-  ['business-center', 337, 'Бизнес-центр', 'Навигация по Бизнес-центру', 'Где найти разделы кабинета, уведомления и настройки профиля.', '0:31'],
-  ['profile', 339, 'Бизнес-центр', 'Как изменить личные данные', 'Как открыть форму запроса в профиле и заполнить новые данные.', '0:26'],
-  ['invitations', 342, 'Команда', 'Личные приглашения', 'Как проверить статусы приглашённых и кому требуется внимание.', '0:34'],
-  ['finances', 343, 'Финансы', 'Баланс и начисления', 'Где увидеть доступный баланс, начисления и ожидаемые поступления.', '0:31'],
-].map(([id, source, category, title, description, duration]) => ({
-  id, category, title, description, duration,
-  type: 'Обучение',
-  versions: [{ language: 'Русский', src: media[`../assets/library-video/TES-${source}.mp4`] }],
-  poster: media[`../assets/library-video/TES-${source}.jpg`],
-}));
 const languages = [...new Set(videos.flatMap(video => video.versions.map(version => version.language)))];
 
 function VideoPlayer({ Shared, db, video, preferredLanguage, previous, next, onOpen, onClose }) {
@@ -62,10 +46,10 @@ function VideoPlayer({ Shared, db, video, preferredLanguage, previous, next, onO
         </span>
       </nav>
     </div>
-    <header className="library-video-player-title">
+    <div className="library-video-player-title">
       <h2>{video.title}</h2>
       <p>{video.category} · {video.duration}</p>
-    </header>
+    </div>
     <div className="library-video-media">
       {failed ? <div className="library-video-error" role="alert">
         <p>Не удалось загрузить видео</p>
@@ -74,10 +58,10 @@ function VideoPlayer({ Shared, db, video, preferredLanguage, previous, next, onO
         poster={video.poster} aria-label={video.title} onError={() => setFailed(true)} />}
     </div>
     <div className="profile library-video-options">
-      <ProfileSelect {...{ Shared, db }} label="Язык видео" value={language}
+      <ProfileSelect {...{ Shared, db }} surface="page" label="Язык видео" value={language}
         items={video.versions.map(item => item.language)} searchable={false}
         onChange={value => { setLanguage(value); setFailed(false); }} />
-      <Button {...{ Shared, db }} label="Поделиться" size="40" leadingIconContent={<Shared.Icon name={shareIcon}/>} onClick={share} />
+      <Button {...{ Shared, db }} label="Поделиться" size="48" leadingIconContent={<Shared.Icon name={shareIcon}/>} onClick={share} />
     </div>
     {notice && <p role="status">{notice}</p>}
     {shareUrl && <label className="library-video-share">Ссылка на видео

@@ -16,6 +16,8 @@ export const profileInitialData={
  settings:{language:'Русский',timezone:'Москва, UTC+3',theme:'Как в системе',hideRewards:false,hideContacts:false,emailNews:true,emailOffers:false,emailPartners:true},
 };
 
+export const profileName=[profileInitialData.personal.firstName,profileInitialData.personal.lastName].join(' ');
+
 // Local-only demo fixtures. Account information is masked; these are not payment details.
 export const profileDemoRequisites={items:[{
  recipient:'Александра Соколова',recipientType:'Физлицо',bank:'Банк',masked:'•••• 4821',primary:true,activating:false,

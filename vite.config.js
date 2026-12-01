@@ -52,6 +52,6 @@ function localAddressSuggestions(token){
 
 export default defineConfig(({mode,command})=>({
  base:process.env.DEPLOY_BASE||'/',
- build:{target:'esnext'},
+ build:{target:'esnext',rollupOptions:{input:{app:'index.html',tasks:'tasks/index.html'}}},
  plugins:command==='serve'?[localAddressSuggestions(loadEnv(mode,process.cwd(),'DADATA_API_TOKEN').DADATA_API_TOKEN?.trim())]:[],
 }));

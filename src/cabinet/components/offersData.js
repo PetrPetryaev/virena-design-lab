@@ -44,7 +44,7 @@ const campaigns = [
     ru: {
       title: 'Практикум для владельцев Expert',
       description: 'Разберём настройки Expert и ответим на вопросы о работе с прибором на встрече для партнёров из Казахстана.',
-      details: ['Участие доступно партнёрам из Казахстана с рангом от 3★ и покупкой Expert.'],
+      details: ['Участие доступно партнёрам из Казахстана с рангом от 3 и покупкой Expert.'],
       cover: covers.training,
     },
   },
@@ -104,26 +104,31 @@ function eligibility(offer, partner, locale) {
   const english = locale === 'en';
   const metTerms = [];
   const reasons = [];
+  let metRankIndex = -1, reasonRankIndex = -1, reasonCountryIndex = -1;
   const country = String(partner.country ?? '').trim().toLowerCase();
   const countryCode = ({ россия: 'ru', russia: 'ru', казахстан: 'kz', kazakhstan: 'kz' })[country] ?? country;
   if (offer.countries?.length) {
     const countryNames = new Intl.DisplayNames([locale], { type: 'region' });
     const countries = offer.countries.map(code => countryNames.of(code)).join(', ');
     const label = english ? `Only for: ${countries}` : `Только для: ${countries}`;
-    if (!offer.countries.some(code => code.toLowerCase() === countryCode)) reasons.push(label);
+    if (!offer.countries.some(code => code.toLowerCase() === countryCode)) { reasonCountryIndex = reasons.length; reasons.push(label); }
     else metTerms.push(countries);
   }
   if (offer.stars) {
     if (Number(partner.stars ?? 0) < offer.stars) {
+      reasonRankIndex = reasons.length;
       reasons.push(english ? `Requires ${offer.stars}★ or more` : `Нужно от ${offer.stars}★`);
-    } else metTerms.push(english ? `From ${offer.stars}★` : `От ${offer.stars}★`);
+    } else {
+      metRankIndex = metTerms.length;
+      metTerms.push(english ? `From ${offer.stars}★` : `От ${offer.stars}★`);
+    }
   }
   if (offer.product) {
     const label = english ? `Only for ${offer.product} owners` : `Только для владельцев ${offer.product}`;
     if (!(partner.products ?? []).some(product => product.toLowerCase() === offer.product.toLowerCase())) reasons.push(label);
     else metTerms.push(english ? `${offer.product} owners` : `Владельцы ${offer.product}`);
   }
-  return { metTerms, reasons };
+  return { metTerms, reasons, metRankIndex, reasonRankIndex, reasonCountryIndex };
 }
 
 function timingText(status, delta, locale) {
@@ -173,6 +178,7 @@ export function getOffers({ tab = 'active', scenario = 'ready', partner = closed
       } : null,
       audience: primary ? (locale === 'en' ? ['For partners'] : ['Для партнёров']) : [],
       status,
+      stars: offer.stars,
       title: copy.title,
       description: copy.description,
       action: offer.action && { label: offer.action[locale] ?? offer.action.ru, href: offer.action.href },

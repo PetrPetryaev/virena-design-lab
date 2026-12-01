@@ -19,6 +19,8 @@
 .cart-summary dt{color:var(--lab-muted)}
 .cart-summary dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
 .cart-summary .cart-total{padding-top:var(--profile-px-20);box-shadow:inset 0 var(--profile-px-1) 0 var(--lab-line);font-size:var(--profile-px-18);line-height:var(--profile-px-24);font-weight:600}
+.cart-summary dt{flex:1 1 50%}
+.cart-summary dd{flex:0 1 auto;white-space:nowrap;overflow-wrap:normal}
 .cart-total dt{color:var(--lab-ink)}
 .cart-summary>[data-ui=Button],.cart-summary>[data-ui=Button]>.motion-surface{width:100%;max-width:100%}
 .cart-demo-note{margin:var(--profile-px-12) 0 0;text-align:center;color:var(--lab-muted);font-size:var(--profile-px-12);line-height:var(--profile-px-16)}
@@ -52,7 +54,8 @@
 .cart-summary{width:auto;border:0;overflow:visible;scrollbar-gutter:auto}
 .cart-items,.cart-summary,.cart-state{box-shadow:inset 0 0 0 var(--profile-px-1) var(--lab-line)}
 [data-design=soft] :is(.cart-items,.cart-summary,.cart-state){box-shadow:none}
-.cart-summary dt,.cart-summary dd{min-width:0;overflow-wrap:anywhere}
+.cart-summary dt,.cart-summary dd{min-width:0}
+.cart-summary dt{overflow-wrap:anywhere}
 
 .cart-back{display:flex;margin-bottom:var(--profile-px-16)}
 .cart-back>[data-ui=Button]{max-width:100%}
