@@ -16,6 +16,7 @@ import ParticipantDetails from './ParticipantDetails.jsx';
 // Product components: the snapshot has no binary-tree node or connector family.
 function TreeLibraryIcon({kind}){return <span className={`genealogy-library-icon icon-${kind}`} aria-hidden="true" dangerouslySetInnerHTML={{__html:(kind==='star'?starIcon:frozenIcon).replaceAll('"black"','"currentColor"')}}/>;}
 function TreeArrow({direction='right',Shared}){return <span className={`genealogy-arrow arrow-${direction}`} aria-hidden="true"><Shared.Icon name="Auth / Icon / Back"/></span>;}
+function TreeNavIcon({Shared,direction}){return <span className={`genealogy-nav-icon nav-${direction}`} aria-hidden="true"><Shared.Icon name={direction==='home'?'Virena / Navigation icon / Home':'Auth / Icon / Back'}/></span>;}
 function Avatar({cell,photo,Shared}){return <MemberAvatar cell={cell} photo={photo} Shared={Shared} size={36}/>;}
 function OwnMemberCard({cell,photo,Shared,db,onDetails,side,disabled,onChange}){
  const weak=cell.points.every(Number.isFinite)&&cell.points[0]!==cell.points[1]?(cell.points[0]<cell.points[1]?0:1):null;
@@ -66,6 +67,7 @@ function MemberCard({cells,cell, compact, onOpen, root, onDetails, Shared, db, b
 export default function Genealogy({Shared, db, photo, cells=defaultCells, placementSide='L', navigation, placementDisabled=false, onPlacementChange,onReturnList}) {
  const [rootPath, setRootPath] = useState(()=>{const intent=new URLSearchParams(location.search).get('intent')||'',path=intent.match(/^(participant|invitation):/)?intent.slice(intent.indexOf(':')+1):'';return cells.some(c=>c.path===path)?path:'';});
  const [viewSize,setViewSize]=useState('');
+ const drilldown=parseInt(viewSize,10)<=700;
  const [highlight,setHighlight]=useState(null),completedNavigation=useRef(null),boardRef=useRef(null);
  const [selected,setSelected]=useState(null);
  const [busy,setBusy]=useState(false);
@@ -92,7 +94,7 @@ export default function Genealogy({Shared, db, photo, cells=defaultCells, placem
   setHighlight(null);
   const travelY=path.length<rootPath.length?-28:28;
   const update=()=>{setRootPath(path);setSearchOpen(false);setQuery('');};
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){update();requestAnimationFrame(()=>rootButton.current?.querySelector('button')?.focus({preventScroll:true}));return;}
+  if(drilldown||window.matchMedia('(prefers-reduced-motion: reduce)').matches){update();if(drilldown)boardRef.current?.scrollIntoView({block:'start'});requestAnimationFrame(()=>rootButton.current?.querySelector('button')?.focus({preventScroll:true}));return;}
   locked.current=true;setBusy(true);
   try{
    const leave=scene.current.animate([{opacity:1,transform:'translate(0, 0)'},{opacity:0,transform:`translateY(${-travelY}px)`}],{duration:160,easing:'ease-in',fill:'forwards'});
@@ -105,6 +107,7 @@ export default function Genealogy({Shared, db, photo, cells=defaultCells, placem
   finally{locked.current=false;if(alive.current)setBusy(false);}
  };
  useEffect(()=>{
+  if(drilldown)return;
   const measure=()=>{
    const el=scene.current;if(!el)return;const box=el.getBoundingClientRect();const paths=[];
    const root=el.querySelector('.genealogy-root .genealogy-member');
@@ -140,7 +143,7 @@ export default function Genealogy({Shared, db, photo, cells=defaultCells, placem
  const shortPath = path.length>4 ? [path[0],null,...path.slice(-2)] : path;
  const parent=path.at(-2);
  const nextPath = `${outermost(placementSide,cells).path}${placementSide}`;
- return <div ref={boardRef} className={`genealogy visual-tree ${compactView?'is-short':''}`}>
+ return <div ref={boardRef} className={`genealogy visual-tree ${drilldown?'is-drilldown':''} ${compactView?'is-short':''}`}>
   <div className="genealogy-tools">
    <div className="genealogy-location-panel">{onReturnList&&<div className="genealogy-return genealogy-return-mobile"><Shared.Button group={db.components.find(c=>c.name==='Boris / Button')} choice={{Tone:'Soft',Size:'48'}} label="В таблицу" iconContent={<Shared.Icon name="return-to-list"/>} onClick={onReturnList}/></div>}<div className="genealogy-location"><nav aria-label="Путь в дереве">{shortPath.map((c,i)=><React.Fragment key={c?.path??'ellipsis'}>{i>0&&<span className="genealogy-breadcrumb-chevron" aria-hidden="true" dangerouslySetInnerHTML={{__html:breadcrumbChevron.replace('stroke="black"','stroke="currentColor"')}}/>}{c?<button type="button" onClick={()=>open(c.path)} aria-current={c.path===rootPath?'location':undefined} aria-label={c.login}>{c.path?c.login:'Моя ячейка'}</button>:<span>…</span>}</React.Fragment>)}</nav><span aria-live="polite">Уровень {rootPath.length}</span></div>
 
@@ -149,7 +152,7 @@ export default function Genealogy({Shared, db, photo, cells=defaultCells, placem
    ['Выше',rootPath.slice(0,-1),rootPath==='','up'],
    ['Внизу слева',outermost('L',cells).path,!cells.some(c=>c.path==='L'),'down-left'],
    ['Внизу справа',outermost('R',cells).path,!cells.some(c=>c.path==='R'),'down-right']
-  ].map(([label,target,disabled,direction])=><Shared.Button key={label} group={db.components.find(c=>c.name==='Boris / Button')} choice={{Tone:'Soft',Size:'40'}} label={label} iconContent={<span className={`genealogy-nav-icon nav-${direction}`} aria-hidden="true"><Shared.Icon name={direction==='home'?'Virena / Navigation icon / Home':'Auth / Icon / Back'}/></span>} disabled={disabled||busy} onClick={()=>{canvas.current.scrollTo({top:0,behavior:'instant'});open(target);}}/>)}</nav>
+  ].map(([label,target,disabled,direction])=><Shared.Button key={label} group={db.components.find(c=>c.name==='Boris / Button')} choice={{Tone:'Soft',Size:'40'}} label={label} iconContent={<TreeNavIcon Shared={Shared} direction={direction}/>} disabled={disabled||busy} onClick={()=>{canvas.current.scrollTo({top:0,behavior:'instant'});open(target);}}/>)}</nav>
    </div>
    <div className="genealogy-search" onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setSearchOpen(false);}} onFocus={()=>setSearchOpen(true)} onKeyDown={e=>{if(e.key==='Escape'){e.currentTarget.querySelector('input')?.focus();setSearchOpen(false);}if(e.key==='ArrowDown'&&e.target.tagName==='INPUT'){e.preventDefault();e.currentTarget.querySelector('.genealogy-result')?.focus();}}}>
     <ExpandingSearch {...{Shared,db}} label="Поиск по структуре" value={query} onChange={value=>{setQuery(value);setSearchOpen(Boolean(value));}}/>
@@ -158,15 +161,27 @@ export default function Genealogy({Shared, db, photo, cells=defaultCells, placem
     </div>}
    </div>
   </div>
-  <div className="genealogy-viewport" onPointerDown={panStart} onPointerMove={panMove} onPointerUp={panEnd} onPointerCancel={panEnd} ref={canvas} tabIndex={0} role="region" aria-label="Бинарное дерево, прокручиваемая область">
+  <div className="genealogy-viewport" onPointerDown={panStart} onPointerMove={panMove} onPointerUp={panEnd} onPointerCancel={panEnd} ref={canvas} tabIndex={drilldown?undefined:0} role="region" aria-label={drilldown?"Бинарное дерево":"Бинарное дерево, прокручиваемая область"}>
    <div className="genealogy-board-space"><div ref={scene} className="genealogy-canvas" aria-busy={busy} inert={busy||undefined}>
     <svg className="genealogy-links" aria-hidden="true">{links.map(link=><path key={link.path} d={link.d} data-branch={link.path} className={rootPath===''&&link.path===placementSide?'is-placement-selected':undefined}/>)}</svg>
+    {drilldown&&parent&&<div className="tree-mobile-up"><Shared.Button group={db.components.find(c=>c.name==='Boris / Button')} choice={{Tone:'Soft',Size:'40'}} label="На уровень выше" iconContent={<TreeArrow Shared={Shared} direction="up"/>} onClick={()=>open(parent.path)}/></div>}
     <div className="genealogy-ancestry">
      {rootPath.length>1&&<button type="button" className="genealogy-ancestor-more" onClick={()=>open('')}><TreeArrow Shared={Shared} direction="up"/>Ещё {rootPath.length-1} {rootPath.length===2?'уровень':'уровня'} выше · к вашей ячейке</button>}
      {rootPath?<button type="button" className="genealogy-ancestor" aria-label={`Выше: ${path.at(-2).login}`} onClick={()=>open(rootPath.slice(0,-1))}><span className="genealogy-parent-person"><Avatar Shared={Shared} cell={parent} photo={parent.path===''?photo:parent.personal?parent.photo:null}/><span><strong title={parent.personal?parent.name:parent.login}>{parent.personal?parent.name:parent.login}</strong>{parent.personal&&<small>{parent.login}</small>}</span></span><span className="genealogy-up-action" aria-hidden="true"><TreeArrow Shared={Shared} direction="up"/></span></button>:<span className="genealogy-boundary">Ваша ячейка · начало доступной структуры</span>}
     </div>
     <div className={`genealogy-root ${rootPath?'has-ancestors':'is-own-root'}`} ref={rootButton}>{onReturnList&&<div className="genealogy-return genealogy-return-card"><Shared.Button group={db.components.find(c=>c.name==='Boris / Button')} choice={{Tone:'Soft',Size:'48'}} label="В таблицу" iconContent={<Shared.Icon name="return-to-list"/>} onClick={onReturnList}/></div>}{rootPath===''&&onPlacementChange?<OwnMemberCard cell={current} photo={photo} Shared={Shared} db={db} onDetails={setSelected} side={placementSide} disabled={placementDisabled} onChange={onPlacementChange}/>:<MemberCard cells={cells} Shared={Shared} db={db} onDetails={setSelected} cell={current} photo={current.path===''?photo:current.personal?current.photo:null} root onOpen={()=>rootPath && open(rootPath.slice(0,-1))}/>}</div>
-    {(parseInt(viewSize,10)>=900?[1,2,3]:[1,2]).map(level=><div key={level} className={`genealogy-level level-${level}`} style={{'--tree-columns':2**level}}>{Array.from({length:2**level},(_,i)=>{
+    {drilldown?<nav className="tree-branches" aria-label="Ветви выбранной ячейки">
+     {['L','R'].map(side=>{
+      const target=rootPath+side;
+      const child=cells.find(c=>c.path===target);
+      const label=side==='L'?'Левая ветвь':'Правая ветвь';
+      return child?<button type="button" key={side} onClick={()=>open(target)}>
+       <Avatar cell={child} photo={child.personal?child.photo:null} Shared={Shared}/>
+       <span><small>{label}</small><strong>{child.personal?child.name||child.login:child.login}</strong></span>
+       <TreeNavIcon Shared={Shared} direction={side==='L'?'down-left':'down-right'}/>
+      </button>:<div key={side} data-tree-path={target}><span className="genealogy-vacant" tabIndex={-1}><small>{label}</small>Свободная позиция{target===nextPath&&<strong>Сюда встанет следующий</strong>}</span></div>;
+     })}
+    </nav>:(parseInt(viewSize,10)>=900?[1,2,3]:[1,2]).map(level=><div key={level} className={`genealogy-level level-${level}`} style={{'--tree-columns':2**level}}>{Array.from({length:2**level},(_,i)=>{
      const relative=i.toString(2).padStart(level,'0').replaceAll('0','L').replaceAll('1','R');
      const fullPath=rootPath+relative;
      const c=cells.find(c=>c.path===fullPath);
