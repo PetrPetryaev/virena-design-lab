@@ -27,6 +27,8 @@ import {walletSummary} from './walletData.js';
 import {AS_OF} from './financeData.js';
 import PartnerOverviewLayouts from './PartnerOverviewLayouts.jsx';
 import MemberRank from './MemberRank.jsx';
+import CareerDetails,{RankMeter,rankCaption} from './CareerDetails.jsx';
+import {careerIntents,careerLevels,careerSnapshot} from './careerData.js';
 import MemberAvatar from './MemberAvatar.jsx';
 import './partner-dashboard.css';
 
@@ -53,10 +55,12 @@ export function PartnerNotice({member,model,icon,button,navigate}){
  const notice=ownerActivity[member];
  return notice?<BannerCard member={member} attention title={notice.title} description={notice.description} icon={icon(notice.icon)} action={button(notice.cta,()=>navigate(notice.page,notice.intent),'White')}/>:null;
 }
-export function RankProgress({rank,noPackage,frozen,onAwards,rankBadge=false}){
- const maxRank=rank>=9, remaining=Math.max(0,60-financeSnapshot.steps);
- const rankProgress=noPackage?0:Math.min(100,Math.round(financeSnapshot.steps/60*100));
- return <section className="pd-career-compact" aria-label="Карьера"><div className="pd-rank-row"><MemberRank rank={rank}/><span>{maxRank?'Максимум':rankBadge?'До '+(rank+1)+'-го ранга':'До следующего'}</span></div>{maxRank?<p>Достигнут максимальный ранг</p>:<><div className="pd-capped-bar pd-career-progress" role="progressbar" aria-valuemin={0} aria-valuemax={60} aria-valuenow={noPackage?0:financeSnapshot.steps} aria-label="Шаги до следующего ранга"><span style={{width:`${rankProgress}%`}}/></div><div className="pd-rank-row"><strong>{rankProgress}%</strong><span>{noPackage?'Нужен пакет':frozen?'Приостановлено':`Ещё ${remaining} шагов`}</span></div></>}{onAwards&&<button type="button" className="pd-text-link" onClick={onAwards}>Подробнее о ранге</button>}</section>;
+export function RankProgress({rank,noPackage,frozen,onAwards,steps=noPackage?0:financeSnapshot.steps}){
+ const target=careerLevels[rank]?.[0];
+ return <section className="pd-career-compact" aria-label="Карьера"><div className="pd-rank-row"><MemberRank rank={rank}/><span>Карьера</span></div>
+  {target&&!noPackage&&<RankMeter steps={steps} target={target} compact/>}
+  <p>{frozen?'Активность заморожена':rankCaption({state:noPackage?'no-package':'ready',rank,steps,target})}</p>
+  {onAwards&&<button type="button" className="pd-text-link" onClick={onAwards}>Подробнее о ранге</button>}</section>;
 }
 export function PartnerDashboard({ownerPhoto,invitationsScenario,intent,inviteOpen,setInviteOpen,inviteInProfile,layout,member,model,loading,icon,button,navigate,productCard,profileCard,sponsorCard,placementSide,onPlacementChange,Shared,db,financeScenario='ready',financeSession}){
  const previousLayout=React.useContext(PreviousOverview);
@@ -73,7 +77,7 @@ export function PartnerDashboard({ownerPhoto,invitationsScenario,intent,inviteOp
  const monthChange=previous===0?null:Math.round((month-previous)/Math.abs(previous)*100);
  const direct=emptyTeam?[]:invitationFixtures.filter(isDirectInvitee), attention=sortInvitations(direct.filter(p=>inFunnel(p,'attention')),'urgency').slice(0,3);
  const legValue=leg=>frozen||noPackage||financeScenario==='empty'?0:remainingLegPoints()[leg==='Левая'?0:1];
- const rank=noPackage?0:genealogyCells[0].rank;
+ const career=careerSnapshot({intent,member,hasPackage:!noPackage,ledger,invitees:direct});
  const teamPhotos=direct.filter(person=>person.photo).slice(0,3);
  const emptyTeamBrief=<div className="pd-first-invite">
   <span className="pd-empty-avatars" aria-hidden="true"><Shared.Avatar photo={ownerPhoto} initials="АС" size={32}/><b>+</b><i/><i/><i/></span>
@@ -85,8 +89,10 @@ export function PartnerDashboard({ownerPhoto,invitationsScenario,intent,inviteOp
   {message&&!inviteOpen&&<small role="status">{message}</small>}
  </div>;
  const teamBrief=<div><button className="pd-brief-title" onClick={()=>navigate('invitations')}>Команда <img src={new URL('../../assets/navigation/alt-arrow-right-linear.svg',import.meta.url).href} alt=""/></button><div className="pd-brief-members">{teamPhotos.length>0&&<span className="pd-team-avatars" aria-hidden="true">{teamPhotos.map(person=><MemberAvatar key={person.id} cell={person} photo={person.photo} Shared={Shared} size={32}/>)}</span>}{direct.length?<span>{direct.length} лично приглашённых</span>:emptyTeamBrief}</div></div>;
- const rankBrief=<div><button className="pd-brief-title" onClick={()=>setAwardsOpen(true)}>Ранг <Shared.Icon name="Auth / Icon / Info"/></button><div className="pd-brief-rank"><MemberRank rank={rank}/><span>{noPackage?'Без пакета':frozen?'Приостановлено':rank>=9?'Максимальный ранг':`Ещё ${Math.max(0,60-financeSnapshot.steps)} шагов до ${rank+1}-го`}</span></div></div>;
- const careerCard=<RankProgress rankBadge={layout==='desk'} {...{rank,noPackage,frozen}} onAwards={layout==='desk'?undefined:()=>setAwardsOpen(true)}/>;
+ const [rankOpen,setRankOpen]=useState(()=>careerIntents.includes(intent));
+ React.useEffect(()=>{setRankOpen(careerIntents.includes(intent));},[intent]);
+ const rankBrief=<div className="pd-rank-trigger"><button type="button" className="pd-brief-title" aria-haspopup="dialog" onClick={()=>setRankOpen(true)}>Карьера <img src={new URL('../../assets/navigation/alt-arrow-right-linear.svg',import.meta.url).href} alt=""/></button><div className="pd-brief-rank"><MemberRank rank={career.rank}/><span>{rankCaption(career)}</span></div>{career.target&&career.state!=='no-package'&&<RankMeter steps={career.steps} target={career.target} compact/>}</div>;
+ const careerCard=<RankProgress rank={career.rank} steps={career.steps} noPackage={career.state==='no-package'} frozen={career.state==='frozen'} onAwards={()=>setRankOpen(true)}/>;
  const isNew=layout==='desk'||layout==='team';
  const packageCard=<PackageUpgradeCard {...{Shared,db,frozen,loading,navigate}} skeleton={()=>null} pack={model.package} example={ledger.find(r=>r.id==='F-1105')}/>;
  const compactFinance=layout==='desk', walletLoading=loading||financeScenario==='loading';
@@ -135,7 +141,11 @@ export function PartnerDashboard({ownerPhoto,invitationsScenario,intent,inviteOp
   {invite}
  </>}
  {inviteOpen&&<CabinetDialog title="Пригласить партнёра" Shared={Shared} db={db} className="pd-invite-dialog" onClose={()=>setInviteOpen(false)}><div className="pd-invite-content">{links.map(([name,url])=><div className="pd-link" key={name}><div><strong>{name}</strong><small>{url.replace('https://','')}</small></div><div className="pd-link-actions"><CabinetButton Shared={Shared} db={db} size="40" icon={copyIcon} label={`Копировать: ${name}`} disabled={frozen} onClick={()=>copy(url)}/><CabinetButton Shared={Shared} db={db} size="40" icon="qr-code-linear" label={`QR-код: ${name}`} disabled={frozen} onClick={()=>setQr({name,url})}/><CabinetButton Shared={Shared} db={db} size="40" icon={shareIcon} label={`Поделиться: ${name}`} disabled={frozen} onClick={()=>share(name,url)}/ ></div></div>)}{frozen?<p>Ссылки не работают до продления.</p>:<div className="pd-placement-note"><span>Новые приглашённые попадут в {placementSide==='L'?'левую':'правую'} ногу.</span> <button type="button" onClick={()=>setPlacementOpen(true)}>Изменить сторону</button></div>}{message&&<span role="status">{message}</span>}</div></CabinetDialog>}
- {awardsOpen&&<AchievementGallery Shared={Shared} db={db} onClose={()=>setAwardsOpen(false)} rank={noPackage?0:genealogyCells[0].rank} packageName={model.package} member={member} {...{packageImages,stateImages}}/>}
+ {rankOpen&&<CabinetDialog title="Ваш ранг" className="pd-rank-dialog" Shared={Shared} db={db} onClose={()=>setRankOpen(false)}>
+  <CareerDetails career={career}/>
+  <button type="button" className="pd-text-link" onClick={()=>{setRankOpen(false);setAwardsOpen(true);}}>Мои награды</button>
+ </CabinetDialog>}
+ {awardsOpen&&<AchievementGallery Shared={Shared} db={db} onClose={()=>setAwardsOpen(false)} rank={career.rank} packageName={model.package} member={member} {...{packageImages,stateImages}}/>}
  {qr&&<ReferralQrDialog Shared={Shared} db={db} title={qr.name} url={qr.url} onClose={()=>setQr(null)}/>}
  {placementOpen&&<PlacementConfirmation Shared={Shared} db={db} side={placementSide==='L'?'R':'L'} onClose={()=>setPlacementOpen(false)} onConfirm={()=>{onPlacementChange?.(placementSide==='L'?'R':'L');setPlacementOpen(false)}}/>}
  </div>;

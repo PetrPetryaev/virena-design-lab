@@ -348,3 +348,29 @@ button.pd-brief-title:hover {color:var(--lab-ink)}
 }
 
 .pd-role-layout .pd-inline-id > span {opacity:1}.pd-inline-id img {width:16px;height:16px}
+
+.pd-rank-trigger {position:relative}
+.pd-rank-trigger button::after {content:"";position:absolute;inset:0;cursor:pointer}
+.pd-rank-trigger:has(button:hover) .pd-brief-title {color:var(--lab-ink)}
+dialog.pd-rank-dialog.inv-modal {inset:0;margin:auto;width:min(460px,calc(100% - 32px));height:fit-content;max-height:calc(100dvh - 32px);border-radius:24px}
+.pd-rank-details {display:grid;gap:12px}
+.cabinet .pd-rank-dialog .pd-rank-details > .pd-rank-value {font-family:inherit;font-size:var(--cab-card-title);font-weight:600;line-height:1.3}
+.pd-rank-stars {display:grid;grid-template-columns:repeat(10,minmax(0,24px));gap:4px;color:var(--lab-line)}
+.pd-rank-stars > span {display:flex;min-width:0}
+.pd-rank-stars .genealogy-library-icon {width:100%;height:auto;aspect-ratio:1;flex:auto;min-width:0}
+.cabinet .pd-rank-stars svg {width:100%;height:auto}
+.pd-rank-stars .earned {color:var(--lab-rank-gold)}
+.pd-rank-details section {margin-block:8px;display:grid;gap:8px}
+.pd-rank-details h3,.pd-rank-details p {margin:0}
+.pd-rank-meter {display:flex;height:calc(var(--chart-bar-height) / 2);gap:2px}
+.pd-rank-meter > span {flex-basis:0;background:var(--chart-green);border-radius:8px 2px 2px 8px}
+.pd-rank-meter > span + span {background:var(--lab-soft);border-radius:2px 8px 8px 2px}
+.pd-rank-details small {color:var(--lab-muted)}
+.pd-rank-note {display:grid;gap:8px;background:var(--neutral-hover);border-radius:16px;padding:16px;line-height:1.5}
+.pd-rank-summary-meter {width:min(100%,160px);height:4px}
+.pd-rank-conditions {display:grid;gap:8px}
+.pd-rank-table table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pd-rank-table :is(th,td) {text-align:start;padding:6px 4px;border-bottom:1px solid var(--content-card-line)}
+
+.pd-rank-table summary {cursor:pointer;font-weight:600}
+.pd-rank-table[open] table {margin-top:8px}

@@ -126,6 +126,12 @@ const issueLinks = {
  337:shell, 339:profileLinks, 340:treeLinks, 341:overviewLinks, 342:invitationLinks, 343:financeLinks,
  344:orderLinks, 345:offerLinks, 346:newsLinks, 347:calendarLinks, 348:learning, 349:materials, 350:locationLinks,
  556:[overview,personal,tree,finances,invitations,purchases],
+ 732:[overview,...[
+  ['career-ready','Текущий ранг'], ['career-new','Новичок без ранга'], ['career-earned','Получен новый ранг'],
+  ['career-max','Максимальный ранг'], ['career-overdue','Пропущен норматив'],
+  ['career-no-package','Партнёр без пакета','partner-no-package'], ['career-frozen','Заморозка','frozen'],
+  ['career-grace','Льготное окно','grace'],
+ ].map(([id,label,member])=>({...intent('overview',label,id,member?{member}:{}),id}))],
 };
 issueLinks[261] = [...new Map([...Object.values(issueLinks).flat(),...support].map(item=>[item.url,item])).values()];
 
