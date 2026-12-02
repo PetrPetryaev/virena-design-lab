@@ -91,7 +91,16 @@ export function PartnerDashboard({ownerPhoto,invitationsScenario,intent,inviteOp
  const teamBrief=<div><button className="pd-brief-title" onClick={()=>navigate('invitations')}>Команда <img src={new URL('../../assets/navigation/alt-arrow-right-linear.svg',import.meta.url).href} alt=""/></button><div className="pd-brief-members">{teamPhotos.length>0&&<span className="pd-team-avatars" aria-hidden="true">{teamPhotos.map(person=><MemberAvatar key={person.id} cell={person} photo={person.photo} Shared={Shared} size={32}/>)}</span>}{direct.length?<span>{direct.length} лично приглашённых</span>:emptyTeamBrief}</div></div>;
  const [rankOpen,setRankOpen]=useState(()=>careerIntents.includes(intent));
  React.useEffect(()=>{setRankOpen(careerIntents.includes(intent));},[intent]);
- const rankBrief=<div className="pd-rank-trigger"><button type="button" className="pd-brief-title" aria-haspopup="dialog" onClick={()=>setRankOpen(true)}>Карьера <img src={new URL('../../assets/navigation/alt-arrow-right-linear.svg',import.meta.url).href} alt=""/></button><div className="pd-brief-rank"><MemberRank rank={career.rank}/><span>{rankCaption(career)}</span></div>{career.target&&career.state!=='no-package'&&<RankMeter steps={career.steps} target={career.target} compact/>}</div>;
+ const rankBrief=<div className="pd-rank-trigger">
+  <button type="button" className="pd-brief-title" aria-haspopup="dialog" onClick={()=>setRankOpen(true)}>Ваш ранг <img src={new URL('../../assets/navigation/alt-arrow-right-linear.svg',import.meta.url).href} alt=""/></button>
+  <div className="pd-brief-rank">
+   <MemberRank rank={career.rank}/>
+   <div className="pd-rank-brief-progress">
+    {career.target&&career.state!=='no-package'&&<RankMeter steps={career.steps} target={career.target} compact/>}
+    <span className="pd-rank-brief-caption">{rankCaption(career)}</span>
+   </div>
+  </div>
+ </div>;
  const careerCard=<RankProgress rank={career.rank} steps={career.steps} noPackage={career.state==='no-package'} frozen={career.state==='frozen'} onAwards={()=>setRankOpen(true)}/>;
  const isNew=layout==='desk'||layout==='team';
  const packageCard=<PackageUpgradeCard {...{Shared,db,frozen,loading,navigate}} skeleton={()=>null} pack={model.package} example={ledger.find(r=>r.id==='F-1105')}/>;

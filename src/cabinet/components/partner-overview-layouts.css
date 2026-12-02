@@ -238,7 +238,7 @@
 .pd-brief-title,.pd-sponsor-chat {display:inline-flex;align-items:center;gap:8px;justify-self:start;font:inherit;font-weight:600;color:var(--lab-ink);background:none;border:0;padding:0;cursor:pointer}
 .pd-brief-title img,.pd-brief-title svg {width:16px;height:16px}
 .pd-brief-title:hover,.pd-sponsor-chat:hover {color:var(--lab-muted)}
-.pd-brief-rank {display:flex;align-items:center;gap:8px}
+.pd-brief-rank {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px;width:fit-content;max-width:100%}
 .pd-brief-rank .genealogy-rank {margin:0;--tree-rank-gold:var(--lab-rank-gold)}
 .cabinet .pd-brief-strip .overview-sponsor {--cab-card-outline:none;padding:0;box-shadow:none;border:0;border-radius:0;background:transparent}
 .pd-brief-strip .overview-identity-content {display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -256,7 +256,6 @@
  .pd-member-summary {padding:16px;gap:16px}
  .pd-brief-strip > div:not(.pd-sponsor-cell),.cabinet .pd-brief-strip .overview-sponsor .overview-identity-content {grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto;justify-content:space-between}
  .pd-brief-strip .pd-brief-members,.pd-brief-strip .pd-brief-rank,.pd-brief-strip .pd-sponsor-chat {justify-self:end}
- .pd-brief-rank {flex-wrap:wrap}
 }
 
 .pd-inline-id {display:inline-flex;vertical-align:baseline;align-items:center;gap:4px;font:inherit;color:inherit;background:transparent;border:0;padding:0;cursor:pointer}
@@ -352,25 +351,42 @@ button.pd-brief-title:hover {color:var(--lab-ink)}
 .pd-rank-trigger {position:relative}
 .pd-rank-trigger button::after {content:"";position:absolute;inset:0;cursor:pointer}
 .pd-rank-trigger:has(button:hover) .pd-brief-title {color:var(--lab-ink)}
-dialog.pd-rank-dialog.inv-modal {inset:0;margin:auto;width:min(460px,calc(100% - 32px));height:fit-content;max-height:calc(100dvh - 32px);border-radius:24px}
-.pd-rank-details {display:grid;gap:12px}
-.cabinet .pd-rank-dialog .pd-rank-details > .pd-rank-value {font-family:inherit;font-size:var(--cab-card-title);font-weight:600;line-height:1.3}
-.pd-rank-stars {display:grid;grid-template-columns:repeat(10,minmax(0,24px));gap:4px;color:var(--lab-line)}
-.pd-rank-stars > span {display:flex;min-width:0}
+dialog.pd-rank-dialog.inv-modal {inset:0;margin:auto;width:min(496px,calc(100% - 32px));height:fit-content;max-height:calc(100dvh - 32px);border-radius:24px}
+.pd-rank-details {display:grid;gap:28px}
+.pd-rank-hero {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cabinet .pd-rank-dialog .pd-rank-hero > .pd-rank-value {font-family:inherit;font-size:var(--cab-card-title);font-weight:600;line-height:1.3}
+.pd-rank-stars {display:flex;gap:3px;color:var(--lab-line)}
+.pd-rank-stars > span {display:flex;width:24px}
 .pd-rank-stars .genealogy-library-icon {width:100%;height:auto;aspect-ratio:1;flex:auto;min-width:0}
 .cabinet .pd-rank-stars svg {width:100%;height:auto}
 .pd-rank-stars .earned {color:var(--lab-rank-gold)}
-.pd-rank-details section {margin-block:8px;display:grid;gap:8px}
+.pd-rank-details section {margin:0;display:grid;gap:12px}
 .pd-rank-details h3,.pd-rank-details p {margin:0}
 .pd-rank-meter {display:flex;height:calc(var(--chart-bar-height) / 2);gap:2px}
 .pd-rank-meter > span {flex-basis:0;background:var(--chart-green);border-radius:8px 2px 2px 8px}
 .pd-rank-meter > span + span {background:var(--lab-soft);border-radius:2px 8px 8px 2px}
 .pd-rank-details small {color:var(--lab-muted)}
 .pd-rank-note {display:grid;gap:8px;background:var(--neutral-hover);border-radius:16px;padding:16px;line-height:1.5}
-.pd-rank-summary-meter {width:min(100%,160px);height:4px}
-.pd-rank-conditions {display:grid;gap:8px}
-.pd-rank-table table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-.pd-rank-table :is(th,td) {text-align:start;padding:6px 4px;border-bottom:1px solid var(--content-card-line)}
+.pd-rank-brief-progress {display:grid;align-content:center;gap:6px;min-width:0}
+.pd-rank-summary-meter {width:100%;height:4px}
+.pd-rank-legs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pd-rank-leg {display:grid;align-content:start;gap:6px;padding:14px;border-radius:12px;background:var(--neutral-hover)}
+.cabinet .pd-rank-details h3 {font-size:16px;line-height:1.35;font-weight:600}
+.cabinet .pd-rank-details :is(small,summary) {font-size:14px;line-height:1.45}
+.cabinet .pd-rank-dialog .pd-rank-reward {grid-template-columns:1fr auto;align-items:baseline;gap:8px 12px}
+.pd-rank-reward small {grid-column:1/-1}
+.cabinet .pd-brief-rank .pd-rank-brief-caption {color:var(--lab-muted);font-size:var(--overview-label)}
 
-.pd-rank-table summary {cursor:pointer;font-weight:600}
+
+.pd-rank-table table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.pd-rank-table :is(th,td) {text-align:start;padding:10px 4px;border-bottom:1px solid var(--content-card-line)}
+
+.pd-rank-table summary {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;list-style:none;cursor:pointer;font-weight:600}
+.pd-rank-table summary::-webkit-details-marker {display:none}
+.pd-rank-chevron {display:inline-flex;color:var(--lab-muted);transform:rotate(90deg)}
+.pd-rank-chevron svg {width:18px;height:18px}
+.pd-rank-table[open] .pd-rank-chevron {transform:rotate(-90deg)}
+.pd-rank-cell {display:inline-flex;align-items:center;gap:6px}
+.cabinet .pd-rank-cell .icon-star,.cabinet .pd-rank-cell .icon-star svg {width:16px;height:16px;flex:none;color:var(--lab-muted)}
+.pd-rank-dialog .participant-scroll > .pd-text-link {margin-top:12px}
 .pd-rank-table[open] table {margin-top:8px}

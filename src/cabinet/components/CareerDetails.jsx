@@ -1,4 +1,5 @@
 import React from 'react';
+import chevron from '../../assets/navigation/alt-arrow-right-linear.svg?raw';
 import {displayDay} from '../../userTime.js';
 import {formatCents,formatValue} from '../../numberFormat.js';
 import {careerLevels,firstRankGift} from './careerData.js';
@@ -20,24 +21,34 @@ export default function CareerDetails({career}){
  const {rank,steps,target,state,deadline,daysLeft,bonusCents,legs}=career;
  const active=state!=='no-package'&&Boolean(target);
  return <div className="pd-rank-details">
-  <strong className="pd-rank-value">{rank?rank+' из 10':'Пока без ранга'}</strong>
-  <div className="pd-rank-stars" aria-hidden="true">{Array.from({length:10},(_,i)=><span key={i} className={i<rank?'earned':''}><RankStar/></span>)}</div>
+  <div className="pd-rank-hero">
+   <strong className="pd-rank-value">{rank?rank+' из '+careerLevels.length:'Пока без ранга'}</strong>
+   <div className="pd-rank-stars" aria-hidden="true">{careerLevels.map(([count],i)=><span key={count} className={i<rank?'earned':''}><RankStar/></span>)}</div>
+  </div>
   {state==='earned'&&<section className="pd-rank-note"><h3>Поздравляем с новым рангом!</h3><p>Вы получили ★★ за 15 шагов и выполнение условий в обеих ветвях.</p></section>}
   {state==='frozen'&&<section className="pd-rank-note"><h3>Активность заморожена</h3><p>Достигнутый ранг сохранён. Продлите активность, чтобы продолжить карьеру.</p></section>}
   {state==='grace'&&<section className="pd-rank-note"><h3>Льготное окно</h3><p>До окончания окна осталось 2 дня. Продлите активность, чтобы сохранить баллы.</p></section>}
   <section><h3>{rankCaption(career)}</h3>
-   {active&&<><RankMeter steps={steps} target={target}/><small>{formatValue(steps)} из {formatValue(target)} {target===1?'шага':'шагов'}</small></>}
+   {active&&<><RankMeter steps={steps} target={target}/><small>{formatValue(steps)} из {formatValue(target)} {target===1?'шага':'шагов'} · Один шаг за закрытый цикл</small></>}
    {!target&&<p>Шагов за всё время: {formatValue(steps)}</p>}
   </section>
-  {active&&<><section><h3>Норматив и премия за скорость</h3>
-   {daysLeft<0?<p>Норматив пропущен. Ранг будет присвоен без премии.</p>:<><p>До норматива {'★'.repeat(rank+1)} осталось {daysLeft} дн. · до {displayDay(deadline)}.</p>
-    {rank===0?<p>{firstRankGift}</p>:<p>Премия за скорость: уже <strong>{formatCents(bonusCents)}</strong>. Это 5% бинарного бонуса с даты получения предыдущего ранга.</p>}</>}
-  </section>
-  {rank>0&&<section className="pd-rank-conditions"><h3>Условия в ветвях</h3>
-   {legs.map((person,i)=><p key={i}><strong>{i===0?'Левая':'Правая'} нога</strong> · {person?'Выполнено — '+person.name:'Нужен лично приглашённый партнёр с рангом '+ '★'.repeat(rank)}</p>)}
-   <small>Учитываются активные лично приглашённые партнёры, включая тех, кто в льготном окне.</small>
-  </section>}
-  <section className="pd-rank-note"><h3>Как учитываются шаги</h3><p>Один закрытый цикл в бинаре даёт один шаг.</p><strong>Что даст следующий ранг</strong><p>{rank===0?'Первый закрытый цикл принесёт первую звезду.':`Вы получите ${'★'.repeat(rank+1)}, когда наберёте ${target} шагов и выполните условия в обеих ветвях.`}{rank>0&&daysLeft>=0?' При выполнении норматива в срок добавится премия за скорость.':''}</p></section></>}
-  <details className="pd-rank-table" open={state==='no-package'||undefined}><summary>Шаги и нормативы по рангам</summary><table><thead><tr><th>Ранг</th><th>Шагов всего</th><th>Норматив</th></tr></thead><tbody>{careerLevels.map(([count,term],i)=><tr key={count}><th scope="row">★ {i+1}</th><td>{formatValue(count)}</td><td>{term}</td></tr>)}</tbody></table></details>
+  {active&&<>
+   {rank>0&&<section><h3>Условия в ветвях</h3>
+    <div className="pd-rank-legs">{legs.map((person,i)=><div className="pd-rank-leg" key={i}>
+     <small>{i===0?'Левая нога':'Правая нога'}</small>
+     <strong>{person?'Выполнено':'Нужен партнёр'}</strong>
+     <small>{person?person.name:'Ранг '+rank+' или выше'}</small>
+    </div>)}</div>
+    <small>В каждой ветви нужен лично приглашённый активный партнёр. Льготное окно учитывается.</small>
+   </section>}
+   <section className="pd-rank-reward"><h3>{rank?'Премия за скорость':'Награда за первый ранг'}</h3>
+    {daysLeft<0?<><strong>Срок прошёл</strong><small>Ранг можно получить без премии.</small></>:<>
+     {rank>0&&<strong>{formatCents(bonusCents)}</strong>}
+     <small>До {displayDay(deadline)} · осталось {daysLeft} дн.</small>
+     <small>{rank?'5% бинарного бонуса с даты предыдущего ранга.':firstRankGift}</small>
+    </>}
+   </section>
+  </>}
+  <details className="pd-rank-table" open={state==='no-package'||undefined}><summary>Шаги и нормативы по рангам<span className="pd-rank-chevron" aria-hidden="true" dangerouslySetInnerHTML={{__html:chevron.replaceAll('black','currentColor')}}/></summary><table><thead><tr><th>Ранг</th><th>Шагов всего</th><th>Норматив</th></tr></thead><tbody>{careerLevels.map(([count,term],i)=><tr key={count}><th scope="row"><span className="pd-rank-cell"><RankStar/>{i+1}</span></th><td>{formatValue(count)}</td><td>{term}</td></tr>)}</tbody></table></details>
  </div>;
 }
