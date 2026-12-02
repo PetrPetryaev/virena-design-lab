@@ -107,7 +107,7 @@
 .calendar-page .cal-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;row-gap:12px;margin-bottom:16px}
 .calendar-page .cal-period-title{min-width:0}
 .calendar-page .cal-period-title h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(min-width:768px){.calendar-page:has(.cal-view-week) .cal-period-title h2{font-size:24px}}
+@media(min-width:768px){.calendar-page:has(.cal-view-week) .cal-period-title h2{font-size:24px;line-height:calc(28px * 1.2)}}
 .calendar-page .cal-toolbar-actions{width:max-content;max-width:100%;justify-content:flex-end}
 .calendar-page #calendar-content{height:720px;min-width:0;overflow:auto}
 .calendar-page #calendar-content>.fc{height:100%}

@@ -164,7 +164,7 @@
 .finance-upgrade-symbol .demo-icon{display:flex;width:var(--tree-gap);height:var(--tree-gap)}.finance-upgrade-symbol svg{width:100%;height:100%}
 @media(max-width:600px){.finance-period-panel{left:0;right:auto;width:min(280px,calc(100vw - 80px))}.finance-income-upgrade{gap:var(--tree-sm)}.finance-upgrade-symbol{width:var(--tree-control);height:var(--tree-control)}}
 /* Reference density: single-line legend with a compact upgrade footer. */
-.finance-income-horizontal .profile-card-heading{gap:var(--tree-sm);align-items:center;flex-wrap:nowrap}
+.finance-income-horizontal .profile-card-heading{gap:var(--tree-sm);align-items:center;flex-wrap:wrap}
 .finance-income-horizontal .profile-card-heading h2{font-size:var(--tree-body)}
 .finance-compact-amount{font-size:var(--tree-body);font-weight:500;white-space:nowrap;font-variant-numeric:tabular-nums}
 .finance-compact-period{display:flex;align-items:center;justify-content:space-between;gap:var(--tree-sm);margin-top:var(--tree-sm);font-size:var(--tree-caption)}

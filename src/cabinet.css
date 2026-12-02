@@ -41,7 +41,9 @@
 .cab-start-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:32px}
 .cab-start-links button{display:flex;gap:12px;align-items:center;border:0;background:var(--lab-soft);border-radius:24px;font-size:13px}
 .cab-start-links svg{width:16px;height:16px}
-.cab-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding:24px 0;color:var(--lab-muted);font-size:12px}
+.cab-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-top:auto;padding:24px 0;color:var(--lab-muted);font-size:12px}
+.cab-clock{font-variant-numeric:tabular-nums}
+.lab-settings~.cabinet:not(.marketplace) .cab-footer{padding-inline-end:56px}
 .cab-footer button{padding:0;border:0;background:transparent;font-size:12px;color:var(--lab-muted)}
 .cab-popover{position:absolute;right:0;top:52px;width:264px;padding:12px;display:flex;flex-direction:column;border:1px solid var(--lab-line);border-radius:16px;background:var(--lab-surface);box-shadow:0 8px 32px #00000012}
 .cab-popover strong{font-weight:500;font-size:14px;padding:12px}

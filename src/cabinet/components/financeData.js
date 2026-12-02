@@ -1,3 +1,4 @@
+import {displayDay,formatUserTime,localDayKey} from '../../userTime.js';
 import {packageScenarios} from './packageData.js';
 import {formatCents,formatValue} from '../../numberFormat.js';
 // Synthetic ledger. Snapshot 05.11.2026, Moscow time. Integer cents throughout.
@@ -8,8 +9,12 @@ export const operationTypes=[...sources,'Годовой бонус','Сторн�
 export const financeScenarios={ready:'Готово','review-withdraw':'Проверка заявки',empty:'Пусто',single:'Одна операция',many:'Много операций',long:'Длинные данные',loading:'Загрузка блоков',error:'Ошибка истории','action-error':'Ошибка отправки','low-balance':'Меньше 50 €',window:'Ограничение подачи',verification:'Нужна проверка',processing:'Заявка в работе','no-requisites':'Нет реквизитов',debt:'Задолженность',expiring:'Скоро продление',...packageScenarios,'upgrade-150':'Апгрейд: 91–180 дней','upgrade-300':'Апгрейд: после 180 дней'};
 export const euro=formatCents;
 export const bv=formatValue;
-export const displayDate=value=>value?new Date(value+'T12:00:00Z').toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'}):'—';
-const op=(id,date,source,amount,basis,detail,extra={})=>({id,date,time:'09:40',source,kind:source,amount,basis,detail,state:'Доступно к выводу',...extra});
+export {displayDay as displayDate};
+export const lastCalculation='2026-11-05T09:40:00+03:00';
+const op=(id,day,source,amount,basis,detail,extra={})=>{
+ const instant=day+'T09:40:00+03:00';
+ return {id,instant,date:localDayKey(instant),time:formatUserTime(instant,{timeStyle:'short'}),source,kind:source,amount,basis,detail,state:'Доступно к выводу',...extra};
+};
 const base=[
  op('F-annual','2026-11-05','Годовой бонус',1200,'Расчётный год 25.10.2026–24.10.2027','Бонус копится. В итог начислений попадёт после закрытия расчётного года.',{accruing:true,state:'Начислено',unlock:'2027-10-25'}),
  op('F-mentor','2026-11-05','Наставнический',2600,'Неделя 02.11–08.11','anna_m: ВЗР 260 € × 10% = 26 € · первая ступень.',{login:'anna_m',state:'Начислено',unlock:'2026-11-09'}),
@@ -53,7 +58,7 @@ export function periodBounds(kind,offset=0){
  else if(kind==='year'){d.setUTCMonth(0,1);d.setUTCFullYear(d.getUTCFullYear()+offset);end=new Date(d);end.setUTCFullYear(end.getUTCFullYear()+1);}
  else{d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7)+offset*7);end=new Date(d);end.setUTCDate(end.getUTCDate()+7);}
  end.setUTCDate(end.getUTCDate()-1);
- return {from:iso(d),to:iso(end),label:kind==='month'?d.toLocaleDateString('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}):kind==='year'?String(d.getUTCFullYear()):`${displayDate(iso(d))} – ${displayDate(iso(end))}`};
+ return {from:iso(d),to:iso(end),label:kind==='month'?d.toLocaleDateString('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}):kind==='year'?String(d.getUTCFullYear()):`${displayDay(iso(d))} – ${displayDay(iso(end))}`};
 }
 export const inPeriod=(r,period)=>r.date>=period.from&&r.date<=period.to;
 export function incomeFor(ledger,period){const entries=ledger.filter(r=>r.kind!=='Вывод'&&!r.accruing&&inPeriod(r,period));const keys=[...sources,...(entries.some(r=>r.source==='Годовой бонус')?['Годовой бонус']:[])];return keys.map((source,index)=>({source,index,amount:entries.filter(r=>r.source===source).reduce((s,r)=>s+r.amount,0),count:entries.filter(r=>r.source===source&&r.amount>0).length})).sort((a,b)=>b.amount-a.amount);}
@@ -61,4 +66,4 @@ export function pendingFor(ledger){const grouped=new Map();for(const r of ledger
 export function parseAmount(value){if(!/^\d+(?:[.,]\d{1,2})?$/.test(value.trim()))return null;const [whole,fraction='']=value.trim().replace(',','.').split('.');const cents=Number(whole)*100+Number(fraction.padEnd(2,'0'));return Number.isSafeInteger(cents)?cents:null;}
 export function validateAmount(value,available){const amount=parseAmount(value);return amount===null?'Введите сумму в евро, не больше двух знаков после запятой':amount<5000?'Минимальная сумма вывода – 50 €':amount>available?'Сумма превышает доступный остаток':'';}
 export function filterOperations(ledger,{query='',types=[],state='',period,cap=false}){const q=query.trim().toLowerCase();return ledger.filter(r=>(!q||[r.login,r.order,r.basis,r.id].some(v=>v?.toLowerCase().includes(q)))&&(!types.length||types.includes(r.kind))&&(!state||r.state===state)&&(!period||inPeriod(r,period))&&(!cap||r.capped)).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));}
-export function csvFor(rows){const quote=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';return '\ufeff'+[['Дата (МСК)','Операция','Основание','Сумма EUR','Состояние'],...rows.map(r=>[r.date,r.kind,r.basis,(r.amount/100).toFixed(2),r.state])].map(r=>r.map(quote).join(';')).join('\r\n');}
+export function csvFor(rows){const quote=v=>'"'+String(v??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';return '\ufeff'+[['Дата (местное время)','Операция','Основание','Сумма EUR','Состояние'],...rows.map(r=>[r.date,r.kind,r.basis,(r.amount/100).toFixed(2),r.state])].map(r=>r.map(quote).join(';')).join('\r\n');}

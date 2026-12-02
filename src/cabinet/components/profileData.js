@@ -13,7 +13,7 @@ export const profileInitialData={
  security:{financialPasswordSet:false},
  requisites:{items:[]},
  successor:{person:null},
- settings:{language:'Русский',timezone:'Москва, UTC+3',theme:'Как в системе',hideRewards:false,hideContacts:false,emailNews:true,emailOffers:false,emailPartners:true},
+ settings:{language:'Русский',theme:'Как в системе',hideRewards:false,hideContacts:false,emailNews:true,emailOffers:false,emailPartners:true},
 };
 
 export const profileName=[profileInitialData.personal.firstName,profileInitialData.personal.lastName].join(' ');

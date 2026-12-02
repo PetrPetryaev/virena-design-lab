@@ -34,7 +34,7 @@ const date = (value) => {
         day: 'numeric',
         month: 'long',
         year: 'numeric',
-        timeZone: 'Europe/Moscow',
+        timeZone: 'UTC',
       });
 };
 function highlight(text, query) {

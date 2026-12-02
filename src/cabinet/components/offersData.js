@@ -1,3 +1,4 @@
+import {localDayKey} from '../../userTime.js';
 // Локальные примеры акций для проверки витрины.
 const covers = {
   expert: new URL('../../assets/marketplace-products/expert-v2-lifestyle-1.jpg', import.meta.url).href,
@@ -90,8 +91,7 @@ const pastCampaigns = [
 });
 
 const DAY_MS = 86_400_000;
-// Даты кабинета фиксированы по Москве (GMT+3).
-const calendarDay = date => Math.floor((date.getTime() + 3 * 3_600_000) / DAY_MS);
+const calendarDay = date => Date.parse(localDayKey(date)) / DAY_MS;
 const busiestCampaigns = pastCampaigns.slice(0, 8).map((offer, index) => ({
   ...offer, id: `${offer.id}-edition`, start: -index - 1, end: 15 - index,
 }));

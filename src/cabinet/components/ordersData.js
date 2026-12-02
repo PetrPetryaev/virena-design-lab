@@ -1,3 +1,4 @@
+import {formatUserTime,localDayKey} from '../../userTime.js';
 // Synthetic demonstration purchases. Prices, BV, payments and addresses are not production data.
 export const ORDER_AS_OF='2026-11-06';
 const item=(id,productId,name,quantity,unitCents,bv,extra={})=>({id,productId,name,description:'Покупка',quantity,unitCents,discountCents:0,bv,...extra});
@@ -55,16 +56,16 @@ export function ordersFor(scenario='ready'){
  if(scenario==='long'){const o=clone(base[0]);o.id='100246';o.receiptId=o.id;o.items[0].name='Virena Expert · профессиональный комплект для домашнего использования с расширенным набором аксессуаров';o.items[0].description='комплект устройства с дополнительными принадлежностями, инструкция и защитный футляр';o.delivery.recipient='Александра Константиновна Соколова';o.delivery.address='Свердловская область, Екатеринбург, улица Примерная с очень длинным названием, дом 123, корпус 4, квартира 567';return [o,...clone(base.slice(1))];}
  return clone(base);
 }
-// Calendar periods use the date recorded in the order timezone, inclusive at both ends.
+// Calendar periods use the same local date shown on the order, inclusive at both ends.
 export function periodOrders(orders,period='all',range={}){
  const year=Number(ORDER_AS_OF.slice(0,4));
  const from=period==='year'?`${year}-01-01`:period==='previous'?`${year-1}-01-01`:period==='custom'?(range.from||range.start||'0000-01-01'):'0000-01-01';
  const to=period==='year'?`${year}-12-31`:period==='previous'?`${year-1}-12-31`:period==='custom'?(range.to||range.end||'9999-12-31'):'9999-12-31';
- return orders.filter(o=>o.date.slice(0,10)>=from&&o.date.slice(0,10)<=to);
+ return orders.filter(order=>{const day=localDayKey(order.date);return day>=from&&day<=to;});
 }
 export function filterOrders(orders,{query='',status='all'}={}){
  const needle=query.trim().toLocaleLowerCase('ru-RU');
  return orders.filter(o=>(status==='all'||(status==='refund'?['partial','returned'].includes(o.status):o.status===status))&&(!needle||[o.id,...o.items.map(i=>i.name)].join(' ').toLocaleLowerCase('ru-RU').includes(needle)));
 }
 export function summarizeOrders(orders){return orders.filter(o=>!o.demo).reduce((s,o)=>{const t=orderTotals(o);return {count:s.count+(o.items.some(i=>!i.returnedAt)?1:0),goodsCents:s.goodsCents+t.netGoodsCents,bv:s.bv+t.netBV};},{count:0,goodsCents:0,bv:0});}
-export const orderDate=iso=>new Date(iso).toLocaleString('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})+' МСК';
+export const orderDate=iso=>formatUserTime(iso,{dateStyle:'short',timeStyle:'short'});

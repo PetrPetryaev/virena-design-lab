@@ -1,3 +1,4 @@
+import {formatUserTime} from '../../userTime.js';
 import {ownerActivity} from './ownerActivity.js';
 import CabinetDialog from './CabinetDialog.jsx';
 import PlacementConfirmation from './PlacementConfirmation.jsx';
@@ -61,7 +62,7 @@ export default function GenealogyWorkspace({Shared,db,photo,member='partner',sce
   :<>
    {scenario==='own-cells'&&<div className="tree-own-cells" aria-label="Мои ячейки">{[['','Основная'],['L','Слева'],['R','Справа']].map(([path,label])=><Button key={path} label={`alexandra92${path.toLowerCase()} · ${label}`} tone={activeCell===path?'Primary':'Soft'} onClick={()=>setActiveCell(path)}/>)}</div>}
    {notice&&<div className="overview-comparison tree-notice"><BannerCard member={member} attention title={notice.title} description={notice.description+(frozen?' Приглашения остановлены, дерево доступно для просмотра.':member==='partner-no-package'?' Баллы в ваши ноги не засчитываются. Объём идёт вверх по структуре.':'')} icon={icon(notice.icon)} action={<Button tone="White" label={notice.cta} onClick={()=>navigate(notice.page,notice.intent)}/>}/></div>}
-   {scenario==='calculating'&&<p className="tree-state-note" role="status">Идёт расчёт. Баллы и шаги обновятся до 10:00 МСК. Сейчас показан расчёт на {dataAsOf}.</p>}
+   {scenario==='calculating'&&<p className="tree-state-note" role="status">Идёт расчёт. Баллы и шаги обновятся до {formatUserTime('2026-11-05T10:00:00+03:00',{timeStyle:'short'})}. Сейчас показан расчёт на {dataAsOf}.</p>}
    {cells.length===1&&<div className="tree-empty-note"><p>Пока в структуре никого нет. Зарегистрируйте участника – он появится после первой оплаты.</p></div>}
    {pending.length>0&&<div className="tree-pending"><Button label={`Ожидают первой оплаты: ${pending.length}`} onClick={()=>setModal({kind:'pending'})}/></div>}
    <Genealogy onReturnList={onReturnList} key={`${scenario}-${member}-${activeCell}`} Shared={Shared} db={db} photo={photo} cells={cells} placementSide={side} navigation={navigation?.context===context?navigation:null} placementDisabled={frozen} onPlacementChange={value=>{if(value===side)return;setOperationError('');setModal({kind:'placement',side:value});}}/>

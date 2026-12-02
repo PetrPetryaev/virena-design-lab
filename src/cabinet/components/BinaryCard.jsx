@@ -1,10 +1,11 @@
+import {formatUserTime} from '../../userTime.js';
 import React,{useState} from 'react';
 import {ProfileCard} from './Profile.jsx';
 import TreeLegMetrics from './TreeLegMetrics.jsx';
 import Button from './CabinetButton.jsx';
 import Dialog from './CabinetDialog.jsx';
 import PlacementConfirmation from './PlacementConfirmation.jsx';
-import {bv,displayDate,financeSnapshot as snapshot} from './financeData.js';
+import {bv,displayDate,lastCalculation,financeSnapshot as snapshot} from './financeData.js';
 
 export default function BinaryCard({Shared,db,points,counts,placementSide,onPlacementChange,loading,skeleton,frozen,noPackage,inactive,isEmpty,navigate,goPoints}){
  const [dialog,setDialog]=useState(null);
@@ -22,7 +23,7 @@ export default function BinaryCard({Shared,db,points,counts,placementSide,onPlac
    <TreeLegMetrics db={db} placementSide={placementSide} className="fd-legs" counts={counts} onSelect={!frozen&&!inactive&&onPlacementChange?side=>{if(side!==placementSide)setDialog(side)}:undefined} points={points} showStrength={!isEmpty&&!frozen} valueLabel="Остаток" unit="BV"/>
    {note&&<div className="fd-binary-context"><p>{note}</p></div>}
   </>}
-  {dialog==='stats'&&<Dialog {...controls} title="Расчёт и статистика" onClose={()=>setDialog(null)}><div className="fd-package-conditions">{hasCycleSnapshot?<><p>{snapshot.cycles} цикл в ноябре · {snapshot.steps} шага за всё время</p><p>Расчёт за 04.11 выполнен 05.11 в 09:40.</p>{expiry}</>:<p>Данные расчёта пока недоступны.</p>}</div></Dialog>}
+  {dialog==='stats'&&<Dialog {...controls} title="Расчёт и статистика" onClose={()=>setDialog(null)}><div className="fd-package-conditions">{hasCycleSnapshot?<><p>{snapshot.cycles} цикл в ноябре · {snapshot.steps} шага за всё время</p><p>Расчёт за 04.11 выполнен {formatUserTime(lastCalculation,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.</p>{expiry}</>:<p>Данные расчёта пока недоступны.</p>}</div></Dialog>}
   {(dialog==='L'||dialog==='R')&&<PlacementConfirmation {...controls} side={dialog} onClose={()=>setDialog(null)} onConfirm={()=>{onPlacementChange(dialog);setDialog(null)}}/>}
  </ProfileCard>;
 }

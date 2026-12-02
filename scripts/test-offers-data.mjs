@@ -35,10 +35,10 @@ assert.ok(archive.every(offer => offer.timing === 'Завершена'));
 const availableArchive = archive.filter(offer => !offer.reasons.length);
 assert.ok(availableArchive.every((offer, index) => index === 0 || availableArchive[index - 1].end > offer.end));
 
-const beforeStart = new Date('2026-11-21T20:59:59Z');
-const startsToday = new Date('2026-11-21T21:00:00Z');
-const endsToday = new Date('2026-11-29T20:59:59Z');
-const dayAfterEnd = new Date('2026-11-29T21:00:00Z');
+const beforeStart = new Date('2026-11-21T23:59:59');
+const startsToday = new Date('2026-11-22T00:00:00');
+const endsToday = new Date('2026-11-29T23:59:59');
+const dayAfterEnd = new Date('2026-11-30T00:00:00');
 assert.equal(expert(offers({ tab: 'upcoming', now: beforeStart })).timing, 'Старт через 1 день');
 assert.equal(expert(offers({ now: startsToday })).status, 'active');
 assert.equal(expert(offers({ now: endsToday })).timing, 'Заканчивается сегодня');

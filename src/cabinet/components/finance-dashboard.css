@@ -181,8 +181,9 @@
 
 /* Income: compact reference header, rolling digits and linked emphasis. */
 .fd-dashboard{--finance-source-0:#1bb1c5;--finance-source-1:#3c7df5;--finance-source-2:#9756ed;--finance-source-3:#e84a96;--finance-source-4:var(--chart-green)}
-.fd-dashboard .finance-income-horizontal .profile-card-heading{align-items:center;flex-wrap:nowrap;gap:var(--tree-sm)}
+.fd-dashboard .finance-income-horizontal .profile-card-heading{align-items:center;flex-wrap:wrap;gap:var(--tree-sm)}
 .fd-dashboard .finance-mini-tabs{width:fit-content}
+@media(max-width:360px){.fd-dashboard .finance-mini-tabs>button{padding-inline:8px}}
 
 .finance-income-value{margin-block:var(--tree-lg)}
 .finance-rolling-money{font-size:var(--profile-px-40);font-weight:500;letter-spacing:-.035em;line-height:1.2;font-variant-numeric:tabular-nums}

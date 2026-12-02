@@ -1,10 +1,11 @@
+import {formatUserTime} from '../../userTime.js';
 import React from 'react';
 function Card({children,className}){return <section className={'profile-card '+className}>{children}</section>;}
 import Button from './CabinetButton.jsx';
 import MemberPackage from './MemberPackage.jsx';
 import TreeLegMetrics from './TreeLegMetrics.jsx';
 import DataTable from '../../ds/DataTable.jsx';
-import {euro,financeSnapshot} from './financeData.js';
+import {euro,financeSnapshot,lastCalculation} from './financeData.js';
 import {pendingGroups} from './financeVariantData.js';
 
 export function VariantIcon({Shared,name='wallet-money-linear',large=false}){return <span className={'fv-icon'+(large?' is-large':'')} aria-hidden="true"><Shared.Icon name={name}/></span>;}
@@ -52,7 +53,7 @@ export default function FinanceVariantCards({family,n,Shared,db,onAction}){
  const target=<div className="fv-target">{glyph('graph-up-linear')}<div><small>До следующего цикла</small><strong>+140 BV <span>справа</span></strong></div></div>;
  const expiry=<button className="fv-expiry finance-row-trigger" onClick={()=>onAction('points')}><Shared.Icon name="calendar-date-linear"/>01.12 сгорит 210 BV левой ноги</button>;
  const binaryHeader=<div className="fv-header"><div className="fv-identity">{glyph('chart-square-linear')}<h3>Ваш бинар</h3></div>{<Button Shared={Shared} db={db} label="В дерево" tone="Soft" leadingIcon="Virena / Navigation icon / Branch" onClick={()=>onAction('tree')}/>}</div>;
- const report=<Facts items={[["Циклов в ноябре","1"],["Шагов всего","33"],["Расчёт","05.11 · 09:40"]]}/>;
+ const report=<Facts items={[["Циклов в ноябре","1"],["Шагов всего","33"],["Расчёт",formatUserTime(lastCalculation,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})]]}/>;
  if(family==='binary')return <Card className={cls} title="">
  {binaryHeader}
  {n===1&&<>{legs}{target}{expiry}</>}
@@ -63,7 +64,7 @@ export default function FinanceVariantCards({family,n,Shared,db,onAction}){
  {n===6&&<>{report}{legs}{target}{expiry}</>}
  {n===7&&<><div className="fv-warning-panel">{expiry}<p>Проверьте срок баллов в истории</p>{action('Проверить баллы','points')}</div>{legs}{target}</>}
  {n===8&&<><div className="fv-cycle-hero"><small>До следующего цикла</small><strong>140 <span>BV</span></strong><p>Нужно добавить в правую ногу</p></div>{legs}{expiry}</>}
- {n===9&&<><div className="fv-report-date">{glyph('calendar-date-linear')}<span>Последний расчёт<br/><strong>05 ноября · 09:40 МСК</strong></span></div>{legs}<Facts items={[["Циклов в ноябре","1"],["Шагов всего","33"]]}/>{target}{expiry}</>}
+ {n===9&&<><div className="fv-report-date">{glyph('calendar-date-linear')}<span>Последний расчёт<br/><strong>{formatUserTime(lastCalculation,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}</strong></span></div>{legs}<Facts items={[["Циклов в ноябре","1"],["Шагов всего","33"]]}/>{target}{expiry}</>}
  {n===10&&<>{legs}<div className="fv-binary-footer"><span>До цикла<br/><strong>140 BV справа</strong></span><span>Циклов в ноябре<br/><strong>1</strong></span></div>{expiry}</>}
  </Card>;
  const pendingItem=(r,calendar=false)=><div className="fv-pending-item" key={r.id}>{calendar?<span className="fv-date-tile"><strong>{r.day}</strong><small>{r.month}</small></span>:glyph(r.icon)}<div><strong>{r.date}</strong><small>{r.source}</small></div><b>{euro(r.amount)}</b></div>;

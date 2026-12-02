@@ -1,3 +1,4 @@
+import {zoneLabel} from './userTime.js';
 import {calendarScenarios,newsScenarios,offersScenarios,ordersScenarios,invitationsScenarios,participantsScenarios,treeScenarios,profileScenarios,overviewScenarios,readCabinetScenario} from './cabinet/scenarios.js';
 import usePageSkeleton from './usePageSkeleton.js';
 import {isMarketplacePage} from './commerceRoutes.js';
@@ -52,30 +53,13 @@ import {newsItems} from './cabinet/components/newsData.jsx';
 import CabinetDestination from './cabinet/components/CabinetDestination.jsx';
 import Overview,{profilePhoto,profileInitials,newcomerDemo} from './cabinet/components/Overview.jsx';
 
-const moscowTime = new Intl.DateTimeFormat('ru-RU', {
- timeZone:'Europe/Moscow', hour:'2-digit', minute:'2-digit', second:'2-digit'
-});
-
-function MoscowClock(){
- const [now,setNow]=useState(null);
+function LocalClock(){
+ const [now,setNow]=useState(()=>new Date());
  useEffect(()=>{
-  const controller=new AbortController();
-  let timer;
-  async function sync(){
-   try {
-    const response=await fetch(document.baseURI,{method:'HEAD',cache:'no-store',signal:controller.signal});
-    const timestamp=Date.parse(response.headers.get('Date'));
-    if(!response.ok||!Number.isFinite(timestamp)||controller.signal.aborted)return;
-    const start=performance.now();
-    const tick=()=>setNow(timestamp+performance.now()-start);
-    tick();
-    timer=setInterval(tick,1000);
-   } catch { /* The footer stays available when the server clock cannot be read. */ }
-  }
-  sync();
-  return ()=>{controller.abort();clearInterval(timer);};
+  const timer=setInterval(()=>setNow(new Date()),1000);
+  return ()=>clearInterval(timer);
  },[]);
- return <span title="Время сервера сайта по Москве">Время МСК: {now===null?'—':moscowTime.format(now)}</span>;
+ return <span className="cab-clock">Время: {now.toTimeString().slice(0,8)} ({zoneLabel(now)})</span>;
 }
 
 const solarAssets=import.meta.glob('./assets/navigation/*.svg',{eager:true,query:'?url',import:'default'});
@@ -424,7 +408,7 @@ export default function CabinetShell({Shared,db,dark,onTheme,onLogout,design,set
  <>{ResourcePage?<ResourcePage {...{Shared,db,member,intent}} {...(page==='learning'?{session:learningSession,setSession:setLearningSession}:page==='support'?{supportSession,setSupportSession}:page==='calendar'?{scenario:calendarRetrying?'loading':calendarScenario,onRetry:()=>setCalendarRetrying(true)}:{})} navigate={nav}/>:profilePages[page]?<Profile navigate={nav} intent={intent} deliveryProfile={deliveryProfile} onSaveDeliveryProfile={saveDeliveryProfile} photo={avatarPhoto} setPhoto={setAvatarPhoto} Shared={Shared} db={db} initialTab={profileTab} dark={dark} onTheme={onTheme} registerGuard={registerGuard} onTabChange={changeProfileTab} scenario={profileScenario}/>:page==='overview'?<Overview invitationsScenario={invitationsScenario} intent={intent} financeScenario={financeScenario} financeSession={financeSession} photo={avatarPhoto} key={member} member={member} Shared={Shared} db={db} icon={icon} navigate={nav} scenario={overviewScenario} placementSide={treeSession.sides['']||'L'} onPlacementChange={side=>setTreeSession(s=>({...s,sides:{...s.sides,'':side}}))}/>:page==='finances'&&financeIdeas?<FinanceDesignGallery Shared={Shared} db={db} navigate={nav}/>:page==='finances'?<Finance placementSide={treeSession.sides['']||'L'} onPlacementChange={side=>setTreeSession(s=>({...s,sides:{...s.sides,'':side}}))} onHistoryCountChange={setFinanceHistoryCount} view={financeView} onViewChange={changeFinanceView} Shared={Shared} db={db} key={financeScenario+'-'+member} scenario={financeScenario} member={member} session={financeSession} setSession={setFinanceSession} navigate={nav} icon={icon} intent={intent}/>:page==='invitations'?<Invitations icon={icon} key={invitationsScenario+'-'+member} Shared={Shared} db={db} scenario={invitationsScenario} member={member} view={invitationsView} setView={setInvitationsView} session={invitationsSession} setSession={setInvitationsSession} navigate={nav} intent={intent} onShowTree={cell=>{setTreeScenario('ready');setTreeCell('');setTreeSession(s=>({...s,invitationCell:cell}));nav('genealogy','invitation:'+cell.path);}}/>:page==='offers'?<Offers {...{Shared,db,intent}} {...offersAccount} seenIds={seenOffers} scenario={retryingOffers?'loading':offersScenario} partner={offersPartner} language={offersScenario==='russian-only'?'en':language} navigate={nav} onRetry={()=>setRetryingOffers(true)}/>:page==='locations'?<LocationsPage {...{Shared,db,intent}} service={intent==='service'} navigate={nav}/>:page==='materials'?<VideoLibrary {...{Shared,db,intent}} navigate={nav}/>:page==='news'?<News Shared={Shared} db={db} items={newsFeed} readIds={visibleReadIds} articleId={articleId} readError={newsReadError} onReadAll={readAllNews} onRetry={()=>setNewsRetrying(true)} onOpen={id=>nav('news','article:'+id)} onBack={()=>{if(newsScenario==='error'||newsScenario==='loading')changeNewsScenario('ready');nav('news');}} navigate={nav} scenario={newsRetrying?'loading':newsScenario}/>:page==='participants'?<Participants intent={intent} view={participantsView} setView={setParticipantsView} key={participantsScenario} Shared={Shared} db={db} scenario={participantsScenario} onShowTree={path=>{participantsScroll.current=root.current?.querySelector('.cab-main')?.scrollTop||0;setTreeScenario('ready');setTreeCell('');nav('genealogy','participant:'+path);}}/>:page==='genealogy'?(new URLSearchParams(location.search).has('tree-study')?<TreeDirections photo={avatarPhoto}/>:<GenealogyWorkspace onReturnList={intent.startsWith('invitation:')?()=>nav('invitations'):intent.startsWith('participant:')?()=>nav('participants'):undefined} Shared={Shared} db={db} photo={avatarPhoto} member={member} financeScenario={financeScenario} scenario={treeScenario} navigate={nav} activeCell={treeCell} setActiveCell={setTreeCell} session={treeSession} setSession={setTreeSession} icon={icon}/>):page==='orders'?<Orders Shared={Shared} db={db} key={ordersScenario} scenario={ordersScenario} navigate={nav} sessionOrders={storeGuest?undefined:sessionOrders} orderId={orderId} onCloseLinkedOrder={clearOrderSelection}/>:checkoutStudy&&page==='checkout'?<CheckoutComparison Shared={Shared} db={db}/>:['checkout','confirmation'].includes(page)?<Checkout deliveryProfile={deliveryProfile} Shared={Shared} db={db} lines={cartLines} draft={checkoutDraft} setDraft={setCheckoutDraft} navigate={nav} onFixturePaid={confirmFixturePayment} guest={storeGuest} onSignIn={()=>onAuth?.('checkout','login')} onGuestVerified={()=>{onStoreGuestChange?.(false);setCheckoutDraft(d=>({...d,recipient:'',country:'',city:'',address:'',postal:'',pickupName:'',pickupPhone:'',addressMode:'edit'}));}} order={page==='confirmation'?confirmedOrder:pendingCartOrder} confirmation={page==='confirmation'||!!pendingCartOrder} scenario={commerceScenario}/>: (page==='shop'&&['upgrade','packages','activity','renewal','restore'].includes(intent))?<CabinetDestination Shared={Shared} db={db} page={page} intent={intent} navigate={nav} pack={currentPackage(member,financeScenario)}/>:page==='shop'&&!intent?<Storefront Shared={Shared} db={db} onCountChange={setCatalogCount} onAdd={addProduct} onQuantity={onSetQuantity} onRemove={removeProduct} cartLines={cartLines} navigate={nav}/>:<section className="cab-placeholder"><EmptyIllustration kind={page}/><h2>{page==='overview'?'Ваш Бизнес-центр':'Раздел готовится'}</h2><p>{page==='shop'&&intent==='restore'?'Восстановление активности · 240 €':page==='shop'&&intent==='renewal'?'Продление в льготном окне · 240 €':page==='shop'&&intent==='upgrade'?'Апгрейд партнёрского пакета':page==='shop'&&intent==='activity'?'Оплата годовой активности · 120 €':page==='shop'&&intent==='packages'?'Выбор партнёрского пакета':page==='finances'&&intent.startsWith('invitee:')?'Отчёт по приглашённому: '+intent.slice(8):pages[page][2]}</p><span>Содержимое появится в следующих обновлениях.</span>
  {page==='overview'&&<div className="cab-start-links">{['genealogy','profile','orders'].map(key=><button key={key} onClick={()=>nav(key)}>{pages[key][0]} {icon('alt-arrow-right')}</button>)}</div>}
  </section>}</>
- <footer className="cab-footer"><span>© Virena{marketplace?' · Маркетплейс':''}</span>{!marketplace&&<MoscowClock/>}</footer>
+ <footer className="cab-footer"><span>© Virena{marketplace?' · Маркетплейс':''}</span>{!marketplace&&<LocalClock/>}</footer>
  </main>
  </div>
 

@@ -1,10 +1,11 @@
+import {displayDay,formatUserTime} from '../../userTime.js';
 import {profileInitialData,profileName} from './profileData.js';
 import {memberStates,ownerActivityLabel} from './memberStates.js';
 import {financeSnapshot,remainingLegPoints} from './financeData.js';
 import {formatValue} from '../../numberFormat.js';
 import demoPortraits from '../../assets/networking-avatars.png';
 // Local fixtures, not API data. No real participant records or contacts.
-export const dataAsOf = '04.11.2026, 10:00 МСК';
+export const dataAsOf = formatUserTime('2026-11-04T10:00:00+03:00',{dateStyle:'short',timeStyle:'short'});
 const cell = (path, login, name, state, pack, rank, steps, points, counts, personal = false) => ({path, login, name, state, pack, rank, steps, points, counts, personal});
 export const genealogyCells = [
  cell('', profileInitialData.personal.login, profileName, 'partner', memberStates.partner.package, 3, financeSnapshot.steps, remainingLegPoints(), [6, 5], true),
@@ -44,7 +45,7 @@ export function participantDetails(cell) {
  const canSeePersonal=own || canSeeContacts;
  return {
   ...cell, name:canSeePersonal?cell.name:'', personal:canSeeContacts, own,
-  sponsor, registeredAt:cell.registered?new Date(cell.registered+'T12:00:00+03:00').toLocaleDateString('ru-RU',{timeZone:'Europe/Moscow'}):'—', placedAt:cell.placed||'—',
+  sponsor, registeredAt:displayDay(cell.registered), placedAt:cell.placed||'—',
   location:canSeePersonal?[cell.country||'Россия',cell.city||'Москва'].join(', '):null,
   contacts:canSeeContacts?{email:cell.email||`${cell.login}@example.com`,phone:cell.phone||null,messenger:cell.messenger||null,language:cell.language||'Русский',birthday:cell.birthday||'02.10'}:null,
  };
