@@ -6,7 +6,7 @@ export const AS_OF='2026-11-05';
 export const financeSnapshot={available:128460,lowBalance:3240,longBalance:123456789012,debt:5400,repaidDebt:1800,steps:33,cycles:1,cycleNeeded:140,expiryBV:210,expiryDate:'2026-12-01',upgradeDaysLeft:41,demoPassword:'Virena123'};
 export const sources=['Бинарный бонус','ВЗР','Наставнический','Премия за скорость','ВЗР с подписок'];
 export const operationTypes=[...sources,'Годовой бонус','Сторно','Корректировка','Вывод'];
-export const financeScenarios={ready:'Готово','review-withdraw':'Проверка заявки',empty:'Пусто',single:'Одна операция',many:'Много операций',long:'Длинные данные',loading:'Загрузка блоков',error:'Ошибка истории','action-error':'Ошибка отправки','low-balance':'Меньше 50 €',window:'Ограничение подачи',verification:'Нужна проверка',processing:'Заявка в работе','no-requisites':'Нет реквизитов',debt:'Задолженность',expiring:'Скоро продление',...packageScenarios,'upgrade-150':'Апгрейд: 91–180 дней','upgrade-300':'Апгрейд: после 180 дней'};
+export const financeScenarios={ready:'Готово','review-withdraw':'Проверка заявки',empty:'Пусто',single:'Одна операция',many:'Много операций',long:'Длинные данные',loading:'Загрузка блоков',error:'Ошибка истории','action-error':'Ошибка отправки','low-balance':'Меньше 50 €',window:'Ограничение подачи',verification:'Нужна проверка','verification-pending':'Данные на проверке','verification-approved':'Личность подтверждена','verification-rejected':'Проверка отклонена',processing:'Заявка в работе','no-requisites':'Нет реквизитов',debt:'Задолженность',expiring:'Скоро продление',...packageScenarios,'upgrade-150':'Апгрейд: 91–180 дней','upgrade-300':'Апгрейд: после 180 дней'};
 export const euro=formatCents;
 export const bv=formatValue;
 export {displayDay as displayDate};

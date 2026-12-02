@@ -132,6 +132,11 @@ const issueLinks = {
   ['career-no-package','Партнёр без пакета','partner-no-package'], ['career-frozen','Заморозка','frozen'],
   ['career-grace','Льготное окно','grace'],
  ].map(([id,label,member])=>({...intent('overview',label,id,member?{member}:{}),id}))],
+ 733:[{...link('finances','Финансы · перед первым выводом',{financeScenario:'verification'}),id:'before-withdrawal'},
+  ...Object.entries({
+   verification:'Загрузка документов', 'verification-pending':'Документы на проверке',
+   'verification-approved':'Личность подтверждена', 'verification-rejected':'Документы отклонены',
+  }).map(([id,label])=>({...intent('finances',label,'identity',{financeScenario:id}),id}))],
 };
 issueLinks[261] = [...new Map([...Object.values(issueLinks).flat(),...support].map(item=>[item.url,item])).values()];
 
