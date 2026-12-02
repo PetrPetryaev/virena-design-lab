@@ -14,4 +14,17 @@
 }
 .referral-qr .participant-scroll p { margin: 0; overflow-wrap: anywhere; min-width: 0; }
 .referral-qr .participant-scroll img { max-width: 100%; height: auto; }
-.referral-qr .participant-actions { justify-content: center; }
+.referral-url-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; justify-self:stretch; gap:var(--tree-lg); min-width:0; text-align:start; }
+
+.participant-dialog a.referral-address {
+  display:block;
+  min-width:0;
+  max-width:100%;
+  color:var(--lab-muted);
+  font-size:var(--overview-body);
+  overflow-wrap:anywhere;
+  word-break:break-all;
+  text-decoration:none;
+}
+.participant-dialog a.referral-address:is(:hover,:focus-visible) { color:var(--lab-ink); }
+.pd-invite-dialog .pd-link:has(.referral-address) { gap:var(--tree-lg); }

@@ -17,6 +17,7 @@ const screens={
  'Презентация и материалы':[349],
  'Шоу-румы и сервисные центры':[350],
  'Маркетплейс':[255],
+ 'Приглашение в маркетплейс и наборы':[736],
 };
 
 const byIssue=new Map(Object.entries(screens).flatMap(([screen,ids])=>ids.map(id=>['TES-'+id,screen])));

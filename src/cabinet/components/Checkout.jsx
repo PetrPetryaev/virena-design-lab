@@ -104,12 +104,13 @@ function CheckoutItems({lines}){
   })}</div>;
 }
 
-export function CheckoutOrderSummary({lines,draft,guest=false,available=true,scenario,snapshot,quote=checkoutQuote(lines,products,draft),children}){
+export function CheckoutOrderSummary({lines,draft,referringPartner,guest=false,available=true,scenario,snapshot,quote=checkoutQuote(lines,products,draft),children}){
  const account=!guest&&(snapshot?snapshot.buyer:checkoutAccount(draft,scenario));
  const receiving=!guest&&(snapshot?snapshot.fulfillment:summaryFulfillment(draft,quote.physical,available));
  return <aside className="profile-card checkout-summary" aria-label="Итоги оформления">
   <h2>Ваш заказ</h2>
   <CheckoutItems lines={lines}/>
+  {referringPartner&&<p>Партнёр заказа · <strong>{referringPartner.name}</strong></p>}
   {(account||receiving)&&<div className="checkout-summary-details">
    {account&&<p className="checkout-summary-account">
     <strong>Заказ на {account.payer?account.login+' · ':account.name?account.name+' · ':''}<span className="checkout-account-id">{account.id}</span></strong>
@@ -266,6 +267,7 @@ function CheckoutSuccess({ui,order,navigate}){
    <span className="checkout-success-mark" data-pending={pending} aria-hidden="true"><ui.Shared.Icon name={pending?'Auth / Icon / Info':'Auth / Icon / Success'}/></span>
    <h2 id="checkout-success-title" ref={heading} tabIndex={-1}>{pending?'Ожидаем подтверждения оплаты':legacy?'Проверка формы завершена':'Оплата прошла'}</h2>
    <strong>Заказ № {order.id}</strong>
+   {order.referringPartner&&<p>Партнёр заказа · {order.referringPartner.name}</p>}
    <p>{pending?'Платёж обрабатывается. Статус заказа можно посмотреть в «Моих покупках».':legacy?'Деньги не списаны.':'Состав заказа и способ получения сохранены в «Моих покупках».'}</p>
    <div className="checkout-receipt">
     <div className="checkout-receipt-heading">
@@ -297,7 +299,7 @@ function CheckoutSuccess({ui,order,navigate}){
  </div>;
 }
 
-export default function Checkout({Shared,db,lines,draft,setDraft,navigate,onFixturePaid,order,confirmation=false,scenario='ready',guest=false,onSignIn,onGuestVerified,deliveryProfile}){
+export default function Checkout({Shared,db,referringPartner,lines,draft,setDraft,navigate,onFixturePaid,order,confirmation=false,scenario='ready',guest=false,onSignIn,onGuestVerified,deliveryProfile}){
  const [mobileLayout,setMobileLayout]=useState(()=>matchMedia('(max-width:767px)').matches);
  React.useEffect(()=>{
   const media=matchMedia('(max-width:767px)');
@@ -466,7 +468,7 @@ export default function Checkout({Shared,db,lines,draft,setDraft,navigate,onFixt
      </CheckoutStage>
     </>}
    </div>
-   <CheckoutOrderSummary {...{lines,draft,guest,scenario}} snapshot={applied} quote={summaryQuote} available={fulfillmentAvailable}/>
+   <CheckoutOrderSummary {...{lines,draft,guest,scenario,referringPartner}} snapshot={applied} quote={summaryQuote} available={fulfillmentAvailable}/>
    {mobileLayout&&!guest&&!busy&&!draft.buyerContact&&current==='payment'&&applied.buyer&&(!physical||(applied.fulfillment&&fulfillmentAvailable))&&!Object.keys(validate('payment')).length&&<div className="checkout-stage-actions checkout-after-summary">{paymentAction}</div>}
   </div>
  </div>;

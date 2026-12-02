@@ -1,3 +1,5 @@
+import bundleImage from './assets/marketplace-products/nutrition-duo.webp';
+import bundleCover from './assets/marketplace-products/nutrition-duo-cover.webp';
 import usePageSkeleton from './usePageSkeleton.js';
 import {formatPrice} from './numberFormat.js';
 import {productDescriptions} from './storeProductDescriptions.js';
@@ -37,21 +39,31 @@ const demoGallery={};
  const rows=ids.length,src=[deviceSheet,nutritionSheet,digitalSheet][sheet],cellHeight=1024/rows;
  demoGallery[id]=[0,1].map(col=>({src,fullBleed:sheet>0,x:col*512+32,y:row*cellHeight+(sheet===1?26:8),w:448,h:cellHeight-(sheet===1?48:sheet===2&&row===2?56:16)}));
 }));
-export function AssetImage({asset,...props}){const clipId=useId().replaceAll(':','');return typeof asset==='string'?<img src={asset} {...props}/>:<svg {...props} data-asset-image="true" role="img" viewBox={`${asset.x} ${asset.y} ${asset.w} ${asset.h}`} preserveAspectRatio={asset.fullBleed?"xMidYMid slice":"xMidYMid meet"} aria-label={props.alt}><defs><clipPath id={clipId}><rect x={asset.x} y={asset.y} width={asset.w} height={asset.h}/></clipPath></defs><image href={asset.src} width="1024" height="1024" clipPath={`url(#${clipId})`} onLoad={props.onLoad}/></svg>;}
+export function AssetImage({asset,...props}){const clipId=useId().replaceAll(':','');
+ return typeof asset==='string'?<img src={asset} {...props}/>:<svg {...props} data-asset-image="true" role="img" viewBox={`${asset.x} ${asset.y} ${asset.w} ${asset.h}`} preserveAspectRatio={asset.fullBleed?"xMidYMid slice":"xMidYMid meet"} aria-label={props.alt}><defs><clipPath id={clipId}><rect x={asset.x} y={asset.y} width={asset.w} height={asset.h}/></clipPath></defs><image href={asset.src} width="1024" height="1024" clipPath={`url(#${clipId})`} onLoad={props.onLoad}/></svg>;}
 
-const categories=[['all','Все продукты'],['devices','Приборы'],['nutrition','Питание'],['online','Онлайн-продукты']];
+const categories=[['all','Все продукты'],['devices','Приборы'],['nutrition','Питание'],['online','Онлайн-продукты'],['bundles','Наборы']];
 function CategoryLabel({category}){
  const label=category==='online'?'Онлайн':categories.find(([id])=>id===category)?.[1];
  return <span className={`store-eyebrow store-category-brand store-category-${category}`}>Virena <span>{label}</span></span>;
 }
 const demoPrices={expert:690,balance:290,beauty:240,water:180,'mini-balance':190,'deep-sleep':220,'bio-life':49,'more-life':59,'neuro-life':69,pulse:39,training:29,'a-scan':19};
 const priceLabel=product=>formatPrice(product.price);
-export const products=[
+const singleProducts=[
  ['expert','Expert','devices','Стационарный прибор для подбора программы'],
  ['balance','Balance','devices','Приборы Virena'],['beauty','Beauty','devices','Приборы Virena'],['water','Water','devices','Приборы Virena'],['mini-balance','Mini Balance','devices','Приборы Virena'],['deep-sleep','Deep Sleep','devices','Приборы Virena'],
  ['bio-life','BioLife','nutrition','Питание в саше'],['more-life','MoreLife','nutrition','Питание в саше'],['neuro-life','NeuroLife','nutrition','Питание в саше'],
  ['pulse','Virena Pulse','online','Онлайн-продукты Virena'],['training','Обучающий бот','online','Обучение'],['a-scan','A-Scan','online','Отдельный сервис']
 ].map(([id,name,category,description])=>{const media=marketplaceManifest[id];return {id,name,category,description:productDescriptions[id]?.lead ?? description,price:demoPrices[id],image:media?marketplaceUrl(media.image):(id==='expert'?expertImage:demoGallery[id][0]),gallery:media?media.gallery.map(marketplaceUrl):(id==='expert'?expertAngles:demoGallery[id]),galleryLabels:media?.labels};});
+// TES-118 leaves configurations open. This review-only SKU uses existing catalog prices.
+const bundleItems=['bio-life','more-life'].map(id=>({product:singleProducts.find(item=>item.id===id),quantity:1}));
+const nutritionDuo={
+ id:'nutrition-duo',name:'Набор BioLife + MoreLife',category:'bundles',
+ description:'По одной упаковке BioLife и MoreLife. Пример состава и цены.',
+ price:bundleItems.reduce((sum,{product,quantity})=>sum+product.price*quantity,0),
+ image:bundleImage,gallery:[bundleImage],galleryLabels:['Состав набора'],items:bundleItems,
+};
+export const products=[...singleProducts,nutritionDuo];
 // Training remains in the internal demo catalogue, outside the public marketplace.
 const storefrontProducts=products.filter(product=>product.id!=='training');
 const readRoute=()=>{const q=new URLSearchParams(location.search);return {product:q.get('product')||'',category:categories.some(([id])=>id===q.get('category'))?q.get('category'):'all',query:q.get('q')||''};};
@@ -146,7 +158,7 @@ function ProductDetails({productId}) {
  </div>;
 }
 
-export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onRemove,cartLines=[],navigate:goToPage}){
+export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onRemove,cartLines=[],referralWelcome,navigate:goToPage}){
  const [mobileCards,setMobileCards]=useState(()=>matchMedia('(max-width:767px)').matches);
  useEffect(()=>{
   const media=matchMedia('(max-width:767px)');
@@ -172,8 +184,9 @@ export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onR
  const cartCount=cartLines.reduce((sum,line)=>sum+line.quantity,0);
  const tabItems=categories.map(([value,label])=>({value,label,count:storefrontProducts.filter(p=>(value==='all'||p.category===value)&&`${p.name} ${p.description}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())).length}));
  return <div ref={skeletonRoot} className="store store-embedded"><div className="store-main" key={route.product||'catalog'}>
- {route.product?selected?<><div className="store-back"><CabinetButton Shared={Shared} db={db} label="Вернуться в каталог" leadingIconContent={<Shared.Icon name="return-to-list"/>} onClick={()=>navigate()}/></div><div className="store-detail"><ProductGallery key={selected.id} product={selected} Shared={Shared} db={db}/><section className="store-detail-copy"><CategoryLabel category={selected.category}/><h1 tabIndex={-1} ref={heading}>{selected.name}</h1><p className="store-lead">{selected.description}</p><ProductDetails productId={selected.id}/><div className="store-availability" aria-live="polite"><div className="store-purchase-total"><span>Сумма за {pricingQuantity} шт.</span><RollingMoney value={goodsTotal([{productId:selected.id,quantity:pricingQuantity}],products)} format={cents=>formatPrice(cents/100)}/></div><span>{priceLabel(selected)} за 1 шт.</span></div><ProductPurchase Shared={Shared} db={db} product={selected} quantity={selectedQuantity} onAdd={onAdd} onQuantity={onQuantity} onRemove={onRemove} onOpenCart={openCart}/></section></div><section className="store-related profile"><h2>В этой категории</h2><div className="store-related-grid">{storefrontProducts.filter(p=>p.category===selected.category&&p.id!==selected.id).map(p=><ProductCard compact key={p.id} product={p} Shared={Shared} db={db} href={hrefFor(p.id,route.category,query)} onClick={e=>follow(e,p.id)}/>)}</div></section></>:<section className="store-empty"><EmptyIllustration kind="shop"/><h1 ref={heading} tabIndex={-1}>Продукт не найден</h1><p>Возможно, ссылка устарела. Выберите продукт в каталоге.</p><Button tone="Primary" label="В каталог" onClick={()=>navigate('','all','')}/></section>:<>
+ {route.product?selected?<><div className="store-back"><CabinetButton Shared={Shared} db={db} label="Вернуться в каталог" leadingIconContent={<Shared.Icon name="return-to-list"/>} onClick={()=>navigate()}/></div><div className="store-detail"><ProductGallery key={selected.id} product={selected} Shared={Shared} db={db}/><section className="store-detail-copy"><CategoryLabel category={selected.category}/><h1 tabIndex={-1} ref={heading}>{selected.name}</h1><p className="store-lead">{selected.description}</p>{selected.items?<section className="store-bundle-contents profile"><h2>Состав набора</h2><ul>{selected.items.map(({product,quantity})=><li key={product.id}><a href={hrefFor(product.id,route.category,query)} onClick={e=>follow(e,product.id)}>{product.name}</a><span>{quantity} уп.</span></li>)}</ul></section>:<ProductDetails productId={selected.id}/>}<div className="store-availability" aria-live="polite"><div className="store-purchase-total"><span>Сумма за {pricingQuantity} шт.</span><RollingMoney value={goodsTotal([{productId:selected.id,quantity:pricingQuantity}],products)} format={cents=>formatPrice(cents/100)}/></div><span>{priceLabel(selected)} за {selected.items?'набор':'1 шт.'}</span></div><ProductPurchase Shared={Shared} db={db} product={selected} quantity={selectedQuantity} onAdd={onAdd} onQuantity={onQuantity} onRemove={onRemove} onOpenCart={openCart}/></section></div>{!selected.items&&<section className="store-related profile"><h2>В этой категории</h2><div className="store-related-grid">{storefrontProducts.filter(p=>p.category===selected.category&&p.id!==selected.id).map(p=><ProductCard compact key={p.id} product={p} Shared={Shared} db={db} href={hrefFor(p.id,route.category,query)} onClick={e=>follow(e,p.id)}/>)}</div></section>}</>:<section className="store-empty"><EmptyIllustration kind="shop"/><h1 ref={heading} tabIndex={-1}>Продукт не найден</h1><p>Возможно, ссылка устарела. Выберите продукт в каталоге.</p><Button tone="Primary" label="В каталог" onClick={()=>navigate('','all','')}/></section>:<>
  <section className="store-feature store-category-devices"><div><CategoryLabel category="devices"/><h2>Deep Sleep</h2><p><span className="store-feature-description">Время замедлиться: Deep Sleep для спокойного вечернего ритуала и отдыха.</span><span className="store-feature-short">Время замедлиться</span></p><a className="store-feature-link" href={hrefFor('deep-sleep',route.category,query)} onClick={e=>follow(e,'deep-sleep')} aria-label="Подробнее о Deep Sleep">Подробнее</a></div><AssetImage asset={marketplaceAssets['./assets/marketplace-products/banner-v2.png']||products.find(p=>p.id==='deep-sleep').image} alt=""/></section>
+ {referralWelcome}
  <section ref={catalogRef} tabIndex={-1} className="store-catalog" aria-label="Каталог продуктов"><CatalogToolbar Shared={Shared} db={db} leading={<h1 ref={heading} tabIndex={-1} className="store-catalog-title">Все продукты</h1>} expandSearch resetActive={!!query} onReset={()=>navigate('',route.category,'')} items={tabItems} value={route.category} onChange={id=>navigate('',id)} label="Категории" idPrefix="store-tab-" panelId="store-products" query={query} searchLabel="Найти продукт" onQueryChange={value=>{setQuery(value);history.replaceState({},'',hrefFor('',route.category,value));}}/>
  <div id="store-products" role="tabpanel" aria-labelledby={'store-tab-'+route.category}>{visible.length?<div className="store-grid">{visible.map(product=><ProductCard textAction={mobileCards} key={product.id} product={product} Shared={Shared} db={db} onAdd={onAdd} onOpenCart={openCart} quantity={cartQuantity(product.id)} href={hrefFor(product.id,route.category,query)} onClick={e=>follow(e,product.id)}/>)}</div>:<div className="store-empty"><EmptyIllustration kind="search"/><h2>Ничего не нашлось</h2><p>Попробуйте другое название или выберите все продукты.</p><Button tone="Primary" label="Сбросить поиск" onClick={()=>navigate('','all','')}/></div>}</div></section>
  </>}
@@ -185,15 +198,16 @@ export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onR
  </nav></div>;
 }
 
-const cardSurfaces={expert:'photo',balance:'light',beauty:'dark',water:'light','mini-balance':'dark','deep-sleep':'photo','bio-life':'light','more-life':'photo','neuro-life':'dark',pulse:'dark',training:'light','a-scan':'photo'};
+const cardSurfaces={'nutrition-duo':'light',expert:'photo',balance:'light',beauty:'dark',water:'light','mini-balance':'dark','deep-sleep':'photo','bio-life':'light','more-life':'photo','neuro-life':'dark',pulse:'dark',training:'light','a-scan':'photo'};
 export function ProductCard({product,href,onClick,onAdd,onOpenCart,quantity,Shared,db,textAction=false,compact=false}){
  const surface=compact?'photo':cardSurfaces[product.id]||'photo';
  const render=surface==='photo'?null:productRenders[`./assets/marketplace-products/renders/${product.id}-${surface}.png`];
  const cover=render||(surface==='photo'?product.gallery[2]:product.gallery[0])||product.image;
  const coverIndex=product.gallery.indexOf(cover);
+ const artwork=<AssetImage className={`store-gallery-layer ${render||product.items?'is-render':coverIndex>=2?'is-lifestyle':'is-studio'}`} asset={cover} alt={product.name} data-visible="true"/>;
  return <article data-surface={surface} className={'store-product store-category-'+product.category+(compact?' store-product-compact':'')+(cover?.fullBleed?' has-fullbleed-art':'')}>
  <a className="store-product-art" href={href} onClick={onClick} tabIndex={-1}>
- <AssetImage className={`store-gallery-layer ${render?'is-render':coverIndex>=2?'is-lifestyle':'is-studio'}`} asset={cover} alt={product.name} data-visible="true"/>
+ {product.id==='nutrition-duo'?<picture><source media="(min-width:701px)" srcSet={bundleCover}/>{artwork}</picture>:artwork}
  </a><div className="store-product-bottom"><div className="store-product-heading"><CategoryLabel category={product.category}/><h2><a className="store-product-link" href={href} onClick={onClick} aria-label={`Подробнее: ${product.name}`}>{product.name}</a></h2>{product.description!=='Приборы Virena'&&<p>{product.description}</p>}</div><div className="store-product-purchase"><span className="store-product-price">{priceLabel(product)}</span>{onAdd&&<div className="store-card-action" data-cart-action="true"><ProductAction Shared={Shared} db={db} productName={product.name} textAction={textAction} inCart={quantity>0} onAdd={()=>onAdd(product.id,1)} onOpenCart={onOpenCart}/></div>}</div></div></article>;
 }
 function ProductGallery({product,Shared,db}){
@@ -223,5 +237,5 @@ function ProductGallery({product,Shared,db}){
   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
   if(Math.abs(dx)>=36&&Math.abs(dx)>Math.abs(dy)*1.5)select((requested+(dx<0?1:-1)+count)%count);
  };
- return <div className="store-expert-gallery profile"><div className="store-detail-art store-detail-generated" onTouchStart={startSwipe} onTouchEnd={finishSwipe} onTouchCancel={()=>{swipeStart.current=null;}}>{gallery.map((asset,i)=><AssetImage key={i} asset={asset} className={`store-gallery-layer ${order[i]<2?'is-studio':'is-lifestyle'}`} data-visible={view===i} alt={view===i?`${product.name} — ${labels[i]}`:''} aria-hidden={view!==i} onLoad={()=>onLoad(i)}/>)}{count>1&&<div className="store-gallery-controls">{[-1,1].map(direction=><Shared.Button key={direction} group={db.components.find(c=>c.name==='Boris / Icon button')} choice={{Tone:'Soft',Size:'48'}} ariaLabel={direction<0?'Предыдущее фото':'Следующее фото'} label={direction<0?'Предыдущее фото':'Следующее фото'} iconContent={<span className={direction<0?'store-gallery-arrow is-prev':'store-gallery-arrow'} aria-hidden="true" dangerouslySetInnerHTML={{__html:chevron.replaceAll('stroke="black"','stroke="currentColor"')}}/>} onClick={()=>select((requested+direction+count)%count)}/>)}</div>}<span className="store-gallery-status" role="status" aria-live="polite">{`${view+1} из ${count}: ${labels[view]}`}</span></div><div className="store-thumbnails" role="group" aria-label={`Ракурсы ${product.name}`} onKeyDown={key}>{gallery.map((asset,i)=><button type="button" key={i} ref={el=>{buttons.current[i]=el;}} aria-label={labels[i]} aria-pressed={view===i} onClick={()=>select(i)}><AssetImage asset={asset} alt=""/></button>)}</div></div>;
+ return <div className="store-expert-gallery profile"><div className="store-detail-art store-detail-generated" onTouchStart={startSwipe} onTouchEnd={finishSwipe} onTouchCancel={()=>{swipeStart.current=null;}}>{gallery.map((asset,i)=><AssetImage key={i} asset={asset} className={`store-gallery-layer ${order[i]<2&&!product.items?'is-studio':'is-lifestyle'}`} data-visible={view===i} alt={view===i?`${product.name} — ${labels[i]}`:''} aria-hidden={view!==i} onLoad={()=>onLoad(i)}/>)}{count>1&&<div className="store-gallery-controls">{[-1,1].map(direction=><Shared.Button key={direction} group={db.components.find(c=>c.name==='Boris / Icon button')} choice={{Tone:'Soft',Size:'48'}} ariaLabel={direction<0?'Предыдущее фото':'Следующее фото'} label={direction<0?'Предыдущее фото':'Следующее фото'} iconContent={<span className={direction<0?'store-gallery-arrow is-prev':'store-gallery-arrow'} aria-hidden="true" dangerouslySetInnerHTML={{__html:chevron.replaceAll('stroke="black"','stroke="currentColor"')}}/>} onClick={()=>select((requested+direction+count)%count)}/>)}</div>}<span className="store-gallery-status" role="status" aria-live="polite">{`${view+1} из ${count}: ${labels[view]}`}</span></div>{count>1&&<div className="store-thumbnails" role="group" aria-label={`Ракурсы ${product.name}`} onKeyDown={key}>{gallery.map((asset,i)=><button type="button" key={i} ref={el=>{buttons.current[i]=el;}} aria-label={labels[i]} aria-pressed={view===i} onClick={()=>select(i)}><AssetImage asset={asset} alt=""/></button>)}</div>}</div>;
 }

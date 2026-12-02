@@ -7,7 +7,7 @@ import EmptyIllustration from './EmptyIllustration.jsx';
 import Facts from './Facts.jsx';
 import {ProfileCard} from './Profile.jsx';
 import {shareIcon, copyIcon, shareLink} from '../../ds/linkActions.js';
-import React,{useState} from 'react';
+import React,{useEffect,useRef,useState} from 'react';
 import {TreeDialog} from './GenealogyWorkspace.jsx';
 import {financeSnapshot,euro,ledgerFor,initialRequests,periodBounds,incomeFor,inPeriod} from './financeData.js';
 import {invitationFixtures,isDirectInvitee,inFunnel,sortInvitations} from './invitationsData.js';
@@ -18,7 +18,8 @@ import {BannerCard} from './Cards.jsx';
 import CabinetDialog from './CabinetDialog.jsx';
 import AchievementGallery from './AchievementGallery.jsx';
 import {packageImages,stateImages} from './achievementAssets.js';
-import ReferralQrDialog from './ReferralQrDialog.jsx';
+import {marketInviteUrl} from '../../storeReferral.js';
+import ReferralQrDialog,{ReferralAddress} from './ReferralQrDialog.jsx';
 import BinaryCard from './BinaryCard.jsx';
 import PackageUpgradeCard from './PackageUpgradeCard.jsx';
 import TreeLegMetrics from './TreeLegMetrics.jsx';
@@ -32,7 +33,7 @@ import {careerIntents,careerLevels,careerSnapshot} from './careerData.js';
 import MemberAvatar from './MemberAvatar.jsx';
 import './partner-dashboard.css';
 
-const marketInvite=['Магазин для клиентов','https://example.com/shop?ref=alexandra92'];
+const marketInvite=['Магазин для клиентов',marketInviteUrl()];
 const links=[['Регистрация партнёра','https://example.com/register?ref=alexandra92'],marketInvite,['Сайт компании','https://example.com/?ref=alexandra92']];
 const events=ledgerFor('ready','partner').map(row=>({type:'Деньги',text:`${row.amount>0?'+':''}${euro(row.amount)} ${row.kind} – ${row.basis}`,instant:row.instant,page:'finances'})).concat([
  {type:'Команда',text:'Анна Морозова зарегистрировалась в команде',instant:'2026-11-03T10:30:00+03:00',page:'invitations'},
@@ -67,8 +68,31 @@ export function PartnerDashboard({ownerPhoto,invitationsScenario,intent,inviteOp
  const frozen=model.locked, noPackage=!model.package;
  const [filter,setFilter]=useState('Все'),[expanded,setExpanded]=useState(false),[message,setMessage]=useState(''),[placementOpen,setPlacementOpen]=useState(false),[qr,setQr]=useState(()=>intent==='invite-market-qr'&&!frozen?{name:marketInvite[0],url:marketInvite[1]}:null),[awardsOpen,setAwardsOpen]=useState(false);
 
- const copy=async value=>{try{await navigator.clipboard.writeText(value);setMessage('Ссылка скопирована');}catch{setMessage('Не удалось скопировать ссылку');}};
- const share=async (name,url)=>{try{if(await shareLink({title:name,text:'Ссылка Virena',url})==='copied')setMessage('Ссылка скопирована');}catch{setMessage('Не удалось поделиться ссылкой');}};
+ const toastTimer=useRef(null);
+ const toastGeneration=useRef(0);
+ React.useLayoutEffect(()=>{
+  setMessage('');
+  return ()=>{
+   toastGeneration.current++;
+   clearTimeout(toastTimer.current);
+  };
+ },[inviteOpen,qr,placementOpen]);
+ const notify=(text,generation)=>{
+  if(generation!==toastGeneration.current)return;
+  clearTimeout(toastTimer.current);
+  setMessage(text);
+  toastTimer.current=setTimeout(()=>setMessage(''),2800);
+ };
+ const copy=async value=>{
+  const generation=toastGeneration.current;
+  try{await navigator.clipboard.writeText(value);notify('Ссылка скопирована',generation);}
+  catch{notify('Не удалось скопировать ссылку',generation);}
+ };
+ const share=async (name,url)=>{
+  const generation=toastGeneration.current;
+  try{if(await shareLink({title:name,text:'Ссылка Virena',url})==='copied')notify('Ссылка скопирована',generation);}
+  catch{notify('Не удалось поделиться ссылкой',generation);}
+ };
  const emptyTeam=invitationsScenario==='empty';
  const allEvents=noPackage?[]:events.filter(e=>!emptyTeam||e.type!=='Команда');
  const visible=allEvents.filter(e=>filter==='Все'||filter===e.type);
@@ -86,7 +110,7 @@ export function PartnerDashboard({ownerPhoto,invitationsScenario,intent,inviteOp
    <CabinetButton Shared={Shared} db={db} size="40" label="Пригласить первого" onClick={()=>setInviteOpen(true)}/>
    <CabinetButton Shared={Shared} db={db} size="40" icon={copyIcon} label="Скопировать ссылку приглашения" onClick={()=>copy(links[0][1])}/>
   </div>}
-  {message&&!inviteOpen&&<small role="status">{message}</small>}
+  {message&&!inviteOpen&&!qr&&<div className="auth-toast" role="status">{message}</div>}
  </div>;
  const teamBrief=<div><button className="pd-brief-title" onClick={()=>navigate('invitations')}>Команда <img src={new URL('../../assets/navigation/alt-arrow-right-linear.svg',import.meta.url).href} alt=""/></button><div className="pd-brief-members">{teamPhotos.length>0&&<span className="pd-team-avatars" aria-hidden="true">{teamPhotos.map(person=><MemberAvatar key={person.id} cell={person} photo={person.photo} Shared={Shared} size={32}/>)}</span>}{direct.length?<span>{direct.length} лично приглашённых</span>:emptyTeamBrief}</div></div>;
  const [rankOpen,setRankOpen]=useState(()=>careerIntents.includes(intent));
@@ -149,13 +173,13 @@ export function PartnerDashboard({ownerPhoto,invitationsScenario,intent,inviteOp
   <div className="pd-bottom"><div className="pd-product-slot">{productCard}</div><div className="pd-feed-column">{feed}{upcoming}</div></div>
   {invite}
  </>}
- {inviteOpen&&<CabinetDialog title="Пригласить партнёра" Shared={Shared} db={db} className="pd-invite-dialog" onClose={()=>setInviteOpen(false)}><div className="pd-invite-content">{links.map(([name,url])=><div className="pd-link" key={name}><div><strong>{name}</strong><small>{url.replace('https://','')}</small></div><div className="pd-link-actions"><CabinetButton Shared={Shared} db={db} size="40" icon={copyIcon} label={`Копировать: ${name}`} disabled={frozen} onClick={()=>copy(url)}/><CabinetButton Shared={Shared} db={db} size="40" icon="qr-code-linear" label={`QR-код: ${name}`} disabled={frozen} onClick={()=>setQr({name,url})}/><CabinetButton Shared={Shared} db={db} size="40" icon={shareIcon} label={`Поделиться: ${name}`} disabled={frozen} onClick={()=>share(name,url)}/ ></div></div>)}{frozen?<p>Ссылки не работают до продления.</p>:<div className="pd-placement-note"><span>Новые приглашённые попадут в {placementSide==='L'?'левую':'правую'} ногу.</span> <button type="button" onClick={()=>setPlacementOpen(true)}>Изменить сторону</button></div>}{message&&<span role="status">{message}</span>}</div></CabinetDialog>}
+ {inviteOpen&&<CabinetDialog title="Пригласить партнёра" Shared={Shared} db={db} className="pd-invite-dialog" notification={qr?undefined:message} onClose={()=>setInviteOpen(false)}><div className="pd-invite-content">{links.map(([name,url])=><div className="pd-link" key={name}><div><strong>{name}</strong>{url===marketInvite[1]&&!frozen?<ReferralAddress url={url}/>:<small>{url.replace('https://','')}</small>}</div><div className="pd-link-actions"><CabinetButton Shared={Shared} db={db} size="40" icon={copyIcon} label={`Копировать: ${name}`} disabled={frozen} onClick={()=>copy(url)}/><CabinetButton Shared={Shared} db={db} size="40" icon="qr-code-linear" label={`QR-код: ${name}`} disabled={frozen} onClick={()=>setQr({name,url})}/><CabinetButton Shared={Shared} db={db} size="40" icon={shareIcon} label={`Поделиться: ${name}`} disabled={frozen} onClick={()=>share(name,url)}/ ></div></div>)}{frozen?<p>Ссылки не работают до продления.</p>:<div className="pd-placement-note"><span>Новые приглашённые попадут в {placementSide==='L'?'левую':'правую'} ногу.</span> <button type="button" onClick={()=>setPlacementOpen(true)}>Изменить сторону</button></div>}</div></CabinetDialog>}
  {rankOpen&&<CabinetDialog title="Ваш ранг" className="pd-rank-dialog" Shared={Shared} db={db} onClose={()=>setRankOpen(false)}>
   <CareerDetails career={career}/>
   <button type="button" className="pd-text-link" onClick={()=>{setRankOpen(false);setAwardsOpen(true);}}>Мои награды</button>
  </CabinetDialog>}
  {awardsOpen&&<AchievementGallery Shared={Shared} db={db} onClose={()=>setAwardsOpen(false)} rank={career.rank} packageName={model.package} member={member} {...{packageImages,stateImages}}/>}
- {qr&&<ReferralQrDialog Shared={Shared} db={db} title={qr.name} url={qr.url} onClose={()=>setQr(null)}/>}
+ {qr&&<ReferralQrDialog Shared={Shared} db={db} title={qr.name} url={qr.url} notification={message} onCopy={copy} onClose={()=>setQr(null)}/>}
  {placementOpen&&<PlacementConfirmation Shared={Shared} db={db} side={placementSide==='L'?'R':'L'} onClose={()=>setPlacementOpen(false)} onConfirm={()=>{onPlacementChange?.(placementSide==='L'?'R':'L');setPlacementOpen(false)}}/>}
  </div>;
 }

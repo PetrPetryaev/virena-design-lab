@@ -85,3 +85,40 @@
   }
  }
 }
+
+.store-detail-copy .store-bundle-contents {
+ display: grid;
+ gap: var(--profile-px-12);
+ margin-block: var(--profile-px-24) var(--profile-px-8);
+ padding: 0;
+}
+.store-bundle-contents h2 {
+ margin: 0;
+ font-size: var(--profile-px-20);
+ font-weight: 600;
+ line-height: 1.3;
+}
+.store-bundle-contents ul { list-style: none; padding: 0; margin: 0; }
+.store-bundle-contents li {
+ display: grid;
+ grid-template-columns: minmax(0,1fr) max-content;
+ align-items: center;
+ gap: var(--profile-px-16);
+ min-height: var(--profile-px-48);
+ border-bottom: var(--profile-px-1) solid var(--lab-line);
+}
+.store .store-bundle-contents a {
+ display: flex;
+ align-items: center;
+ min-height: var(--profile-px-48);
+ color: inherit;
+ text-decoration: underline;
+ text-underline-offset: .15em;
+}
+.store-bundle-contents li > span { color: var(--lab-muted); }
+
+@media (min-width: 701px) {
+  .store-grid .store-category-bundles .store-product-art::after {
+    background:linear-gradient(to bottom,rgb(255 255 255 / 54%),transparent 57%,transparent 78%,rgb(255 255 255 / 38%));
+  }
+}

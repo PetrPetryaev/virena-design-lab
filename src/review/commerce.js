@@ -116,9 +116,19 @@ const marketInvite=[
  link('Ссылка магазина в приглашениях','?tab=cabinet&page=overview&member=partner&intent=invite'),
  link('QR магазина для клиентов','?tab=cabinet&page=overview&member=partner&intent=invite-market-qr'),
 ];
+const invitedBuyer={visitor:'guest',ref:'VR-100024'};
+const bundleCart={...invitedBuyer,commerceScenario:'bundle-cart'};
 
 const pages={
  'TES-255':[...catalogue,...cartStates,...checkoutStates,...marketInvite],
+ 'TES-736':[
+  {...store('Витрина по приглашению','shop',invitedBuyer),id:'invited-store'},
+  {...store('Каталог наборов','shop',{...invitedBuyer,category:'bundles'}),id:'bundles'},
+  {...store('Карточка набора','shop',{...invitedBuyer,product:'nutrition-duo'}),id:'bundle-details'},
+  {...store('Набор в корзине','cart',bundleCart),id:'bundle-cart'},
+  {...store('Оформление по приглашению','checkout',bundleCart),id:'invited-checkout'},
+  {...marketInvite[0],id:'partner-link'}, {...marketInvite[1],id:'partner-qr'},
+ ],
  'TES-338':[...login,...google,...register,...verify,...recovery,...onboarding,...activation,emptyPromo,email('Все шаблоны писем, RU и EN')],
  'TES-456':[
   auth('Каталог компонентов авторизации','components'),

@@ -1,0 +1,6 @@
+.store-invitation {display:flex;align-items:center;gap:16px;margin-block:16px 24px;padding:24px;border-radius:20px;background:var(--lab-surface);box-shadow:var(--cab-card-outline);color:var(--lab-ink)}
+.store-invitation img {width:64px;height:64px;flex:none;object-fit:cover;border-radius:50%}
+.store-invitation h2 {margin:0 0 6px;font-size:var(--cab-card-title);line-height:1.25}
+.store-invitation p {margin:0;color:var(--lab-muted);line-height:1.5}
+.store-invitation strong {color:var(--lab-ink);font-weight:600}
+@media(max-width:600px){.store-invitation {align-items:flex-start;gap:12px;padding:16px}.store-invitation img {width:44px;height:44px}}

@@ -2,9 +2,15 @@ import React,{useEffect,useState} from 'react';
 import QRCode from 'qrcode';
 import CabinetDialog from './CabinetDialog.jsx';
 import CabinetButton from './CabinetButton.jsx';
+import {copyIcon} from '../../ds/linkActions.js';
 import './referral-qr.css';
 
-export default function ReferralQrDialog({Shared,db,url,title,onClose}){
+export function ReferralAddress({url}){
+ return <a className="referral-address" href={url} target="_blank" rel="noopener noreferrer">{url.replace(/^https?:\/\//,'')}</a>;
+}
+
+export default function ReferralQrDialog({Shared,db,url,title,notification,onCopy,onClose}){
+ const isLink=/^https?:\/\//.test(url);
  const [image,setImage]=useState('');
  const [error,setError]=useState(false);
  useEffect(()=>{
@@ -16,9 +22,9 @@ export default function ReferralQrDialog({Shared,db,url,title,onClose}){
    .catch(()=>{if(active)setError(true);});
   return()=>{active=false;};
  },[url]);
- return <CabinetDialog className="referral-qr" Shared={Shared} db={db} title={title||'QR-код приглашения'} onClose={onClose} footer={<CabinetButton Shared={Shared} db={db} label="Закрыть" tone="Soft" onClick={onClose}/> }>
+ return <CabinetDialog className="referral-qr" Shared={Shared} db={db} title={title||'QR-код приглашения'} onClose={onClose} notification={notification}>
   <p>Отсканируйте QR-код камерой телефона.</p>
   {error?<p role="alert">Не удалось создать QR-код. Попробуйте открыть его ещё раз.</p>:image?<img src={image} width="240" height="240" alt="QR-код ссылки"/>:<p role="status">Создаём QR-код…</p>}
-  <p>{url}</p>
+  {isLink?<div className="referral-url-row"><ReferralAddress url={url}/><CabinetButton Shared={Shared} db={db} size="40" icon={copyIcon} label="Копировать ссылку" onClick={()=>onCopy(url)}/></div>:<p>{url}</p>}
  </CabinetDialog>;
 }
