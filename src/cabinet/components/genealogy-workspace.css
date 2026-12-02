@@ -237,13 +237,13 @@
 .is-drilldown .genealogy-root.has-ancestors:before,.is-drilldown .genealogy-root.has-ancestors:after{display:none}
 .is-drilldown .genealogy-board-footer{position:static;display:block;margin-top:var(--tree-md)}
 .tree-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--tree-sm);margin-top:var(--tree-md)}
-.tree-branches>button,.tree-branches .genealogy-vacant{display:flex;align-items:center;gap:var(--tree-md);min-width:0;width:100%;padding:var(--tree-lg);border:1px solid var(--lab-line);border-radius:var(--tree-lg);background:var(--lab-surface);color:var(--lab-ink);text-align:start;font:inherit}
+.tree-branches>button,.tree-branches .genealogy-vacant{display:flex;align-items:center;gap:var(--tree-md);min-width:0;width:100%;padding:var(--tree-lg);border:1px solid var(--content-card-line);border-radius:var(--tree-lg);background:var(--lab-surface);color:var(--lab-ink);text-align:start;font:inherit}
 .tree-mobile-up{display:flex;justify-content:center;margin-bottom:var(--tree-sm)}
 .tree-branches>button{position:relative;flex-direction:column;justify-content:flex-start;gap:var(--tree-sm);text-align:center;cursor:pointer}
 .tree-branches>button>.genealogy-nav-icon{position:absolute;top:var(--tree-lg)}
 .tree-branches .nav-down-left{inset-inline-start:var(--tree-md)}
 .tree-branches .nav-down-right{inset-inline-end:var(--tree-md)}
-.tree-branches>button:hover{background:var(--lab-soft)}
+.tree-branches>button:hover{background:var(--neutral-hover)}
 .tree-branches>button>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
 .tree-branches small{display:block;color:var(--lab-muted);font-size:var(--tree-caption)}
 .tree-branches .genealogy-vacant{height:100%;max-width:none;flex-direction:column;align-items:center;text-align:center;gap:var(--tree-xs);border-style:dashed}

@@ -19,5 +19,10 @@
 .genealogy-metrics .genealogy-leg-stat.is-selected {border:var(--tree-line) solid var(--lab-link);box-shadow:inset 0 0 0 var(--tree-line) var(--lab-link)}
 .genealogy-metrics .genealogy-leg-stat:has(input:focus-visible) {outline:var(--tree-focus) solid var(--lab-ink);outline-offset:var(--tree-xs)}
 
-.genealogy-metrics .genealogy-leg-stat:has(input:not(:disabled)) {cursor:pointer}
-@media (hover:hover) { .genealogy-metrics .genealogy-leg-stat:has(input:not(:disabled)):hover {background:var(--lab-soft)} }
+.genealogy-metrics .genealogy-leg-stat:has(input:not(:disabled)) {cursor:pointer;isolation:isolate}
+@media (hover:hover) {
+  .genealogy-leg-stat:has(input:not(:disabled)):hover::before {
+    content:"";position:absolute;inset:var(--tree-xs);z-index:-1;pointer-events:none;
+    border-radius:calc(var(--fd-inner,var(--tree-lg)) - var(--tree-xs));background:var(--neutral-hover);
+  }
+}

@@ -1,5 +1,6 @@
 /* Approved directory contract: header 72/16/700, row 88, inset divider 24, hover inset 12. */
-.ds-data-table{--table-header:72px;--table-row:88px;--table-inset:24px;--table-hover-inset:12px;--table-gap:16px;--table-font:14px;--table-heading:16px;--table-caption:12px;--table-radius:16px;--table-divider:color-mix(in srgb,var(--lab-line) 65%,var(--lab-surface));container-type:inline-size;width:100%;font-family:Inter,sans-serif;color:var(--lab-ink)}
+:root{--table-divider:color-mix(in srgb,var(--lab-line) 65%,var(--lab-surface));}
+.ds-data-table{--table-header:72px;--table-row:88px;--table-inset:24px;--table-hover-inset:12px;--table-gap:16px;--table-font:14px;--table-heading:16px;--table-caption:12px;--table-radius:16px;container-type:inline-size;width:100%;font-family:Inter,sans-serif;color:var(--lab-ink)}
 .ds-table-row{display:grid;grid-template-columns:var(--table-columns);align-items:center;gap:var(--table-gap);padding:0 var(--table-inset);height:var(--table-row);position:relative;isolation:isolate;font-size:var(--table-font)}
 .ds-table-row>[role=cell],.ds-table-row>[role=columnheader]{min-width:0}
 .ds-table-header{height:var(--table-header);font-size:var(--table-heading);font-weight:700}
@@ -9,7 +10,7 @@
 .ds-table-header::after,:is(.ds-table-body>.ds-table-row+.ds-table-row,.ds-divided-list>.ds-hover-row+.ds-hover-row)::after{content:'';position:absolute;left:var(--table-inset);right:var(--table-inset);height:1px;background:var(--table-divider);pointer-events:none}
 .ds-table-header::after{bottom:0}:is(.ds-table-body>.ds-table-row+.ds-table-row,.ds-divided-list>.ds-hover-row+.ds-hover-row)::after{top:0}
 :is(.ds-table-body>.ds-table-row,.ds-hover-row)::before{content:'';position:absolute;inset:0 var(--table-hover-inset);border-radius:var(--table-radius);background:transparent;z-index:-1}
-:is(.ds-table-body>.ds-table-row,.ds-hover-row):is(:hover,:focus-within)::before{background:color-mix(in srgb,var(--lab-soft) 60%,var(--lab-surface))}
+:is(.ds-table-body>.ds-table-row,.ds-hover-row):is(:hover,:focus-within)::before{background:var(--neutral-hover)}
 :is(.ds-table-body>.ds-table-row,.ds-divided-list>.ds-hover-row):is(:hover,:focus-within)::after,:is(.ds-table-body>.ds-table-row,.ds-divided-list>.ds-hover-row):is(:hover,:focus-within)+:is(.ds-table-row,.ds-hover-row)::after,.ds-data-table:has(.ds-table-body>.ds-table-row:first-child:is(:hover,:focus-within)) .ds-table-header::after{opacity:0}
 .ds-table-body>.ds-table-row{cursor:pointer}.ds-table-row small{font-size:var(--table-caption);color:var(--lab-muted)}
 .ds-table-line{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}

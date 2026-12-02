@@ -5,7 +5,7 @@
 @keyframes directory-pulse{50%{opacity:.45}}
 :is(.participants,.invitations,.member-details-drawer,.inv-modal,.ds-action-popover) button:not(:disabled)>.motion-surface{transition:transform var(--directory-exit) ease-out}
 :is(.participants,.invitations,.member-details-drawer,.inv-modal,.ds-action-popover) button:not(:disabled):active>.motion-surface{transform:scale(.96)}
-:is(.ds-table-body>.ds-table-row,.ds-hover-row)::before{background:color-mix(in srgb,var(--lab-soft) 60%,var(--lab-surface));opacity:0;transition:opacity var(--directory-exit) ease-out}
+:is(.ds-table-body>.ds-table-row,.ds-hover-row)::before{background:var(--neutral-hover);opacity:0;transition:opacity var(--directory-exit) ease-out}
 :is(.ds-table-body>.ds-table-row,.ds-hover-row):is(:hover,:focus-within)::before{opacity:1}
 .ds-table-row::after{transition:opacity var(--directory-exit) ease-out}
 .member-details-drawer[open]{animation:directory-drawer 220ms var(--directory-ease)}

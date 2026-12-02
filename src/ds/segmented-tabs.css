@@ -33,7 +33,7 @@
   transition: background-color 160ms ease, color 160ms ease;
 }
 .auth-flow-tabs > button::before { content: ''; position: absolute; z-index: -1; inset: 4px 0; border-radius: 24px; transition: background-color 160ms ease; }
-.auth-flow-tabs > button:hover:enabled::before { background: var(--lab-hover); }
+.auth-flow-tabs > button:hover:enabled::before { background: var(--neutral-hover); }
 .auth-flow-tabs > button[aria-selected=true] {
   color: var(--lab-ink);
 }

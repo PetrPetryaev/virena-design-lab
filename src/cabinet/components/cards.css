@@ -23,7 +23,7 @@
 .card-clickable button::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit;cursor:pointer}
 .card-clickable:has(button:focus-visible){outline:2px solid var(--lab-link);outline-offset:-3px}
 .partner-business-grid .card-clickable{transition:background .18s ease}
-.partner-business-grid .card-clickable:hover{background:var(--lab-soft)}
+.partner-business-grid .card-clickable:hover{background:var(--neutral-hover)}
 @media(prefers-reduced-motion:reduce){.partner-business-grid .card-clickable{transition:none}}
 
 /* Completed partnership: keep the notice clear and history readable, but quieter. */

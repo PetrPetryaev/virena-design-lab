@@ -20,7 +20,7 @@
   text-align: left;
   color: inherit;
   background: var(--lab-surface);
-  border: 1px solid var(--lab-line);
+  border: 1px solid var(--content-card-line);
   border-radius: 16px;
   cursor: pointer;
   font: inherit;
@@ -143,6 +143,7 @@
   align-items: flex-start;
 }
 .news-article {
+  box-shadow: var(--cab-card-outline);
   box-sizing: border-box;
   width: 100%;
   max-width: 940px;
@@ -176,7 +177,7 @@
 .news-body h2 { margin: 1.6em 0 .5em; font-size: 1.45em; line-height: 1.25; }
 .news-body p { margin: 0 0 1em; }
 .news-body table { border-collapse: collapse; width: 100%; text-align: start; }
-.news-body th,.news-body td { border-bottom: 1px solid var(--lab-line); padding: 10px; text-align: start; vertical-align: top; }
+.news-body th,.news-body td { border-bottom: 1px solid var(--table-divider); padding: 10px; text-align: start; vertical-align: top; }
 .news-body figure { margin: 24px 0; }
 .news-body figure img { display: block; width: 100%; border-radius: 12px; }
 .news-body figcaption { margin-top: 8px; font-size: 14px; line-height: 1.5; color: var(--lab-muted); }
@@ -269,13 +270,14 @@
 
 
 .news-list-surface {
+  box-shadow: var(--cab-card-outline);
   grid-column: 1 / -1;
   background: var(--lab-surface);
   border-radius: var(--cab-radius, 16px);
   padding-block: 16px;
   padding-inline: clamp(16px, 2vw, 32px);
 }
-.news-grid .news-card { border: 0; }
+.news-list-surface .news-row { border: 0; }
 
 .news-list-surface .news-row { position:relative; isolation:isolate; --table-radius:16px; --table-hover-inset:0px; padding-inline:12px; width: 100%; border-radius: 0; padding-block: 20px; }
 .news-list-surface .news-row:first-child { border-top: 0; }
@@ -315,7 +317,7 @@
 .news-list-surface .news-row:is(:hover,:focus-within),
 .news-list-surface .news-row:is(:hover,:focus-within) + .news-row { border-top-color: transparent; }
 .news-loading { width: 100%; }
-.news-skeleton { display: grid; gap: 16px; padding: 24px; background: var(--lab-surface); border-radius: var(--cab-radius, 16px); }
+.news-skeleton { display: grid; box-shadow: var(--cab-card-outline); gap: 16px; padding: 24px; background: var(--lab-surface); border-radius: var(--cab-radius, 16px); }
 .news-skeleton span { display: block; height: 20px; background: var(--lab-skeleton); border-radius: 8px; }
 .news-skeleton span:first-child { width: 60%; height: 40px; }
 .news-skeleton span:nth-child(3) { width: 80%; }

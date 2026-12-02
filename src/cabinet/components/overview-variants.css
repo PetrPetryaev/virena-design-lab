@@ -1,6 +1,6 @@
 /* Selected Literal composition: identity row and compact actions. */
 .overview-identity{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
-.overview-comparison .overview-profile,.overview-comparison .overview-sponsor{padding:32px 24px;box-shadow:inset 0 0 0 1px var(--lab-line);background:transparent;border-radius:24px}
+.overview-comparison .overview-profile,.overview-comparison .overview-sponsor{padding:32px 24px;box-shadow:var(--cab-card-outline);background:transparent;border-radius:24px}
 .overview-comparison .overview-person h2{font-size:24px}
 .overview-profile-initials{font-size:2em;line-height:1}
 .overview-comparison .overview-avatar{width:48px;height:48px;font-size:18px}
@@ -16,7 +16,7 @@
 .overview-comparison .overview-option>button{grid-column:auto;justify-self:end;align-self:center}
 .overview-comparison .overview-option p{max-width:none}
 .overview-comparison .overview-option-icon,.overview-comparison .overview-art{display:none}
-.overview-comparison .overview-partner{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;text-align:left;background:transparent;box-shadow:inset 0 0 0 1px var(--lab-line)}
+.overview-comparison .overview-partner{grid-column:2;grid-row:1/3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;text-align:left;background:transparent;box-shadow:var(--cab-card-outline)}
 .overview-comparison .overview-partner .overview-art{display:flex;justify-content:center;align-items:center;width:100%;height:auto}
 .overview-partner-content{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
 .overview-partner-content>button{max-width:100%}
@@ -69,7 +69,7 @@
 .overview-profile-meta dt{font-size:12px;color:var(--lab-muted);margin-bottom:8px}
 .overview-profile-meta dd{margin:0;min-height:32px;display:flex;align-items:center;font-size:14px;color:var(--lab-ink)}
 .overview-profile-meta .overview-chip{font-size:12px;padding:6px 10px}
-.overview-comparison .overview-notice{background:var(--lab-surface);color:var(--lab-ink);box-shadow:inset 0 0 0 1px var(--lab-line)}
+.overview-comparison .overview-notice{background:var(--lab-surface);color:var(--lab-ink);box-shadow:var(--cab-card-outline)}
 .overview-comparison .overview-notice p{color:var(--lab-muted)}
 .overview-notice-icon{padding:12px;background:var(--lab-soft);border-radius:50%}
 /* Let the partner tile fit its content, instead of stretching across both left rows. */
@@ -151,9 +151,9 @@
 .overview-profile>.overview-loading,.overview-sponsor>.overview-loading,.overview-profile>.overview-error,.overview-sponsor>.overview-error{position:absolute;inset:32px 24px;width:auto;min-height:0;margin:0}
 .overview-loading{align-content:start}
 .overview-loading span{background:var(--lab-skeleton)}
-.overview-comparison .overview-product,.overview-comparison .overview-package{box-shadow:inset 0 0 0 1px var(--lab-line)}
+.overview-comparison .overview-product,.overview-comparison .overview-package{box-shadow:var(--cab-card-outline)}
 .overview-comparison .overview-product,.overview-comparison .overview-partner,.cab-action-card{transition:box-shadow 180ms ease}
-@media(hover:hover){.overview-comparison .overview-product:hover,.overview-comparison .overview-partner:hover,.overview-comparison .overview-package:hover,.cab-action-card:hover{box-shadow:inset 0 0 0 1px var(--lab-line),0 6px 20px color-mix(in srgb,var(--lab-ink) 4%,transparent)}}
+@media(hover:hover){.overview-comparison .overview-product:hover,.overview-comparison .overview-partner:hover,.overview-comparison .overview-package:hover{box-shadow:var(--cab-card-outline),0 6px 20px color-mix(in srgb,var(--lab-ink) 4%,transparent)}.cab-action-card:hover{box-shadow:0 6px 20px color-mix(in srgb,var(--lab-ink) 4%,transparent)}}
 @media(prefers-reduced-motion:reduce){.overview-comparison .overview-product,.overview-comparison .overview-partner,.cab-action-card{transition:none}}
 
 .overview-comparison .overview-profile,.overview-comparison .overview-sponsor{padding:32px}
@@ -169,7 +169,7 @@
 .overview-comparison>.overview-package{grid-row:auto;grid-column:auto}
 
 /* Same inset double contour as the finance balance; only the Overview identity. */
-.cabinet .overview-framed-profile .overview-profile{position:relative;isolation:isolate;background:color-mix(in srgb,var(--lab-soft) 65%,var(--lab-surface));border-radius:calc(var(--ov-md) + var(--ov-xs));box-shadow:inset 0 0 0 1px var(--lab-line)}
+.cabinet .overview-framed-profile .overview-profile{position:relative;isolation:isolate;background:color-mix(in srgb,var(--lab-soft) 65%,var(--lab-surface));border-radius:calc(var(--ov-md) + var(--ov-xs));box-shadow:var(--cab-card-outline)}
 .cabinet .overview-framed-profile .overview-profile:before{content:"";position:absolute;inset:var(--ov-xs);z-index:-1;pointer-events:none;border-radius:var(--ov-md);background:linear-gradient(130deg,var(--lab-surface),color-mix(in srgb,var(--lab-soft) 65%,var(--lab-surface)));box-shadow:inset 0 0 0 1px var(--lab-surface)}
 
 .cabinet .overview-framed-profile .overview-profile-meta{background:color-mix(in srgb,var(--lab-ink) 2%,color-mix(in srgb,var(--lab-soft) 40%,var(--lab-surface)))}

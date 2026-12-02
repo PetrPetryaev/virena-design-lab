@@ -37,4 +37,4 @@
 .drawer-title-row { display:flex; align-items:center; gap:var(--tree-xs); min-height:40px; }
 .drawer-title-row h2 { margin:0; }
 
-.participant-legs{width:100%}.participant-legs .genealogy-leg-stat{background:var(--lab-soft);border:0;border-radius:var(--tree-md);padding:var(--tree-lg);min-width:0}.participant-legs .genealogy-leg-stat>b{font-size:var(--tree-title);white-space:normal}.participant-legs .genealogy-leg-label{font-size:var(--tree-body)}
+.participant-legs{width:100%}.participant-legs .genealogy-leg-stat{background:var(--lab-soft);border:1px solid var(--content-card-line);border-radius:var(--tree-md);padding:var(--tree-lg);min-width:0}.participant-legs .genealogy-leg-stat>b{font-size:var(--tree-title);white-space:normal}.participant-legs .genealogy-leg-label{font-size:var(--tree-body)}

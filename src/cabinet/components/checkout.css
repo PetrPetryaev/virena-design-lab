@@ -37,7 +37,7 @@
 
 /* Marketplace revision: quiet sections with a distinct order receipt. */
 [data-design-revision=after] .checkout{gap:var(--profile-s16)}
-[data-design-revision=after] .checkout-sections>.profile-card{border-radius:var(--profile-radius);box-shadow:none}
+[data-design-revision=after] .checkout-sections>.profile-card{border-radius:var(--profile-radius);box-shadow:var(--cab-card-outline)}
 [data-design-revision=after] .checkout .profile-card-heading h2,[data-design-revision=after] .checkout-summary h2{font-size:var(--profile-px-20);letter-spacing:-.02em}
 [data-design-revision=after] .checkout-summary{background:var(--lab-soft);box-shadow:none;border-radius:var(--profile-large-radius)}
 [data-design-revision=after] .checkout-confirm-amount strong{font-size:var(--profile-px-24);line-height:var(--profile-px-32);letter-spacing:-.03em}
@@ -55,7 +55,7 @@
 
 .checkout-layout{grid-template-areas:'step summary' 'footer summary';grid-template-rows:auto 1fr;row-gap:0}
 .checkout-sections{grid-area:step;animation:checkout-step-enter 200ms ease both}
-.checkout-summary,[data-design-revision=after] .checkout-summary{grid-area:summary;background:var(--lab-surface);border:1px solid var(--lab-line);box-shadow:none}
+.checkout-summary,[data-design-revision=after] .checkout-summary{grid-area:summary;background:var(--lab-surface);border:1px solid var(--content-card-line);box-shadow:none}
 .checkout-step-footer{grid-area:footer;align-self:start;padding:24px;background:var(--lab-surface);border-top:1px solid var(--lab-line);border-radius:0 0 24px 24px;display:flex;align-items:flex-start;flex-wrap:wrap;gap:var(--profile-s12);min-width:0}
 .checkout-step-footer .checkout-caption,.checkout-step-footer .profile-error{flex-basis:100%;margin:0}
 .checkout-summary .checkout-items{margin-top:var(--profile-s24);gap:var(--profile-s12)}
@@ -188,7 +188,7 @@
 .checkout-one-page .checkout-layout{grid-template-areas:'step summary';grid-template-rows:auto;row-gap:var(--profile-s24)}
 .checkout-one-page .checkout-sections{gap:var(--profile-s24);animation:none}
 .checkout-one-page .checkout-layout .checkout-panel,.checkout-one-page .checkout-layout .checkout-summary{
- padding:var(--profile-s32);border:0;border-radius:var(--profile-px-20);background:var(--lab-surface);box-shadow:none;min-width:0;
+ padding:var(--profile-s32);border:0;border-radius:var(--profile-px-20);background:var(--lab-surface);box-shadow:var(--cab-card-outline);min-width:0;
 }
 .checkout-one-page .checkout-layout h2,.checkout-one-page .checkout-panel .profile-card-heading h2{
  margin:0;font-size:var(--profile-px-24);line-height:calc(var(--profile-px-32) + var(--profile-px-2));font-weight:600;letter-spacing:normal;
@@ -245,7 +245,7 @@
 .checkout-recipient-cell,.checkout-recipient-cell .profile-field{min-width:0}
 .checkout-account-fields > p{margin:0;overflow-wrap:anywhere}
 .checkout-pay-layout{display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:var(--profile-s24)}
-.checkout-pay-card{width:100%;max-width:var(--profile-px-560);box-sizing:border-box;justify-self:center;min-width:0;padding:var(--profile-s32);border:var(--profile-px-1) solid var(--lab-line);border-radius:var(--profile-large-radius)}
+.checkout-pay-card{width:100%;max-width:var(--profile-px-560);box-sizing:border-box;justify-self:center;min-width:0;padding:var(--profile-s32);border:var(--profile-px-1) solid var(--content-card-line);border-radius:var(--profile-large-radius)}
 .checkout-pay-card h1{margin:0 0 var(--profile-s24);text-align:center;font-size:var(--profile-px-24);line-height:var(--profile-px-32);font-weight:600;overflow-wrap:anywhere}
 .checkout-pay-card > [data-ui=Button],.checkout-pay-card > [data-ui=Button] > .motion-surface{width:100%!important}
 .checkout-pay-card .checkout-payment-icon{width:var(--profile-px-24);height:var(--profile-px-24);background:var(--lab-muted)}

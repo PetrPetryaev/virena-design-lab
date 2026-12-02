@@ -6,7 +6,7 @@
 .fd-dashboard .profile-card-heading{display:flex;justify-content:space-between;align-items:center;gap:var(--tree-md);margin-bottom:var(--tree-lg);flex-wrap:wrap}
 .fd-dashboard .profile-card-heading-copy{min-width:0}.fd-dashboard .profile-card-heading h2{font-size:var(--tree-title);font-weight:500;line-height:1.3}
 .fd-dashboard .profile-card-heading-actions{flex:none;overflow:visible;max-width:100%}
-.fd-wallet-shell{padding:var(--tree-sm);border-radius:calc(var(--fd-radius) + var(--tree-sm));background:var(--fd-tint);box-shadow:inset 0 0 0 var(--tree-line) var(--lab-line)}
+.fd-wallet-shell{padding:var(--tree-sm);border-radius:calc(var(--fd-radius) + var(--tree-sm));background:var(--fd-tint);box-shadow:var(--cab-card-outline)}
 .fd-dashboard .fd-wallet{background:linear-gradient(130deg,var(--lab-surface),var(--fd-tint));box-shadow:inset 0 0 0 var(--tree-line) var(--lab-surface)}
 .fd-wallet-main{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--tree-xl);padding-block:var(--tree-md) var(--tree-xl)}
 .fd-balance{font-size:var(--profile-px-48);line-height:1.1;font-weight:500;letter-spacing:-.045em;font-variant-numeric:tabular-nums;max-width:100%;overflow-wrap:anywhere}
@@ -80,7 +80,7 @@
 .fd-dashboard:not([data-direction=calm]) .fd-pending{grid-area:pending}
 .fd-dashboard[data-direction=analytics]{grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-areas:"balance balance" "income package" "pending binary";align-items:stretch}
 .fd-dashboard[data-direction=analytics] .fd-wallet-shell{padding:0;box-shadow:none;background:none}
-.fd-dashboard[data-direction=analytics] .fd-wallet{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:var(--tree-gap);background:var(--lab-surface);box-shadow:inset 0 0 0 var(--tree-line) var(--lab-line)}
+.fd-dashboard[data-direction=analytics] .fd-wallet{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);column-gap:var(--tree-gap);background:var(--lab-surface);box-shadow:var(--cab-card-outline)}
 .fd-dashboard[data-direction=analytics] .fd-wallet>.profile-card-heading{grid-column:1/-1}
 .fd-dashboard[data-direction=analytics] .fd-wallet-main{display:flex;align-items:flex-start;flex-direction:column;gap:var(--tree-lg);padding:var(--tree-sm) 0 0}
 .fd-dashboard[data-direction=analytics] .fd-wallet-actions{margin:0}
@@ -104,7 +104,7 @@
 .fd-dashboard[data-direction=analytics] .fd-plan-compare p{grid-column:1/-1}
 .fd-dashboard[data-direction=analytics] .fd-pending-total{font-size:var(--profile-px-32)}
 .fd-dashboard[data-direction=wallet]{grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-areas:"balance income" "binary package" "pending pending";align-items:stretch}
-.fd-dashboard[data-direction=wallet] .fd-wallet-shell{padding:var(--tree-sm);background:var(--lab-surface);box-shadow:inset 0 0 0 var(--tree-line) var(--lab-line)}
+.fd-dashboard[data-direction=wallet] .fd-wallet-shell{padding:var(--tree-sm);background:var(--lab-surface);box-shadow:var(--cab-card-outline)}
 .fd-dashboard[data-direction=wallet] .fd-wallet{height:100%;background:linear-gradient(155deg,var(--lab-surface),var(--lab-soft));display:flex;flex-direction:column;justify-content:space-between}
 .fd-dashboard[data-direction=wallet] .fd-wallet-main{flex-direction:column;justify-content:center;gap:var(--tree-xl);padding-block:var(--tree-xl);text-align:center}
 .fd-dashboard[data-direction=wallet] .fd-balance{font-size:var(--profile-px-56)}
@@ -151,7 +151,7 @@
 .fd-schedule-date .demo-icon{display:flex;width:var(--tree-lg);height:var(--tree-lg);flex:none}.fd-schedule-date svg{width:100%;height:100%}
 .fd-nearest-badge{margin-inline-start:auto;font-weight:400}
 .fd-schedule-item{display:flex;justify-content:space-between;align-items:center;gap:var(--tree-md);width:100%;border:0;border-radius:var(--tree-md);background:transparent;padding:var(--tree-md);text-align:left;color:var(--lab-ink);font:inherit;cursor:pointer}
-.fd-schedule-item:hover{background:var(--fd-tint)}.fd-schedule-item:focus-visible{outline:var(--tree-focus) solid var(--lab-link)}
+.fd-schedule-item:hover{background:var(--neutral-hover)}.fd-schedule-item:focus-visible{outline:var(--tree-focus) solid var(--lab-link)}
 .fd-schedule-item strong,.fd-schedule-item b{font-size:var(--tree-body);font-weight:500}.fd-schedule-item b{white-space:nowrap;font-variant-numeric:tabular-nums}
 .fd-schedule-status{display:block;margin-top:var(--tree-xs);font-size:var(--tree-caption);color:var(--lab-muted)}
 .fd-pending .fd-details .fd-schedule{margin-top:var(--tree-md)}
@@ -226,7 +226,7 @@
 .fd-dashboard .fd-schedule-date .demo-icon{width:var(--tree-xl);height:var(--tree-xl);color:var(--lab-muted)}
 .fd-dashboard .fd-schedule-item{padding:var(--tree-md) 0;border-radius:var(--tree-sm);position:relative;background:transparent;isolation:isolate}
 .fd-dashboard .fd-schedule-item::before{content:'';position:absolute;inset:var(--tree-xs) calc(-1 * var(--tree-sm));border-radius:var(--tree-sm);z-index:-1}
-.fd-dashboard .fd-schedule-item:hover::before{background:var(--fd-tint)}
+.fd-dashboard .fd-schedule-item:hover::before{background:var(--neutral-hover)}
 .fd-dashboard .fd-pending .finance-income-value{margin-bottom:var(--tree-xl)}
 
 .fd-package-empty{display:flex;align-items:center;gap:var(--tree-lg);flex-wrap:wrap}.fd-package-empty>.fd-icon{flex:none}.fd-package-empty-copy{flex:1;min-width:160px}.fd-package-empty-copy h3{margin:0;font-size:var(--tree-body);font-weight:500}.fd-package-empty-copy p{margin:var(--tree-sm) 0 0;line-height:1.5}.fd-package-empty>button{flex:none;margin-left:auto}
@@ -239,7 +239,7 @@
   grid-template-areas: "balance balance" "pending income" "package binary";
 }
 .fd-summary .fd-wallet-shell { padding: 0; background: transparent; box-shadow: none; }
-.fd-summary .fd-wallet { background: var(--lab-surface); box-shadow: inset 0 0 0 var(--tree-line) var(--lab-line); }
+.fd-summary .fd-wallet { background: var(--lab-surface); box-shadow: var(--cab-card-outline); }
 .fd-summary .fd-balance { font-size: var(--profile-px-40); letter-spacing: -.03em; }
 .fd-summary.fd-dashboard .profile-card-heading h2 { font-size: var(--profile-px-20); font-weight: 600; line-height: 1.3; }
 .fd-summary .fd-section-total,
@@ -355,13 +355,13 @@
 
 .finances .fd-wallet-shell,.cabinet-overview .fd-wallet-shell {padding:0;background:transparent;box-shadow:none}
 .finances .fd-dashboard[data-direction=calm] .fd-wallet,.cabinet-overview .fd-dashboard[data-direction=calm] .fd-wallet {
-  background:var(--lab-surface);box-shadow:inset 0 0 0 var(--tree-line) var(--lab-line);
+  background:var(--lab-surface);box-shadow:var(--cab-card-outline);
 }
 .finances .fd-dashboard {--fd-inset:var(--cab-card-inset);--fd-gap:var(--tree-gap)}
 .finances .fd-dashboard .fd-plan-compare>div,
 .own-card-legs .genealogy-leg-stat,
 :is(.finances,.overview-binary) .fd-dashboard .fd-legs .genealogy-leg-stat {
-  background:var(--lab-surface);border:var(--tree-line) solid var(--lab-line);
+  background:var(--lab-surface);border:var(--tree-line) solid var(--content-card-line);
   border-radius:var(--fd-inner,var(--tree-lg));padding:var(--tree-lg);box-shadow:none;
 }
 :is(.finances,.overview-binary) .fd-dashboard .fd-legs .genealogy-leg-stat:has(.own-leg-check) {

@@ -58,7 +58,7 @@
 .checkout-editor-fields .profile-field .real-field,.checkout-editor-address .profile-field .real-field{width:100%!important}
 .checkout-address-suggestions{position:absolute;top:100%;left:0;right:0;z-index:2;display:grid;max-height:var(--profile-px-220);overflow:auto;padding:var(--profile-s4);background:var(--lab-surface);border:var(--profile-px-1) solid var(--lab-line);border-radius:var(--profile-s12)}
 .checkout-address-suggestions button{display:grid;gap:var(--profile-s4);text-align:left;padding:var(--profile-s8) var(--profile-s12);background:var(--lab-surface);color:var(--lab-ink);font:inherit;border:0;border-radius:var(--profile-s8);cursor:pointer}
-.checkout-address-suggestions button:hover{background:var(--lab-soft)}
+.checkout-address-suggestions button:hover{background:var(--neutral-hover)}
 .checkout-address-suggestions button:focus-visible{outline:var(--profile-px-2) solid var(--lab-link);outline-offset:calc(-1 * var(--profile-px-2))}
 .checkout-address-suggestions small{color:var(--lab-muted);font-size:var(--profile-px-14)}
 .checkout-address-unit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--profile-s8)}

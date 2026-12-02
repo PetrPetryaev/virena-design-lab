@@ -1,6 +1,6 @@
 .learning-page{display:grid;gap:24px;color:var(--lab-ink)}
 .learning-intro h2,.learning-course-title h2{margin:0 0 8px}.learning-intro p,.learning-course-title p{margin:0;color:var(--lab-muted)}
-.learning-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,340px));gap:20px}.learning-card,.learning-course-panel{background:var(--lab-surface,#fff);border:1px solid var(--lab-line);border-radius:16px;overflow:hidden}.learning-cover{aspect-ratio:16/9;overflow:hidden;background:var(--lab-soft)}.learning-cover img{display:block;width:100%;height:100%;object-fit:cover}.learning-card-content{padding:20px;display:grid;gap:12px}.learning-card h3,.learning-card p,.learning-content h3{margin:0}.learning-card p,.learning-meta,.learning-eyebrow{color:var(--lab-muted)}.learning-card-content>button{width:100%}.learning-progress{display:flex;align-items:center;gap:12px;color:var(--lab-muted);font-size:13px}.learning-progress progress{flex:1;min-width:0;accent-color:var(--lab-link)}
+.learning-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,340px));gap:20px}.learning-card,.learning-course-panel{background:var(--lab-surface,#fff);border:1px solid var(--content-card-line);border-radius:16px;overflow:hidden}.learning-cover{aspect-ratio:16/9;overflow:hidden;background:var(--lab-soft)}.learning-cover img{display:block;width:100%;height:100%;object-fit:cover}.learning-card-content{padding:20px;display:grid;gap:12px}.learning-card h3,.learning-card p,.learning-content h3{margin:0}.learning-card p,.learning-meta,.learning-eyebrow{color:var(--lab-muted)}.learning-card-content>button{width:100%}.learning-progress{display:flex;align-items:center;gap:12px;color:var(--lab-muted);font-size:13px}.learning-progress progress{flex:1;min-width:0;accent-color:var(--lab-link)}
 .learning-course-nav{display:flex}
 .learning-course-title{display:grid;gap:6px}
 .learning-course-title h2{margin:0}
@@ -22,7 +22,7 @@
 .learning-question legend{padding:0;margin-bottom:10px;font-weight:600}
 .learning-question+.learning-question{margin-top:8px}
 .learning-question p{color:var(--lab-error);margin:0}
-.learning-result{text-align:center;display:grid;justify-items:center;gap:16px;padding:32px}.learning-result>span{font-size:36px}.learning-result p{margin:0}.learning-empty{padding:32px}
+.learning-result{text-align:center;display:grid;justify-items:center;gap:16px;padding:32px}.learning-result p{margin:0}.learning-empty{padding:32px}
 @media(max-width:700px){.learning-grid{grid-template-columns:1fr}.learning-layout{grid-template-columns:1fr}.learning-course{gap:16px}.learning-sidebar{padding:0 18px 12px;border-inline-start:0;border-top:1px solid var(--lab-line)}.learning-content{padding:18px}.learning-actions{flex-direction:column-reverse}.learning-actions>button{width:100%}}
 
 .learning-empty{display:grid;justify-items:center;text-align:center;gap:16px}.learning-empty h2,.learning-empty p{margin:0}.learning-empty p{color:var(--lab-muted)}

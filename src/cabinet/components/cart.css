@@ -52,8 +52,7 @@
 
 /* Neutralize the showcase sidebar defaults on the order summary. */
 .cart-summary{width:auto;border:0;overflow:visible;scrollbar-gutter:auto}
-.cart-items,.cart-summary,.cart-state{box-shadow:inset 0 0 0 var(--profile-px-1) var(--lab-line)}
-[data-design=soft] :is(.cart-items,.cart-summary,.cart-state){box-shadow:none}
+.cart-items,.cart-summary,.cart-state{box-shadow:var(--cab-card-outline)}
 .cart-summary dt,.cart-summary dd{min-width:0}
 .cart-summary dt{overflow-wrap:anywhere}
 
@@ -79,11 +78,11 @@
 /* Marketplace revision: products and order total form two distinct surfaces. */
 [data-design-revision=after] .cart .cart-items{background:transparent;box-shadow:none;overflow:visible}
 [data-design-revision=after] .cart .cart-item{background:var(--lab-surface)}
-[data-design-revision=after] .cart .cart-item{border-radius:var(--profile-radius);margin-bottom:var(--profile-px-12);box-shadow:none}
+[data-design-revision=after] .cart .cart-item{border-radius:var(--profile-radius);margin-bottom:var(--profile-px-12);box-shadow:var(--cab-card-outline)}
 [data-design-revision=after] .cart-art{background:var(--lab-soft);border-radius:var(--profile-radius)}
 [data-design-revision=after] .cart-product-copy h2{font-weight:600;letter-spacing:-.02em}
 [data-design-revision=after] .cart-line-total{font-weight:600}
-[data-design-revision=after] .cart-summary{background:var(--lab-surface);border:1px solid var(--lab-line);box-shadow:none;border-radius:var(--profile-large-radius)}
+[data-design-revision=after] .cart-summary{background:var(--lab-surface);border:1px solid var(--content-card-line);box-shadow:none;border-radius:var(--profile-large-radius)}
 [data-design-revision=after] .cart-summary h2{font-size:var(--profile-px-20);letter-spacing:-.02em}
 [data-design-revision=after] .cart-summary .cart-total{align-items:center;font-size:var(--profile-px-16)}
 [data-design-revision=after] .cart-total dd{font-size:var(--profile-px-24);line-height:var(--profile-px-32);letter-spacing:-.03em}

@@ -12,7 +12,7 @@
 .overview-comparison .overview-profile-meta{grid-template-columns:repeat(3,minmax(0,1fr))}
 .overview-comparison .overview-profile-meta dt .cab-solar-icon,.overview-comparison .overview-profile-meta dt .demo-icon,.overview-comparison .partner-stat-title .cab-solar-icon,.overview-comparison .partner-stat-title .demo-icon{width:24px;height:24px;flex:0 0 24px;color:var(--lab-ink);opacity:1}
 .partner-stat-link{color:var(--lab-ink);text-decoration:none;position:relative;transition:background .18s ease;cursor:pointer}
-.partner-stat-link:hover{background:var(--lab-soft)}
+.partner-stat-link:hover{background:var(--neutral-hover)}
 .partner-stat-link:focus-visible{outline:2px solid var(--lab-link);outline-offset:-3px}
 .partner-stat-chevron{margin-left:auto;opacity:.55;display:flex;transition:transform .18s ease,opacity .18s ease}
 .partner-stat-link:hover .partner-stat-chevron{transform:translateX(3px);opacity:1}
@@ -177,7 +177,7 @@
 }
 .overview-comparison .partner-dashboard :is(.partner-metric-strip,.partner-business-grid)>.partner-stat::before{
  content:"";position:absolute;inset:var(--overview-hover-top,var(--ov-xs)) var(--overview-hover-right,var(--ov-xs)) var(--overview-hover-bottom,var(--ov-xs)) var(--overview-hover-left,var(--ov-xs));border-radius:var(--ov-sm);z-index:-1;pointer-events:none;
- background:var(--lab-soft);opacity:0;transition:opacity .18s ease;
+ background:var(--neutral-hover);opacity:0;transition:opacity .18s ease;
 }
 .overview-comparison .partner-dashboard :is(.partner-metric-strip,.partner-business-grid)>.partner-stat::after{
  content:"";position:absolute;inset:0;pointer-events:none;z-index:-2;

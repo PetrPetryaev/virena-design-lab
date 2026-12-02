@@ -19,8 +19,8 @@
 .password-rules{margin-top:8px!important}
 
 /* Neutral palette for actions, independent of brand links and charts. */
-:root{--action-primary:#171717;--action-primary-hover:#333;--action-primary-pressed:#474747;--action-primary-ink:#fff;--action-secondary:#fff;--action-secondary-hover:#f4f4f4;--action-secondary-pressed:#eaeaea;--action-secondary-ink:#202124;--action-secondary-line:#c9c9c9}
-:root[data-theme=dark]{--action-primary:#f5f5f5;--action-primary-hover:#dedede;--action-primary-pressed:#c8c8c8;--action-primary-ink:#171717;--action-secondary:#202329;--action-secondary-hover:#30343b;--action-secondary-pressed:#3a3f47;--action-secondary-ink:#f1f3f6;--action-secondary-line:#69717d}
+:root{--action-primary:#171717;--action-primary-hover:#333;--action-primary-pressed:#474747;--action-primary-ink:#fff;--action-secondary:#fff;--action-secondary-hover:var(--neutral-hover);--action-secondary-pressed:#eaeaea;--action-secondary-ink:#202124;--action-secondary-line:#c9c9c9}
+:root[data-theme=dark]{--action-primary:#f5f5f5;--action-primary-hover:#dedede;--action-primary-pressed:#c8c8c8;--action-primary-ink:#171717;--action-secondary:#202329;--action-secondary-hover:var(--neutral-hover);--action-secondary-pressed:#3a3f47;--action-secondary-ink:#f1f3f6;--action-secondary-line:#69717d}
 [data-ui=Button][data-tone=Primary]>.motion-surface{background:var(--action-primary)!important;color:var(--action-primary-ink);box-shadow:none!important}
 [data-ui=Button][data-tone=Primary][data-state=Hover]>.motion-surface{background:var(--action-primary-hover)!important}
 [data-ui=Button][data-tone=Primary][data-state=Pressed]>.motion-surface{background:var(--action-primary-pressed)!important}

@@ -15,7 +15,7 @@
   display: grid;
   align-content: start;
   padding: 0;
-  border: 1px solid var(--lab-line);
+  border: 1px solid var(--content-card-line);
   border-radius: 16px;
   background: var(--lab-surface);
   color: var(--lab-ink);

@@ -18,7 +18,7 @@
 .locations-place-region{color:var(--lab-muted)}
 .locations-result-bar .locations-result{font:600 20px/1.3 Inter,system-ui,sans-serif;color:var(--lab-ink)}
 .locations-results{display:grid;flex:1 0 0;min-height:200px;grid-template: minmax(0,1fr) / minmax(0,1.55fr) minmax(min(270px,45%),1fr);gap:16px}
-.locations-map{position:relative;min-width:0;min-height:0;isolation:isolate;border:1px solid var(--lab-line);border-radius:16px;overflow:hidden;background:var(--lab-soft)}
+.locations-map{position:relative;min-width:0;min-height:0;isolation:isolate;border:1px solid var(--content-card-line);border-radius:16px;overflow:hidden;background:var(--lab-soft)}
 .locations-map-surface{height:100%;background:var(--lab-soft)}
 .locations-map-warning{position:absolute;z-index:500;left:50%;transform:translateX(-50%);max-width:calc(100% - 88px);width:max-content;margin:0;padding:8px 12px;border:1px solid var(--lab-line);border-radius:8px;background:var(--lab-surface);color:var(--lab-ink);font-size:12px;text-align:center}
 .locations-map-warning{top:12px}
@@ -30,7 +30,7 @@
 .locations-list{display:grid;align-content:start;gap:16px;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
 .locations-group{display:grid;gap:8px;min-width:0}
 .locations-group>h2{margin:0;font-size:14px;line-height:1.4;font-weight:600;color:var(--lab-muted)}
-.locations-card{overflow:hidden;border-radius:12px;border:1px solid var(--lab-line);min-width:0;background:var(--lab-surface)}
+.locations-card{overflow:hidden;border-radius:12px;border:1px solid var(--content-card-line);min-width:0;background:var(--lab-surface)}
 .locations-card-select,.locations-skeleton-card{width:100%;display:grid;grid-template-columns:minmax(48px,24%) minmax(0,1fr);gap:16px;align-items:center;padding:16px}
 .locations-card-select{grid-template-columns:64px minmax(0,1fr)}
 .locations-card-select{text-align:left;border:0;border-radius:inherit;color:inherit;background:transparent}
@@ -57,7 +57,7 @@
 .locations-schedule dd{margin:0;font-variant-numeric:tabular-nums}
 .locations-schedule{display:grid;gap:6px;width:100%;margin:12px 0;font-size:14px;color:var(--lab-ink)}
 .locations-card-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
-.locations-row-actions{display:grid;justify-items:start;gap:10px;margin:0 16px 16px;padding-top:10px;border-top:1px solid var(--lab-line)}
+.locations-row-actions{display:grid;justify-items:start;gap:10px;margin:0 16px 16px;padding-top:10px;border-top:1px solid var(--table-divider)}
 .locations-row-actions :is(.locations-schedule,.locations-card-actions){margin:0}
 .locations-skeleton-count,.locations-skeleton-card span{display:block;background:var(--lab-skeleton)}
 .locations-skeleton-count{width:140px;height:12px;margin-block:2px;border-radius:6px}
@@ -100,7 +100,7 @@
 
 .locations-details-body{display:grid;gap:16px;width:100%;min-width:0}
 .locations-details-body .locations-card-actions{margin:0;justify-content:space-between}
-.locations-details-body :is(.locations-hours,.locations-contacts){display:grid;gap:8px;margin:0;border-top:1px solid var(--lab-line);padding-top:16px}
+.locations-details-body :is(.locations-hours,.locations-contacts){display:grid;gap:8px;margin:0;border-top:1px solid var(--table-divider);padding-top:16px}
 .locations-details-body h3{margin:0;font:600 16px/1.4 Inter,system-ui,sans-serif;color:var(--lab-ink)}
 .locations-details-body .locations-schedule{margin:0}
 

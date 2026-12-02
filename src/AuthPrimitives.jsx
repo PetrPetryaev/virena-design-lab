@@ -4,6 +4,10 @@ import './ds/segmented-tabs.css';
 
 const authTabs=[['login','Вход'],['register','Регистрация']];
 
+export function SuccessMark({Shared}){
+ return <span className="auth-success-icon" aria-hidden="true"><Shared.Icon name="Auth / Icon / Success" tintColor="#28734b"/></span>;
+}
+
 export function SegmentedTabs({items,value,onChange,disabled=false,label,idPrefix,panelId,className='',surface='card'}){
  const track=useRef(null);
  useEffect(()=>{const el=track.current,selected=el?.querySelector('[aria-selected=true]');if(!selected)return;const a=el.getBoundingClientRect(),b=selected.getBoundingClientRect();if(b.left<a.left)el.scrollLeft+=b.left-a.left;else if(b.right>a.right)el.scrollLeft+=b.right-a.right;},[value]);
@@ -42,14 +46,12 @@ export function AuthPrimitiveDemo({name,Shared,db}){
  const [password,setPassword]=useState(''),[code,setCode]=useState(''),[date,setDate]=useState(''),[sponsor,setSponsor]=useState(''),[hasSponsor,setHasSponsor]=useState(true);
  const group=componentName=>db.components.find(c=>c.name===componentName);
  const tabsDemo=name==='Auth / Flow tabs';
- const iconDemo=name==='Auth / Success'||name==='Auth / Toast';
- const iconName=name==='Auth / Toast'?'Auth / Icon / Success':'Auth / Icon / Success';
  if(tabsDemo)return <div className="preview"><div className="tabs-surface-examples">
    <TabsSurfaceExample surface="card" title="На карточке"/>
    <TabsSurfaceExample surface="page" title="На фоне страницы"/>
  </div></div>;
- if(name==='Auth / Toast')return <div className="playground"><div className="preview"><div className="real-stage"><div className="catalog-toast"><Shared.Button group={group('Boris / Button')} choice={{Tone:'Primary',Size:'48'}} label="Показать уведомление" onClick={()=>setToast(true)}/>{toast&&<div className="auth-toast" role="status"><Shared.Icon name={iconName} tintColor="#28734b"/>{t('Новый код отправлен')}<button type="button" aria-label="Закрыть уведомление" onClick={()=>setToast(false)}>×</button></div>}</div></div></div><div className="controls"><small>Уведомление появляется по действию и закрывается кнопкой.</small></div></div>;
- if(iconDemo)return <div className="playground"><div className="preview"><div className="real-stage">{name==='Auth / Toast'?<div className="auth-toast" role="status"><Shared.Icon name={iconName} tintColor="#28734b"/>{t('Новый код отправлен')}</div>:<div className="auth-success-icon" aria-hidden="true"><Shared.Icon name={iconName} tintColor="#28734b"/></div>}</div><div className="preview-status">{name}</div></div><div className="controls"><small>Значок из DS: Auth / Icon / Success.</small></div></div>;
+ if(name==='Auth / Toast')return <div className="playground"><div className="preview"><div className="real-stage"><div className="catalog-toast"><Shared.Button group={group('Boris / Button')} choice={{Tone:'Primary',Size:'48'}} label="Показать уведомление" onClick={()=>setToast(true)}/>{toast&&<div className="auth-toast" role="status"><Shared.Icon name="Auth / Icon / Success" tintColor="#28734b"/>{t('Новый код отправлен')}<button type="button" aria-label="Закрыть уведомление" onClick={()=>setToast(false)}>×</button></div>}</div></div></div><div className="controls"><small>Уведомление появляется по действию и закрывается кнопкой.</small></div></div>;
+ if(name==='Auth / Success')return <div className="playground"><div className="preview"><div className="real-stage"><SuccessMark Shared={Shared}/></div><div className="preview-status">{name}</div></div><div className="controls"><small>Значок из DS: Auth / Icon / Success.</small></div></div>;
  if(name==='Auth / Password rules')return <div className="playground"><div className="preview"><div className="real-stage"><Shared.Field group={group('Auth / Input')} embedded type="Password" label={t('Пароль')} placeholder={t('Введите пароль')} value={password} onChange={setPassword} showPasswordRules/></div><div className="preview-status" role="status">{password?t('Проверка пароля'):t('Введите пароль')}</div></div><div className="controls"><small>Правила обновляются при вводе.</small></div></div>;
  if(name==='Auth / Code')return <div className="playground"><div className="preview"><div className="real-stage"><Shared.Field group={group('Auth / Input')} embedded type="Code" label={t('Код подтверждения')} placeholder="123456" codeLength={6} value={code} onChange={setCode}/></div><div className="preview-status" role="status">{code?`${code.length}/6`:t('Введите код')}</div></div><div className="controls"><small>Введите или вставьте код подтверждения.</small></div></div>;
  if(name==='Auth / Date')return <div className="playground"><div className="preview"><div className="real-stage"><Shared.Field group={group('Auth / Input')} embedded type="Date" label={t('Дата рождения')} placeholder={t('ДД.ММ.ГГГГ')} value={date} onChange={setDate}/></div><div className="preview-status" role="status">{date||t('Введите дату рождения')}</div></div><div className="controls"><small>Дату можно ввести вручную или выбрать в календаре.</small></div></div>;

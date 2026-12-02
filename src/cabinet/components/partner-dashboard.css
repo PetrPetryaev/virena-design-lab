@@ -183,7 +183,7 @@
 /* Overview: compact identity, earned purchase cap and shared tree metrics. */
 .pd-identity-row { display:flex; flex-direction:column; align-items:flex-start; gap:var(--ov-xs); min-width:0 }
 .pd-identity-link { display:flex; align-items:center; gap:var(--ov-sm); flex:1; min-width:0; padding:var(--ov-xs); margin:calc(-1 * var(--ov-xs)); border-radius:var(--ov-sm); text-decoration:none; color:inherit }
-.pd-identity-link:hover { background:var(--lab-hover) }
+.pd-identity-link:hover { background:var(--neutral-hover) }
 .pd-identity-link:focus-visible { outline:2px solid var(--lab-link); outline-offset:2px }
 .pd-identity-link .overview-avatar { width:var(--profile-px-64,64px); height:var(--profile-px-64,64px); flex:none }
 .pd-identity-copy { display:grid; gap:var(--ov-xs); min-width:0; flex:1 }
@@ -331,7 +331,7 @@
 .cabinet-overview .pd-career-progress {height:var(--chart-bar-height);border-radius:8px}
 .cabinet-overview .pd-career-progress>span {background:var(--chart-green)}
 .cabinet-overview .partner-dashboard :is(.pd-package-hero,.pd-placement-tile,.pd-leg-metrics .genealogy-leg-stat,.pd-profile-composite .pd-career-compact) {
-  background:var(--lab-surface);border-radius:16px;box-shadow:inset 0 0 0 1px var(--lab-line);
+  background:var(--lab-surface);border-radius:16px;box-shadow:var(--cab-card-outline);
 }
 .cabinet-overview .pd-package-card {min-height:0}
 .cabinet-overview .pd-development .participant-facts {gap:0;font-size:var(--overview-body)}

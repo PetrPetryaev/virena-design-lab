@@ -43,7 +43,7 @@
   gap: 0;
   border-radius: var(--cab-radius);
   background: var(--lab-surface);
-  box-shadow: inset 0 0 0 1px var(--lab-line);
+  box-shadow: var(--cab-card-outline);
   padding: var(--profile-px-32, 32px) var(--ov-md);
   align-items: center;
 }
@@ -55,7 +55,7 @@
   padding: var(--ov-md);
   border-radius: var(--cab-radius);
   background: var(--lab-surface);
-  box-shadow: inset 0 0 0 1px var(--lab-line);
+  box-shadow: var(--cab-card-outline);
 }
 
 .cabinet .overview-framed-profile .pd-layout[data-layout="desk"] .pd-layout-person .overview-profile {
@@ -213,7 +213,7 @@
 .pd-desk .pd-layout-person .overview-profile {grid-column:auto}
 .pd-sponsor-details summary {cursor:pointer;color:var(--lab-muted);font-size:var(--overview-label);padding:8px}
 .pd-desk .pd-layout-person .pd-sponsor-details .overview-sponsor {margin:0;padding:8px;box-shadow:none}
-.pd-desk-rank {padding:var(--cab-card-inset);border:1px solid var(--lab-line);border-radius:var(--cab-radius);background:var(--lab-surface)}
+.pd-desk-rank {padding:var(--cab-card-inset);border:1px solid var(--content-card-line);border-radius:var(--cab-radius);background:var(--lab-surface)}
 .pd-desk-rank h3 {font-size:var(--cab-card-title);margin:0 0 16px}
 .pd-desk-rank .genealogy-rank {margin:0}
 @container (max-width:779px) {
@@ -228,9 +228,9 @@
 .pd-desk .pd-layout-person .pd-identity-row {grid-template-columns:auto minmax(0,1fr) auto}
 .pd-desk .pd-layout-person .pd-identity-actions {grid-column:3;grid-row:1/span 2;margin:0;justify-self:end}
 .pd-desk .pd-identity-heading .preview-control {margin-inline-start:4px}
-.pd-member-summary {display:grid;gap:var(--ov-md);padding:var(--cab-card-inset);border:1px solid var(--lab-line);border-radius:var(--cab-radius);background:var(--lab-surface)}
+.pd-member-summary {display:grid;gap:var(--ov-md);padding:var(--cab-card-inset);border:1px solid var(--content-card-line);border-radius:var(--cab-radius);background:var(--lab-surface)}
 .pd-layout.pd-desk .pd-member-summary .pd-layout-person {padding:0;background:transparent;box-shadow:none}
-.pd-brief-strip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:12px;border:1px solid var(--lab-line);border-radius:16px}
+.pd-brief-strip {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding-block:12px;border:1px solid var(--content-card-line);border-radius:16px}
 .pd-brief-members {display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .pd-brief-strip > div {display:grid;align-content:center;gap:6px}
 .pd-brief-strip > div {min-width:0;padding-inline:16px}
@@ -240,7 +240,7 @@
 .pd-brief-title:hover,.pd-sponsor-chat:hover {color:var(--lab-muted)}
 .pd-brief-rank {display:flex;align-items:center;gap:8px}
 .pd-brief-rank .genealogy-rank {margin:0;--tree-rank-gold:var(--lab-rank-gold)}
-.cabinet .pd-brief-strip .overview-sponsor {padding:0;box-shadow:none;border:0;border-radius:0;background:transparent}
+.cabinet .pd-brief-strip .overview-sponsor {--cab-card-outline:none;padding:0;box-shadow:none;border:0;border-radius:0;background:transparent}
 .pd-brief-strip .overview-identity-content {display:flex;align-items:center;justify-content:space-between;gap:8px}
 .pd-brief-strip .overview-person>div {min-width:0!important}
 .pd-brief-strip .overview-person h2 {font-size:var(--overview-body)}
