@@ -380,3 +380,9 @@
 .checkout-sale-consent{display:flex;align-items:center;gap:var(--profile-s8);margin-block:var(--profile-s16);cursor:pointer}
 .checkout-sale-consent input{inline-size:1.25rem;block-size:1.25rem;accent-color:var(--lab-accent)}
 .checkout-bonus-amount{display:grid;gap:var(--profile-s8);margin-top:var(--profile-s12)}
+
+.checkout-triangle-items{display:grid;gap:var(--profile-px-8)}
+.checkout-triangle-items summary strong{margin-inline-start:var(--profile-px-8)}
+.checkout-pay-review{display:grid;gap:var(--profile-px-12)}
+.checkout-pay-review h2{margin:0 0 var(--profile-px-8);font-size:var(--profile-px-16)}
+.checkout-pay-review p{margin:0}

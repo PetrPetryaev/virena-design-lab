@@ -6,6 +6,7 @@ import {partnerPackages} from '../cabinet/components/packageData.js';
 import {financeScenarios} from '../cabinet/components/financeData.js';
 import {memberStates} from '../cabinet/components/memberStates.js';
 import {events as calendarEvents} from '../cabinet/calendarData.js';
+import {triangleScenarios} from '../cabinet/components/triangleCells.js';
 import {videos} from '../cabinet/videoData.js';
 
 const link = (page, label, params = {}) => ({label, url:'?' + new URLSearchParams({tab:'cabinet', page, ...params})});
@@ -122,6 +123,14 @@ const locationLinks = [locations('Список шоу-румов'),locations('К
  ...scenarios('locations','locationsState',{loading:'Загрузка',empty:'Нет точек',error:'Ошибка загрузки'})];
 const support = [link('support','Обращения'),intent('support','Новое обращение','new')];
 
+const triangle = Object.entries(triangleScenarios).filter(([id])=>id!=='no-triangle-free').map(([id,label])=>({
+ ...link('triangle',label,{triangleScenario:id}),id,
+}));
+const trianglePurchase=[
+ {...link('triangle','Первая покупка · свободны оба места',{member:'partner',triangleScenario:'no-triangle-free'}),id:'purchase'},
+ {id:'purchase-cart',label:'Первая покупка · корзина',url:'?tab=store&page=cart&member=partner&triangleScenario=no-triangle-free',section:'Корзина'},
+];
+
 const issueLinks = {
  337:shell, 339:profileLinks, 340:treeLinks, 341:overviewLinks, 342:invitationLinks, 343:financeLinks,
  344:orderLinks, 345:offerLinks, 346:newsLinks, 347:calendarLinks, 348:learning, 349:materials, 350:locationLinks,
@@ -149,5 +158,6 @@ export default function cabinet(issue) {
  if(issue.id==='TES-746')return [
   {...purchases,id:'orders'},{...link('orders','Подарочный заказ · выбор адреса',{ordersScenario:'gift'}),id:'gift'},...orderLinks,
  ];
+ if(issue.id==='TES-755')return [...triangle,...trianglePurchase];
  return issueLinks[Number(issue.id?.replace(/^TES-/,''))] || [];
 }

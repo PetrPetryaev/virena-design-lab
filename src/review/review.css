@@ -252,3 +252,16 @@ html, body, #root {min-height: 100%; margin: 0}
  .review-public .review-controls{gap:8px}
  .review-public .review-state-control{width:100%}
 }
+
+.review-triangle-restart{
+ justify-self:start;
+ border:1px solid var(--lab-line);
+ border-radius:12px;
+ padding:10px 16px;
+ min-height:44px;
+ font:inherit;
+ cursor:pointer;
+ color:var(--lab-ink);
+ background:var(--lab-surface);
+}
+.review-triangle-restart:hover{background:var(--neutral-hover)}

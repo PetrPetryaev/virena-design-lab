@@ -17,14 +17,14 @@ const devices = [
 const screenSections = {
   overview: 'Главная', profile: 'Профиль', genealogy: 'Бинарное дерево',
   participants: 'Участники', invitations: 'Приглашения', finances: 'Финансы',
-  orders: 'Мои покупки', offers: 'Акции', news: 'Новости', calendar: 'Календарь',
+  triangle: 'Треугольник', orders: 'Мои покупки', offers: 'Акции', news: 'Новости', calendar: 'Календарь',
   learning: 'Обучение', materials: 'Материалы', locations: 'Шоу-румы', support: 'Поддержка',
   shop: 'Каталог', cart: 'Корзина', checkout: 'Оформление заказа',
 };
 
 function selection() {
   const params = new URLSearchParams(location.search);
-  return {issue: params.get('issue'), state: params.get('state'), device: params.get('device')};
+  return {issue: params.get('issue'), state: params.get('state'), device: params.get('device'), triangleRun: params.get('triangleRun')};
 }
 
 function screenUrl(value) {
@@ -133,6 +133,15 @@ export function PublicReviewPage(){
     return ()=>window.removeEventListener('popstate',read);
   },[]);
   useEffect(()=>{document.title=issue?issue.title+' · '+issue.id+' · Virena':'Дизайн-задачи · Virena';},[issue]);
+  const showTriangleRun=issue?.id==='TES-755'&&['purchase','purchase-cart'].includes(state?.value);
+  const previewUrl=state?new URL(state.href):null;
+  if(issue?.id==='TES-755'&&chosen.triangleRun)previewUrl?.searchParams.set('triangleRun',chosen.triangleRun);
+  function restartTriangle(){
+    const url=new URL(location.href);
+    url.searchParams.set('triangleRun',crypto.randomUUID());
+    history.pushState(null,'',url);
+    setChosen(selection());
+  }
   function change(nextState,nextDevice){
     const url=new URL(location.href);
     url.searchParams.set('state',nextState);
@@ -147,8 +156,9 @@ export function PublicReviewPage(){
       {issue?<a className="review-top-link" href={'https://linear.app/teslavita/issue/'+issue.id} target="_blank" rel="noreferrer">Обсудить в Linear ↗</a>:<a className="review-top-link" href={appRoot.href}>Витрина ↗</a>}
     </header>
     {issue&&state?<main className="review-main">
-      <ScreenPreview url={state.href} title={issue.id+' — '+state.label} device={device}/>
+      <ScreenPreview url={previewUrl.href} title={issue.id+' — '+state.label} device={device}/>
       <ReviewControls states={states} state={state} device={device} onState={value=>change(value,device)} onDevice={value=>change(state.value,value)}/>
+      {showTriangleRun&&<button type="button" className="review-triangle-restart" onClick={restartTriangle}>Начать проверку заново</button>}
     </main>:<main className="review-public-list">
       {chosen.issue&&<p role="status">Задача не найдена. Выберите экран из списка.</p>}
       <nav aria-label="Дизайн-задачи">{reviewIssues.map(item=><a key={item.id} href={'?issue='+item.id}><span>{item.title}</span><small>{item.id}</small></a>)}</nav>

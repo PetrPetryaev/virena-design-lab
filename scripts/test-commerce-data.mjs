@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {checkoutErrors,checkoutPayerCell,checkoutQuote,createDemoOrder,deliveryDates,deliveryMapAddress,emptyCheckout,exampleDeliverySlots,exampleShowrooms,fulfillmentDetails} from '../src/cabinet/components/commerceData.js';
+import {checkoutErrors,checkoutPayerCell,checkoutQuote,createDemoOrder,createTriangleOrders,triangleQuote,startTriangle,deliveryDates,deliveryMapAddress,emptyCheckout,exampleDeliverySlots,exampleShowrooms,fulfillmentDetails} from '../src/cabinet/components/commerceData.js';
 
 const products=[{id:'training',name:'Обучающий бот',category:'online',price:29,description:'Обучение'}];
 const lines=[{productId:'training',quantity:1}],draft={...emptyCheckout(),payment:'external'};
@@ -66,4 +66,21 @@ assert.ok(checkoutErrors({...pickup,pickupOther:true,pickupName:'Анна'},true
 assert.ok(checkoutErrors({...selected,deliveryOther:true,deliveryName:'Анна',deliveryPhone:'+7999999999999999999'},true,'all',friday).deliveryPhone);
 assert.equal(deliveryMapAddress({country:'Россия',city:'Москва',address:'Тестовая улица, 5 кв. 8',postal:'123456'}),'Россия, Москва, Тестовая улица, 5');
 assert.equal(deliveryMapAddress({country:'Россия',city:'Москва',address:'Тестовая улица, 5, стр. 8, кв. 2',postal:'123456'}),'Россия, Москва, Тестовая улица, 5, стр. 8');
-console.log('PASS checkout choices, fulfillment dates and branches, and legacy payment draft');
+const triangle={...startTriangle(),right:[...startTriangle().right,...physicalLines]};
+const triangleDraft={...draft,useBonus:true,bonusAmount:'23,01'};
+const triangleCatalog=[...products,...physicalProducts];
+const triangleMain=[...lines,{productId:'pulse-top-up',quantity:1,unitCents:1025}];
+const consolidated=triangleQuote(triangleMain,triangleCatalog,triangleDraft,triangle);
+const orders=createTriangleOrders(triangleMain,triangleCatalog,triangleDraft,triangle,['101','102','103']);
+assert.equal(consolidated.goodsCents,96925);
+assert.equal(consolidated.bonusCents,2301);
+assert.deepEqual(orders.map(order=>[order.id,order.cellRole,order.paymentGroupId,order.deliveryCents]),[
+ ['101','main','101',0],['102','left','101',0],['103','right','101',990],
+]);
+for(const field of ['goodsCents','taxCents','deliveryCents','bonusCents','payableCents']){
+ assert.equal(orders.reduce((sum,order)=>sum+order.quote[field],0),consolidated[field]);
+}
+assert.equal(orders[0].items.find(item=>item.productId==='pulse-top-up').unitCents,1025);
+assert.equal(orders[0].bonusCents,1208);
+assert.equal(triangleQuote(triangleMain,triangleCatalog,{...triangleDraft,fulfillment:'showroom'},triangle).deliveryCents,0);
+console.log('PASS checkout choices, fulfillment dates, legacy draft and triangle order totals');

@@ -7,7 +7,7 @@ import StoreWishlist from './StoreWishlist.jsx';
 import Profile from './cabinet/components/Profile.jsx';
 import StoreAccountAddresses from './cabinet/components/StoreAccountAddresses.jsx';
 
-export default function StoreAccount({Shared,db,page,navigate,scenario,photo,storeGuest,registerGuard,onSignIn,sessionOrders,orderId,onCloseLinkedOrder,onOrderAction,onProduct,role,blocked,cartLines,onAdd,onQuantity,onRemove}){
+export default function StoreAccount({Shared,db,page,navigate,scenario,photo,storeGuest,registerGuard,onSignIn,sessionOrders,triangleCell,triangleHistory,orderId,onCloseLinkedOrder,onOrderAction,onProduct,role,blocked,cartLines,onAdd,onQuantity,onRemove}){
  const section=storeAccountPages.find(item=>item.key===page);
 
  const [retry,setRetry]=useState(null);
@@ -34,7 +34,7 @@ export default function StoreAccount({Shared,db,page,navigate,scenario,photo,sto
    {scenario==='loading'?<div className="profile-state" role="status" aria-label="Загрузка данных"><div className="profile-skeleton"/><div className="profile-skeleton"/></div>:
     failed?<CabinetErrorState {...{Shared,db}} title="Не удалось загрузить данные" label="Обновить" onRetry={()=>setRetry(page)}/>:
     page==='account-addresses'?<StoreAccountAddresses key={scenario} scenario={contentScenario} {...{Shared,db}}/>:
-    page==='account-orders'?<Orders marketplace key={scenario} scenario={contentScenario} {...{Shared,db,navigate,sessionOrders,orderId,onCloseLinkedOrder,onOrderAction,onProduct,role,blocked}}/>:
+    page==='account-orders'?<Orders marketplace key={scenario} scenario={contentScenario} {...{Shared,db,navigate,sessionOrders,triangleCell,triangleHistory,orderId,onCloseLinkedOrder,onOrderAction,onProduct,role,blocked}}/>:
     page==='account-wishlist'?<StoreWishlist key={scenario} showPoints={role==='partner'} scenario={contentScenario} {...{Shared,db,navigate,blocked,cartLines,onAdd,onQuantity,onRemove}}/>:null}
   </Profile>
  </>;

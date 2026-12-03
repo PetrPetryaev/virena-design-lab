@@ -232,6 +232,12 @@
 .profile-menu-state{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 12px 12px;border-bottom:1px solid var(--lab-line)}
 .profile-menu-state span{padding:4px 8px;border-radius:8px;background:var(--lab-soft);font-size:12px}
 .cab-profile-menu{max-height:calc(100dvh - 80px);overflow-y:auto}
+.profile-menu-cells{display:flex;flex-direction:column;padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--lab-line)}
+.profile-menu-cells button[aria-checked=true]{background:var(--lab-soft)}
+.profile-menu-cells button[role=menuitemradio]>span:nth-child(2){min-width:0;flex:1;overflow-wrap:anywhere}
+.profile-menu-cells button[role=menuitemradio] small{display:block;color:var(--lab-muted);font-size:12px;margin-top:3px}
+.profile-menu-cells button[role=menuitemradio]>span[aria-hidden=true]:last-child{color:var(--lab-link)}
+
 .profile-speaker-status{align-self:center;color:var(--lab-muted);font-size:14px}
 .profile-speaker-status p{margin:4px 0}
 .profile-link-qr{text-align:center}.profile-link-qr img{display:block;max-width:100%;height:auto;margin:0 auto;border-radius:12px}

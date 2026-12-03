@@ -7,7 +7,7 @@ import GuestCheckout from './GuestCheckout.jsx';
 import EmptyIllustration from './EmptyIllustration.jsx';
 import {products,AssetImage} from '../../Storefront.jsx';
 import {formatCents as euro} from '../../numberFormat.js';
-import {addressErrors,parseBonusAmount,checkoutQuote,checkoutErrors,checkoutPayerCell,fulfillmentDetails,orderCell} from './commerceData.js';
+import {addressErrors,parseBonusAmount,checkoutQuote,checkoutErrors,checkoutPayerCell,fulfillmentDetails,linePriceCents,orderCell,triangleCellLabels,triangleGroups,triangleProducts,triangleQuote} from './commerceData.js';
 import {profileAccountBalances} from './profileAccountBalances.js';
 import {profileInitialData} from './profileData.js';
 import cardIcon from '../../assets/navigation/card-linear.svg';
@@ -28,15 +28,15 @@ const checkoutBalance=scenario=>{
 };
 const paymentMethod=draft=>draft.payment==='external-bonus'?'external':draft.payment;
 const bonusSelected=draft=>draft.useBonus??draft.payment==='external-bonus';
-const checkoutAccount=(draft,scenario)=>{
+const checkoutAccount=(draft,scenario,activeCell)=>{
  if(draft.buyerContact)return null;
- const payer=checkoutPayerCell(draft,scenario);
+ const payer=activeCell??checkoutPayerCell(draft,scenario);
  return draft.forOther?draft.recipientCell&&{id:draft.recipientCell.id,login:draft.recipientCell.login,payer}:payer;
 };
 
 export function CheckoutPaymentOptions({Shared,db,draft,setDraft,onChange,error,scenario='ready',quote}){
  const id=useId(),money=paymentMethod(draft),bonus=bonusSelected(draft);
- const balance=checkoutBalance(scenario),shortfall=balance==null?0:Math.max(0,(quote?.payableCents??0)-balance);
+ const balance=quote.groups&&scenario!=='payment-balance-insufficient'?profileAccountBalances.balance:checkoutBalance(scenario),shortfall=balance==null?0:Math.max(0,(quote?.payableCents??0)-balance);
  const options=scenario==='payment-saved-card'?[savedCardFixture,...paymentMethods]:paymentMethods;
  const cap=quote.bonusCapCents;
  const amount=draft.bonusAmount??(bonus?String(cap/100):'');
@@ -97,30 +97,34 @@ function CheckoutTotals({quote,itemCount,pickup,awaitingFulfillment=false,awaiti
    <div><dt>Товары{itemCount!=null&&` · ${itemCount} шт.`}</dt><dd>{euro(quote.goodsCents)}</dd></div>
    {quote.physical&&<div><dt>{pickup?'Самовывоз':'Доставка'}</dt><dd>{awaitingFulfillment?'После выбора получения':euro(quote.deliveryCents)}</dd></div>}
    <div><dt>{awaitingPaymentMethod?'Налоги':'В том числе налог'}</dt><dd>{awaitingPaymentMethod?'После выбора способа оплаты':euro(quote.taxCents)}</dd></div>
+   {quote.groups&&quote.bonusCents>0&&<div><dt>Итого</dt><dd>{euro(quote.goodsCents+quote.deliveryCents)}</dd></div>}
    {quote.bonusCents>0&&<div><dt>Оплата бонусным счётом</dt><dd>{euro(quote.bonusCents)}</dd></div>}
   </dl>
   <dl className="checkout-subtotal"><dt>{awaitingFulfillment?'Без доставки':totalLabel}</dt><dd>{euro(awaitingFulfillment?quote.goodsCents:quote.payableCents)}</dd></dl>
  </div>;
 }
 
+const checkoutCatalog=triangleProducts(products);
+
 function CheckoutItems({lines}){
  return <div className="checkout-items">{lines.map(line=>{
-   const product=products.find(item=>item.id===line.productId);
-   const unit=Math.round(product.price*100);
+   const product=checkoutCatalog.find(item=>item.id===line.productId);
+   if(!product)return null;
+   const unit=linePriceCents(line,product);
    return <div className="checkout-item" key={line.productId}>
-    <AssetImage asset={product.image} alt=""/>
+    {product.image&&<AssetImage asset={product.image} alt=""/>}
     <div><strong>{product.name}</strong><span>{line.quantity} шт. × {euro(unit)}</span></div>
     <strong>{euro(unit*line.quantity)}</strong>
    </div>;
   })}</div>;
 }
 
-export function CheckoutOrderSummary({lines,draft,referringPartner,guest=false,available=true,scenario,snapshot,quote=checkoutQuote(lines,products,draft),children}){
+export function CheckoutOrderSummary({lines,draft,referringPartner,guest=false,available=true,scenario,snapshot,quote=checkoutQuote(lines,checkoutCatalog,draft),children}){
  const account=!guest&&(snapshot?snapshot.buyer:checkoutAccount(draft,scenario));
  const receiving=!guest&&(snapshot?snapshot.fulfillment:summaryFulfillment(draft,quote.physical,available));
  return <aside className="profile-card checkout-summary" aria-label="Итоги оформления">
   <h2>Ваш заказ</h2>
-  <CheckoutItems lines={lines}/>
+  {quote.groups?<CheckoutTriangleItems groups={quote.groups}/>:<CheckoutItems lines={lines}/>}
   {referringPartner&&<p>Партнёр заказа · <strong>{referringPartner.name}</strong></p>}
   {(account||receiving)&&<div className="checkout-summary-details">
    {account&&<p className="checkout-summary-account">
@@ -131,13 +135,13 @@ export function CheckoutOrderSummary({lines,draft,referringPartner,guest=false,a
     <h3>Получение</h3><FulfillmentDetails details={receiving}/>
    </section>}
   </div>}
-  <CheckoutTotals quote={quote} awaitingPaymentMethod={!draft.payment} awaitingFulfillment={Boolean(snapshot && quote.physical && !receiving)} pickup={snapshot?snapshot.fulfillment?.pickup:draft.fulfillment==='showroom'} itemCount={lines.reduce((count,line)=>count+line.quantity,0)}/>
+  <CheckoutTotals quote={quote} awaitingPaymentMethod={!draft.payment} awaitingFulfillment={Boolean(snapshot && quote.physical && !receiving)} pickup={snapshot?snapshot.fulfillment?.pickup:draft.fulfillment==='showroom'} itemCount={(quote.groups?quote.groups.flatMap(group=>group.items):lines).reduce((count,line)=>count+line.quantity,0)}/>
   {children}
  </aside>;
 }
 
-function CheckoutBuyer({ui,draft,setDraft,scenario,error,payerError,onLoadingChange,deliveryProfile}){
- const buyer=draft.buyerContact||{name:orderCell().name,...profileInitialData.contacts};
+function CheckoutBuyer({ui,draft,setDraft,scenario,error,payerError,onLoadingChange,deliveryProfile,activeCell}){
+ const buyer=draft.buyerContact||{name:(activeCell??orderCell()).name,...profileInitialData.contacts};
  const identity=<div className="checkout-buyer-header">
   {buyer.name&&<strong className="checkout-buyer-name">{buyer.name}</strong>}
   <div className="checkout-buyer-contacts">
@@ -145,7 +149,7 @@ function CheckoutBuyer({ui,draft,setDraft,scenario,error,payerError,onLoadingCha
   </div>
  </div>;
  return draft.buyerContact?<>{identity}<p className="checkout-caption" role="status">Не удалось загрузить ваш аккаунт. Повторите попытку.</p></>:
-  <CheckoutRecipient {...ui} {...{draft,setDraft,scenario}} deliveryProfile={deliveryProfile} buyer={identity} validationError={error} payerError={payerError} onLoadingChange={onLoadingChange}/>;
+  <CheckoutRecipient {...ui} {...{draft,setDraft,scenario,activeCell}} deliveryProfile={deliveryProfile} buyer={identity} validationError={error} payerError={payerError} onLoadingChange={onLoadingChange}/>;
 }
 
 const testCardNumber='4242424242424242';
@@ -177,8 +181,16 @@ function cardErrors(card){
  return errors;
 }
 
-function CheckoutPaymentPage({ui,lines,draft,scenario,quote,navigate,back,onFixturePaid,heading}){
- const savedCard=paymentMethod(draft)==='saved-card',account=draft.committedRecipient||checkoutAccount(draft,scenario);
+function CheckoutTriangleItems({groups}){
+ return <div className="checkout-triangle-items">{groups.map(({role,items,quote})=><details className="checkout-pay-items" key={role}>
+  <summary>{triangleCellLabels[role]} <strong>{euro(quote.goodsCents)}</strong></summary>
+  <CheckoutItems lines={items}/>
+ </details>)}</div>;
+}
+
+function CheckoutPaymentPage({ui,lines,draft,scenario,quote,navigate,back,onFixturePaid,heading,reviewStage,onBeforePay}){
+ const method=paymentMethod(draft),savedCard=method==='saved-card',balance=method==='balance';
+ const account=draft.committedRecipient||checkoutAccount(draft,scenario);
  const [card,setCard]=useState(emptyCard),[visited,setVisited]=useState({}),[result,setResult]=useState('');
  const [acceptedTerms,setAcceptedTerms]=useState(false);
  const [pending,setPending]=useState(false),[showSecurityHelp,setShowSecurityHelp]=useState(false);
@@ -190,10 +202,11 @@ function CheckoutPaymentPage({ui,lines,draft,scenario,quote,navigate,back,onFixt
  const pay=()=>{
   if(!acceptedTerms||savedCard||timer.current!==null)return;
   setVisited({number:true,expiry:true,security:true});
-  if(Object.keys(errors).length){
+  if(!balance&&Object.keys(errors).length){
    requestAnimationFrame(()=>form.current?.querySelector('input[aria-invalid=true]')?.focus());
    return;
   }
+  if(onBeforePay&&!onBeforePay())return;
   setPending(true);
   timer.current=setTimeout(()=>{
    timer.current=null;
@@ -217,17 +230,18 @@ function CheckoutPaymentPage({ui,lines,draft,scenario,quote,navigate,back,onFixt
  return <div className="checkout-pay-layout">
   <div className="checkout-top"><Button {...ui} label="Назад" leadingIconContent={<ui.Shared.Icon name="return-to-list"/>} onClick={back}/></div>
   <section className="profile-card checkout-pay-card" aria-labelledby="checkout-pay-title">
-   <h1 id="checkout-pay-title" ref={heading} tabIndex={-1}>Оплата банковской картой</h1>
+   <h1 id="checkout-pay-title" ref={heading} tabIndex={-1}>{balance?'Оплата с балансового счёта':quote.groups?'Оплата трёх заказов':'Оплата банковской картой'}</h1>
    {account&&<p className="checkout-caption">Заказ на {account.payer?account.login:account.name} · {account.id}{!account.payer&&account.login&&' · '+account.login}{account.payer&&<> · Оплачивает {account.payer.name} · {account.payer.id}</>}</p>}
+   {quote.groups&&account&&<p className="checkout-caption">Оплачивает {account.name} · ячейка {account.id}</p>}
    {result?<div className="checkout-payment-result" role="status">
-    <h2 ref={errorHeading} tabIndex={-1}>Не удалось оплатить</h2>
+    <h2 ref={errorHeading} tabIndex={-1}>{quote.groups?'Оплата не прошла':'Не удалось оплатить'}</h2>
     <p>Платёж отклонён. Товары и данные заказа сохранены.</p>
     <Button {...ui} label="Попробовать ещё раз" tone="Primary" onClick={()=>{retrying.current=true;setResult('');requestAnimationFrame(()=>form.current?.querySelector('input')?.focus());}}/>
-    <Button {...ui} label="Выбрать другой способ" onClick={back}/>
+    <Button {...ui} label="Выбрать другой способ" onClick={reviewStage?()=>reviewStage('payment'):back}/>
    </div>:<form className="checkout-card-form" ref={form} autoComplete="off" aria-busy={pending}
     onSubmit={event=>{event.preventDefault();pay();}}
     onKeyDown={event=>{if(event.key==='Enter'&&event.target.tagName==='INPUT'){event.preventDefault();pay();}}}>
-    {savedCard?<p className="checkout-caption">Сохранённая карта {savedCardFixture.description}. Для проверки выберите новую карту.</p>:<>
+    {balance?null:savedCard?<p className="checkout-caption">Сохранённая карта {savedCardFixture.description}. Для проверки выберите новую карту.</p>:<>
      <div className="checkout-card-hint">
       <p>Для проверки формы используйте тестовую карту. Не вводите реальные реквизиты. Деньги не списываются.</p>
       <Button {...ui} label="Заполнить тестовой картой" size="40" disabled={pending}
@@ -241,12 +255,16 @@ function CheckoutPaymentPage({ui,lines,draft,scenario,quote,navigate,back,onFixt
       {showSecurityHelp&&<p className="checkout-wide checkout-caption">Код находится на карте. Для проверки введите 123.</p>}
      </fieldset>
     </>}
-    <details className="checkout-pay-items"><summary>Состав заказа</summary><CheckoutItems lines={lines}/></details>
+    {quote.groups?<CheckoutTriangleItems groups={quote.groups}/>:<details className="checkout-pay-items"><summary>Состав заказа</summary><CheckoutItems lines={lines}/></details>}
+    {quote.groups&&<div className="checkout-pay-review">
+     {draft.committedFulfillment&&<section><h2>Получение</h2><FulfillmentDetails details={draft.committedFulfillment}/>{reviewStage&&<Button {...ui} label="Изменить" ariaLabel="Изменить получение" size="40" tone="Ghost" onClick={()=>reviewStage('fulfillment')}/>}</section>}
+     <section><h2>Способ оплаты</h2><p>{paymentLabels[method]}</p>{reviewStage&&<Button {...ui} label="Изменить" ariaLabel="Изменить способ оплаты" size="40" tone="Ghost" onClick={()=>reviewStage('payment')}/>}</section>
+    </div>}
     <CheckoutTotals quote={quote} pickup={draft.fulfillment==='showroom'}/>
     <label className="checkout-sale-consent"><input type="checkbox" checked={acceptedTerms} disabled={pending} onChange={event=>setAcceptedTerms(event.target.checked)}/>Я принимаю условия продажи</label>
     <ui.Shared.Button group={ui.db.components.find(c=>c.name==='Boris / Button')} choice={{Tone:'Primary',Size:'48'}}
      label={`Оплатить ${euro(quote.payableCents)}`} disabled={savedCard||!acceptedTerms} loading={pending} onClick={pay}/>
-    <p className="checkout-caption">При реальной оплате реквизиты принимает платёжный сервис.</p>
+    {!balance&&<p className="checkout-caption">При реальной оплате реквизиты принимает платёжный сервис.</p>}
    </form>}
   </section>
  </div>;
@@ -270,22 +288,12 @@ function CheckoutStage({ui,stage,title,active,complete,summary,headerAction,edit
  </div>;
 }
 
-function CheckoutSuccess({ui,order,navigate}){
- const heading=useRef(null);
- useLayoutEffect(()=>heading.current?.focus(),[order.id]);
- const pending=order.status==='pending',legacy=order.status==='demo';
+function CheckoutReceipt({ui,order,pending,legacy,grouped}){
  const delivery=order.delivery;
  const payment=paymentLabels[order.paymentChoice==='external-bonus'?'external':order.paymentChoice];
- return <div className="profile checkout checkout-confirmation">
-  <section className="profile-card checkout-success" aria-labelledby="checkout-success-title">
-   <span className="checkout-success-mark" data-pending={pending} aria-hidden="true"><ui.Shared.Icon name={pending?'Auth / Icon / Info':'Auth / Icon / Success'}/></span>
-   <h2 id="checkout-success-title" ref={heading} tabIndex={-1}>{pending?'Ожидаем подтверждения оплаты':legacy?'Проверка формы завершена':'Оплата прошла'}</h2>
-   <strong>Заказ № {order.id}</strong>
-   {order.referringPartner&&<p>Партнёр заказа · {order.referringPartner.name}</p>}
-   <p>{pending?'Платёж обрабатывается. Статус заказа можно посмотреть в «Моих покупках».':legacy?'Деньги не списаны.':'Состав заказа и способ получения сохранены в «Моих покупках».'}</p>
-   <div className="checkout-receipt">
+ return <div className="checkout-receipt">
     <div className="checkout-receipt-heading">
-     <h3>Состав заказа</h3>
+     <h3>{grouped?`${triangleCellLabels[order.cellRole]} · заказ № ${order.id}`:'Состав заказа'}</h3>
      <ui.Shared.Status tone={pending?'Warning':legacy?'Neutral':'Success'} label={pending?'В обработке':legacy?'Без оплаты':'Оплачен'}/>
     </div>
     <ul className="checkout-success-products">{order.items.map(item=>{
@@ -304,7 +312,22 @@ function CheckoutSuccess({ui,order,navigate}){
      {payment&&<section><h3>Способ оплаты</h3><p>{payment}</p></section>}
     </div>
     <CheckoutTotals quote={order.quote} pickup={delivery?.method==='Самовывоз'} totalLabel={pending?'Ожидает подтверждения':legacy?'Сумма проверки':order.quote.bonusCents?'Оплачено другим способом':'Оплачено'}/>
-   </div>
+   </div>;
+}
+
+function CheckoutSuccess({ui,order,navigate}){
+ const heading=useRef(null);
+ useLayoutEffect(()=>heading.current?.focus(),[order.id]);
+ const pending=order.status==='pending',legacy=order.status==='demo';
+ const orders=order.triangleOrders??[order];
+ return <div className="profile checkout checkout-confirmation">
+  <section className="profile-card checkout-success" aria-labelledby="checkout-success-title">
+   <span className="checkout-success-mark" data-pending={pending} aria-hidden="true"><ui.Shared.Icon name={pending?'Auth / Icon / Info':'Auth / Icon / Success'}/></span>
+   <h2 id="checkout-success-title" ref={heading} tabIndex={-1}>{pending?(orders.length>1?'Проверяем оплату…':'Ожидаем подтверждения оплаты'):legacy?'Проверка формы завершена':'Оплата прошла'}</h2>
+   {orders.length===1&&<strong>Заказ № {order.id}</strong>}
+   {order.referringPartner&&<p>Партнёр заказа · {order.referringPartner.name}</p>}
+   <p>{pending?'Платёж обрабатывается. Статус заказа можно посмотреть в «Моих покупках».':legacy?'Деньги не списаны.':'Состав заказа и способ получения сохранены в «Моих покупках».'}</p>
+   {orders.map(item=><CheckoutReceipt key={item.id} {...{ui,pending,legacy}} order={item} grouped={orders.length>1}/>)}
    <div className="checkout-actions">
     <Button {...ui} label="Мои покупки" tone="Primary" onClick={()=>navigate('orders','order:'+order.id)}/>
     <Button {...ui} label="Продолжить покупки" onClick={()=>navigate('shop')}/>
@@ -313,7 +336,7 @@ function CheckoutSuccess({ui,order,navigate}){
  </div>;
 }
 
-export default function Checkout({Shared,db,onBackToOrders,blocked=false,referringPartner,lines,draft,setDraft,navigate,onFixturePaid,order,confirmation=false,scenario='ready',guest=false,onSignIn,onGuestVerified,deliveryProfile}){
+export default function Checkout({Shared,db,onBackToOrders,blocked=false,referringPartner,lines,draft,setDraft,navigate,onFixturePaid,order,confirmation=false,scenario='ready',guest=false,onSignIn,onGuestVerified,deliveryProfile,triangle,setTriangle,triangleOccupied=false,triangleCell,onTriangleCommit,onTriangleUnavailable}){
  const [mobileLayout,setMobileLayout]=useState(()=>matchMedia('(max-width:767px)').matches);
  React.useEffect(()=>{
   const media=matchMedia('(max-width:767px)');
@@ -322,24 +345,27 @@ export default function Checkout({Shared,db,onBackToOrders,blocked=false,referri
   update();
   return ()=>media.removeEventListener('change',update);
  },[]);
- const [errors,setErrors]=useState({}),[submitError,setSubmitError]=useState(false),[balanceReview,setBalanceReview]=useState(false);
+ const [errors,setErrors]=useState({}),[submitError,setSubmitError]=useState(false),[balanceReview,setBalanceReview]=useState(false),[triangleError,setTriangleError]=useState(false);
  const [recipientLoading,setRecipientLoading]=useState(false),[fulfillmentLoading,setFulfillmentLoading]=useState(false);
  const [entry]=useState(()=>{
   const params=new URLSearchParams(location.search);
   return !guest&&scenario!=='ready'&&params.get('commerceScenario')===scenario?params.get('checkoutStage'):null;
  });
  const [stage,setStage]=useState(()=>['fulfillment','pickup'].includes(entry)?'fulfillment':['payment','card'].includes(entry)?'payment':'buyer');
- const [applied,setApplied]=useState(()=>['fulfillment','pickup','payment','card'].includes(entry)?{buyer:checkoutAccount(draft,scenario)}:{});
+ const [applied,setApplied]=useState(()=>['fulfillment','pickup','payment','card'].includes(entry)?{buyer:checkoutAccount(draft,scenario,triangleCell)}:{});
  const form=useRef(null),heading=useRef(null),focusHeading=useRef(false);
- const ui={Shared,db},quote=checkoutQuote(lines,products,draft);
+ const ui={Shared,db};
+ const getQuote=state=>triangle?triangleQuote(lines,checkoutCatalog,state,triangle):checkoutQuote(lines,checkoutCatalog,state);
+ const quote=getQuote(draft);
+ const triangleAccount=triangle?triangleCell??orderCell():null;
  const {physical,payableCents}=quote;
  const fulfillmentAvailable=scenario!=='fulfillment-error',pickup=draft.fulfillment==='showroom';
  const method=paymentMethod(draft);
- const paying=!guest&&draft.step==='pay'&&['external','saved-card'].includes(method);
- const balance=checkoutBalance(scenario);
+ const paying=!guest&&draft.step==='pay'&&(['external','saved-card'].includes(method)||triangle&&method==='balance');
+ const balance=triangle&&scenario!=='payment-balance-insufficient'?profileAccountBalances.balance:checkoutBalance(scenario);
  const stages=physical?['buyer','fulfillment','payment']:['buyer','payment'];
  const current=stage==='fulfillment'&&!physical?'payment':stage;
- const summaryQuote=checkoutQuote(lines,products,{...draft,fulfillment:applied.fulfillment?.pickup?'showroom':'delivery',useBonus:current==='payment'&&bonusSelected(draft)});
+ const summaryQuote=getQuote({...draft,fulfillment:applied.fulfillment?.pickup?'showroom':'delivery',useBonus:current==='payment'&&bonusSelected(draft)});
  const busy=recipientLoading||physical&&fulfillmentLoading;
  const reviewingBalance=current==='payment'&&balanceReview&&method==='balance'&&balance!==null&&balance>=payableCents;
  const appliedFixture=useRef(`${scenario}:${physical}`);
@@ -379,8 +405,9 @@ export default function Checkout({Shared,db,onBackToOrders,blocked=false,referri
  const validate=key=>{
   if(key==='buyer'){
    const found={};
+   if(triangle)return found;
    if(draft.forOther&&!draft.recipientCell)found.account='Найдите и подтвердите ячейку получателя';
-   if(!checkoutPayerCell(draft,scenario))found.payerCell='Выберите свою ячейку';
+   if(!triangleCell&&!checkoutPayerCell(draft,scenario))found.payerCell='Выберите свою ячейку';
    return found;
   }
   if(key==='fulfillment'){
@@ -404,7 +431,7 @@ export default function Checkout({Shared,db,onBackToOrders,blocked=false,referri
   if(busy)return;
   const found=validate(current);
   if(Object.keys(found).length){setErrors(found);focusInvalid(current);return;}
-  const value=current==='buyer'?checkoutAccount(draft,scenario):fulfillmentDetails(draft);
+  const value=current==='buyer'?(triangleAccount??checkoutAccount(draft,scenario,triangleCell)):fulfillmentDetails(draft);
   const next={...applied,[current]:value};
   const later=stages.slice(stages.indexOf(current)+1);
   if(JSON.stringify(value)!==JSON.stringify(applied[current])){
@@ -417,8 +444,8 @@ export default function Checkout({Shared,db,onBackToOrders,blocked=false,referri
   ui,stage:key,active:current===key,complete:!!applied[key]&&stages.indexOf(key)<stages.indexOf(current),
   busy,edit:()=>openStage(key),apply:applyStage,
  });
- const showForm=()=>{
-  openStage('payment');
+ const showForm=(key='payment')=>{
+  openStage(typeof key==='string'?key:'payment');
   setDraft(d=>({...d,step:'recipient'}));
  };
  const continueToPayment=()=>{
@@ -433,10 +460,12 @@ export default function Checkout({Shared,db,onBackToOrders,blocked=false,referri
    }
   }
   if(scenario==='submit-error'&&!submitError){setSubmitError(true);return;}
-  if(method==='balance'){setBalanceReview(true);return;}
+  if(!triangle&&method==='balance'){setBalanceReview(true);return;}
   focusHeading.current=true;
-  const account=checkoutAccount(draft,scenario);
-  setDraft(d=>({...d,step:'pay',committedRecipient:account,committedFulfillment:physical?fulfillmentDetails(draft):null}));
+  const account=triangleAccount??checkoutAccount(draft,scenario,triangleCell);
+  const nextDraft={...draft,step:'pay',committedRecipient:account,committedFulfillment:physical?fulfillmentDetails(draft):null};
+  if(triangle&&onTriangleCommit?.(nextDraft)===false)return;
+  setDraft(nextDraft);
  };
  const account=applied.buyer,receiving=applied.fulfillment;
  const paymentAction=<>
@@ -451,10 +480,24 @@ export default function Checkout({Shared,db,onBackToOrders,blocked=false,referri
  if(blocked)return <div className="profile checkout"><Card title="Покупки недоступны: аккаунт заблокирован"><Button {...ui} label="К моим покупкам" onClick={()=>navigate('orders')}/></Card></div>;
  if(confirmation&&order&&!guest)return <CheckoutSuccess {...{ui,order,navigate}}/>;
  if(!lines.length||confirmation)return <div className="profile checkout"><section className="profile-card profile-empty"><EmptyIllustration kind="cart"/><h2>{confirmation?'Нет подтверждённого заказа':'Корзина пуста'}</h2><p>{confirmation?'Проверьте список в «Моих покупках».':'Добавьте товары, чтобы перейти к оформлению.'}</p>{back('Вернуться к магазину','shop')}</section></div>;
- if(paying)return <div className="profile checkout"><CheckoutPaymentPage {...{ui,lines,draft,scenario,quote,navigate,onFixturePaid,heading}} back={onBackToOrders??showForm}/></div>;
+ const beforeTrianglePay=()=>{
+  if(!triangle)return true;
+  if(!triangleOccupied&&triangleGroups(lines,triangle).every(([,items])=>items.length))return true;
+  onTriangleUnavailable?.();
+  setTriangle(null);
+  setApplied({});
+  showForm('buyer');
+  setTriangleError(true);
+  return false;
+ };
+ if(paying)return <div className="profile checkout"><CheckoutPaymentPage {...{ui,lines,draft,scenario,quote,navigate,onFixturePaid,heading}} back={onBackToOrders??showForm} reviewStage={triangle?showForm:undefined} onBeforePay={beforeTrianglePay}/></div>;
  return <div className="profile checkout checkout-one-page" ref={form}>
   <div className="checkout-top">{back('Вернуться к каталогу','shop')}</div>
   <h1 className="checkout-title" ref={heading} tabIndex={-1}>Оформление заказа</h1>
+  {triangleError&&<div className="checkout-pay-review">
+   <p className="profile-error" role="alert">Треугольник сейчас собрать нельзя: одно из мест под основной ячейкой уже занято. Товары основной ячейки остались в корзине.</p>
+   <Button {...ui} label="Вернуться в корзину" onClick={()=>navigate('cart')}/>
+  </div>}
   <div className="checkout-layout">
    <div className="checkout-sections">
     {guest?<Card className="checkout-panel" title="Войдите, чтобы оформить заказ">
@@ -468,8 +511,8 @@ export default function Checkout({Shared,db,onBackToOrders,blocked=false,referri
        <strong>{account.payer?account.login:account.name} · <span className="checkout-account-id">{account.id}</span></strong>
        {account.payer&&<span>Оплачивает {account.payer.name} · {account.payer.id}</span>}
       </>}>
-      <CheckoutBuyer {...{ui,draft,scenario,deliveryProfile}} setDraft={action=>{setDraft(action);clearError('account');clearError('payerCell');}}
-       error={errors.account} payerError={errors.payerCell} onLoadingChange={setRecipientLoading}/>
+      {triangleAccount?<p className="checkout-caption">{triangleAccount.name} · ячейка {triangleAccount.id}. Оплачивает все три заказа.</p>:<CheckoutBuyer {...{ui,draft,scenario,deliveryProfile}} activeCell={triangleCell} setDraft={action=>{setDraft(action);clearError('account');clearError('payerCell');}}
+       error={errors.account} payerError={errors.payerCell} onLoadingChange={setRecipientLoading}/>}
      </CheckoutStage>
      {physical&&<CheckoutStage {...stageProps('fulfillment')} title="Получение" applyDisabled={!fulfillmentAvailable}
       summary={receiving&&<FulfillmentDetails details={receiving}/>}

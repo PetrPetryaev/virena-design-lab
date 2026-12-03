@@ -63,6 +63,7 @@ const unpaid=[
  make('737002','2026-11-05T16:30:00+03:00','unavailable','',[item('1','beauty','Beauty',1,8500,0)],{payments:[],reason:'Цена товара изменилась.'})
 ];
 export const awaitsPayment=order=>order.status==='awaiting'||order.status==='unavailable';
+export const ordersForCell=(orders,cell)=>!cell||cell.isMain||cell.role==='main'?orders:orders.filter(order=>order.cellId===cell.id);
 // The local account keeps each removed order across visits within this browser tab.
 const removalKey=id=>'virena:VR-100024:removed-order:'+id;
 export function isOrderRemoved(id){
@@ -77,7 +78,7 @@ const clone=value=>JSON.parse(JSON.stringify(value));
 export function readSessionOrders(raw){
  const orders=JSON.parse(raw??'[]');
  return Array.isArray(orders)?orders.filter(order=>
-  order?.demo===true&&['demo','paid','pending'].includes(order.status)&&typeof order.id==='string'&&/^\d+$/.test(order.id)&&
+  order?.demo===true&&(['demo','paid','pending'].includes(order.status)||(order.paymentGroupId&&['awaiting','unavailable'].includes(order.status)))&&typeof order.id==='string'&&/^\d+$/.test(order.id)&&
   Number.isSafeInteger(Number(order.id))&&Number(order.id)>=300001&&Number.isFinite(Date.parse(order.date))&&Array.isArray(order.payments)&&
   Number.isSafeInteger(order.deliveryCents)&&Number.isSafeInteger(order.taxCents)&&
   typeof order.quote?.physical==='boolean'&&['goodsCents','deliveryCents','taxCents','bonusCents','payableCents'].every(key=>Number.isSafeInteger(order.quote[key]))&&
