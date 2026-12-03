@@ -84,7 +84,16 @@ export function changeQuantity(lines,productId,quantity){
  if(!Number.isSafeInteger(quantity)||quantity<1)return lines;
  return lines.some(l=>l.productId===productId)?lines.map(l=>l.productId===productId?{...l,quantity}:l):[...lines,{productId,quantity}];
 }
-export const goodsTotal=(lines,products)=>lines.reduce((total,line)=>total+Math.round((products.find(p=>p.id===line.productId)?.price||0)*100)*line.quantity,0);
+export const linePriceCents=(line,product)=>line.productId==='pulse-top-up'&&Number.isSafeInteger(line.unitCents)&&line.unitCents>0?line.unitCents:Math.round((product?.price||0)*100);
+export const goodsTotal=(lines,products)=>lines.reduce((total,line)=>total+linePriceCents(line,products.find(p=>p.id===line.productId))*line.quantity,0);
+export const triangleCellLabels={main:'Основная ячейка',left:'Левая ячейка',right:'Правая ячейка'};
+const triangleAdditions=[
+ {id:'activity',name:'Активность',category:'online',price:120},
+ {id:'pulse-top-up',name:'Пополнение счёта Virena Pulse',category:'online',price:0},
+];
+export const triangleProducts=products=>[...products,...triangleAdditions.filter(extra=>!products.some(product=>product.id===extra.id))];
+export const startTriangle=()=>({left:[{productId:'activity',quantity:1}],right:[{productId:'activity',quantity:1}]});
+export const triangleGroups=(lines,triangle)=>[['main',lines],['left',triangle.left],['right',triangle.right]];
 export const needsDelivery=(lines,products)=>lines.some(line=>products.find(p=>p.id===line.productId)?.category!=='online');
 // Fictional checkout quote, in euro cents, used only by local storefront fixtures.
 export const fixtureCourierCents=990;
@@ -99,7 +108,8 @@ export function checkoutQuote(lines,products,draft){
  const physical=needsDelivery(lines,products);
  const deliveryCents=physical&&draft.fulfillment!=='showroom'?fixtureCourierCents:0;
  const taxCents=Math.round(goodsCents/6);
- const bonusCapCents=Math.max(0,Math.min(profileAccountBalances.bonus,Math.floor((goodsCents-taxCents)/2)));
+ const bonusGoods=goodsTotal(lines.filter(line=>line.productId!=='pulse-top-up'),products);
+ const bonusCapCents=Math.max(0,Math.min(profileAccountBalances.bonus,Math.floor((bonusGoods-Math.round(bonusGoods/6))/2)));
  const requested=draft.bonusAmount==null?bonusCapCents:parseBonusAmount(draft.bonusAmount);
  const bonusCents=(draft.useBonus??draft.payment==='external-bonus')?Math.min(requested,bonusCapCents):0;
  return {goodsCents,physical,deliveryCents,taxCents,bonusCapCents,bonusCents,payableCents:goodsCents+deliveryCents-bonusCents};
@@ -124,11 +134,41 @@ export function checkoutErrors(draft,physical,stage='all',now=new Date()){
  }
  return errors;
 }
-export function createDemoOrder(lines,products,draft,id){
- const quote=checkoutQuote(lines,products,draft);
+export function createDemoOrder(lines,products,draft,id,quote=checkoutQuote(lines,products,draft)){
  const receiving=quote.physical?(draft.committedFulfillment||fulfillmentDetails(draft)):null;
  return {id,date:new Date().toISOString(),status:'demo',demo:true,partnerLabel:'Без оплаты',receiptId:null,
- items:lines.map(line=>{const product=products.find(p=>p.id===line.productId);return {id:line.productId,productId:line.productId,name:product.name,quantity:line.quantity,unitCents:Math.round(product.price*100),discountCents:0,bv:0,description:product.description};}),
+ items:lines.map(line=>{const product=products.find(p=>p.id===line.productId);return {id:line.productId,productId:line.productId,name:product.name,quantity:line.quantity,unitCents:linePriceCents(line,product),discountCents:0,bv:0,description:product.description};}),
  quote,recipient:draft.committedRecipient??null,deliveryCents:quote.deliveryCents,taxCents:0,includedTaxCents:quote.taxCents,bonusCents:quote.bonusCents,delivery:receiving?{recipient:receiving.name,address:receiving.address,method:receiving.method,schedule:receiving.schedule,phone:receiving.phone,...(receiving.addressDetails?{addressDetails:receiving.addressDetails}:{})}:null,
  payments:[],paymentChoice:draft.payment!=='balance'&&quote.bonusCents>0?'external-bonus':draft.payment==='external-bonus'?'external':draft.payment,useBonus:quote.bonusCents>0,saveCard:draft.payment!=='balance'&&!!draft.saveCard,unknownBV:true};
+}
+
+
+export function triangleQuote(lines,products,draft,triangle){
+ const catalog=triangleProducts(products);
+ const groups=triangleGroups(lines,triangle).map(([role,items])=>({
+  role,items,quote:checkoutQuote(items,catalog,{...draft,useBonus:false}),
+ }));
+ const total=key=>groups.reduce((sum,group)=>sum+group.quote[key],0);
+ const goodsCents=total('goodsCents'),taxCents=total('taxCents');
+ const deliveryCents=Math.max(...groups.map(group=>group.quote.deliveryCents));
+ const physical=groups.some(group=>group.quote.physical);
+ const bonusCapCents=Math.min(profileAccountBalances.bonus,total('bonusCapCents'));
+ const requested=draft.bonusAmount==null?bonusCapCents:parseBonusAmount(draft.bonusAmount);
+ const bonusCents=(draft.useBonus??draft.payment==='external-bonus')?Math.min(requested,bonusCapCents):0;
+ let remainingBonus=bonusCents,remainingDelivery=deliveryCents;
+ for(const {quote} of groups){
+  quote.bonusCents=Math.min(remainingBonus,quote.bonusCapCents);
+  remainingBonus-=quote.bonusCents;
+  quote.deliveryCents=quote.physical?remainingDelivery:0;
+  remainingDelivery-=quote.deliveryCents;
+  quote.payableCents=quote.goodsCents+quote.deliveryCents-quote.bonusCents;
+ }
+ return {groups,goodsCents,physical,deliveryCents,taxCents,bonusCapCents,bonusCents,payableCents:goodsCents+deliveryCents-bonusCents};
+}
+
+export function createTriangleOrders(lines,products,draft,triangle,ids){
+ const catalog=triangleProducts(products),date=new Date().toISOString();
+ return triangleQuote(lines,catalog,draft,triangle).groups.map(({role,items,quote},index)=>({
+  ...createDemoOrder(items,catalog,draft,ids[index],quote),date,cellRole:role,paymentGroupId:ids[0],
+ }));
 }

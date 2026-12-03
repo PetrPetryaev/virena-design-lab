@@ -15,7 +15,7 @@ import FinanceInfo from './FinanceInfo.jsx';
 import {AddressFields} from './StoreAccountAddresses.jsx';
 import {addSavedAddress,addressLine,emptyAddress,savedAddresses} from './addressBook.js';
 import {orderCell} from './commerceData.js';
-import {returnedQuantity,saveGiftDelivery,awaitsPayment,isOrderRemoved,removeUnpaidOrder,ordersFor,orderTotals,periodOrders,filterOrders,summarizeOrders,orderDate,ORDER_AS_OF} from './ordersData.js';
+import {returnedQuantity,saveGiftDelivery,awaitsPayment,isOrderRemoved,removeUnpaidOrder,ordersFor,ordersForCell,orderTotals,periodOrders,filterOrders,summarizeOrders,orderDate,ORDER_AS_OF} from './ordersData.js';
 import './orders.css';
 
 const periods={all:'За всё время',year:'Текущий год',previous:'Прошлый год',custom:'Свой диапазон'};
@@ -28,7 +28,7 @@ function OrderBadge({Shared,order}){const [tone,label]=orderStatus[order.status]
 function AccountOrderLabels({order,showPoints}){
  const forOther=order.recipient?.id&&order.recipient.id!==(order.viewerId||orderCell().id);
  return <>{forOther&&<small>Оформлен на: {order.recipient.login||order.recipient.id}</small>}
-  {order.commonPayment&&<small>Общая оплата № {order.commonPayment}</small>}
+  {(order.commonPayment||order.paymentGroupId)&&<small>Общая оплата № {order.commonPayment||order.paymentGroupId}</small>}
   {showPoints&&!forOther&&order.partnerLabel&&!order.demo&&<small>{order.partnerLabel}</small>}</>;
 }
 function RefundBreakdown({order,totals,showPoints}){
@@ -81,7 +81,7 @@ function UnpaidActions({order,Shared,db,onOrderAction,blocked,deleteOrder}){
  return <><Button {...{Shared,db}} label={canPay?'Оплатить':'Собрать заново'} size="40" tone="Primary" disabled={blocked||!onOrderAction} onClick={()=>onOrderAction(canPay?'pay':'rebuild',order)}/>
   <Button {...{Shared,db}} label="Удалить заказ" hoverTone="DangerSoft" size="40" onClick={()=>deleteOrder(order)}/></>;
 }
-export default function Orders({Shared,db,scenario='ready',navigate,sessionOrders=[],orderId,onCloseLinkedOrder,marketplace=false,role=marketplace?'client':'partner',blocked=false,onOrderAction,onProduct}){
+export default function Orders({Shared,db,scenario='ready',navigate,sessionOrders=[],triangleCell,triangleHistory=false,orderId,onCloseLinkedOrder,marketplace=false,role=marketplace?'client':'partner',blocked=false,onOrderAction,onProduct}){
  const showPoints=role==='partner';
  const statuses=marketplace?{...commonStatuses,awaiting:'Ожидают оплаты',unavailable:'Нельзя оплатить'}:commonStatuses;
  const [removed,setRemoved]=useState([]),[deleting,setDeleting]=useState(null);
@@ -99,9 +99,9 @@ export default function Orders({Shared,db,scenario='ready',navigate,sessionOrder
  const orders=useMemo(()=>{
   const savedIds=new Set(sessionOrders.map(order=>order.id));
   const fixtures=ordersFor(scenario,marketplace).map(order=>order.gift&&giftDelivery?{...order,status:'gift-placed',delivery:giftDelivery}:order).filter(order=>!awaitsPayment(order)||(!savedIds.has(order.id)&&!removed.includes(order.id)&&!isOrderRemoved(order.id)));
-  return [...(scenario==='ready'?sessionOrders:[]),...fixtures];
- },[scenario,sessionOrders,marketplace,removed,giftDelivery]);
- const linkedOrder=orders.find(order=>order.id===orderId),selectedOrder=linkedOrder??openedOrder;
+  return ordersForCell([...(scenario==='ready'?sessionOrders:[]),...(triangleHistory?[]:fixtures)],triangleCell).map(order=>triangleCell?{...order,viewerId:triangleCell.id}:order);
+ },[scenario,sessionOrders,marketplace,removed,giftDelivery,triangleCell,triangleHistory]);
+ const linkedOrder=orders.find(order=>order.id===orderId),selectedOrder=linkedOrder??orders.find(order=>order.id===openedOrder?.id);
  const invalidRange=period==='custom'&&(!validDate(range.from)||!validDate(range.to)||range.from>range.to);
  const inPeriod=invalidRange?[]:periodOrders(orders,period,range),filtered=filterOrders(inPeriod,{query,status}).sort((a,b)=>Number(awaitsPayment(b))-Number(awaitsPayment(a))||(sort==='newest'?Date.parse(b.date)-Date.parse(a.date):Date.parse(a.date)-Date.parse(b.date))),summary=summarizeOrders(filtered);
  const loading=scenario==='loading'&&!recovered,error=scenario==='error'&&!recovered;
