@@ -18,6 +18,10 @@ try{
   assert.equal(filled.fill,'rgb(255, 255, 255)');
   assert.equal(filled.shadow,outline.shadow);
   assert.equal(filled.shadow,'none');
+  await heart.hover();
+  assert.equal(await heart.evaluate(el=>getComputedStyle(el,'::before').content),'none');
+  await page.mouse.move(0,0);
+
   await heart.click();
   await go('account-wishlist');
   const list=page.locator('.store-wishlist');

@@ -12,7 +12,17 @@
  width:var(--heart-size)!important;min-width:var(--heart-size)!important;height:var(--heart-size)!important;
  border-radius:50%!important;padding:0!important;box-shadow:none!important;
 }
+.store-wish-heart [data-ui=Button][data-tone=Ghost]::before {content:none}
+.store-wish-heart [data-ui=Button][data-tone=Ghost]:is([data-state=Hover],[data-state=Pressed])>.motion-surface {
+ background:rgb(255 255 255 / 54%)!important;
+}
 .store-wish-heart svg {width:var(--heart-icon);height:var(--heart-icon);color:#171717}
+.store-wish-heart [data-ui=Button][data-tone=Ghost][aria-pressed=true]>.motion-surface {
+ background:rgb(24 24 24 / 50%)!important;
+}
+.store-wish-heart [data-ui=Button][data-tone=Ghost][aria-pressed=true]:is([data-state=Hover],[data-state=Pressed])>.motion-surface {
+ background:rgb(24 24 24 / 60%)!important;
+}
 .store-wish-heart [aria-pressed=true] svg {color:white}
 
 .store-wish-undo {pointer-events:auto;color:inherit;background:transparent;border:none;text-decoration:underline;font:inherit;cursor:pointer}
