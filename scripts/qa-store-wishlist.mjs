@@ -12,6 +12,8 @@ try{
   await go('shop');
   const heart=page.locator('.store-wish-heart button').and(page.getByRole('button',{name:/: Expert$/}));
   const heartStyle=()=>heart.locator('svg').evaluate(svg=>({color:getComputedStyle(svg).color,shadow:getComputedStyle(svg).filter,fill:getComputedStyle(svg.lastElementChild).fill}));
+  assert.equal(await heart.locator('svg').evaluate(svg=>getComputedStyle(svg.firstElementChild).fill),'rgb(255, 255, 255)');
+  assert.equal((await heart.locator('svg').boundingBox()).width,30);
   const outline=await heartStyle();
   await heart.click();
   const filled=await heartStyle();

@@ -7,7 +7,7 @@ const heartPath='M12 20.25S3 14.54 3 8.82a4.98 4.98 0 0 1 9-2.95 4.98 4.98 0 0 1
 
 export function WishlistIcon({selected=false,outlined=false,iconRef}){
  return <svg ref={iconRef} aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-  {outlined&&<path d={heartPath} stroke="white" strokeWidth="4"/>}
+  {outlined&&<path d={heartPath} fill="white" stroke="white" strokeWidth="4"/>}
   <path d={heartPath} fill={selected?'currentColor':'none'}/>
  </svg>;
 }
