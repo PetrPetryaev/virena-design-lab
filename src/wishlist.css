@@ -18,12 +18,12 @@
 }
 .store-wish-heart svg {width:var(--heart-icon);height:var(--heart-icon);color:#171717}
 .store-wish-heart [data-ui=Button][data-tone=Ghost][aria-pressed=true]>.motion-surface {
- background:rgb(24 24 24 / 50%)!important;
+ background:color-mix(in srgb,var(--lab-surface) 90%,transparent)!important;
 }
 .store-wish-heart [data-ui=Button][data-tone=Ghost][aria-pressed=true]:is([data-state=Hover],[data-state=Pressed])>.motion-surface {
- background:rgb(24 24 24 / 60%)!important;
+ background:var(--lab-surface)!important;
 }
-.store-wish-heart [aria-pressed=true] svg {color:white}
+.store-wish-heart [aria-pressed=true] svg {color:var(--lab-error)}
 
 .store-wish-undo {pointer-events:auto;color:inherit;background:transparent;border:none;text-decoration:underline;font:inherit;cursor:pointer}
 .store-wishlist .store-wish-tools {display:flex;align-items:center;justify-content:space-between;gap:var(--profile-px-12);margin-bottom:var(--profile-px-24);flex-wrap:wrap}

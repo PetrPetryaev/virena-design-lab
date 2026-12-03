@@ -6,6 +6,8 @@ const browser=await chromium.launch({channel:'chrome'});
 try{
  for(const width of [390,1440]){
   const page=await browser.newPage({viewport:{width,height:900}});
+  const theme=width===390?'dark':'light';
+  await page.addInitScript(t=>localStorage.setItem('virena-theme',t),theme);
   const go=route=>page.goto(new URL('?tab=store&page='+route,base).href);
   await go('shop');
   const heart=page.locator('.store-wish-heart button').and(page.getByRole('button',{name:/: Expert$/}));
@@ -15,7 +17,7 @@ try{
   const filled=await heartStyle();
   assert.equal(outline.fill,'none');
   assert.equal(outline.color,'rgb(23, 23, 23)');
-  assert.equal(filled.fill,'rgb(255, 255, 255)');
+  assert.equal(filled.fill,theme==='dark'?'rgb(255, 146, 155)':'rgb(189, 48, 59)');
   assert.equal(filled.shadow,outline.shadow);
   assert.equal(filled.shadow,'none');
   await heart.hover();
