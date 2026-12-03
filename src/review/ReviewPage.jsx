@@ -38,11 +38,11 @@ function screenUrl(value) {
 }
 
 function usableStates(issue) {
-  const states = statesFor(issue).flatMap(({id, key, label, url}) => {
+  const states = statesFor(issue).flatMap(({id, key, label, url, section: group}) => {
     const href = screenUrl(url);
     if (!href) return [];
     const parsedUrl = new URL(href);
-    const section = screenSections[parsedUrl.searchParams.get('page')]
+    const section = group ?? screenSections[parsedUrl.searchParams.get('page')]
       ?? (parsedUrl.pathname.startsWith(appRoot.pathname + 'auth/') ? 'Авторизация' : undefined);
     return [{value: String(id ?? key ?? label).replace(/\s+/g, '-'), label, href, section}];
   });

@@ -227,6 +227,7 @@
 /* Selected navigation uses the exact Solar Bold counterpart; inactive stays Linear. */
 .cab-nav-filled,.cab-nav-icon{display:flex;width:24px;height:24px;flex:0 0 24px;color:inherit}
 .cabinet .cab-nav-filled svg{stroke:none;stroke-width:0}
+.cab-nav-item[data-section="orders"][aria-current="page"] svg path:first-child{fill:currentColor}
 
 
 

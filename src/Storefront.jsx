@@ -1,7 +1,10 @@
+import {demoPrices} from './storePrices.js';
 import bundleImage from './assets/marketplace-products/nutrition-duo.webp';
 import bundleCover from './assets/marketplace-products/nutrition-duo-cover.webp';
 import usePageSkeleton from './usePageSkeleton.js';
 import {formatPrice} from './numberFormat.js';
+import {useWishlist,requestWishlistSignIn,takePendingWish} from './useWishlist.js';
+import {WishlistHeart,WishlistNotice} from './WishlistControls.jsx';
 import {productDescriptions} from './storeProductDescriptions.js';
 import {RollingMoney} from './cabinet/components/FinanceIncome.jsx';
 import React,{useState,useEffect,useLayoutEffect,useRef,useId} from 'react';
@@ -47,7 +50,6 @@ function CategoryLabel({category}){
  const label=category==='online'?'Онлайн':categories.find(([id])=>id===category)?.[1];
  return <span className={`store-eyebrow store-category-brand store-category-${category}`}>Virena <span>{label}</span></span>;
 }
-const demoPrices={expert:690,balance:290,beauty:240,water:180,'mini-balance':190,'deep-sleep':220,'bio-life':49,'more-life':59,'neuro-life':69,pulse:39,training:29,'a-scan':19};
 const priceLabel=product=>formatPrice(product.price);
 const singleProducts=[
  ['expert','Expert','devices','Стационарный прибор для подбора программы'],
@@ -67,9 +69,9 @@ export const products=[...singleProducts,nutritionDuo];
 // Training remains in the internal demo catalogue, outside the public marketplace.
 const storefrontProducts=products.filter(product=>product.id!=='training');
 const readRoute=()=>{const q=new URLSearchParams(location.search);return {product:q.get('product')||'',category:categories.some(([id])=>id===q.get('category'))?q.get('category'):'all',query:q.get('q')||''};};
-const hrefFor=(product='',category='all',query='')=>{const u=new URL(location.href);u.searchParams.set('tab','store');u.searchParams.set('page','shop');for(const key of ['intent','screen','product','category','q'])u.searchParams.delete(key);if(product)u.searchParams.set('product',product);if(category!=='all')u.searchParams.set('category',category);if(query)u.searchParams.set('q',query);return u.pathname+u.search;};
+export const hrefFor=(product='',category='all',query='')=>{const u=new URL(location.href);u.searchParams.set('tab','store');u.searchParams.set('page','shop');for(const key of ['intent','screen','product','category','q','accountScenario'])u.searchParams.delete(key);if(product)u.searchParams.set('product',product);if(category!=='all')u.searchParams.set('category',category);if(query)u.searchParams.set('q',query);return u.pathname+u.search;};
 function Artwork({product}){return product.image?<AssetImage asset={product.image} alt={product.name} />:<div className="store-art-pending"><span aria-hidden="true">{product.name}</span><small>Изображение скоро появится</small></div>;}
-function ProductAction({Shared,db,inCart,onAdd,onOpenCart,productName,textAction=false,purchasePrice,quantityPending=false}){
+function ProductAction({Shared,db,inCart,onAdd,onOpenCart,productName,textAction=false,purchasePrice,quantityPending=false,disabled=false}){
  const [pending,setPending]=useState(false);
  const addTimer=useRef(null),focusAfterAdd=useRef(null);
  useLayoutEffect(()=>()=>clearTimeout(addTimer.current),[]);
@@ -95,7 +97,7 @@ function ProductAction({Shared,db,inCart,onAdd,onOpenCart,productName,textAction
   icon={iconOnly?db.components.find(c=>c.name==='Plus')?.id:undefined}
   iconContent={iconOnly&&inCart?<span className="cab-solar-icon" aria-hidden="true" style={{maskImage:`url("${cartIcon}")`,WebkitMaskImage:`url("${cartIcon}")`}}/>:undefined}
   label={purchasePrice&&!inCart?<>{label}<span className="store-action-price">{purchasePrice}</span></>:label}
-  loading={pending||quantityPending}
+  loading={pending||quantityPending} disabled={disabled}
   ariaLabel={productName?`${label}: ${productName}`:label}
   onClick={e=>{
    e.stopPropagation();
@@ -114,7 +116,7 @@ function ProductAction({Shared,db,inCart,onAdd,onOpenCart,productName,textAction
  />;
 }
 
-function ProductPurchase({Shared,db,product,quantity,onAdd,onQuantity,onRemove,onOpenCart}){
+function ProductPurchase({Shared,db,product,quantity,onAdd,onQuantity,onRemove,onOpenCart,blocked}){
  const [quantityPending,setQuantityPending]=useState(false);
  const root=useRef(null),restoreFocus=useRef(false);
  const inCart=quantity>0;
@@ -125,9 +127,9 @@ function ProductPurchase({Shared,db,product,quantity,onAdd,onQuantity,onRemove,o
   }
  },[inCart,quantityPending]);
  return <div ref={root} className="store-purchase-area profile" data-in-cart={inCart}>
-  <ProductAction Shared={Shared} db={db} inCart={inCart} purchasePrice={formatPrice(goodsTotal([{productId:product.id,quantity:quantity||1}],[product])/100)} quantityPending={quantityPending} onAdd={()=>onAdd(product.id,1)} onOpenCart={onOpenCart}/>
+  <ProductAction Shared={Shared} db={db} disabled={blocked&&!inCart} inCart={inCart} purchasePrice={formatPrice(goodsTotal([{productId:product.id,quantity:quantity||1}],[product])/100)} quantityPending={quantityPending} onAdd={()=>onAdd(product.id,1)} onOpenCart={onOpenCart}/>
   <div className="store-purchase-quantity">
-   {inCart&&<QuantityControl Shared={Shared} db={db} label={`Количество ${product.name}`} value={quantity} onChange={value=>onQuantity(product.id,value)} onPendingChange={setQuantityPending} onRemove={shouldRestoreFocus=>{
+   {inCart&&<QuantityControl Shared={Shared} db={db} label={`Количество ${product.name}`} value={quantity} increaseDisabled={blocked} onChange={value=>onQuantity(product.id,value)} onPendingChange={setQuantityPending} onRemove={shouldRestoreFocus=>{
     restoreFocus.current=shouldRestoreFocus;
     onRemove(product.id);
    }}/>}
@@ -158,7 +160,14 @@ function ProductDetails({productId}) {
  </div>;
 }
 
-export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onRemove,cartLines=[],referralWelcome,navigate:goToPage}){
+export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onRemove,cartLines=[],referralWelcome,navigate:goToPage,storeGuest=false,onWishlistSignIn,blocked=false}){
+ const wishes=useWishlist();
+ useEffect(()=>{const id=takePendingWish();if(!storeGuest&&id&&wishes.add(id))wishes.notify('Добавлено в список желаний');},[storeGuest]);
+ function toggleWish(product){
+  if(storeGuest){requestWishlistSignIn(product.id,onWishlistSignIn);return;}
+  if(wishes.ids.includes(product.id))wishes.remove(product.id);
+  else if(wishes.add(product.id))wishes.notify('Добавлено в список желаний');
+ }
  const [mobileCards,setMobileCards]=useState(()=>matchMedia('(max-width:767px)').matches);
  useEffect(()=>{
   const media=matchMedia('(max-width:767px)');
@@ -184,33 +193,34 @@ export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onR
  const cartCount=cartLines.reduce((sum,line)=>sum+line.quantity,0);
  const tabItems=categories.map(([value,label])=>({value,label,count:storefrontProducts.filter(p=>(value==='all'||p.category===value)&&`${p.name} ${p.description}`.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())).length}));
  return <div ref={skeletonRoot} className="store store-embedded"><div className="store-main" key={route.product||'catalog'}>
- {route.product?selected?<><div className="store-back"><CabinetButton Shared={Shared} db={db} label="Вернуться в каталог" leadingIconContent={<Shared.Icon name="return-to-list"/>} onClick={()=>navigate()}/></div><div className="store-detail"><ProductGallery key={selected.id} product={selected} Shared={Shared} db={db}/><section className="store-detail-copy"><CategoryLabel category={selected.category}/><h1 tabIndex={-1} ref={heading}>{selected.name}</h1><p className="store-lead">{selected.description}</p>{selected.items?<section className="store-bundle-contents profile"><h2>Состав набора</h2><ul>{selected.items.map(({product,quantity})=><li key={product.id}><a href={hrefFor(product.id,route.category,query)} onClick={e=>follow(e,product.id)}>{product.name}</a><span>{quantity} уп.</span></li>)}</ul></section>:<ProductDetails productId={selected.id}/>}<div className="store-availability" aria-live="polite"><div className="store-purchase-total"><span>Сумма за {pricingQuantity} шт.</span><RollingMoney value={goodsTotal([{productId:selected.id,quantity:pricingQuantity}],products)} format={cents=>formatPrice(cents/100)}/></div><span>{priceLabel(selected)} за {selected.items?'набор':'1 шт.'}</span></div><ProductPurchase Shared={Shared} db={db} product={selected} quantity={selectedQuantity} onAdd={onAdd} onQuantity={onQuantity} onRemove={onRemove} onOpenCart={openCart}/></section></div>{!selected.items&&<section className="store-related profile"><h2>В этой категории</h2><div className="store-related-grid">{storefrontProducts.filter(p=>p.category===selected.category&&p.id!==selected.id).map(p=><ProductCard compact key={p.id} product={p} Shared={Shared} db={db} href={hrefFor(p.id,route.category,query)} onClick={e=>follow(e,p.id)}/>)}</div></section>}</>:<section className="store-empty"><EmptyIllustration kind="shop"/><h1 ref={heading} tabIndex={-1}>Продукт не найден</h1><p>Возможно, ссылка устарела. Выберите продукт в каталоге.</p><Button tone="Primary" label="В каталог" onClick={()=>navigate('','all','')}/></section>:<>
+ {route.product?selected?<><div className="store-back"><CabinetButton Shared={Shared} db={db} label="Вернуться в каталог" leadingIconContent={<Shared.Icon name="return-to-list"/>} onClick={()=>navigate()}/></div><div className="store-detail"><ProductGallery key={selected.id} product={selected} Shared={Shared} db={db} saved={!storeGuest&&wishes.ids.includes(selected.id)} onWish={()=>toggleWish(selected)}/><section className="store-detail-copy"><CategoryLabel category={selected.category}/><h1 tabIndex={-1} ref={heading}>{selected.name}</h1><p className="store-lead">{selected.description}</p>{selected.items?<section className="store-bundle-contents profile"><h2>Состав набора</h2><ul>{selected.items.map(({product,quantity})=><li key={product.id}><a href={hrefFor(product.id,route.category,query)} onClick={e=>follow(e,product.id)}>{product.name}</a><span>{quantity} уп.</span></li>)}</ul></section>:<ProductDetails productId={selected.id}/>}<div className="store-availability" aria-live="polite"><div className="store-purchase-total"><span>Сумма за {pricingQuantity} шт.</span><RollingMoney value={goodsTotal([{productId:selected.id,quantity:pricingQuantity}],products)} format={cents=>formatPrice(cents/100)}/></div><span>{priceLabel(selected)} за {selected.items?'набор':'1 шт.'}</span></div><ProductPurchase Shared={Shared} db={db} blocked={blocked} product={selected} quantity={selectedQuantity} onAdd={onAdd} onQuantity={onQuantity} onRemove={onRemove} onOpenCart={openCart}/></section></div>{!selected.items&&<section className="store-related profile"><h2>В этой категории</h2><div className="store-related-grid">{storefrontProducts.filter(p=>p.category===selected.category&&p.id!==selected.id).map(p=><ProductCard compact key={p.id} product={p} Shared={Shared} db={db} href={hrefFor(p.id,route.category,query)} onClick={e=>follow(e,p.id)}/>)}</div></section>}</>:<section className="store-empty"><EmptyIllustration kind="shop"/><h1 ref={heading} tabIndex={-1}>Продукт не найден</h1><p>Возможно, ссылка устарела. Выберите продукт в каталоге.</p><Button tone="Primary" label="В каталог" onClick={()=>navigate('','all','')}/></section>:<>
  <section className="store-feature store-category-devices"><div><CategoryLabel category="devices"/><h2>Deep Sleep</h2><p><span className="store-feature-description">Время замедлиться: Deep Sleep для спокойного вечернего ритуала и отдыха.</span><span className="store-feature-short">Время замедлиться</span></p><a className="store-feature-link" href={hrefFor('deep-sleep',route.category,query)} onClick={e=>follow(e,'deep-sleep')} aria-label="Подробнее о Deep Sleep">Подробнее</a></div><AssetImage asset={marketplaceAssets['./assets/marketplace-products/banner-v2.png']||products.find(p=>p.id==='deep-sleep').image} alt=""/></section>
  {referralWelcome}
  <section ref={catalogRef} tabIndex={-1} className="store-catalog" aria-label="Каталог продуктов"><CatalogToolbar Shared={Shared} db={db} leading={<h1 ref={heading} tabIndex={-1} className="store-catalog-title">Все продукты</h1>} expandSearch resetActive={!!query} onReset={()=>navigate('',route.category,'')} items={tabItems} value={route.category} onChange={id=>navigate('',id)} label="Категории" idPrefix="store-tab-" panelId="store-products" query={query} searchLabel="Найти продукт" onQueryChange={value=>{setQuery(value);history.replaceState({},'',hrefFor('',route.category,value));}}/>
- <div id="store-products" role="tabpanel" aria-labelledby={'store-tab-'+route.category}>{visible.length?<div className="store-grid">{visible.map(product=><ProductCard textAction={mobileCards} key={product.id} product={product} Shared={Shared} db={db} onAdd={onAdd} onOpenCart={openCart} quantity={cartQuantity(product.id)} href={hrefFor(product.id,route.category,query)} onClick={e=>follow(e,product.id)}/>)}</div>:<div className="store-empty"><EmptyIllustration kind="search"/><h2>Ничего не нашлось</h2><p>Попробуйте другое название или выберите все продукты.</p><Button tone="Primary" label="Сбросить поиск" onClick={()=>navigate('','all','')}/></div>}</div></section>
+ <div id="store-products" role="tabpanel" aria-labelledby={'store-tab-'+route.category}>{visible.length?<div className="store-grid">{visible.map(product=><ProductCard saved={!storeGuest&&wishes.ids.includes(product.id)} onWish={()=>toggleWish(product)} blocked={blocked} textAction={mobileCards} key={product.id} product={product} Shared={Shared} db={db} onAdd={onAdd} onOpenCart={openCart} quantity={cartQuantity(product.id)} href={hrefFor(product.id,route.category,query)} onClick={e=>follow(e,product.id)}/>)}</div>:<div className="store-empty"><EmptyIllustration kind="search"/><h2>Ничего не нашлось</h2><p>Попробуйте другое название или выберите все продукты.</p><Button tone="Primary" label="Сбросить поиск" onClick={()=>navigate('','all','')}/></div>}</div></section>
  </>}
  </div>
  <nav className="store-mobile-nav" aria-label="Навигация маркетплейса">
   <a href={hrefFor('','all','')} onClick={e=>{if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();navigate('','all','');}} aria-current={route.product?undefined:'page'}><span aria-hidden="true" style={{maskImage:`url("${route.product?shopIcon:selectedShopIcon}")`}}/>Каталог</a>
   <button type="button" onClick={openCart} aria-label={`Открыть корзину, товаров: ${cartCount}`}><span aria-hidden="true" style={{maskImage:`url("${cartIcon}")`}}/>{cartCount>0&&<b className="cab-cart-count" aria-hidden="true">{cartCount}</b>}Корзина</button>
   <button type="button" onClick={()=>goToPage?.('profile')}><span aria-hidden="true" style={{maskImage:`url("${profileIcon}")`}}/>Профиль</button>
- </nav></div>;
+ </nav><WishlistNotice notice={wishes.notice}/></div>;
 }
 
 const cardSurfaces={'nutrition-duo':'light',expert:'photo',balance:'light',beauty:'dark',water:'light','mini-balance':'dark','deep-sleep':'photo','bio-life':'light','more-life':'photo','neuro-life':'dark',pulse:'dark',training:'light','a-scan':'photo'};
-export function ProductCard({product,href,onClick,onAdd,onOpenCart,quantity,Shared,db,textAction=false,compact=false}){
+export function ProductCard({product,href,onClick,onAdd,onOpenCart,quantity,Shared,db,textAction=false,compact=false,saved=false,onWish,blocked=false,availability,points,quantityControl,onUnlist}){
  const surface=compact?'photo':cardSurfaces[product.id]||'photo';
  const render=surface==='photo'?null:productRenders[`./assets/marketplace-products/renders/${product.id}-${surface}.png`];
  const cover=render||(surface==='photo'?product.gallery[2]:product.gallery[0])||product.image;
  const coverIndex=product.gallery.indexOf(cover);
  const artwork=<AssetImage className={`store-gallery-layer ${render||product.items?'is-render':coverIndex>=2?'is-lifestyle':'is-studio'}`} asset={cover} alt={product.name} data-visible="true"/>;
- return <article data-surface={surface} className={'store-product store-category-'+product.category+(compact?' store-product-compact':'')+(cover?.fullBleed?' has-fullbleed-art':'')}>
+ return <article data-surface={surface} className={'store-product store-category-'+product.category+(compact?' store-product-compact':'')+(cover?.fullBleed?' has-fullbleed-art':'')+(onUnlist?' is-withdrawn':'')}>
+ {onWish&&<WishlistHeart {...{Shared,db,product}} selected={saved} onClick={onWish}/>}
  <a className="store-product-art" href={href} onClick={onClick} tabIndex={-1}>
  {product.id==='nutrition-duo'?<picture><source media="(min-width:701px)" srcSet={bundleCover}/>{artwork}</picture>:artwork}
- </a><div className="store-product-bottom"><div className="store-product-heading"><CategoryLabel category={product.category}/><h2><a className="store-product-link" href={href} onClick={onClick} aria-label={`Подробнее: ${product.name}`}>{product.name}</a></h2>{product.description!=='Приборы Virena'&&<p>{product.description}</p>}</div><div className="store-product-purchase"><span className="store-product-price">{priceLabel(product)}</span>{onAdd&&<div className="store-card-action" data-cart-action="true"><ProductAction Shared={Shared} db={db} productName={product.name} textAction={textAction} inCart={quantity>0} onAdd={()=>onAdd(product.id,1)} onOpenCart={onOpenCart}/></div>}</div></div></article>;
+ </a><div className="store-product-bottom"><div className="store-product-heading"><CategoryLabel category={product.category}/><h2>{href?<a className="store-product-link" href={href} onClick={onClick} aria-label={`Подробнее: ${product.name}`}>{product.name}</a>:product.name}</h2>{availability?<span className="store-wish-availability">{availability}</span>:product.description!=='Приборы Virena'&&<p>{product.description}</p>}{points&&<small className="store-wish-points">{points}</small>}</div><div className="store-product-purchase">{onUnlist?<span className="store-card-action"><CabinetButton {...{Shared,db}} label="Убрать" size="40" onClick={onUnlist}/></span>:<span className="store-product-price">{priceLabel(product)}</span>}{quantityControl?<span className="store-card-action">{quantityControl}</span>:onAdd&&<div className="store-card-action" data-cart-action="true"><ProductAction Shared={Shared} db={db} productName={product.name} disabled={blocked||!!availability} textAction={textAction} inCart={quantity>0} onAdd={()=>onAdd(product.id,1)} onOpenCart={onOpenCart}/></div>}</div></div></article>;
 }
-function ProductGallery({product,Shared,db}){
+function ProductGallery({product,Shared,db,saved,onWish}){
  const [{requested,view},setSelection]=useState({requested:0,view:0});
  const swipeStart=useRef(null);
  const buttons=useRef([]),loaded=useRef(new Set());
@@ -237,5 +247,5 @@ function ProductGallery({product,Shared,db}){
   const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
   if(Math.abs(dx)>=36&&Math.abs(dx)>Math.abs(dy)*1.5)select((requested+(dx<0?1:-1)+count)%count);
  };
- return <div className="store-expert-gallery profile"><div className="store-detail-art store-detail-generated" onTouchStart={startSwipe} onTouchEnd={finishSwipe} onTouchCancel={()=>{swipeStart.current=null;}}>{gallery.map((asset,i)=><AssetImage key={i} asset={asset} className={`store-gallery-layer ${order[i]<2&&!product.items?'is-studio':'is-lifestyle'}`} data-visible={view===i} alt={view===i?`${product.name} — ${labels[i]}`:''} aria-hidden={view!==i} onLoad={()=>onLoad(i)}/>)}{count>1&&<div className="store-gallery-controls">{[-1,1].map(direction=><Shared.Button key={direction} group={db.components.find(c=>c.name==='Boris / Icon button')} choice={{Tone:'Soft',Size:'48'}} ariaLabel={direction<0?'Предыдущее фото':'Следующее фото'} label={direction<0?'Предыдущее фото':'Следующее фото'} iconContent={<span className={direction<0?'store-gallery-arrow is-prev':'store-gallery-arrow'} aria-hidden="true" dangerouslySetInnerHTML={{__html:chevron.replaceAll('stroke="black"','stroke="currentColor"')}}/>} onClick={()=>select((requested+direction+count)%count)}/>)}</div>}<span className="store-gallery-status" role="status" aria-live="polite">{`${view+1} из ${count}: ${labels[view]}`}</span></div>{count>1&&<div className="store-thumbnails" role="group" aria-label={`Ракурсы ${product.name}`} onKeyDown={key}>{gallery.map((asset,i)=><button type="button" key={i} ref={el=>{buttons.current[i]=el;}} aria-label={labels[i]} aria-pressed={view===i} onClick={()=>select(i)}><AssetImage asset={asset} alt=""/></button>)}</div>}</div>;
+ return <div className="store-expert-gallery profile"><div className="store-detail-art store-detail-generated" onTouchStart={startSwipe} onTouchEnd={finishSwipe} onTouchCancel={()=>{swipeStart.current=null;}}>{gallery.map((asset,i)=><AssetImage key={i} asset={asset} className={`store-gallery-layer ${order[i]<2&&!product.items?'is-studio':'is-lifestyle'}`} data-visible={view===i} alt={view===i?`${product.name} — ${labels[i]}`:''} aria-hidden={view!==i} onLoad={()=>onLoad(i)}/>)}<WishlistHeart {...{Shared,db,product}} selected={saved} onClick={onWish}/>{count>1&&<div className="store-gallery-controls">{[-1,1].map(direction=><Shared.Button key={direction} group={db.components.find(c=>c.name==='Boris / Icon button')} choice={{Tone:'Soft',Size:'48'}} ariaLabel={direction<0?'Предыдущее фото':'Следующее фото'} label={direction<0?'Предыдущее фото':'Следующее фото'} iconContent={<span className={direction<0?'store-gallery-arrow is-prev':'store-gallery-arrow'} aria-hidden="true" dangerouslySetInnerHTML={{__html:chevron.replaceAll('stroke="black"','stroke="currentColor"')}}/>} onClick={()=>select((requested+direction+count)%count)}/>)}</div>}<span className="store-gallery-status" role="status" aria-live="polite">{`${view+1} из ${count}: ${labels[view]}`}</span></div>{count>1&&<div className="store-thumbnails" role="group" aria-label={`Ракурсы ${product.name}`} onKeyDown={key}>{gallery.map((asset,i)=><button type="button" key={i} ref={el=>{buttons.current[i]=el;}} aria-label={labels[i]} aria-pressed={view===i} onClick={()=>select(i)}><AssetImage asset={asset} alt=""/></button>)}</div>}</div>;
 }

@@ -63,6 +63,7 @@
 .store-expert-gallery.profile{margin:0;max-width:none}
 .store-gallery-controls{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:var(--profile-px-16);pointer-events:none;opacity:0;transition:opacity .16s ease}
 .store-gallery-controls>[data-ui=Button]{pointer-events:auto}
+.store-wish-heart [data-ui=Button][data-tone=Ghost]>.motion-surface,
 .store-gallery-controls>[data-ui=Button]>.motion-surface{background:rgba(255,255,255,.38)!important;color:#171717!important;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 .store-detail-generated:hover .store-gallery-controls,.store-detail-generated:focus-within .store-gallery-controls{opacity:1}
 .store-gallery-arrow{display:flex;width:var(--profile-px-24);height:var(--profile-px-24)}

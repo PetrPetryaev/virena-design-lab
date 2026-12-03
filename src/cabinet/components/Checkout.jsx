@@ -7,7 +7,8 @@ import GuestCheckout from './GuestCheckout.jsx';
 import EmptyIllustration from './EmptyIllustration.jsx';
 import {products,AssetImage} from '../../Storefront.jsx';
 import {formatCents as euro} from '../../numberFormat.js';
-import {addressErrors,checkoutQuote,checkoutErrors,checkoutPayerCell,fulfillmentDetails,orderCell} from './commerceData.js';
+import {addressErrors,parseBonusAmount,checkoutQuote,checkoutErrors,checkoutPayerCell,fulfillmentDetails,orderCell} from './commerceData.js';
+import {profileAccountBalances} from './profileAccountBalances.js';
 import {profileInitialData} from './profileData.js';
 import cardIcon from '../../assets/navigation/card-linear.svg';
 import walletIcon from '../../assets/navigation/wallet-linear.svg';
@@ -22,7 +23,7 @@ const paymentMethods=[
 const savedCardFixture={value:'saved-card',title:paymentLabels['saved-card'],description:'•••• 4242',icon:cardIcon};
 const checkoutBalance=scenario=>{
  if(scenario==='payment-balance-insufficient')return 1000;
- if(['ready','single','many','physical','digital','recipient-ready','cells-two','cells-three','payment-balance'].includes(scenario))return 100000;
+ if(['ready','single','many','physical','digital','recipient-ready','cells-two','cells-three','payment-balance'].includes(scenario))return profileAccountBalances.balance;
  return null;
 };
 const paymentMethod=draft=>draft.payment==='external-bonus'?'external':draft.payment;
@@ -37,6 +38,9 @@ export function CheckoutPaymentOptions({Shared,db,draft,setDraft,onChange,error,
  const id=useId(),money=paymentMethod(draft),bonus=bonusSelected(draft);
  const balance=checkoutBalance(scenario),shortfall=balance==null?0:Math.max(0,(quote?.payableCents??0)-balance);
  const options=scenario==='payment-saved-card'?[savedCardFixture,...paymentMethods]:paymentMethods;
+ const cap=quote.bonusCapCents;
+ const amount=draft.bonusAmount??(bonus?String(cap/100):'');
+ const exceedsLimit=bonus&&parseBonusAmount(amount)>cap;
  const update=changes=>{setDraft(d=>({...d,...changes}));onChange?.();};
  return <>
   <fieldset className="checkout-payment-options" aria-describedby={error?id+'error':undefined}>
@@ -57,11 +61,18 @@ export function CheckoutPaymentOptions({Shared,db,draft,setDraft,onChange,error,
   {error&&<p className="profile-error" id={id+'error'} role="alert">{error}</p>}
   <div className="checkout-check checkout-switch checkout-switch-panel checkout-bonus-panel" onClick={event=>{if(!event.target.closest('button'))update({useBonus:!bonus});}}>
    <div className="checkout-switch-copy">
-    <strong>Использовать бонусный счёт</strong>
-    {quote&&<small>{bonus?`К оплате бонусами ${euro(quote.bonusCents)}`:`Доступно для этого заказа ${euro(quote.bonusCapCents)}`}</small>}
+    <strong>Оплатить часть бонусным счётом</strong>
+    <small>Доступно на бонусном счёте {euro(profileAccountBalances.bonus)} · Для этого заказа до {euro(cap)}</small>
    </div>
    <Shared.Toggle group={db.components.find(c=>c.name==='Boris / Switch')} value={bonus} ariaLabel="Использовать бонусный счёт" onChange={value=>update({useBonus:value})}/>
   </div>
+  {bonus&&<div className="checkout-bonus-amount">
+   <Field {...{Shared,db}} label="Сумма с бонусного счёта, €" value={amount} placeholder="0,00"
+    onChange={value=>{if(value===''||/^\d{1,8}(?:[.,]\d{0,2})?$/.test(value))update({bonusAmount:value});}}
+    error={exceedsLimit?'Можно оплатить до '+euro(cap):undefined}
+    trailingContent={<Button {...{Shared,db}} size="40" label="Максимум" onClick={()=>update({bonusAmount:(cap/100).toFixed(2).replace('.',',')})}/>}/>
+   <p className="checkout-caption">Это не скидка. Баллы, ВЗР и статус считаются со всей суммы заказа.</p>
+  </div>}
  </>;
 }
 
@@ -80,13 +91,13 @@ function summaryFulfillment(draft,physical,available){
  return details;
 }
 
-function CheckoutTotals({quote,itemCount,pickup,awaitingFulfillment=false,totalLabel='К оплате'}){
+function CheckoutTotals({quote,itemCount,pickup,awaitingFulfillment=false,awaitingPaymentMethod=false,totalLabel='К оплате'}){
  return <div className="checkout-order-totals">
   <dl className="checkout-costs">
    <div><dt>Товары{itemCount!=null&&` · ${itemCount} шт.`}</dt><dd>{euro(quote.goodsCents)}</dd></div>
    {quote.physical&&<div><dt>{pickup?'Самовывоз':'Доставка'}</dt><dd>{awaitingFulfillment?'После выбора получения':euro(quote.deliveryCents)}</dd></div>}
-   <div><dt>В том числе налог</dt><dd>{euro(quote.taxCents)}</dd></div>
-   {quote.bonusCents>0&&<div><dt>Бонусами</dt><dd>{euro(-quote.bonusCents)}</dd></div>}
+   <div><dt>{awaitingPaymentMethod?'Налоги':'В том числе налог'}</dt><dd>{awaitingPaymentMethod?'После выбора способа оплаты':euro(quote.taxCents)}</dd></div>
+   {quote.bonusCents>0&&<div><dt>Оплата бонусным счётом</dt><dd>{euro(quote.bonusCents)}</dd></div>}
   </dl>
   <dl className="checkout-subtotal"><dt>{awaitingFulfillment?'Без доставки':totalLabel}</dt><dd>{euro(awaitingFulfillment?quote.goodsCents:quote.payableCents)}</dd></dl>
  </div>;
@@ -120,7 +131,7 @@ export function CheckoutOrderSummary({lines,draft,referringPartner,guest=false,a
     <h3>Получение</h3><FulfillmentDetails details={receiving}/>
    </section>}
   </div>}
-  <CheckoutTotals quote={quote} awaitingFulfillment={Boolean(snapshot && quote.physical && !receiving)} pickup={snapshot?snapshot.fulfillment?.pickup:draft.fulfillment==='showroom'} itemCount={lines.reduce((count,line)=>count+line.quantity,0)}/>
+  <CheckoutTotals quote={quote} awaitingPaymentMethod={!draft.payment} awaitingFulfillment={Boolean(snapshot && quote.physical && !receiving)} pickup={snapshot?snapshot.fulfillment?.pickup:draft.fulfillment==='showroom'} itemCount={lines.reduce((count,line)=>count+line.quantity,0)}/>
   {children}
  </aside>;
 }
@@ -166,9 +177,10 @@ function cardErrors(card){
  return errors;
 }
 
-function CheckoutPaymentPage({ui,draft,scenario,quote,navigate,back,onFixturePaid,heading}){
+function CheckoutPaymentPage({ui,lines,draft,scenario,quote,navigate,back,onFixturePaid,heading}){
  const savedCard=paymentMethod(draft)==='saved-card',account=draft.committedRecipient||checkoutAccount(draft,scenario);
  const [card,setCard]=useState(emptyCard),[visited,setVisited]=useState({}),[result,setResult]=useState('');
+ const [acceptedTerms,setAcceptedTerms]=useState(false);
  const [pending,setPending]=useState(false),[showSecurityHelp,setShowSecurityHelp]=useState(false);
  const timer=useRef(null),form=useRef(null),retrying=useRef(false),errorHeading=useRef(null);
  useLayoutEffect(()=>{if(result)errorHeading.current?.focus();},[result]);
@@ -176,7 +188,7 @@ function CheckoutPaymentPage({ui,draft,scenario,quote,navigate,back,onFixturePai
  useLayoutEffect(()=>()=>clearTimeout(timer.current),[]);
 
  const pay=()=>{
-  if(savedCard||timer.current!==null)return;
+  if(!acceptedTerms||savedCard||timer.current!==null)return;
   setVisited({number:true,expiry:true,security:true});
   if(Object.keys(errors).length){
    requestAnimationFrame(()=>form.current?.querySelector('input[aria-invalid=true]')?.focus());
@@ -229,9 +241,11 @@ function CheckoutPaymentPage({ui,draft,scenario,quote,navigate,back,onFixturePai
       {showSecurityHelp&&<p className="checkout-wide checkout-caption">Код находится на карте. Для проверки введите 123.</p>}
      </fieldset>
     </>}
+    <details className="checkout-pay-items"><summary>Состав заказа</summary><CheckoutItems lines={lines}/></details>
     <CheckoutTotals quote={quote} pickup={draft.fulfillment==='showroom'}/>
+    <label className="checkout-sale-consent"><input type="checkbox" checked={acceptedTerms} disabled={pending} onChange={event=>setAcceptedTerms(event.target.checked)}/>Я принимаю условия продажи</label>
     <ui.Shared.Button group={ui.db.components.find(c=>c.name==='Boris / Button')} choice={{Tone:'Primary',Size:'48'}}
-     label={`Проверить оплату на ${euro(quote.payableCents)}`} disabled={savedCard} loading={pending} onClick={pay}/>
+     label={`Оплатить ${euro(quote.payableCents)}`} disabled={savedCard||!acceptedTerms} loading={pending} onClick={pay}/>
     <p className="checkout-caption">При реальной оплате реквизиты принимает платёжный сервис.</p>
    </form>}
   </section>
@@ -289,7 +303,7 @@ function CheckoutSuccess({ui,order,navigate}){
      {order.recipient&&<section><h3>Аккаунт получателя</h3><p>{order.recipient.name||order.recipient.login}</p><p>{order.recipient.id}</p></section>}
      {payment&&<section><h3>Способ оплаты</h3><p>{payment}</p></section>}
     </div>
-    <CheckoutTotals quote={order.quote} pickup={delivery?.method==='Самовывоз'} totalLabel={pending?'Сумма заказа':legacy?'Сумма проверки':'Оплачено'}/>
+    <CheckoutTotals quote={order.quote} pickup={delivery?.method==='Самовывоз'} totalLabel={pending?'Ожидает подтверждения':legacy?'Сумма проверки':order.quote.bonusCents?'Оплачено другим способом':'Оплачено'}/>
    </div>
    <div className="checkout-actions">
     <Button {...ui} label="Мои покупки" tone="Primary" onClick={()=>navigate('orders','order:'+order.id)}/>
@@ -299,7 +313,7 @@ function CheckoutSuccess({ui,order,navigate}){
  </div>;
 }
 
-export default function Checkout({Shared,db,referringPartner,lines,draft,setDraft,navigate,onFixturePaid,order,confirmation=false,scenario='ready',guest=false,onSignIn,onGuestVerified,deliveryProfile}){
+export default function Checkout({Shared,db,onBackToOrders,blocked=false,referringPartner,lines,draft,setDraft,navigate,onFixturePaid,order,confirmation=false,scenario='ready',guest=false,onSignIn,onGuestVerified,deliveryProfile}){
  const [mobileLayout,setMobileLayout]=useState(()=>matchMedia('(max-width:767px)').matches);
  React.useEffect(()=>{
   const media=matchMedia('(max-width:767px)');
@@ -380,6 +394,7 @@ export default function Checkout({Shared,db,referringPartner,lines,draft,setDraf
    return found;
   }
   const found=checkoutErrors(draft,physical,'payment');
+  if(bonusSelected(draft)&&parseBonusAmount(draft.bonusAmount)>quote.bonusCapCents)found.bonus='Проверьте сумму с бонусного счёта';
   if(method==='balance'&&(balance===null||balance<payableCents)||method==='saved-card'&&scenario!=='payment-saved-card'){
    found.payment='Выберите доступный способ оплаты';
   }
@@ -433,9 +448,10 @@ export default function Checkout({Shared,db,referringPartner,lines,draft,setDraf
      </section>:<Button {...ui} label={submitError?'Повторить оформление':'Перейти к оплате'} tone="Primary" disabled={busy||!!draft.buyerContact||physical&&!fulfillmentAvailable} onClick={continueToPayment}/>}
       </>;
  const back=(label,page)=><Button {...ui} label={label} leadingIconContent={<Shared.Icon name="return-to-list"/>} onClick={()=>navigate(page)}/>;
+ if(blocked)return <div className="profile checkout"><Card title="Покупки недоступны: аккаунт заблокирован"><Button {...ui} label="К моим покупкам" onClick={()=>navigate('orders')}/></Card></div>;
  if(confirmation&&order&&!guest)return <CheckoutSuccess {...{ui,order,navigate}}/>;
  if(!lines.length||confirmation)return <div className="profile checkout"><section className="profile-card profile-empty"><EmptyIllustration kind="cart"/><h2>{confirmation?'Нет подтверждённого заказа':'Корзина пуста'}</h2><p>{confirmation?'Проверьте список в «Моих покупках».':'Добавьте товары, чтобы перейти к оформлению.'}</p>{back('Вернуться к магазину','shop')}</section></div>;
- if(paying)return <div className="profile checkout"><CheckoutPaymentPage {...{ui,draft,scenario,quote,navigate,onFixturePaid,heading}} back={showForm}/></div>;
+ if(paying)return <div className="profile checkout"><CheckoutPaymentPage {...{ui,lines,draft,scenario,quote,navigate,onFixturePaid,heading}} back={onBackToOrders??showForm}/></div>;
  return <div className="profile checkout checkout-one-page" ref={form}>
   <div className="checkout-top">{back('Вернуться к каталогу','shop')}</div>
   <h1 className="checkout-title" ref={heading} tabIndex={-1}>Оформление заказа</h1>
@@ -444,7 +460,7 @@ export default function Checkout({Shared,db,referringPartner,lines,draft,setDraf
     {guest?<Card className="checkout-panel" title="Войдите, чтобы оформить заказ">
      <GuestCheckout {...ui} scenario={scenario} onSignIn={onSignIn} onVerified={contacts=>{
       setDraft(d=>({...d,buyerContact:contacts}));
-      onGuestVerified?.();
+      onGuestVerified?.(contacts);
      }}/>
     </Card>:<>
      <CheckoutStage {...stageProps('buyer')} title="Покупатель" applyDisabled={!!draft.buyerContact}
