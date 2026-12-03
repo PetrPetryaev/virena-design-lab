@@ -22,9 +22,15 @@ try{
   assert.equal(filled.shadow,'none');
   await heart.hover();
   assert.equal(await heart.evaluate(el=>getComputedStyle(el,'::before').content),'none');
+  const surface=heart.locator('.motion-surface');
+  await surface.evaluate(el=>Promise.all(el.getAnimations().map(animation=>animation.finished)));
+  assert.equal(await surface.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
+  assert.equal(await surface.evaluate(el=>getComputedStyle(el).backdropFilter),'none');
   await page.mouse.move(0,0);
 
   await heart.click();
+  await surface.evaluate(el=>Promise.all(el.getAnimations().map(animation=>animation.finished)));
+  assert.notEqual(await surface.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
   await go('account-wishlist');
   const list=page.locator('.store-wishlist');
   const saved=list.getByRole('button',{name:'Убрать из списка желаний: Balance'});

@@ -18,10 +18,7 @@
 }
 .store-wish-heart svg {width:var(--heart-icon);height:var(--heart-icon);color:#171717}
 .store-wish-heart [data-ui=Button][data-tone=Ghost][aria-pressed=true]>.motion-surface {
- background:color-mix(in srgb,var(--lab-surface) 90%,transparent)!important;
-}
-.store-wish-heart [data-ui=Button][data-tone=Ghost][aria-pressed=true]:is([data-state=Hover],[data-state=Pressed])>.motion-surface {
- background:var(--lab-surface)!important;
+ background:transparent!important;backdrop-filter:none;-webkit-backdrop-filter:none;
 }
 .store-wish-heart [aria-pressed=true] svg {color:var(--lab-error)}
 
