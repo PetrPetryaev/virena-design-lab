@@ -1,26 +1,20 @@
 .store-wish-heart {
  position:absolute;inset-block-start:var(--profile-px-12);inset-inline-end:var(--profile-px-12);z-index:3;
- --heart-size:40px;--heart-icon:20px;
+ --heart-size:40px;--heart-icon:30px;
 }
-.store-detail-art .store-wish-heart {--heart-size:48px;--heart-icon:24px}
-.store-product-compact .store-wish-heart {--heart-size:32px;--heart-icon:16px;inset:4px 4px auto auto}
-@media(max-width:767px){.store-detail-art .store-wish-heart {--heart-size:40px;--heart-icon:20px}}
+.store-detail-art .store-wish-heart {--heart-size:48px;--heart-icon:36px}
+.store-product-compact .store-wish-heart {--heart-size:32px;--heart-icon:24px;inset:4px 4px auto auto}
+@media(max-width:767px){.store-detail-art .store-wish-heart {--heart-size:40px;--heart-icon:30px}}
 .store-wish-heart [data-ui=Button] {
  display:grid;place-items:center;width:max(44px,var(--heart-size))!important;height:max(44px,var(--heart-size))!important;
 }
 .store-wish-heart [data-ui=Button][data-tone=Ghost]>.motion-surface {
  width:var(--heart-size)!important;min-width:var(--heart-size)!important;height:var(--heart-size)!important;
- border-radius:50%!important;padding:0!important;box-shadow:none!important;
+ border-radius:50%!important;padding:0!important;background:transparent!important;box-shadow:none!important;
 }
 .store-wish-heart [data-ui=Button][data-tone=Ghost]::before {content:none}
-.store-wish-heart [data-ui=Button][data-tone=Ghost]:is([data-state=Hover],[data-state=Pressed])>.motion-surface {
- background:rgb(255 255 255 / 54%)!important;
-}
-.store-wish-heart svg {width:var(--heart-icon);height:var(--heart-icon);color:#171717}
-.store-wish-heart [data-ui=Button][data-tone=Ghost][aria-pressed=true]>.motion-surface {
- background:transparent!important;backdrop-filter:none;-webkit-backdrop-filter:none;
-}
-.store-wish-heart [aria-pressed=true] svg {color:var(--lab-error)}
+.store-wish-heart svg {display:block;width:var(--heart-icon);height:var(--heart-icon);flex:none;color:#9a9997}
+.store-wish-heart [aria-pressed=true] svg {color:#f07249}
 
 .store-wish-undo {pointer-events:auto;color:inherit;background:transparent;border:none;text-decoration:underline;font:inherit;cursor:pointer}
 .store-wishlist .store-wish-tools {display:flex;align-items:center;justify-content:space-between;gap:var(--profile-px-12);margin-bottom:var(--profile-px-24);flex-wrap:wrap}

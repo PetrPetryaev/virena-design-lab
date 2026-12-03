@@ -11,13 +11,13 @@ try{
   const go=route=>page.goto(new URL('?tab=store&page='+route,base).href);
   await go('shop');
   const heart=page.locator('.store-wish-heart button').and(page.getByRole('button',{name:/: Expert$/}));
-  const heartStyle=()=>heart.locator('svg').evaluate(svg=>({color:getComputedStyle(svg).color,shadow:getComputedStyle(svg).filter,fill:getComputedStyle(svg.querySelector('path')).fill}));
+  const heartStyle=()=>heart.locator('svg').evaluate(svg=>({color:getComputedStyle(svg).color,shadow:getComputedStyle(svg).filter,fill:getComputedStyle(svg.lastElementChild).fill}));
   const outline=await heartStyle();
   await heart.click();
   const filled=await heartStyle();
   assert.equal(outline.fill,'none');
-  assert.equal(outline.color,'rgb(23, 23, 23)');
-  assert.equal(filled.fill,theme==='dark'?'rgb(255, 146, 155)':'rgb(189, 48, 59)');
+  assert.equal(outline.color,'rgb(154, 153, 151)');
+  assert.equal(filled.fill,'rgb(240, 114, 73)');
   assert.equal(filled.shadow,outline.shadow);
   assert.equal(filled.shadow,'none');
   await heart.hover();
@@ -30,7 +30,7 @@ try{
 
   await heart.click();
   await surface.evaluate(el=>Promise.all(el.getAnimations().map(animation=>animation.finished)));
-  assert.notEqual(await surface.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
+  assert.equal(await surface.evaluate(el=>getComputedStyle(el).backgroundColor),'rgba(0, 0, 0, 0)');
   await go('account-wishlist');
   const list=page.locator('.store-wishlist');
   const saved=list.getByRole('button',{name:'Убрать из списка желаний: Balance'});
