@@ -1,4 +1,5 @@
 import {validatePhoneNumber} from '../../phone-utils.js';
+import {profileAccountBalances} from './profileAccountBalances.js';
 import {profileInitialData} from './profileData.js';
 // In-memory prototype only. Never produces a payment or a binary event.
 export const profileDelivery=(location=profileInitialData.personal)=>{
@@ -6,7 +7,7 @@ export const profileDelivery=(location=profileInitialData.personal)=>{
  return {recipient:location?firstName+' '+lastName:'',country:location?.country||'',city:location?.city||'',
   address:location?.address||'',postal:location?.postalCode||''};
 };
-export const emptyCheckout=location=>({forOther:false,account:'',payerCell:orderCell().id,recipientCell:null,fulfillment:'delivery',showroom:'',deliveryRate:exampleDeliveryRates[0],deliveryDate:'',deliverySlot:'',deliveryOther:false,deliveryName:'',deliveryPhone:'',pickupOther:false,pickupName:'',pickupPhone:'',...profileDelivery(location),addressMode:'profile',payment:'',bonus:'',useBonus:false,saveCard:false});
+export const emptyCheckout=location=>({forOther:false,account:'',payerCell:orderCell().id,recipientCell:null,fulfillment:'delivery',showroom:'',deliveryRate:exampleDeliveryRates[0],deliveryDate:'',deliverySlot:'',deliveryOther:false,deliveryName:'',deliveryPhone:'',pickupOther:false,pickupName:'',pickupPhone:'',...profileDelivery(location),addressMode:'profile',payment:'',bonusAmount:'',useBonus:false,saveCard:false});
 export const orderCell=()=>{const p=profileInitialData.personal;return {id:p.partnerId,name:p.firstName+' '+p.lastName,login:p.login};};
 export function ownedOrderCells(scenario){
  const main={...orderCell(),position:'Основная'};
@@ -87,14 +88,20 @@ export const goodsTotal=(lines,products)=>lines.reduce((total,line)=>total+Math.
 export const needsDelivery=(lines,products)=>lines.some(line=>products.find(p=>p.id===line.productId)?.category!=='online');
 // Fictional checkout quote, in euro cents, used only by local storefront fixtures.
 export const fixtureCourierCents=990;
-const fixtureBonusCents=2500;
+
+export function parseBonusAmount(value){
+ const amount=String(value??'').replace(',','.');
+ if(!/^\d{1,8}(?:\.\d{0,2})?$/.test(amount))return 0;
+ return Math.round(Number(amount)*100);
+}
 export function checkoutQuote(lines,products,draft){
  const goodsCents=goodsTotal(lines,products);
  const physical=needsDelivery(lines,products);
  const deliveryCents=physical&&draft.fulfillment!=='showroom'?fixtureCourierCents:0;
  const taxCents=Math.round(goodsCents/6);
- const bonusCapCents=Math.min(fixtureBonusCents,Math.floor((goodsCents-taxCents)/2));
- const bonusCents=(draft.useBonus??draft.payment==='external-bonus')?bonusCapCents:0;
+ const bonusCapCents=Math.max(0,Math.min(profileAccountBalances.bonus,Math.floor((goodsCents-taxCents)/2)));
+ const requested=draft.bonusAmount==null?bonusCapCents:parseBonusAmount(draft.bonusAmount);
+ const bonusCents=(draft.useBonus??draft.payment==='external-bonus')?Math.min(requested,bonusCapCents):0;
  return {goodsCents,physical,deliveryCents,taxCents,bonusCapCents,bonusCents,payableCents:goodsCents+deliveryCents-bonusCents};
 }
 export function checkoutErrors(draft,physical,stage='all',now=new Date()){
@@ -123,5 +130,5 @@ export function createDemoOrder(lines,products,draft,id){
  return {id,date:new Date().toISOString(),status:'demo',demo:true,partnerLabel:'Без оплаты',receiptId:null,
  items:lines.map(line=>{const product=products.find(p=>p.id===line.productId);return {id:line.productId,productId:line.productId,name:product.name,quantity:line.quantity,unitCents:Math.round(product.price*100),discountCents:0,bv:0,description:product.description};}),
  quote,recipient:draft.committedRecipient??null,deliveryCents:quote.deliveryCents,taxCents:0,includedTaxCents:quote.taxCents,bonusCents:quote.bonusCents,delivery:receiving?{recipient:receiving.name,address:receiving.address,method:receiving.method,schedule:receiving.schedule,phone:receiving.phone,...(receiving.addressDetails?{addressDetails:receiving.addressDetails}:{})}:null,
- payments:[],paymentChoice:draft.payment!=='balance'&&(draft.useBonus??draft.payment==='external-bonus')?'external-bonus':draft.payment==='external-bonus'?'external':draft.payment,useBonus:draft.useBonus??draft.payment==='external-bonus',saveCard:draft.payment!=='balance'&&!!draft.saveCard,unknownBV:true};
+ payments:[],paymentChoice:draft.payment!=='balance'&&quote.bonusCents>0?'external-bonus':draft.payment==='external-bonus'?'external':draft.payment,useBonus:quote.bonusCents>0,saveCard:draft.payment!=='balance'&&!!draft.saveCard,unknownBV:true};
 }

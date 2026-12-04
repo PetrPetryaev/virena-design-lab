@@ -1,4 +1,6 @@
-.checkout-fulfillment .checkout-address-card .checkout-address p{margin:0}
+.checkout-selected-address{display:flex;align-items:center;justify-content:space-between;gap:var(--profile-s16);margin-top:var(--profile-s16)}
+.checkout-selected-address p{min-width:0;margin:0;line-height:1.5;overflow-wrap:anywhere}
+.checkout-selected-address button{flex:none}
 .checkout-fulfillment .checkout-address-card{padding-block:var(--profile-s16)}
 .checkout-fulfillment .checkout-address-card[hidden]{display:none}
 .checkout-fulfillment .checkout-address-card .checkout-address-overview{align-items:center;gap:var(--profile-s8);margin-bottom:var(--profile-s12)}
@@ -49,6 +51,7 @@
 
 
 
+.checkout-address-card>.profile-field+.checkout-address-inline{margin-block-start:var(--profile-s24)}
 .checkout-address-inline{min-width:0;animation:checkout-step-enter 180ms ease both}
 .checkout-address-editor{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--profile-s8);min-width:0}
 .checkout-editor-address{display:grid;gap:var(--profile-s8);align-content:start;min-width:0}

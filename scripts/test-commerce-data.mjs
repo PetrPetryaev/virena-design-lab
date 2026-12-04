@@ -11,13 +11,13 @@ assert.ok(checkoutErrors(invalid,true,'payment').payment);
 assert.equal(checkoutErrors(invalid,true,'payment').address,undefined);
 assert.deepEqual(checkoutErrors({...draft,recipient:''},false),{});
 for(const payment of ['external','balance']){
- const order=createDemoOrder(lines,products,{...draft,payment,useBonus:true,saveCard:true},'DEMO');
+ const order=createDemoOrder(lines,products,{...draft,payment,useBonus:true,bonusAmount:'1,25',saveCard:true},'DEMO');
  assert.equal(order.useBonus,true);
  assert.equal(order.paymentChoice,payment==='external'?'external-bonus':'balance');
  assert.equal(order.saveCard,payment==='external');
  assert.deepEqual(order.payments,[]);
 }
-const legacy=createDemoOrder(lines,products,{...draft,useBonus:undefined,payment:'external-bonus'},'LEGACY');
+const legacy=createDemoOrder(lines,products,{...draft,bonusAmount:undefined,useBonus:undefined,payment:'external-bonus'},'LEGACY');
 assert.equal(legacy.paymentChoice,'external-bonus');
 assert.equal(legacy.useBonus,true);
 const legacyDisabled=createDemoOrder(lines,products,{...draft,payment:'external-bonus',useBonus:false},'LEGACY-OFF');
@@ -29,18 +29,22 @@ assert.equal(checkoutErrors(emptyCheckout(),false,'payment').payment,'Выбер
 assert.equal(emptyCheckout().payerCell,'VR-100024');
 assert.equal(checkoutPayerCell({payerCell:''}).id,'VR-100024');
 assert.equal(checkoutPayerCell({payerCell:'VR-100081'}),undefined);
-assert.deepEqual(checkoutQuote(lines,products,{...draft,useBonus:true}),{
+assert.deepEqual(checkoutQuote(lines,products,{...draft,useBonus:true,bonusAmount:undefined}),{
  goodsCents:2900,physical:false,deliveryCents:0,taxCents:483,bonusCapCents:1208,bonusCents:1208,payableCents:1692,
 });
+for(const [bonusAmount,expected] of [['',0],['0',0],['10,25',1025],['100',1208],['-2',0],['1.234',0]]){
+ assert.equal(checkoutQuote(lines,products,{...draft,useBonus:true,bonusAmount}).bonusCents,expected);
+}
+assert.equal(createDemoOrder(lines,products,{...draft,useBonus:true,bonusAmount:''},'ZERO').paymentChoice,'external');
 const physicalProducts=[{id:'expert',price:690,category:'device'}];
 const physicalLines=[{productId:'expert',quantity:1}];
-const courierQuote=checkoutQuote(physicalLines,physicalProducts,{...draft,useBonus:true});
+const courierQuote=checkoutQuote(physicalLines,physicalProducts,{...draft,useBonus:true,bonusAmount:undefined});
 assert.equal(courierQuote.deliveryCents,990);
 assert.equal(courierQuote.taxCents,11500);
 assert.equal(courierQuote.bonusCents,2500);
 assert.equal(courierQuote.payableCents,67490);
 assert.equal(checkoutQuote(physicalLines,physicalProducts,{...draft,fulfillment:'showroom'}).payableCents,69000);
-const courierOrder=createDemoOrder(physicalLines,physicalProducts,{...draft,useBonus:true},'COURIER');
+const courierOrder=createDemoOrder(physicalLines,physicalProducts,{...draft,useBonus:true,bonusAmount:undefined},'COURIER');
 assert.deepEqual(courierOrder.quote,courierQuote);
 assert.equal(courierOrder.taxCents,0);
 assert.equal(courierOrder.includedTaxCents,11500);

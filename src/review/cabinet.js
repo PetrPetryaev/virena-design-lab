@@ -33,7 +33,7 @@ const personal = profile('Личные данные','personal');
 const contacts = profile('Контакты','contacts');
 const security = profile('Безопасность','security');
 const requisites = profile('Реквизиты','requisites');
-const successor = profile('Преемник','successor');
+const successor = profile('Наследник','successor');
 const settings = profile('Настройки','settings');
 const changeData = profile('Запрос на изменение личных данных','personal',{intent:'change-data'});
 const deleteAccount = profile('Заявка на удаление аккаунта','settings',{intent:'delete-account'});
@@ -41,9 +41,9 @@ const profileLinks = [personal,contacts,security,requisites,successor,settings,c
  profile('Подтверждение email','contacts',{intent:'verify'}),
  profile('Окно подключения Telegram','contacts',{intent:'link-bot'}),
  profile('Восстановление финансового пароля','security',{intent:'restore-financial'}),
- profile('Преемник указан','successor',{profileScenario:'filled'}),
- profile('Преемник не указан','successor',{profileScenario:'empty'}),
- ...scenarios('profile','profileScenario',profileScenarios,{profileTab:'requisites'}),profile('Профиль без фото','personal',{avatar:'empty'})];
+ profile('Наследник указан','successor',{profileScenario:'filled'}),
+ profile('Наследник не указан','successor',{profileScenario:'empty'}),
+ ...Object.entries(profileScenarios).filter(([key])=>!['ready','deletion-pending'].includes(key)).map(([key,label])=>profile(label,({'google-created':'security','financial-hold':'security','telegram-connected':'contacts'})[key]||'requisites',{profileScenario:key})),profile('Профиль без фото','personal',{avatar:'empty'})];
 
 const tree = link('genealogy','Бинарное дерево');
 const participants = link('participants','Список участников');
@@ -83,7 +83,7 @@ const financeLinks = [finances,history,points,requests,withdraw,intent('finances
 const purchases = link('orders','Мои покупки');
 const order = (label,id) => intent('orders',label,'order:'+id);
 const orderDetails = [order('Оплаченный заказ','100245'),order('Онлайн-продукт без доставки','100244'),
- order('Частичный возврат','100231'),order('Апгрейд статуса','100198'),order('Полный возврат','98007'),
+ order('Частичный возврат','100231'),order('Отменённый заказ','100198'),order('Полный возврат','98007'),
  intent('support','Вопрос по заказу','order:100245'),intent('knowledge','Статья о товаре','article:expert')];
 const orderLinks = [purchases,...scenarios('orders','ordersScenario',ordersScenarios),...orderDetails,
  link('orders','Ошибка действия в заказе',{ordersScenario:'action-error',intent:'order:100245'})];
@@ -141,5 +141,13 @@ const issueLinks = {
 issueLinks[261] = [...new Map([...Object.values(issueLinks).flat(),...support].map(item=>[item.url,item])).values()];
 
 export default function cabinet(issue) {
+ if(issue.id==='TES-745')return [
+  {...deleteAccount,id:'delete-account'},
+  {...profile('Заявка на удаление · отзыв','settings',{profileScenario:'deletion-pending'}),id:'deletion-pending'},
+  {...profile('Подтверждение телефона','contacts',{intent:'verify-phone'}),id:'verify-phone'},...profileLinks,
+ ];
+ if(issue.id==='TES-746')return [
+  {...purchases,id:'orders'},{...link('orders','Подарочный заказ · выбор адреса',{ordersScenario:'gift'}),id:'gift'},...orderLinks,
+ ];
  return issueLinks[Number(issue.id?.replace(/^TES-/,''))] || [];
 }

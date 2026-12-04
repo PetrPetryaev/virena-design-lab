@@ -21,7 +21,8 @@ async function confirmOrder(physical=false,scenario='payment-paid'){
  await page.getByRole('radio',{name:/Банковская карта/}).check();
  await button('Перейти к оплате',page.locator('.checkout-stage-actions')).click();
  await button('Заполнить тестовой картой').click();
- await page.getByRole('button',{name:/Проверить оплату на/}).click();
+ await page.getByRole('checkbox',{name:'Я принимаю условия продажи'}).check();
+ await page.getByRole('button',{name:/^Оплатить /}).click();
  const heading=page.getByRole('heading',{name:scenario==='payment-pending'?'Ожидаем подтверждения оплаты':'Оплата прошла'});
  await heading.waitFor();
  return (await page.getByText(/^Заказ № \d+$/).textContent()).match(/\d+$/)[0];

@@ -50,8 +50,23 @@ function localAddressSuggestions(token){
  };
 }
 
+// Paint both entry documents in the saved theme before modules and snapshot.json arrive.
+const initialTheme={
+ name:'virena-initial-theme',
+ transformIndexHtml(){
+  return [
+   {tag:'style',children:':root{color-scheme:light;background:var(--lab-canvas,Canvas)}:root[data-theme=dark]{color-scheme:dark}',injectTo:'head-prepend'},
+   {tag:'script',children:`{
+    let theme;
+    try{theme=localStorage.getItem('virena-theme')}catch{}
+    document.documentElement.dataset.theme=theme==='dark'||(theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+   }`,injectTo:'head-prepend'},
+  ];
+ },
+};
+
 export default defineConfig(({mode,command})=>({
  base:process.env.DEPLOY_BASE||'/',
  build:{target:'esnext',rollupOptions:{input:{app:'index.html',tasks:'tasks/index.html'}}},
- plugins:command==='serve'?[localAddressSuggestions(loadEnv(mode,process.cwd(),'DADATA_API_TOKEN').DADATA_API_TOKEN?.trim())]:[],
+ plugins:[initialTheme,...(command==='serve'?[localAddressSuggestions(loadEnv(mode,process.cwd(),'DADATA_API_TOKEN').DADATA_API_TOKEN?.trim())]:[])],
 }));

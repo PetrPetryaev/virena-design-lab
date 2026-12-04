@@ -89,7 +89,11 @@ try{
    const bonus=stage('payment').getByRole('switch',{name:'Использовать бонусный счёт'});
    await bonus.click();
    assert.equal(await bonus.getAttribute('aria-checked'),'true');
-   await summary.getByText('Бонусами',{exact:true}).waitFor();
+   const amount=stage('payment').getByRole('textbox',{name:'Сумма с бонусного счёта, €'});
+   await amount.fill('1,20');
+   await summary.getByText(/1,20/).waitFor();
+   await stage('payment').getByRole('button',{name:'Максимум'}).click();
+   await summary.getByText('Оплата бонусным счётом',{exact:true}).waitFor();
    await card.check();
    await edit('Покупатель').click();
    assert.equal(await next().count(),0);
@@ -138,7 +142,8 @@ try{
  await apply().click();
  await goPay();
  await button('Заполнить тестовой картой').click();
- await page.getByRole('button',{name:/Проверить оплату на/}).click();
+ await page.getByRole('checkbox',{name:'Я принимаю условия продажи'}).check();
+ await page.getByRole('button',{name:/^Оплатить /}).click();
  await heading('Оплата прошла').waitFor();
  assert.equal(await page.evaluate(()=>JSON.parse(sessionStorage.getItem('virena-checkout-cart')).length),0);
 

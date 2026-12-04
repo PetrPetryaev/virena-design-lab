@@ -3,8 +3,9 @@ import {SegmentedTabs} from '../../AuthPrimitives.jsx';
 import DateCalendar from '../../DateCalendar.jsx';
 import Button from './CabinetButton.jsx';
 import GeographyPicker from './GeographyPicker.jsx';
-import {ProfileField as Field} from './Profile.jsx';
-import {profileCountries} from './profileData.js';
+import {ProfileField as Field,ProfileSelect} from './Profile.jsx';
+import {addSavedAddress,addressLine,savedAddresses} from './addressBook.js';
+import {profileCountries,profileInitialData} from './profileData.js';
 import {useAddressSuggestions} from './checkoutAddress.js';
 import {deliveryAddress,deliveryDateLabel,deliveryDates,exampleDeliveryRates,deliverySlotsForDate,exampleShowrooms,fixtureCourierCents} from './commerceData.js';
 import {formatCents} from '../../numberFormat.js';
@@ -86,7 +87,7 @@ export function DeliverySchedule({draft,update,errors,slotRegion,pending,onDateC
 
 function AddressEditor({ui,draft,onSave,onClose}){
  const [street,apartment='']=splitAddress(draft.address);
- const [value,setValue]=useState([draft.city,street].filter(Boolean).join(', '));
+ const [value,setValue]=useState(street?[draft.city,street].filter(Boolean).join(', '):'');
  const [parts,setParts]=useState({apartment,...draft.addressDetails});
  const privateHouse=!!parts.privateHouse;
  const [selected,setSelected]=useState(null);
@@ -237,6 +238,16 @@ export function FulfillmentDetails({details}){
 
 export default function CheckoutFulfillment({Shared,db,draft,setDraft,update,errors,setErrors,available,hideRegion,showPrice,onLoadingChange}){
  const id=useId(),ui={Shared,db};
+ const [addresses,setAddresses]=useState(savedAddresses);
+ const [adding,setAdding]=useState(false),[addressError,setAddressError]=useState('');
+ const currentAddress=draft.address?deliveryAddress(draft):'';
+ const sameAddress=address=>address.replace(/, д\. (?=\d)/g,', ');
+ const selectedAddress=addresses.find(a=>sameAddress(addressLine(a))===sameAddress(currentAddress));
+ const entries=addresses.map(a=>({label:[a.city,addressText(a.street,a.apartment)].join(', '),address:a}));
+ if(currentAddress&&!selectedAddress)entries.unshift({label:[draft.city,draft.address].filter(Boolean).join(', '),address:null});
+ const options=entries.map(({label,address})=>entries.filter(item=>item.label===label).length>1?(address?addressLine(address):currentAddress):label);
+ const currentLabel=currentAddress?options[entries.findIndex(item=>item.address===(selectedAddress??null))]:'';
+ options.push('Добавить адрес');
  const [retried,setRetried]=useState(false),[pending,setPending]=useState(null);
  const timer=useRef(null),panelRegion=useRef(null),slotRegion=useRef(null);
  useEffect(()=>()=>{clearTimeout(timer.current);if(timer.current!==null)onLoadingChange?.(false);},[onLoadingChange]);
@@ -265,12 +276,16 @@ export default function CheckoutFulfillment({Shared,db,draft,setDraft,update,err
    update('fulfillment',value);
   },panelRegion);
  };
- const editAddress=()=>{
+ const editAddress=add=>{
+  setAdding(add);
+  setAddressError('');
   setDraft(d=>({...d,addressMode:'edit',addressSnapshot:addressFields(d)}));
  };
- const finishAddress=values=>{
+ const finishAddress=(values,focusEdit=false)=>{
+  setAddressError('');
+  setAdding(false);
   const changed=values&&addressKeys.some(key=>values[key]!==draft[key]);
-  const restoreFocus=()=>requestAnimationFrame(()=>document.getElementById(id+'address')?.querySelector('.checkout-address-overview button')?.focus());
+  const restoreFocus=()=>requestAnimationFrame(()=>document.getElementById(id+'address')?.querySelector(focusEdit?'[aria-label="Изменить адрес"]':'[role=combobox]')?.focus());
   setDraft(d=>({...d,...values,addressMode:'profile',addressSnapshot:null,
    ...(changed?{deliveryDate:'',deliverySlot:''}:{}),
    ...(values&&(values.country!==d.country||values.city!==d.city)?{showroom:''}:{}),
@@ -288,14 +303,30 @@ export default function CheckoutFulfillment({Shared,db,draft,setDraft,update,err
   <FulfillmentRegion className="checkout-fulfillment-region" label="Загружаем способы получения" regionRef={panelRegion}
    pending={pending?.scope==='date'?null:pending} role="tabpanel" id={id+'panel'} aria-labelledby={id+selectedMethod}>
    <section className="checkout-address-card" aria-label="Адрес доставки" id={id+'address'} hidden={pickup}>
-    <div className="checkout-address-heading checkout-address-overview">
-     <h3>Адрес доставки</h3>
-     {draft.addressMode!=='edit'&&<Shared.Button group={db.components.find(component=>component.name==='Boris / Button')}
-      choice={{Tone:'Soft',Size:'40'}} label={draft.address?'Изменить':'Указать адрес'}
-      ariaLabel={draft.address?'Изменить адрес':'Указать адрес'} onClick={editAddress}/>}
-    </div>
-    {draft.addressMode==='edit'?<AddressEditor {...{ui,draft}} onSave={finishAddress} onClose={()=>finishAddress(null)}/>:
-     draft.address&&<div className="checkout-address"><p>{deliveryAddress(draft)}</p></div>}
+    <ProfileSelect {...ui} label="Адрес доставки" autoSelectSingle={false} value={currentLabel} items={options} optionIcon={label=>label==='Добавить адрес'?<span aria-hidden="true"><Shared.Icon name="Plus"/></span>:undefined} onChange={label=>{
+     if(label==='Добавить адрес'){editAddress(true);return;}
+     const a=entries[options.indexOf(label)]?.address;
+     if(a)finishAddress({country:a.country,city:a.city,address:addressText(a.street,a.apartment),postal:a.postal,addressDetails:{apartment:a.apartment,entrance:a.entrance,floor:a.floor,privateHouse:a.privateHouse,comment:a.comment||''},regionEdited:true,deliveryOther:a.recipient!==draft.recipient||a.phone.replace(/\D/g,'')!==profileInitialData.contacts.phone.replace(/\D/g,''),deliveryName:a.recipient,deliveryPhone:a.phone});
+     else finishAddress(null);
+    }}/>
+    {currentAddress&&draft.addressMode!=='edit'&&<div className="checkout-selected-address">
+     <p>{currentAddress}</p>
+     <Button {...ui} label="Изменить" ariaLabel="Изменить адрес" size="40" onClick={()=>editAddress(false)}/>
+    </div>}
+    {draft.addressMode==='edit'&&<AddressEditor key={adding?'add':'edit'} ui={ui}
+     draft={adding?{...draft,address:'',postal:'',addressDetails:null}:draft}
+     onSave={values=>{
+      if(adding||!draft.address){
+       const [street,apartment='']=splitAddress(values.address);
+       const result=addSavedAddress({recipient:draft.deliveryOther?draft.deliveryName:draft.recipient||profileInitialData.personal.firstName+' '+profileInitialData.personal.lastName,
+        phone:draft.deliveryOther?draft.deliveryPhone:profileInitialData.contacts.phone,
+        country:values.country,city:values.city,street,apartment,postal:values.postal,...values.addressDetails});
+       if(result.error){setAddressError(result.error);return;}
+       setAddresses(result.addresses);
+      }
+      finishAddress(values,!adding&&!!currentAddress);
+     }} onClose={()=>finishAddress(null,!adding&&!!currentAddress)}/>}
+    {addressError&&<p className="profile-error" role="alert">{addressError}</p>}
    </section>
    {available?(pickup?<ShowroomOptions draft={draft} update={update} error={errors.showroom}/>:draft.address&&draft.addressMode!=='edit'?<>
     <div className="checkout-courier">

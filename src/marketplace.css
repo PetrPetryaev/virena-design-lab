@@ -34,3 +34,12 @@
  .marketplace-mobile-home{display:flex}
  .cabinet.marketplace .cab-header .cab-top-actions>span button,.cabinet.marketplace .cab-header .cab-avatar{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
 }
+
+.cab-wishlist-trigger{position:relative;display:inline-flex}
+@media(max-width:767px){
+ .cabinet.marketplace .cab-top-actions :is(.cab-account-cart,.cab-wishlist-trigger){display:inline-flex}
+}
+@media(max-width:360px){
+ .cabinet.marketplace .cab-header:has(.cab-account-cart) .marketplace-brand{width:80px}
+ .cabinet.marketplace .cab-header:has(.cab-account-cart) .cab-top-actions{gap:4px}
+}
