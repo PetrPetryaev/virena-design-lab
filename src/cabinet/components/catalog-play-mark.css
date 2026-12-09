@@ -1,0 +1,16 @@
+.catalog-play-mark {
+ position: absolute;
+ inset: auto auto var(--space-3,12px) var(--space-3,12px);
+ display: grid;
+ place-items: center;
+ width: 36px;
+ height: 28px;
+ border-radius: 8px;
+ background: rgb(20 22 24 / 85%);
+ color: white;
+ pointer-events: none;
+}
+.catalog-play-mark .demo-icon,
+.catalog-play-mark svg { width: 16px; height: 16px; }
+.catalog-play-mark path { fill: currentColor; stroke: none; }
+button:is(:hover,:focus-visible) .catalog-play-mark { background: rgb(20 22 24); }

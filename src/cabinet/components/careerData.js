@@ -2,11 +2,11 @@ import {AS_OF,financeSnapshot} from './financeData.js';
 
 // TES-391: cumulative closed cycles and the deadline counted from the previous rank.
 export const careerLevels=[
- [1,'1 день от покупки пакета'],[15,'1 месяц'],[30,'1,5 месяца'],[60,'2 месяца'],
+ [1,'1 день после получения статуса'],[15,'1 месяц'],[30,'1,5 месяца'],[60,'2 месяца'],
  [150,'4 месяца'],[300,'6 месяцев'],[600,'9 месяцев'],[1500,'2 года'],[3000,'3 года'],
 ];
 export const careerIntents=['ready','new','earned','max','frozen','grace','no-package','overdue'].map(state=>'career-'+state);
-export const firstRankGift='Закройте первый цикл к утреннему расчёту после покупки пакета, чтобы получить обучающий курс, доступ в специальный чат и стартовый набор.';
+export const firstRankGift='Закройте первый цикл к утреннему расчёту после получения статуса, чтобы получить обучающий курс, доступ в специальный чат и стартовый набор.';
 
 // Scenario dates and rank history are examples relative to the finance snapshot, pending the rank API.
 const milestones={

@@ -102,6 +102,8 @@
     "medal-ribbon-star-linear": "https://api.iconify.design/solar/medal-ribbon-star-linear.svg"
   },
   "additionalSources": {
+    "monitor-linear.svg": "https://api.iconify.design/solar/monitor-linear.svg",
+    "link-linear.svg": "https://api.iconify.design/solar/link-linear.svg",
     "clock-circle-linear.svg": "https://api.iconify.design/solar/clock-circle-linear.svg",
     "copy-linear.svg": "https://api.iconify.design/solar/copy-linear.svg",
     "snowflake-linear.svg": "https://api.iconify.design/solar/snowflake-linear.svg"

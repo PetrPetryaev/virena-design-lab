@@ -1,0 +1,784 @@
+{
+  "fileKey": "lsRChqWaDILGitU0fIsDaU",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "screens": [
+    {
+      "name": "Главная",
+      "nodeId": "241:4945",
+      "pageId": "1:2",
+      "sectionId": "263:24516",
+      "route": "/?member=partner&page=overview&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Финансы · Обзор",
+      "nodeId": "200:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24517",
+      "route": "/?member=partner&page=finances&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Каталог",
+      "nodeId": "214:486",
+      "pageId": "1:3",
+      "sectionId": "263:34535",
+      "route": "/?page=shop&tab=store"
+    },
+    {
+      "name": "Вывод средств",
+      "nodeId": "207:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24517",
+      "route": "/?financeScenario=review-withdraw&intent=withdraw&member=partner&page=finances&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Проверка личности",
+      "nodeId": "206:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24517",
+      "route": "/?financeScenario=verification&intent=withdraw&page=finances&tab=cabinet"
+    },
+    {
+      "name": "Бинарное дерево",
+      "nodeId": "204:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24518",
+      "route": "/?member=partner&page=genealogy&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Мой профиль",
+      "nodeId": "21:2",
+      "pageId": "1:2",
+      "sectionId": "263:24516",
+      "route": "/?member=partner&page=profile&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Все уведомления",
+      "nodeId": "22:2",
+      "pageId": "1:2",
+      "sectionId": "263:24516",
+      "route": "/?member=partner&page=notifications&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Нужна активность",
+      "nodeId": "24:2",
+      "pageId": "1:2",
+      "sectionId": "263:24518",
+      "route": "/?intent=activity&member=partner&page=access&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Ваши ссылки",
+      "nodeId": "25:2",
+      "pageId": "1:2",
+      "sectionId": "263:24518",
+      "route": "/?member=partner&page=links&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Моя верхняя линия",
+      "nodeId": "23:2",
+      "pageId": "1:2",
+      "sectionId": "263:24518",
+      "route": "/?member=partner&page=upline&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Ключевые партнёры",
+      "nodeId": "26:2",
+      "pageId": "1:2",
+      "sectionId": "263:24518",
+      "route": "/?member=partner&page=key-partners&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Статистика",
+      "nodeId": "30:2",
+      "pageId": "1:2",
+      "sectionId": "263:24518",
+      "route": "/?member=partner&page=statistics&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Курсы",
+      "nodeId": "32:2",
+      "pageId": "1:2",
+      "sectionId": "263:24519",
+      "route": "/?member=partner&page=learning&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Видео",
+      "nodeId": "31:2",
+      "pageId": "1:2",
+      "sectionId": "263:24519",
+      "route": "/?member=partner&page=materials&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Сертификаты",
+      "nodeId": "28:2",
+      "pageId": "1:2",
+      "sectionId": "263:24519",
+      "route": "/?member=partner&page=certificates&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Слайды",
+      "nodeId": "29:2",
+      "pageId": "1:2",
+      "sectionId": "263:24519",
+      "route": "/?member=partner&page=slides&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Печатные материалы",
+      "nodeId": "27:2",
+      "pageId": "1:2",
+      "sectionId": "263:24519",
+      "route": "/?member=partner&page=print-materials&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Новости",
+      "nodeId": "34:2",
+      "pageId": "1:2",
+      "sectionId": "263:24520",
+      "route": "/?member=partner&page=news&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Шоу-румы",
+      "nodeId": "37:2",
+      "pageId": "1:2",
+      "sectionId": "263:24521",
+      "route": "/?member=partner&page=locations&tab=cabinet&view=list",
+      "role": "partner"
+    },
+    {
+      "name": "Поддержка",
+      "nodeId": "36:2",
+      "pageId": "1:2",
+      "sectionId": "263:24520",
+      "route": "/?member=partner&page=support&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "База знаний",
+      "nodeId": "38:2",
+      "pageId": "1:2",
+      "sectionId": "263:24520",
+      "route": "/?member=partner&page=knowledge&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Каталог · Техника",
+      "nodeId": "35:2",
+      "pageId": "1:3",
+      "sectionId": "263:34535",
+      "route": "/?category=devices&page=shop&tab=store"
+    },
+    {
+      "name": "Каталог · Поиск",
+      "nodeId": "33:2",
+      "pageId": "1:3",
+      "sectionId": "263:34535",
+      "route": "/?page=shop&q=%D1%81%D0%BE%D0%BD&tab=store"
+    },
+    {
+      "name": "Карточка BioLife",
+      "nodeId": "43:2",
+      "pageId": "1:3",
+      "sectionId": "263:34535",
+      "route": "/?page=shop&product=bio-life&tab=store"
+    },
+    {
+      "name": "Регистрация из корзины",
+      "nodeId": "42:2",
+      "pageId": "1:3",
+      "sectionId": "263:34536",
+      "route": "/?checkoutStage=register&commerceScenario=guest-code&page=checkout&tab=store&visitor=guest",
+      "role": "guest"
+    },
+    {
+      "name": "Покупки клиента",
+      "nodeId": "40:2",
+      "pageId": "1:3",
+      "sectionId": "263:34537",
+      "route": "/?page=account-orders&tab=store"
+    },
+    {
+      "name": "Профиль покупателя",
+      "nodeId": "39:2",
+      "pageId": "1:3",
+      "sectionId": "263:34537",
+      "route": "/?page=account-data&tab=store"
+    },
+    {
+      "name": "История операций",
+      "nodeId": "48:2176",
+      "pageId": "1:2",
+      "sectionId": "263:24517",
+      "route": "/?financeScenario=account-history&financeView=history&member=partner&page=finances&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Календарь",
+      "nodeId": "47:2176",
+      "pageId": "1:2",
+      "sectionId": "263:24520",
+      "route": "/?member=partner&page=calendar&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Треугольник",
+      "nodeId": "51:2176",
+      "pageId": "1:2",
+      "sectionId": "263:24518",
+      "route": "/?member=partner&page=triangle&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Мои покупки",
+      "nodeId": "50:2176",
+      "pageId": "1:2",
+      "sectionId": "263:24521",
+      "route": "/?member=partner&page=orders&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Карточка Expert",
+      "nodeId": "49:2",
+      "pageId": "1:3",
+      "sectionId": "263:34535",
+      "route": "/?page=shop&product=expert&tab=store"
+    },
+    {
+      "name": "Оформление заказа",
+      "nodeId": "61:486",
+      "pageId": "1:3",
+      "sectionId": "263:34536",
+      "route": "/?commerceScenario=payment-ready&page=checkout&tab=store"
+    },
+    {
+      "name": "Список желаний",
+      "nodeId": "63:486",
+      "pageId": "1:3",
+      "sectionId": "263:34537",
+      "route": "/?page=account-wishlist&tab=store"
+    },
+    {
+      "name": "Акции",
+      "nodeId": "62:486",
+      "pageId": "1:3",
+      "sectionId": "263:34538",
+      "route": "/?page=store-offers&tab=store"
+    },
+    {
+      "name": "Адреса доставки",
+      "nodeId": "60:486",
+      "pageId": "1:3",
+      "sectionId": "263:34537",
+      "route": "/?page=account-addresses&tab=store"
+    },
+    {
+      "name": "Участники",
+      "nodeId": "64:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24518",
+      "route": "/?member=partner&page=participants&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Акции Бизнес-центра",
+      "nodeId": "68:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24521",
+      "route": "/?member=partner&page=offers&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Сервисные центры",
+      "nodeId": "66:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24520",
+      "route": "/?member=partner&page=service-centers&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Путь Virena",
+      "nodeId": "67:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24519",
+      "route": "/?member=partner&page=learning-path&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Школа спикеров",
+      "nodeId": "70:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24519",
+      "route": "/?member=partner&page=speaker-school&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Библиотека",
+      "nodeId": "69:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24519",
+      "route": "/?member=partner&page=learning-library&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Профиль · Контакты",
+      "nodeId": "65:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24516",
+      "route": "/?member=partner&page=profile&profileTab=contacts&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Профиль · Безопасность",
+      "nodeId": "82:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24516",
+      "route": "/?member=partner&page=security&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Профиль · Реквизиты",
+      "nodeId": "83:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24516",
+      "route": "/?member=partner&page=details&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Профиль · Наследник",
+      "nodeId": "81:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24516",
+      "route": "/?member=partner&page=profile&profileTab=successor&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Профиль · Настройки",
+      "nodeId": "80:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24516",
+      "route": "/?member=partner&page=settings&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Покупатель · Контакты",
+      "nodeId": "79:486",
+      "pageId": "1:3",
+      "sectionId": "263:34537",
+      "route": "/?page=account-contacts&tab=store"
+    },
+    {
+      "name": "Покупатель · Безопасность",
+      "nodeId": "78:486",
+      "pageId": "1:3",
+      "sectionId": "263:34537",
+      "route": "/?page=account-security&tab=store"
+    },
+    {
+      "name": "Вход",
+      "nodeId": "87:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/"
+    },
+    {
+      "name": "Регистрация",
+      "nodeId": "85:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28190",
+      "route": "/auth/register/"
+    },
+    {
+      "name": "Подтверждение email",
+      "nodeId": "84:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28190",
+      "route": "/auth/verify-email/"
+    },
+    {
+      "name": "Восстановление пароля",
+      "nodeId": "86:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28191",
+      "route": "/auth/forgot-password/"
+    },
+    {
+      "name": "Код восстановления",
+      "nodeId": "102:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28191",
+      "route": "/auth/recovery-code/"
+    },
+    {
+      "name": "Новый пароль",
+      "nodeId": "101:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28191",
+      "route": "/auth/new-password/"
+    },
+    {
+      "name": "Пароль обновлён",
+      "nodeId": "99:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28191",
+      "route": "/auth/password-updated/"
+    },
+    {
+      "name": "Личные данные",
+      "nodeId": "98:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28192",
+      "route": "/auth/onboarding/"
+    },
+    {
+      "name": "Подтверждение телефона",
+      "nodeId": "97:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28192",
+      "route": "/auth/onboarding/contacts/"
+    },
+    {
+      "name": "Проверка данных",
+      "nodeId": "100:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28192",
+      "route": "/auth/onboarding/review/"
+    },
+    {
+      "name": "Добро пожаловать",
+      "nodeId": "105:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28192",
+      "route": "/auth/welcome/"
+    },
+    {
+      "name": "Приглашение",
+      "nodeId": "107:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28190",
+      "route": "/auth/r/100245/"
+    },
+    {
+      "name": "Недействительное приглашение",
+      "nodeId": "106:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28190",
+      "route": "/auth/r/invalid/"
+    },
+    {
+      "name": "Все шаблоны писем, RU и EN",
+      "nodeId": "147:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28193",
+      "route": "/auth/emails/"
+    },
+    {
+      "name": "Личные приглашения",
+      "nodeId": "205:4297",
+      "pageId": "1:2",
+      "sectionId": "263:24518",
+      "route": "/?member=partner&page=invitations&tab=cabinet",
+      "role": "partner"
+    },
+    {
+      "name": "Корзина",
+      "nodeId": "157:486",
+      "pageId": "1:3",
+      "sectionId": "263:34536",
+      "route": "/?commerceScenario=single&page=cart&tab=store"
+    },
+    {
+      "name": "Оплата банковской картой",
+      "nodeId": "151:486",
+      "pageId": "1:3",
+      "sectionId": "263:34536",
+      "route": "/?checkoutStage=card&commerceScenario=payment-ready&page=checkout&tab=store"
+    },
+    {
+      "name": "Заказ оформлен",
+      "nodeId": "153:486",
+      "pageId": "1:3",
+      "sectionId": "263:34536",
+      "route": "/?checkoutStage=card&commerceScenario=payment-paid&page=checkout&tab=store",
+      "action": "Заполнить платёжную форму тестовой картой, принять условия и оплатить тестовый заказ."
+    },
+    {
+      "name": "Короткий профиль",
+      "nodeId": "119:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28192",
+      "route": "/auth/onboarding/?scenario=cart-profile"
+    },
+    {
+      "name": "Телефон занят",
+      "nodeId": "238:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28192",
+      "route": "/auth/onboarding/contacts/?scenario=phone-existing",
+      "action": "Ввести тестовый номер и нажать «Получить код из SMS»."
+    },
+    {
+      "name": "Телефон удалённого аккаунта",
+      "nodeId": "239:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28192",
+      "route": "/auth/onboarding/contacts/?scenario=deleted",
+      "action": "Ввести тестовый номер и нажать «Получить код из SMS»."
+    },
+    {
+      "name": "Регистрация после удаления",
+      "nodeId": "228:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28190",
+      "route": "/auth/register/?scenario=deleted",
+      "action": "Отправить форму регистрации в указанном тестовом состоянии."
+    },
+    {
+      "name": "Удалённый аккаунт · обычный вход и Google",
+      "nodeId": "223:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=deleted",
+      "action": "Ввести тестовые данные и нажать «Войти»."
+    },
+    {
+      "name": "Наследование",
+      "nodeId": "220:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=inheritance",
+      "action": "Ввести тестовые данные и нажать «Войти»."
+    },
+    {
+      "name": "Аккаунт заблокирован",
+      "nodeId": "122:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=login-blocked"
+    },
+    {
+      "name": "Только вход через Google",
+      "nodeId": "125:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=login-google-only"
+    },
+    {
+      "name": "Спонсор — компания",
+      "nodeId": "126:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28192",
+      "route": "/auth/welcome/?scenario=sponsor-company"
+    },
+    {
+      "name": "Спонсор недоступен",
+      "nodeId": "121:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28192",
+      "route": "/auth/welcome/?scenario=sponsor-unavailable"
+    },
+    {
+      "name": "Регистрация из A-Scan",
+      "nodeId": "123:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28192",
+      "route": "/auth/welcome/?scenario=ascan"
+    },
+    {
+      "name": "Загрузка входа",
+      "nodeId": "124:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=loading"
+    },
+    {
+      "name": "Неверные данные при отправке",
+      "nodeId": "219:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=error",
+      "action": "Ввести тестовые данные и нажать «Войти»."
+    },
+    {
+      "name": "Сбой сети при отправке",
+      "nodeId": "221:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=network",
+      "action": "Ввести тестовые данные и нажать «Войти»."
+    },
+    {
+      "name": "Проверка после пяти попыток",
+      "nodeId": "130:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=login-captcha"
+    },
+    {
+      "name": "Временное ограничение входа",
+      "nodeId": "129:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=login-locked"
+    },
+    {
+      "name": "Вход с неподтверждённым email",
+      "nodeId": "224:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=login-unconfirmed",
+      "action": "Ввести тестовые данные и нажать «Войти»."
+    },
+    {
+      "name": "Вход с незаполненным профилем",
+      "nodeId": "222:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=login-incomplete",
+      "action": "Ввести тестовые данные и нажать «Войти»."
+    },
+    {
+      "name": "Существующий аккаунт Google",
+      "nodeId": "230:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=google-existing",
+      "action": "Нажать «Войти через Google» и оставить открытым окно выбора аккаунта."
+    },
+    {
+      "name": "Завершение регистрации с Google",
+      "nodeId": "133:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28190",
+      "route": "/auth/register/?scenario=google-new"
+    },
+    {
+      "name": "Спонсор найден по ID",
+      "nodeId": "134:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28190",
+      "route": "/auth/register/?scenario=sponsor-found"
+    },
+    {
+      "name": "Спонсор не найден",
+      "nodeId": "136:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28190",
+      "route": "/auth/register/?scenario=sponsor-invalid"
+    },
+    {
+      "name": "Регистрация без спонсора",
+      "nodeId": "138:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28190",
+      "route": "/auth/register/?scenario=sponsor-none"
+    },
+    {
+      "name": "Email уже зарегистрирован при отправке",
+      "nodeId": "229:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28190",
+      "route": "/auth/register/?scenario=error",
+      "action": "Отправить форму регистрации в указанном тестовом состоянии."
+    },
+    {
+      "name": "Неверный код подтверждения",
+      "nodeId": "227:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28190",
+      "route": "/auth/verify-email/?scenario=invalid-code",
+      "action": "Ввести тестовый код 123456 и нажать «Подтвердить»."
+    },
+    {
+      "name": "Код подтверждения истёк",
+      "nodeId": "225:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28190",
+      "route": "/auth/verify-email/?scenario=expired",
+      "action": "Ввести тестовый код 123456 и нажать «Подтвердить»."
+    },
+    {
+      "name": "Письмо для подтверждения регистрации",
+      "nodeId": "139:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28193",
+      "route": "/auth/emails/registration-ru.html"
+    },
+    {
+      "name": "Нет доступа к почте",
+      "nodeId": "144:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28191",
+      "route": "/auth/forgot-password/?scenario=recovery-support"
+    },
+    {
+      "name": "Неверный код восстановления",
+      "nodeId": "226:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28191",
+      "route": "/auth/recovery-code/?scenario=invalid-code",
+      "action": "Ввести тестовый код 123456 и нажать «Подтвердить»."
+    },
+    {
+      "name": "Код восстановления истёк",
+      "nodeId": "240:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28191",
+      "route": "/auth/recovery-code/?scenario=expired",
+      "action": "Ввести тестовый код 123456 и нажать «Подтвердить»."
+    },
+    {
+      "name": "Совпадение с финансовым паролем",
+      "nodeId": "237:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28191",
+      "route": "/auth/new-password/?scenario=financial-password",
+      "action": "Ввести тестовый пароль и нажать «Сохранить пароль»."
+    },
+    {
+      "name": "Письмо с кодом восстановления",
+      "nodeId": "146:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28193",
+      "route": "/auth/emails/recovery-ru.html"
+    },
+    {
+      "name": "Письмо о смене пароля",
+      "nodeId": "148:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28193",
+      "route": "/auth/emails/password-changed-ru.html"
+    },
+    {
+      "name": "Письмо с напоминанием об активации",
+      "nodeId": "145:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28193",
+      "route": "/auth/emails/activation-reminder-ru.html"
+    },
+    {
+      "name": "Вход без слайдов",
+      "nodeId": "149:2",
+      "pageId": "6:2341",
+      "sectionId": "263:28189",
+      "route": "/auth/login/?scenario=promo-empty"
+    }
+  ]
+}

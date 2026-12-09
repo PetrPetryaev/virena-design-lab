@@ -7,12 +7,10 @@
 .identity-dialog .participant-heading .drawer-header-actions {position:absolute;top:12px;right:12px}
 .identity-verification .identity-file { display: grid; gap: 8px; min-width: 0; }
 .identity-editing .participant-heading h2.identity-status-title {font-size:var(--cab-card-title);line-height:1.25}
-.identity-editing .participant-scroll {padding-top:24px}
 .identity-editing .finance-dialog-content {gap:24px}
-.identity-editing .identity-file > label,.identity-editing .identity-file .profile-field-label {font-size:16px;line-height:22px;font-weight:600;color:var(--lab-ink)}
-.identity-editing .identity-hint,.identity-editing .finance-muted {font-size:14px;line-height:20px;color:var(--lab-muted)}
+.identity-editing .identity-file > label,.identity-editing .identity-file .profile-field-label {font-size:var(--type-body);line-height:22px;font-weight:600;color:var(--lab-ink)}
+.identity-editing .identity-hint {font-size:var(--type-label);line-height:20px;color:var(--lab-muted)}
 .identity-editing .profile-request-dropzone {min-height:104px}
-.identity-editing .identity-verification > .finance-muted {margin-top:-8px}
 .identity-file [role="alert"] { color: var(--danger-text, currentColor); }
 .identity-status-title {display:grid;gap:16px;text-align:start}
 .identity-dialog .participant-scroll {padding:8px var(--identity-inset) 20px}
@@ -26,3 +24,22 @@
 .identity-status-icon[data-status="pending"] {--status-glyph:url('../../assets/identity-status/clock.svg');--status-ink:var(--lab-warning);--status-surface:var(--lab-warning-surface)}
 .identity-status-icon[data-status="verified"] {--status-glyph:url('../../assets/identity-status/verified.svg');--status-ink:var(--lab-success);--status-surface:var(--lab-success-surface)}
 .identity-status-icon[data-status="rejected"] {--status-glyph:url('../../assets/identity-status/warning.svg');--status-ink:var(--lab-warning);--status-surface:var(--lab-warning-surface)}
+.identity-editing .participant-scroll {padding-top:var(--identity-inset)}
+.identity-verification .identity-file .profile-help {text-align:start}
+.identity-verification .identity-sample {display:flex;justify-content:flex-start}
+.identity-editing .participant-actions {flex-wrap:wrap}
+.identity-uploads {display:grid;gap:12px}
+.identity-uploads .identity-file {grid-template-columns:minmax(0,1fr)}
+.identity-uploads .profile-request-dropzone {display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-height:0;padding:12px;border:1px solid var(--lab-line);border-radius:12px;text-align:start}
+.identity-uploads .profile-request-dropzone[data-dragging] {border-color:var(--lab-link);background:var(--lab-accent-soft)}
+@media(prefers-reduced-motion:no-preference){
+ .identity-preview {animation:identity-preview-in var(--directory-enter,180ms) ease-out}
+ @keyframes identity-preview-in {from{opacity:0}to{opacity:1}}
+}
+.identity-media {position:relative;display:grid;place-items:center;width:64px;aspect-ratio:1;overflow:hidden;border-radius:10px;background:var(--lab-soft);color:var(--lab-muted)}
+.identity-preview {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:var(--lab-soft)}
+.attachment-caption {display:grid;gap:4px;min-width:0}
+.attachment-caption label {font-weight:600;color:var(--lab-ink)}
+.attachment-caption small {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.identity-uploads .profile-upload-actions {display:flex;align-items:center;gap:4px}
+@media(max-width:480px){.identity-media{width:48px}.identity-uploads .profile-request-dropzone{gap:8px}}

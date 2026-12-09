@@ -1,11 +1,11 @@
-import {displayDay,formatUserTime} from '../../userTime.js';
+import {displayDay} from '../../userTime.js';
 import {profileInitialData,profileName} from './profileData.js';
 import {memberStates,ownerActivityLabel} from './memberStates.js';
 import {financeSnapshot,remainingLegPoints} from './financeData.js';
 import {formatValue} from '../../numberFormat.js';
 import demoPortraits from '../../assets/networking-avatars.png';
 // Local fixtures, not API data. No real participant records or contacts.
-export const dataAsOf = formatUserTime('2026-11-04T10:00:00+03:00',{dateStyle:'short',timeStyle:'short'});
+export const calculationLabel='Баллы и шаги — расчёт за 04.11.2026, выполнен 04.11 в 10:00 GMT+3';
 const cell = (path, login, name, state, pack, rank, steps, points, counts, personal = false) => ({path, login, name, state, pack, rank, steps, points, counts, personal});
 export const genealogyCells = [
  cell('', profileInitialData.personal.login, profileName, 'partner', memberStates.partner.package, 3, financeSnapshot.steps, remainingLegPoints(), [6, 5], true),
@@ -22,12 +22,12 @@ export const genealogyCells = [
  cell('LLLL', 'marina_k', 'Марина Крылова', 'partner', 'Профи', 0, 0, [0, 0], [0, 0], true),
 ];
 export const formatPoints = formatValue;
-export const activityLabel = c => c.deadline || (c.login===profileInitialData.personal.login&&ownerActivityLabel(c.state)) || ({partner: 'Активна до 02.03.2027', grace: 'Льготное окно до 12.11', frozen: 'Заморожен с 01.11.2026', client: 'Клиент', deactivated: 'Деактивирована с 01.10.2026'})[c.state];
+export const activityLabel = c => c.deadline || (c.login===profileInitialData.personal.login&&ownerActivityLabel(c.state)) || ({partner: 'Активна до 02.03.2027', grace: 'Льготное окно до 12.11', frozen: 'Заморожен с 01.11.2026', client: 'Клиент', blocked:'Заблокирован', inactive:'Неактивна', inheritance:'Оформляется наследство', deactivated: 'Деактивирована с 01.10.2026'})[c.state];
 export const legLabel = path => !path ? 'Ваша ячейка' : path[0] === 'L' ? 'Левая нога' : 'Правая нога';
 export function outermost(side,cells=genealogyCells) {return cells.filter(c => c.path && [...c.path].every(s => s === side)).sort((a,b) => b.path.length - a.path.length)[0]||cells[0];}
 
 // Stage 2 fixtures. Sponsor links are explicit; a binary parent is not a sponsor.
-export const ownerSponsor={name:'Мария Крылова',photo:{src:demoPortraits,size:'711.11% 533.33%',position:'79.09% 20.51%'}};
+export const ownerSponsor={name:'Мария Крылова',phone:'+7 000 000-00-01',photo:{src:demoPortraits,size:'711.11% 533.33%',position:'79.09% 20.51%'}};
 const sponsors = {
  '': ownerSponsor,
  L: {login:'alexandra92', path:''}, R: {login:'alexandra92', path:''},
@@ -38,16 +38,17 @@ const sponsors = {
  LLLL: {login:'alexandra92', path:''},
 };
 // Project the permitted response before rendering. Backend must enforce this too.
-export function participantDetails(cell) {
+export function participantDetails(cell, ownerLogin=profileInitialData.personal.login) {
  const own=cell.path==='';
  const sponsor=cell.sponsor||sponsors[cell.path];
- const canSeeContacts=!own && cell.personal && sponsor?.path==='';
+ const canSeeContacts=!own && cell.personal && sponsor?.path==='' && sponsor.login===ownerLogin;
  const canSeePersonal=own || canSeeContacts;
+ const location=[cell.country,cell.city].filter(Boolean);
  return {
   ...cell, name:canSeePersonal?cell.name:'', personal:canSeeContacts, own,
   sponsor, registeredAt:displayDay(cell.registered), placedAt:cell.placed||'—',
-  location:canSeePersonal?[cell.country||'Россия',cell.city||'Москва'].join(', '):null,
-  contacts:canSeeContacts?{email:cell.email||`${cell.login}@example.com`,phone:cell.phone||null,messenger:cell.messenger||null,language:cell.language||'Русский',birthday:cell.birthday||'02.10'}:null,
+  location:canSeePersonal&&location.length?location.join(', '):null,
+  contacts:canSeeContacts?{email:cell.email,phone:cell.phone,messenger:cell.messenger,language:cell.language,birthday:cell.birthday}:null,
  };
 }
 

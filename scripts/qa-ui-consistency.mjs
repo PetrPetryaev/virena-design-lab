@@ -21,5 +21,10 @@ for(const name of ['Secondary action','Search','Toolbar','Filters','Dialog','Dra
  if(name.startsWith('Cabinet'))await page.frameLocator('.application-shell-preview iframe').locator('.cabinet').waitFor();
 }
 await go('tab=cabinet&page=overview&member=partner');
+const renewal=page.getByRole('switch',{name:'Автопродление'}).filter({visible:true}).first();
+const checked=await renewal.isChecked();
+await renewal.focus();await renewal.press('Space');
+assert.equal(await renewal.isChecked(),!checked);
+await renewal.press('Space');
 await page.getByRole('button',{name:'Посмотреть апгрейд',exact:true}).click();assert.match(page.url(),/intent=upgrade/);
 assert.deepEqual(errors,[]);console.log(JSON.stringify({status:'PASS',missingHandlers:missing,errors,galleryFamilies:11}));await browser.close();

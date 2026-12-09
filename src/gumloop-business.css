@@ -1,0 +1,186 @@
+/* Cabinet data screens use the same type roles and spacing in every list state. */
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(
+ .network-panel,.network-notice,.network-link-result,.invitations > .inv-links-page,
+ .triangle-panel,.orders-summary,.participants-empty,.inv-empty,.orders-empty,.finance-empty,.network-empty
+) {
+ padding:24px;
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(
+ .network-page,.triangle,.orders,.triangle-cell-panel
+) {
+ gap:24px;
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(
+ .network-panel,.network-link-result,.triangle-panel,.participants-empty,.inv-empty,.orders-empty,.finance-empty,.network-empty
+) {
+ gap:12px;
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) .network-panel .network-empty {
+ padding:0;
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(
+ .network-panel-heading h2,.network-panel h3,.upline-card > h2,.triangle h2,.triangle h3,
+ .triangle-summary-title strong,.triangle-data-section summary,
+ .inv-links-page h2,.inv-links-page h3,
+ .participants-empty h3,.inv-empty h2,.orders-empty h2,.finance-empty h3
+) {
+ margin-block:0;
+ font-size:var(--type-heading);
+ line-height:24px;
+ font-weight:600;
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(
+ .network-panel p,.network-select,.network-notice,.network-metrics dt,.upline-contacts dt,
+ .triangle p,.triangle-overall > span,.triangle .leg-value-label,
+ .orders-summary span,.referral-language,.referral-link-copy > *,
+ .participants-empty p,.inv-empty p,.orders-empty p,.finance-empty p
+) {
+ margin-block:0;
+ font-size:var(--type-body);
+ line-height:20px;
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(
+ .network-metrics dd,.triangle-overall strong,.orders-summary strong,.triangle-finance .pd-metric-summary strong
+) {
+ font-size:var(--type-title);
+ line-height:28px;
+ font-weight:600;
+ font-variant-numeric:tabular-nums;
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.network-metrics,.orders-summary) {
+ gap:16px;
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.network-metrics,.orders-summary) > div {
+ gap:4px;
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .network-metrics > div {
+ padding:24px;
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.triangle .triangle-metrics,.upline-contacts) > div {
+ padding-block:var(--fact-row-padding-block);
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.participants,.invitations,.network-page,.finance-history,.orders) .ds-table-row {
+ font-size:var(--type-body);
+ line-height:20px;
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.participants,.invitations,.network-page,.finance-history,.orders) .ds-table-header [role=columnheader] {
+ font-size:var(--type-body);
+ font-weight:600;
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.participants,.invitations,.network-page,.finance-history,.orders) .ds-table-row small {
+ font-size:var(--type-body);
+ line-height:20px;
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.participants,.invitations) :is([data-column=person],[data-column=status]) .ds-table-line {
+ white-space:normal;
+ overflow:visible;
+ overflow-wrap:anywhere;
+}
+@container(min-width:1011px) {
+ html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.participants,.invitations) .ds-table-body>.ds-table-row {
+  height:auto;
+  min-height:var(--table-row);
+  padding-block:8px;
+ }
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.network-page,.finance-history,.orders) .ds-table-row :is(
+ [data-column=amount],[data-column=points],[data-column=clicks],[data-column=registrations],[data-column=partners],
+ [data-header=amount],[data-header=points],[data-header=clicks],[data-header=registrations],[data-header=partners]
+) {
+ text-align:end;
+ font-variant-numeric:tabular-nums;
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) .member-details-drawer {
+ --drawer-inset:24px;
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) .member-details-drawer .participant-heading h2 {
+ overflow-wrap:anywhere;
+ font-size:var(--type-title);
+ line-height:28px;
+ font-weight:600;
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .member-details-drawer :is(.drawer-section h3,.order-detail h3) {
+ font-size:var(--type-heading);
+ line-height:24px;
+ font-weight:600;
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .member-details-drawer :is(.participant-facts,.participant-note,.order-modal-meta) {
+ font-size:var(--type-body);
+ line-height:20px;
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .member-details-drawer :is(.participant-facts,.order-totals dl) > div {
+ padding-block:var(--fact-row-padding-block);
+ column-gap:16px;
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .member-details-drawer .drawer-section {
+ margin-top:24px;
+ padding-top:24px;
+}
+
+@media(max-width:600px) {
+ html[data-gumloop-trial] .cabinet:not(.marketplace) .referral-builder>.network-metrics {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));
+ }
+ html[data-gumloop-trial] .cabinet:not(.marketplace) .orders-summary:not(.orders-summary-client) {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));
+ }
+
+ html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.participants,.invitations,.network-page,.finance-history,.orders)
+ .catalog-toolbar-actions:has(>.expanding-search-frame[data-open=true]) {
+  flex-wrap:nowrap;
+ }
+ html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.participants,.invitations,.network-page,.finance-history,.orders)
+ .catalog-toolbar-actions:has(>.expanding-search-frame[data-open=true])>.catalog-toolbar-filters:has(.toolbar-filters) {
+  display:flex;
+ }
+ html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.participants,.invitations,.network-page,.finance-history,.orders)
+ .catalog-toolbar-actions>.expanding-search-frame[data-open=true] {
+  flex:1;
+ }
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) .finance-history .ds-table-row :is([data-column=amount],[data-header=amount]) {
+ text-align:start;
+}
+
+@container(max-width:1010px) {
+ html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.network-page,.orders) .ds-table-row :is(
+  [data-column=amount],[data-column=points],[data-column=clicks],[data-column=registrations],[data-column=partners]
+ ) {
+  text-align:start;
+ }
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) .orders-summary[data-columns="4"] {
+ grid-template-columns:repeat(4,minmax(0,1fr));
+}
+html[data-gumloop-trial] .orders-summary[data-columns="4"] > div:nth-child(4n+1) {
+ box-shadow:none;
+ padding-inline-start:0;
+}
+@media(max-width:700px) {
+ html[data-gumloop-trial] .cabinet:not(.marketplace) .orders-summary[data-columns="4"] {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ html[data-gumloop-trial] .orders-summary[data-columns="4"] > div {
+  padding-inline-start:0;
+  box-shadow:none;
+ }
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .orders-summary[data-columns="2"] {
+ grid-template-columns:repeat(2,minmax(0,1fr));
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .orders-summary[data-columns="1"] {
+ grid-template-columns:minmax(0,1fr);
+}

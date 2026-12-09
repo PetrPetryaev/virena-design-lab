@@ -21,7 +21,8 @@ async function confirmOrder(physical=false,scenario='payment-paid'){
  await page.getByRole('radio',{name:/Банковская карта/}).check();
  await button('Перейти к оплате',page.locator('.checkout-stage-actions')).click();
  await button('Заполнить тестовой картой').click();
- await page.getByRole('button',{name:/Проверить оплату на/}).click();
+ await page.getByRole('checkbox',{name:'Я принимаю условия продажи'}).check();
+ await page.getByRole('button',{name:/^Оплатить /}).click();
  const heading=page.getByRole('heading',{name:scenario==='payment-pending'?'Ожидаем подтверждения оплаты':'Оплата прошла'});
  await heading.waitFor();
  return (await page.getByText(/^Заказ № \d+$/).textContent()).match(/\d+$/)[0];
@@ -50,8 +51,8 @@ try{
 
  await page.setViewportSize({width:320,height:900});
  await page.goto(base+'?tab=store&page=shop&product=expert');
- await page.locator('.store-purchase-area').getByRole('button',{name:/В корзину/}).click();
- await page.locator('.store-purchase-area').getByRole('button',{name:/В корзине/}).waitFor();
+ await page.locator('.store-purchase-area').getByRole('button',{name:'В корзину: Expert',exact:true}).click();
+ await page.locator('.store-purchase-area').getByRole('group',{name:'Количество Expert',exact:true}).waitFor();
  const second=await confirmOrder(true);
  const secondConfirmation=page.url();
  await page.locator('.checkout-receipt').getByText(/Садовая/).waitFor();

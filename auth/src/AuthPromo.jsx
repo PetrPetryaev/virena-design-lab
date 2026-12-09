@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import nextIcon from '../../src/assets/navigation/alt-arrow-right-linear.svg';
 import './auth-promo.css';
 import {authHref} from './auth-routes.js';
 
@@ -11,10 +12,10 @@ export default function AuthPromo({image, logo, onHome, locale = 'ru', slides}) 
  const items = (emptyPreview ? [] : slides ?? defaults).filter(slide => slide?.title).slice(0, 7);
  const index = Math.min(selected, Math.max(items.length - 1, 0));
  const slide = items[index];
- const background = slide ? (slide.image || image) : null;
+ const background = slide?.image || image;
  return <aside className="auth-promo auth-promo-carousel" aria-label={en ? 'Virena information' : 'Информация Virena'} style={background ? {backgroundImage: `linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,.08) 75%),url(${JSON.stringify(background)})`} : undefined}>
   <a className="auth-home" href={authHref('/login')} aria-label={en ? 'Virena – home' : 'Virena – на главную'} onClick={onHome}><img src={logo} alt="" /></a>
-  {slide ? <div className="auth-promo-copy" aria-live="polite" aria-atomic="true"><h2>{slide.title}</h2>{slide.description && <p>{slide.description}</p>}{slide.href && <a className="auth-promo-more" href={slide.href}>{en ? 'Learn more' : 'Подробнее'} <span aria-hidden="true">→</span></a>}</div> : <p>{en ? 'Vibration. Resonance. Energy.' : 'Вибрация. Резонанс. Энергия.'}</p>}
+  {slide ? <div className="auth-promo-copy" aria-live="polite" aria-atomic="true"><h2>{slide.title}</h2>{slide.description && <p>{slide.description}</p>}{slide.href && <a className="auth-promo-more" href={slide.href}>{en ? 'Learn more' : 'Подробнее'} <img src={nextIcon} width="24" height="24" alt=""/></a>}</div> : <p>{en ? 'Vibration. Resonance. Energy.' : 'Вибрация. Резонанс. Энергия.'}</p>}
   {items.length > 1 && <div className="auth-promo-indicators" role="group" aria-label={en ? 'Choose a slide' : 'Выберите слайд'}>{items.map((item, i) => <button key={i} type="button" aria-label={en ? `Slide ${i + 1} of ${items.length}` : `Слайд ${i + 1} из ${items.length}`} aria-current={i === index ? 'true' : undefined} onClick={() => setSelected(i)} />)}</div>}
  </aside>;
 }

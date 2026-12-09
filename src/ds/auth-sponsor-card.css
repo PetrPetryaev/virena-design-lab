@@ -1,0 +1,7 @@
+.auth-sponsor-body {display:flex;align-items:center;gap:16px}
+.auth-sponsor-body>img {flex:none;border-radius:50%;object-fit:cover}
+.auth-sponsor-details {min-width:0;flex:1}
+.auth-sponsor-details>strong {font-weight:600}
+.auth-sponsor-details>p {display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:0}
+.auth-sponsor-details>a {overflow-wrap:anywhere}
+.auth-sponsor-edit-actions {display:flex;flex-wrap:wrap;gap:16px;margin-top:8px}

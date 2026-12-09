@@ -13,3 +13,6 @@
 @container(max-width:600px) {
   .order-art {width:42px;height:42px}
 }
+
+.order-thumbnails{display:flex;align-items:center;flex:none;width:calc(var(--tree-control) * 3)}.order-thumbnails .order-art{position:relative;box-shadow:0 0 0 var(--tree-focus) var(--lab-surface)}.order-thumbnails .order-art+.order-art{margin-left:calc(-1 * var(--tree-lg))}.order-more{width:var(--tree-control);height:var(--tree-control);border-radius:var(--tree-md);display:grid;place-items:center;flex:none;position:relative;background:var(--lab-accent-soft);color:var(--lab-text-link);box-shadow:0 0 0 var(--tree-focus) var(--lab-surface);font-size:var(--tree-body);font-weight:500;margin-left:calc(-1 * var(--tree-lg));z-index:1}
+@container(max-width:600px) {.order-thumbnails .order-more {width:42px;height:42px}}

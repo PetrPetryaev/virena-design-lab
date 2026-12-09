@@ -1,6 +1,10 @@
 .ds-filter-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;width:fit-content;max-width:100%;min-width:0}
-.ds-filter-chips .motion-surface{padding-inline:16px!important;flex-direction:row-reverse}
+.ds-filter-chips [data-tone="Primary"]>.motion-surface{padding-inline:16px 8px!important;flex-direction:row-reverse}
 .ds-filter-chips button{max-width:100%}
 .ds-filter-chips .motion-surface>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.ds-filter-chips .demo-icon{zoom:0.666667}
 
-.ds-filter-chips [data-tone="Primary"],.ds-filter-chips [data-tone="Primary"]>.motion-surface{border-radius:var(--lab-badge-radius)!important}
+@media (prefers-reduced-motion:no-preference) {
+ .ds-filter-chips>button[data-tone=Primary] {transition:opacity var(--directory-enter) var(--directory-ease)}
+ @starting-style {.ds-filter-chips>button[data-tone=Primary] {opacity:0}}
+}

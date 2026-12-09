@@ -1,5 +1,5 @@
 :root{--catalog-toolbar-gap:var(--space-4,16px)}
-.catalog-toolbar-block{display:grid;align-content:start;gap:var(--catalog-toolbar-gap);min-width:0;width:100%}
+.catalog-toolbar-block{--segmented-height:48px;display:grid;align-content:start;gap:var(--catalog-toolbar-gap);min-width:0;width:100%}
 .catalog-toolbar-block>.store-toolbar.shared-catalog-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--catalog-toolbar-gap);min-width:0;margin:0;padding:var(--space-2,8px) 0;background:transparent}
 .catalog-toolbar-block .catalog-toolbar-actions,.catalog-toolbar-filters{display:flex;align-items:center;gap:8px;min-width:0}
 .catalog-toolbar-block .catalog-toolbar-actions{flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
@@ -13,4 +13,11 @@
  .catalog-toolbar-actions>.expanding-search-frame[data-open=true]{flex:1 1 100%}
  .catalog-toolbar-block .toolbar-filters>button>.motion-surface{width:48px!important;min-width:48px!important;height:48px!important;padding:0!important}
  .catalog-toolbar-block .toolbar-filters>button>.motion-surface>span:last-child{display:none!important}
+}
+
+.catalog-toolbar-actions .select-demo:not(dialog *,[data-state=Error])>.real-field {
+ background-color:var(--button-soft)!important;
+}
+.catalog-toolbar-actions .select-demo[data-state=Hover]:not(dialog *)>.real-field {
+ background-color:var(--button-soft-hover)!important;
 }

@@ -1,0 +1,60 @@
+import assert from 'node:assert/strict';
+import {chromium} from 'playwright';
+
+const base=process.env.TEST_URL||'http://127.0.0.1:5237/';
+const browser=await chromium.launch({channel:'chrome',headless:true});
+try{
+ for(const width of [1440,390]){
+  const context=await browser.newContext({viewport:{width,height:940}});
+  const page=await context.newPage(),errors=[];
+  page.setDefaultTimeout(7000);
+  const watch=p=>p.on('pageerror',error=>errors.push(error.message));
+  watch(page);
+  const start=new URL('?tab=cabinet&page=overview&inviteReview=1',base).href;
+  await page.goto(start);
+  if(width===390) await page.getByRole('button',{name:'Пригласить',exact:true}).last().click();
+  const panel=page.locator(width===390?'.pd-invite-dialog':'.pd-invite-panel');
+  await panel.getByRole('button',{name:'Пригласить по email'}).click();
+  const form=page.getByRole('dialog');
+  await form.getByRole('textbox',{name:'Имя участника'}).fill('Ирина Лесная');
+  await form.getByRole('textbox',{name:'Email'}).fill('irina@example.test');
+  await form.getByRole('button',{name:'Пригласить',exact:true}).first().click();
+  const invitation=await form.getByRole('link',{name:'Открыть ссылку из письма'}).getAttribute('href');
+  await form.getByRole('button',{name:'Открыть приглашение'}).click();
+  await form.getByText('Участник появится в дереве после первой покупки.').waitFor();
+  assert.equal(await form.getByRole('button',{name:'Показать в дереве'}).count(),0);
+  const listLink=page.url();
+  const buyer=await context.newPage();
+  watch(buyer);
+  buyer.setDefaultTimeout(8000);
+  await buyer.goto(new URL(invitation,base).href);
+  await buyer.getByLabel('Логин').fill('irina_review');
+  await buyer.getByRole('button',{name:'Зарегистрироваться'}).click();
+  await buyer.getByRole('heading',{name:'Регистрация завершена'}).waitFor();
+  await page.reload();
+  await form.getByText('Ждёт оплаты',{exact:true}).first().waitFor();
+  assert.equal(await form.getByRole('button',{name:'Показать в дереве'}).count(),0);
+  await page.goto(start);
+  if(width===390) await page.getByRole('button',{name:'Пригласить',exact:true}).last().click();
+  await panel.getByRole('button',{name:'Изменить'}).click();
+  await form.last().getByRole('button',{name:'Изменить',exact:true}).click();
+  await panel.getByText('Правая нога',{exact:true}).waitFor();
+  await buyer.getByRole('button',{name:/Купить A-Scan/}).click();
+  await buyer.getByRole('button',{name:'Заполнить тестовой картой'}).click();
+  await buyer.getByRole('checkbox').check();
+  await buyer.getByRole('button',{name:/^Оплатить /}).click();
+  await buyer.getByRole('heading',{name:'Покупка оплачена'}).waitFor().catch(async error=>{throw new Error([error.message,await buyer.locator('body').innerText(),...errors].join('\n'));});
+  await page.goto(listLink);
+  await form.getByText(/Правая нога · уровень/).waitFor();
+  await form.getByRole('button',{name:'Показать в дереве'}).click();
+  await page.getByRole('button',{name:'Информация об участнике irina_review'}).click();
+  await page.getByRole('dialog').getByText('irina@example.test',{exact:true}).waitFor();
+  assert.doesNotMatch(await page.getByRole('dialog').innerText(),/€/);
+  await page.goto(new URL('?tab=cabinet&page=invitations&invitationsScenario=outside&intent=anna_m',base).href);
+  await form.getByText('Вне вашей структуры',{exact:true}).first().waitFor();
+  assert.equal(await form.getByRole('button',{name:'Показать в дереве'}).count(),0);
+  assert.deepEqual(errors,[]);
+  console.log('PASS invitation → registration → change side → purchase → exact tree node at '+width+'px');
+  await context.close();
+ }
+}finally{await browser.close();}

@@ -6,8 +6,8 @@ const eventTitle='Вебинар по продукту';
 const browser=await chromium.launch({channel:'chrome'});
 try{
  for(const [timezoneId,date,start,end,offset] of [
-  ['Asia/Yekaterinburg','2026-12-06','22:00','23:30','UTC+5'],
-  ['Asia/Tokyo','2026-12-07','02:00','03:30','UTC+9'],
+  ['Asia/Yekaterinburg','2026-12-06','22:00','23:30','GMT+5'],
+  ['Asia/Tokyo','2026-12-07','02:00','03:30','GMT+9'],
  ]){
   const page=await browser.newPage({timezoneId,viewport:{width:1440,height:1000}});
   await page.clock.setFixedTime(new Date('2026-12-01T18:00:00Z'));

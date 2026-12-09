@@ -1,0 +1,7907 @@
+{
+  "scope": "Virena cabinet, marketplace and app/standalone authentication React sources",
+  "method": "JSX calls compiled with esbuild. Surface paths are static JSX import reachability from the product entry points, plus the shared cabinet/marketplace shell. Variants reached only by a specific prop are represented by their React family. Empty surface lists identify catalog, review or otherwise unclassified usage. Repeated tags can include screen composables and internal parts; an empty catalogFamilies list is a review candidate.",
+  "catalog": [
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "snapshot",
+      "name": "Boris / Button",
+      "label": "Virena / Button",
+      "reactTags": [
+        "Shared.Button",
+        "CabinetButton",
+        "ProfileButton"
+      ],
+      "figmaNode": "27:41179",
+      "snapshotVariants": 72,
+      "preview": "/?tab=components&component=Boris%20%2F%20Button"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "snapshot",
+      "name": "Boris / Icon button",
+      "label": "Virena / Icon button",
+      "reactTags": [
+        "Shared.Button",
+        "ProfileIconButton"
+      ],
+      "figmaNode": "27:41260",
+      "snapshotVariants": 90,
+      "preview": "/?tab=components&component=Boris%20%2F%20Icon%20button"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "snapshot",
+      "name": "Boris / Checkbox",
+      "label": "Virena / Checkbox",
+      "reactTags": [
+        "Shared.Toggle"
+      ],
+      "figmaNode": "27:41312",
+      "snapshotVariants": 15,
+      "preview": "/?tab=components&component=Boris%20%2F%20Checkbox"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "snapshot",
+      "name": "Boris / Switch",
+      "label": "Virena / Switch",
+      "reactTags": [
+        "Shared.Toggle"
+      ],
+      "figmaNode": "27:41334",
+      "snapshotVariants": 10,
+      "preview": "/?tab=components&component=Boris%20%2F%20Switch"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "snapshot",
+      "name": "Boris / Avatar",
+      "label": "Virena / Avatar",
+      "reactTags": [
+        "Shared.Avatar",
+        "MemberAvatar"
+      ],
+      "figmaNode": "139:97379",
+      "snapshotVariants": 6,
+      "preview": "/?tab=components&component=Boris%20%2F%20Avatar"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "snapshot",
+      "name": "Auth / Input",
+      "label": "Auth / Input",
+      "reactTags": [
+        "Shared.Field",
+        "ProfileField"
+      ],
+      "figmaNode": "139:97747",
+      "snapshotVariants": 16,
+      "preview": "/?tab=components&component=Auth%20%2F%20Input"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "snapshot",
+      "name": "Auth / Phone",
+      "label": "Auth / Phone",
+      "reactTags": [
+        "Shared.Field",
+        "ProfileField"
+      ],
+      "figmaNode": "140:101360",
+      "snapshotVariants": 6,
+      "preview": "/?tab=components&component=Auth%20%2F%20Phone"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "snapshot",
+      "name": "Auth / Select",
+      "label": "Auth / Select",
+      "reactTags": [
+        "Shared.Select",
+        "ProfileSelect"
+      ],
+      "figmaNode": "140:101305",
+      "snapshotVariants": 7,
+      "preview": "/?tab=components&component=Auth%20%2F%20Select"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "snapshot",
+      "name": "Auth / Account ID",
+      "label": "Auth / Account ID",
+      "reactTags": [
+        "Shared.Copy"
+      ],
+      "figmaNode": "140:102033",
+      "snapshotVariants": 1,
+      "preview": "/?tab=components&component=Auth%20%2F%20Account%20ID"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "snapshot",
+      "name": "Auth / Link",
+      "label": "Auth / Link",
+      "reactTags": [],
+      "figmaNode": "139:97695",
+      "snapshotVariants": 4,
+      "preview": "/?tab=components&component=Auth%20%2F%20Link"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "snapshot",
+      "name": "Auth / Notice",
+      "label": "Auth / Notice",
+      "reactTags": [],
+      "figmaNode": "139:97767",
+      "snapshotVariants": 3,
+      "preview": "/?tab=components&component=Auth%20%2F%20Notice"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "snapshot",
+      "name": "Auth / Divider",
+      "label": "Auth / Divider",
+      "reactTags": [],
+      "figmaNode": "140:101153",
+      "snapshotVariants": 1,
+      "preview": "/?tab=components&component=Auth%20%2F%20Divider"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Flow tabs",
+      "label": "Auth / Flow tabs",
+      "reactTags": [
+        "AuthTabs",
+        "SegmentedTabs"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Auth%20%2F%20Flow%20tabs"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Password rules",
+      "label": "Auth / Password rules",
+      "reactTags": [],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Auth%20%2F%20Password%20rules"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Code",
+      "label": "Auth / Code",
+      "reactTags": [],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Auth%20%2F%20Code"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Date",
+      "label": "Auth / Date",
+      "reactTags": [
+        "BirthDateField",
+        "DateCalendar"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Auth%20%2F%20Date"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Sponsor switch",
+      "label": "Auth / Sponsor switch",
+      "reactTags": [],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Auth%20%2F%20Sponsor%20switch"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Success",
+      "label": "Auth / Success",
+      "reactTags": [
+        "SuccessMark"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Auth%20%2F%20Success"
+    },
+    {
+      "surface": "app",
+      "registry": "src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Toast",
+      "label": "Auth / Toast",
+      "reactTags": [],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Auth%20%2F%20Toast"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Header",
+      "label": "Virena / Header",
+      "reactTags": [
+        "ProductHeader"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Header"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Sidebar item",
+      "label": "Virena / Sidebar item",
+      "reactTags": [
+        "SidebarItem"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Sidebar%20item"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Empty state",
+      "label": "Virena / Empty state",
+      "reactTags": [
+        "EmptyIllustration"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Empty%20state"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Error state",
+      "label": "Virena / Error state",
+      "reactTags": [
+        "CabinetErrorState"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Error%20state"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Multiline field",
+      "label": "Virena / Multiline field",
+      "reactTags": [
+        "MultilineField"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Multiline%20field"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / File upload",
+      "label": "Virena / File upload",
+      "reactTags": [
+        "FileUpload"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20File%20upload"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Quantity control",
+      "label": "Virena / Quantity control",
+      "reactTags": [
+        "QuantityControl"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Quantity%20control"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Secondary action",
+      "label": "Virena / Secondary action",
+      "reactTags": [
+        "CabinetButton",
+        "Shared.Button"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Secondary%20action"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Search",
+      "label": "Virena / Search",
+      "reactTags": [
+        "ExpandingSearch"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Search"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Toolbar",
+      "label": "Virena / Toolbar",
+      "reactTags": [
+        "CatalogToolbar",
+        "SegmentedTabs"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Toolbar"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Filters",
+      "label": "Virena / Filters",
+      "reactTags": [
+        "ToolbarFilters",
+        "FilterChoiceGroup",
+        "FilterTrigger"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Filters"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Dialog",
+      "label": "Virena / Dialog",
+      "reactTags": [
+        "CabinetDialog"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Dialog"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Drawer",
+      "label": "Virena / Drawer",
+      "reactTags": [
+        "CabinetDialog",
+        "ParticipantDetails"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Drawer"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Product card",
+      "label": "Virena / Product card",
+      "reactTags": [
+        "ProductCard"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Product%20card"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Product mini card",
+      "label": "Virena / Product mini card",
+      "reactTags": [
+        "ProductCard"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Product%20mini%20card"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Profile menu",
+      "label": "Virena / Profile menu",
+      "reactTags": [
+        "ProfileMenu"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Profile%20menu"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Action dropdown",
+      "label": "Virena / Action dropdown",
+      "reactTags": [
+        "ActionDropdown",
+        "SortMenu"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Action%20dropdown"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Tooltip",
+      "label": "Virena / Tooltip",
+      "reactTags": [
+        "FinanceInfo"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Tooltip"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Cabinet shell",
+      "label": "Virena / Cabinet shell",
+      "reactTags": [
+        "CabinetShell"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Cabinet%20shell"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Direction selector",
+      "label": "Virena / Direction selector",
+      "reactTags": [
+        "TreeLegMetrics"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Direction%20selector"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Profile section",
+      "label": "Virena / Profile section",
+      "reactTags": [
+        "ProfileCard"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Profile%20section"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Status chip",
+      "label": "Virena / Status chip",
+      "reactTags": [
+        "StatusChip",
+        "Shared.Status"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Status%20chip"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Filter chips",
+      "label": "Virena / Filter chips",
+      "reactTags": [
+        "FilterChips"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Filter%20chips"
+    },
+    {
+      "surface": "app",
+      "registry": "src/ApplicationCatalog.jsx",
+      "type": "application",
+      "name": "Virena / Language selector",
+      "label": "Virena / Language selector",
+      "reactTags": [
+        "LanguageSelector",
+        "LanguageOptions"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Language%20selector"
+    },
+    {
+      "surface": "app",
+      "registry": "src/cabinet/components/CardCatalog.jsx",
+      "type": "card",
+      "name": "Virena / Data table",
+      "label": "Virena / Data table",
+      "reactTags": [
+        "DataTable",
+        "MemberTable"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Data%20table"
+    },
+    {
+      "surface": "app",
+      "registry": "src/cabinet/components/CardCatalog.jsx",
+      "type": "card",
+      "name": "Virena / Media card",
+      "label": "Virena / Media card",
+      "reactTags": [
+        "MediaCard"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Media%20card"
+    },
+    {
+      "surface": "app",
+      "registry": "src/cabinet/components/CardCatalog.jsx",
+      "type": "card",
+      "name": "Virena / Banner card",
+      "label": "Virena / Banner card",
+      "reactTags": [
+        "BannerCard"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Banner%20card"
+    },
+    {
+      "surface": "app",
+      "registry": "src/cabinet/components/CardCatalog.jsx",
+      "type": "card",
+      "name": "Virena / Profile card",
+      "label": "Virena / Profile card",
+      "reactTags": [
+        "IdentityCard"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Profile%20card"
+    },
+    {
+      "surface": "app",
+      "registry": "src/cabinet/components/CardCatalog.jsx",
+      "type": "card",
+      "name": "Virena / Sponsor card",
+      "label": "Virena / Sponsor card",
+      "reactTags": [
+        "IdentityCard"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Sponsor%20card"
+    },
+    {
+      "surface": "app",
+      "registry": "src/cabinet/components/CardCatalog.jsx",
+      "type": "card",
+      "name": "Virena / Wallet",
+      "label": "Virena / Wallet",
+      "reactTags": [
+        "FinanceWallet"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Wallet"
+    },
+    {
+      "surface": "app",
+      "registry": "src/cabinet/components/CardCatalog.jsx",
+      "type": "card",
+      "name": "Virena / Achievement badge",
+      "label": "Virena / Achievement badge",
+      "reactTags": [
+        "AchievementBadge"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Achievement%20badge"
+    },
+    {
+      "surface": "app",
+      "registry": "src/cabinet/components/CardCatalog.jsx",
+      "type": "card",
+      "name": "Virena / Rank progress",
+      "label": "Virena / Rank progress",
+      "reactTags": [
+        "RankProgress"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Rank%20progress"
+    },
+    {
+      "surface": "app",
+      "registry": "src/cabinet/components/CardCatalog.jsx",
+      "type": "card",
+      "name": "Virena / Package card",
+      "label": "Virena / Package card",
+      "reactTags": [
+        "PackageUpgradeCard"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/?tab=components&component=Virena%20%2F%20Package%20card"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "snapshot",
+      "name": "Boris / Button",
+      "label": "Virena / Button",
+      "reactTags": [
+        "Shared.Button",
+        "CabinetButton",
+        "ProfileButton"
+      ],
+      "figmaNode": "27:41179",
+      "snapshotVariants": 72,
+      "preview": "/components?component=Boris%20%2F%20Button"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "snapshot",
+      "name": "Boris / Checkbox",
+      "label": "Virena / Checkbox",
+      "reactTags": [
+        "Shared.Toggle"
+      ],
+      "figmaNode": "27:41312",
+      "snapshotVariants": 15,
+      "preview": "/components?component=Boris%20%2F%20Checkbox"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "snapshot",
+      "name": "Boris / Switch",
+      "label": "Virena / Switch",
+      "reactTags": [
+        "Shared.Toggle"
+      ],
+      "figmaNode": "27:41334",
+      "snapshotVariants": 10,
+      "preview": "/components?component=Boris%20%2F%20Switch"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "snapshot",
+      "name": "Auth / Input",
+      "label": "Auth / Input",
+      "reactTags": [
+        "Shared.Field",
+        "ProfileField"
+      ],
+      "figmaNode": "139:97747",
+      "snapshotVariants": 16,
+      "preview": "/components?component=Auth%20%2F%20Input"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "snapshot",
+      "name": "Auth / Phone",
+      "label": "Auth / Phone",
+      "reactTags": [
+        "Shared.Field",
+        "ProfileField"
+      ],
+      "figmaNode": "140:101360",
+      "snapshotVariants": 6,
+      "preview": "/components?component=Auth%20%2F%20Phone"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "snapshot",
+      "name": "Auth / Select",
+      "label": "Auth / Select",
+      "reactTags": [
+        "Shared.Select",
+        "ProfileSelect"
+      ],
+      "figmaNode": "140:101305",
+      "snapshotVariants": 7,
+      "preview": "/components?component=Auth%20%2F%20Select"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "snapshot",
+      "name": "Auth / Account ID",
+      "label": "Auth / Account ID",
+      "reactTags": [
+        "Shared.Copy"
+      ],
+      "figmaNode": "140:102033",
+      "snapshotVariants": 1,
+      "preview": "/components?component=Auth%20%2F%20Account%20ID"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Flow tabs",
+      "label": "Auth / Flow tabs",
+      "reactTags": [
+        "AuthTabs",
+        "SegmentedTabs"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/components?component=Auth%20%2F%20Flow%20tabs"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Password rules",
+      "label": "Auth / Password rules",
+      "reactTags": [],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/components?component=Auth%20%2F%20Password%20rules"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Code",
+      "label": "Auth / Code",
+      "reactTags": [],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/components?component=Auth%20%2F%20Code"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Date",
+      "label": "Auth / Date",
+      "reactTags": [
+        "BirthDateField",
+        "DateCalendar"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/components?component=Auth%20%2F%20Date"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Sponsor switch",
+      "label": "Auth / Sponsor switch",
+      "reactTags": [],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/components?component=Auth%20%2F%20Sponsor%20switch"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Success",
+      "label": "Auth / Success",
+      "reactTags": [
+        "SuccessMark"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/components?component=Auth%20%2F%20Success"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "auth",
+      "name": "Auth / Toast",
+      "label": "Auth / Toast",
+      "reactTags": [],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/components?component=Auth%20%2F%20Toast"
+    },
+    {
+      "surface": "standaloneAuth",
+      "registry": "auth/src/main.jsx",
+      "type": "application",
+      "name": "Virena / Language selector",
+      "label": "Virena / Language selector",
+      "reactTags": [
+        "LanguageSelector",
+        "LanguageOptions"
+      ],
+      "figmaNode": null,
+      "snapshotVariants": null,
+      "preview": "/components?component=Virena%20%2F%20Language%20selector"
+    }
+  ],
+  "assetCatalogs": [
+    {
+      "label": "Иконки",
+      "heading": "Иконки Solar",
+      "entries": [
+        {
+          "label": "alt-arrow-right-linear",
+          "file": "src/assets/navigation/alt-arrow-right-linear.svg",
+          "figmaNode": "135:54878"
+        },
+        {
+          "label": "bag-2-bold",
+          "file": "src/assets/directory-icons/bag-2-bold.svg",
+          "figmaNode": "135:55788"
+        },
+        {
+          "label": "bag-2-linear",
+          "file": "src/assets/directory-icons/bag-2-linear.svg",
+          "figmaNode": "135:55808"
+        },
+        {
+          "label": "bag-bold",
+          "file": "src/assets/directory-icons/bag-bold.svg",
+          "figmaNode": "135:55898"
+        },
+        {
+          "label": "bag-linear",
+          "file": "src/assets/directory-icons/bag-linear.svg",
+          "figmaNode": "135:55984"
+        },
+        {
+          "label": "bell-linear",
+          "file": "src/assets/directory-icons/bell-linear.svg",
+          "figmaNode": "135:56845"
+        },
+        {
+          "label": "bolt-linear",
+          "file": "src/assets/directory-icons/bolt-linear.svg",
+          "figmaNode": "135:57640"
+        },
+        {
+          "label": "book-bold",
+          "file": "src/assets/directory-icons/book-bold.svg",
+          "figmaNode": "135:57942"
+        },
+        {
+          "label": "book-linear",
+          "file": "src/assets/navigation/book-linear.svg",
+          "figmaNode": "135:58029"
+        },
+        {
+          "label": "box-linear",
+          "file": "src/assets/navigation/box-linear.svg",
+          "figmaNode": "135:58295"
+        },
+        {
+          "label": "calendar-bold",
+          "file": "src/assets/directory-icons/calendar-bold.svg",
+          "figmaNode": "135:59048"
+        },
+        {
+          "label": "calendar-date-linear",
+          "file": "src/assets/directory-icons/calendar-date-linear.svg",
+          "figmaNode": "135:59100"
+        },
+        {
+          "label": "calendar-linear",
+          "file": "src/assets/navigation/calendar-linear.svg",
+          "figmaNode": "135:59122"
+        },
+        {
+          "label": "card-bold",
+          "file": "src/assets/directory-icons/card-bold.svg",
+          "figmaNode": "135:59705"
+        },
+        {
+          "label": "card-linear",
+          "file": "src/assets/navigation/card-linear.svg",
+          "figmaNode": null
+        },
+        {
+          "label": "card-transfer-linear",
+          "file": "src/assets/directory-icons/card-transfer-linear.svg",
+          "figmaNode": "135:59900"
+        },
+        {
+          "label": "cart-large-2-linear",
+          "file": "src/assets/navigation/cart-large-2-linear.svg",
+          "figmaNode": "135:60150"
+        },
+        {
+          "label": "cart-linear",
+          "file": "src/assets/navigation/cart-linear.svg",
+          "figmaNode": "135:60389"
+        },
+        {
+          "label": "chart-square-linear",
+          "file": "src/assets/directory-icons/chart-square-linear.svg",
+          "figmaNode": "135:60835"
+        },
+        {
+          "label": "chat-round-dots-bold",
+          "file": "src/assets/directory-icons/chat-round-dots-bold.svg",
+          "figmaNode": "135:60907"
+        },
+        {
+          "label": "chat-round-dots-linear",
+          "file": "src/assets/navigation/chat-round-dots-linear.svg",
+          "figmaNode": "135:60923"
+        },
+        {
+          "label": "chat-round-linear",
+          "file": "src/assets/directory-icons/chat-round-linear.svg",
+          "figmaNode": "135:61116"
+        },
+        {
+          "label": "clock-circle-bold",
+          "file": "src/assets/directory-icons/clock-circle-bold.svg",
+          "figmaNode": "135:62922"
+        },
+        {
+          "label": "clock-circle-linear",
+          "file": "src/assets/navigation/clock-circle-linear.svg",
+          "figmaNode": "135:62936"
+        },
+        {
+          "label": "copy-linear",
+          "file": "src/assets/navigation/copy-linear.svg",
+          "figmaNode": "135:64534"
+        },
+        {
+          "label": "document-linear",
+          "file": "src/assets/navigation/document-linear.svg",
+          "figmaNode": "135:65883"
+        },
+        {
+          "label": "download-minimalistic-linear",
+          "file": "src/assets/directory-icons/download-minimalistic-linear.svg",
+          "figmaNode": "135:66213"
+        },
+        {
+          "label": "filter-sliders-linear",
+          "file": "src/assets/directory-icons/filter-sliders-linear.svg",
+          "figmaNode": null
+        },
+        {
+          "label": "git-branch-bold",
+          "file": "src/assets/directory-icons/git-branch-bold.svg",
+          "figmaNode": "135:70948"
+        },
+        {
+          "label": "git-branch-selected",
+          "file": "src/assets/directory-icons/git-branch-selected.svg",
+          "figmaNode": "204:172780"
+        },
+        {
+          "label": "git-fork-linear",
+          "file": "src/assets/navigation/git-fork-linear.svg",
+          "figmaNode": null
+        },
+        {
+          "label": "graph-down-linear",
+          "file": "src/assets/directory-icons/graph-down-linear.svg",
+          "figmaNode": "135:71329"
+        },
+        {
+          "label": "graph-up-linear",
+          "file": "src/assets/directory-icons/graph-up-linear.svg",
+          "figmaNode": "135:71450"
+        },
+        {
+          "label": "headphones-round-linear",
+          "file": "src/assets/navigation/headphones-round-linear.svg",
+          "figmaNode": "135:72171"
+        },
+        {
+          "label": "home-bold",
+          "file": "src/assets/directory-icons/home-bold.svg",
+          "figmaNode": "135:72956"
+        },
+        {
+          "label": "home-linear",
+          "file": "src/assets/directory-icons/home-linear.svg",
+          "figmaNode": "135:72970"
+        },
+        {
+          "label": "layers-minimalistic-linear",
+          "file": "src/assets/navigation/layers-minimalistic-linear.svg",
+          "figmaNode": null
+        },
+        {
+          "label": "letter-linear",
+          "file": "src/assets/directory-icons/letter-linear.svg",
+          "figmaNode": null
+        },
+        {
+          "label": "library-bold",
+          "file": "src/assets/directory-icons/library-bold.svg",
+          "figmaNode": "135:74238"
+        },
+        {
+          "label": "library-linear",
+          "file": "src/assets/navigation/library-linear.svg",
+          "figmaNode": "135:74260"
+        },
+        {
+          "label": "link-linear",
+          "file": "src/assets/navigation/link-linear.svg",
+          "figmaNode": null
+        },
+        {
+          "label": "logout-2-bold",
+          "file": "src/assets/directory-icons/logout-2-bold.svg",
+          "figmaNode": "135:75696"
+        },
+        {
+          "label": "logout-2-linear",
+          "file": "src/assets/navigation/logout-2-linear.svg",
+          "figmaNode": "135:75832"
+        },
+        {
+          "label": "map-point-bold",
+          "file": "src/assets/directory-icons/map-point-bold.svg",
+          "figmaNode": "135:76329"
+        },
+        {
+          "label": "map-point-linear",
+          "file": "src/assets/navigation/map-point-linear.svg",
+          "figmaNode": "135:76391"
+        },
+        {
+          "label": "medal-ribbon-star-linear",
+          "file": "src/assets/navigation/medal-ribbon-star-linear.svg",
+          "figmaNode": "135:76794"
+        },
+        {
+          "label": "monitor-linear",
+          "file": "src/assets/navigation/monitor-linear.svg",
+          "figmaNode": null
+        },
+        {
+          "label": "moon-bold",
+          "file": "src/assets/directory-icons/moon-bold.svg",
+          "figmaNode": "135:78004"
+        },
+        {
+          "label": "moon-linear",
+          "file": "src/assets/directory-icons/moon-linear.svg",
+          "figmaNode": "135:77893"
+        },
+        {
+          "label": "notebook-2-bold",
+          "file": "src/assets/directory-icons/notebook-2-bold.svg",
+          "figmaNode": "135:78781"
+        },
+        {
+          "label": "notebook-2-linear",
+          "file": "src/assets/navigation/notebook-2-linear.svg",
+          "figmaNode": "135:78616"
+        },
+        {
+          "label": "panel-left-close-linear",
+          "file": "src/assets/navigation/panel-left-close-linear.svg",
+          "figmaNode": "135:79427"
+        },
+        {
+          "label": "panel-left-open-linear",
+          "file": "src/assets/navigation/panel-left-open-linear.svg",
+          "figmaNode": "135:79463"
+        },
+        {
+          "label": "pen-new-square-linear",
+          "file": "src/assets/directory-icons/pen-new-square-linear.svg",
+          "figmaNode": "135:80344"
+        },
+        {
+          "label": "phone-linear",
+          "file": "src/assets/directory-icons/phone-linear.svg",
+          "figmaNode": "135:80485"
+        },
+        {
+          "label": "plane-3-bold",
+          "file": "src/assets/directory-icons/plane-3-bold.svg",
+          "figmaNode": "135:80839"
+        },
+        {
+          "label": "plane-3-linear",
+          "file": "src/assets/directory-icons/plane-3-linear.svg",
+          "figmaNode": "135:80853"
+        },
+        {
+          "label": "presentation-graph-bold",
+          "file": "src/assets/directory-icons/presentation-graph-bold.svg",
+          "figmaNode": "135:81516"
+        },
+        {
+          "label": "presentation-graph-linear",
+          "file": "src/assets/navigation/presentation-graph-linear.svg",
+          "figmaNode": "135:81538"
+        },
+        {
+          "label": "qr-code-linear",
+          "file": "src/assets/directory-icons/qr-code-linear.svg",
+          "figmaNode": null
+        },
+        {
+          "label": "question-circle-bold",
+          "file": "src/assets/directory-icons/question-circle-bold.svg",
+          "figmaNode": "135:81880"
+        },
+        {
+          "label": "refresh-circle-linear",
+          "file": "src/assets/directory-icons/refresh-circle-linear.svg",
+          "figmaNode": "135:82629"
+        },
+        {
+          "label": "settings-bold",
+          "file": "src/assets/directory-icons/settings-bold.svg",
+          "figmaNode": "135:85559"
+        },
+        {
+          "label": "settings-linear",
+          "file": "src/assets/navigation/settings-linear.svg",
+          "figmaNode": "135:85635"
+        },
+        {
+          "label": "share-linear",
+          "file": "src/assets/directory-icons/share-linear.svg",
+          "figmaNode": null
+        },
+        {
+          "label": "shield-keyhole-bold",
+          "file": "src/assets/directory-icons/shield-keyhole-bold.svg",
+          "figmaNode": "135:85774"
+        },
+        {
+          "label": "shield-linear",
+          "file": "src/assets/navigation/shield-linear.svg",
+          "figmaNode": "135:85825"
+        },
+        {
+          "label": "shop-bold",
+          "file": "src/assets/directory-icons/shop-bold.svg",
+          "figmaNode": "135:85979"
+        },
+        {
+          "label": "shop-linear",
+          "file": "src/assets/navigation/shop-linear.svg",
+          "figmaNode": "135:86005"
+        },
+        {
+          "label": "snowflake-linear",
+          "file": "src/assets/tree-icons/snowflake-linear.svg",
+          "figmaNode": "135:87367"
+        },
+        {
+          "label": "sort-from-bottom-to-top-linear",
+          "file": "src/assets/tree-icons/sort-from-bottom-to-top-linear.svg",
+          "figmaNode": "135:87739"
+        },
+        {
+          "label": "sort-from-top-to-bottom-linear",
+          "file": "src/assets/tree-icons/sort-from-top-to-bottom-linear.svg",
+          "figmaNode": "135:87624"
+        },
+        {
+          "label": "star-bold",
+          "file": "src/assets/tree-icons/star-bold.svg",
+          "figmaNode": "135:88923"
+        },
+        {
+          "label": "sun-bold",
+          "file": "src/assets/directory-icons/sun-bold.svg",
+          "figmaNode": "135:89991"
+        },
+        {
+          "label": "sun-linear",
+          "file": "src/assets/directory-icons/sun-linear.svg",
+          "figmaNode": "135:90281"
+        },
+        {
+          "label": "tag-bold",
+          "file": "src/assets/directory-icons/tag-bold.svg",
+          "figmaNode": "136:90884"
+        },
+        {
+          "label": "tag-linear",
+          "file": "src/assets/navigation/tag-linear.svg",
+          "figmaNode": "136:90921"
+        },
+        {
+          "label": "undo-left-round-linear",
+          "file": "src/assets/tree-icons/return-to-list.svg",
+          "figmaNode": "136:93080"
+        },
+        {
+          "label": "upload-linear",
+          "file": "src/assets/directory-icons/upload-linear.svg",
+          "figmaNode": null
+        },
+        {
+          "label": "user-circle-bold",
+          "file": "src/assets/directory-icons/user-circle-bold.svg",
+          "figmaNode": "136:93715"
+        },
+        {
+          "label": "user-circle-linear",
+          "file": "src/assets/navigation/user-circle-linear.svg",
+          "figmaNode": "136:93732"
+        },
+        {
+          "label": "user-cross-linear",
+          "file": "src/assets/directory-icons/user-cross-linear.svg",
+          "figmaNode": "136:93762"
+        },
+        {
+          "label": "user-id-linear",
+          "file": "src/assets/directory-icons/user-id-linear.svg",
+          "figmaNode": "136:93943"
+        },
+        {
+          "label": "users-group-rounded-bold",
+          "file": "src/assets/directory-icons/users-group-rounded-bold.svg",
+          "figmaNode": "136:94286"
+        },
+        {
+          "label": "users-group-rounded-linear",
+          "file": "src/assets/directory-icons/users-group-rounded-linear.svg",
+          "figmaNode": "136:94119"
+        },
+        {
+          "label": "users-group-two-rounded-bold",
+          "file": "src/assets/directory-icons/users-group-two-rounded-bold.svg",
+          "figmaNode": "136:94131"
+        },
+        {
+          "label": "wallet-bold",
+          "file": "src/assets/directory-icons/wallet-bold.svg",
+          "figmaNode": "136:95240"
+        },
+        {
+          "label": "wallet-linear",
+          "file": "src/assets/navigation/wallet-linear.svg",
+          "figmaNode": "136:95262"
+        },
+        {
+          "label": "wallet-money-linear",
+          "file": "src/assets/directory-icons/wallet-money-linear.svg",
+          "figmaNode": "136:95293"
+        },
+        {
+          "label": "widget-bold",
+          "file": "src/assets/directory-icons/widget-bold.svg",
+          "figmaNode": "136:96499"
+        },
+        {
+          "label": "widget-linear",
+          "file": "src/assets/navigation/widget-linear.svg",
+          "figmaNode": "136:96524"
+        },
+        {
+          "label": "wrench-outline",
+          "file": "src/assets/directory-icons/wrench-outline.svg",
+          "figmaNode": null
+        }
+      ]
+    },
+    {
+      "label": "Иллюстрации",
+      "heading": "Иллюстрации",
+      "entries": [
+        {
+          "label": "Virena / Artwork / 5:13877",
+          "name": "Boris / Artwork / 5:13877",
+          "figmaNode": "27:43226"
+        },
+        {
+          "label": "Virena / Artwork / 5:13888",
+          "name": "Boris / Artwork / 5:13888",
+          "figmaNode": "27:43228"
+        },
+        {
+          "label": "Virena / Artwork / 5:13899",
+          "name": "Boris / Artwork / 5:13899",
+          "figmaNode": "27:43230"
+        },
+        {
+          "label": "Virena / Artwork / 5:13910",
+          "name": "Boris / Artwork / 5:13910",
+          "figmaNode": "27:43232"
+        },
+        {
+          "label": "Virena / Artwork / 5:13921",
+          "name": "Boris / Artwork / 5:13921",
+          "figmaNode": "27:43234"
+        },
+        {
+          "label": "Virena / Artwork / 5:13932",
+          "name": "Boris / Artwork / 5:13932",
+          "figmaNode": "27:43236"
+        },
+        {
+          "label": "Virena / Artwork / 5:13943",
+          "name": "Boris / Artwork / 5:13943",
+          "figmaNode": "27:43238"
+        },
+        {
+          "label": "Virena / Artwork / 5:13955",
+          "name": "Boris / Artwork / 5:13955",
+          "figmaNode": "27:43240"
+        },
+        {
+          "label": "Virena / Product image / Expert",
+          "name": "Virena / Product image / Expert",
+          "figmaNode": "139:97660"
+        },
+        {
+          "label": "Auth / Promo / Image",
+          "name": "Auth / Promo / Image",
+          "figmaNode": "139:97773"
+        }
+      ]
+    }
+  ],
+  "callsites": [
+    {
+      "tag": "AccessPanel",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "AccountDetails",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "AccountOrderLabels",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "AchievementBadge",
+      "uses": 5,
+      "catalogFamilies": [
+        "Virena / Achievement badge"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/AchievementGallery.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CardCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Action",
+      "uses": 14,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 7,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/InteractiveDemos.jsx",
+          "count": 7,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "ActionDropdown",
+      "uses": 7,
+      "catalogFamilies": [
+        "Virena / Action dropdown"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/News.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreAccountAddresses.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ds/ActionDropdown.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "AddressFields",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreAccountAddresses.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "AdminField",
+      "uses": 5,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/AdminTree.jsx",
+          "count": 5,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "App",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "Arrow",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/Storefront.jsx",
+          "count": 3,
+          "surfaces": [
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "AssetImage",
+      "uses": 21,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/StoreDiscovery.jsx",
+          "count": 3,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/StoreWishlist.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 6,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/KnowledgePage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Cart.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CartAddedPreview.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/MerchantCheckoutStudy.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ProductArt.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "AuthFlow",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "AuthPrimitiveDemo",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "AuthTabs",
+      "uses": 3,
+      "catalogFamilies": [
+        "Auth / Flow tabs"
+      ],
+      "evidence": [
+        {
+          "file": "src/AuthFlow.jsx",
+          "count": 1,
+          "surfaces": [
+            "appAuth"
+          ]
+        },
+        {
+          "file": "auth/src/AuthFlow.jsx",
+          "count": 1,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        },
+        {
+          "file": "auth/src/AuthPrimitives.jsx",
+          "count": 1,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Avatar",
+      "uses": 7,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 5,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "auth/src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "BannerCard",
+      "uses": 11,
+      "catalogFamilies": [
+        "Virena / Banner card"
+      ],
+      "evidence": [
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CardCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "BirthDateField",
+      "uses": 3,
+      "catalogFamilies": [
+        "Auth / Date"
+      ],
+      "evidence": [
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "auth/src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "BrandIcon",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Button",
+      "uses": 16,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 2,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyRegistration.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 8,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ParticipantDetails.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Participants.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "auth/src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "ButtonUI",
+      "uses": 17,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 17,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CabinetButton",
+      "uses": 322,
+      "catalogFamilies": [
+        "Boris / Button",
+        "Virena / Secondary action"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 9,
+          "surfaces": []
+        },
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 8,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/MarketChrome.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/StoreAccount.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/StoreDiscovery.jsx",
+          "count": 3,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/StoreProductExtras.jsx",
+          "count": 2,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/StoreWishlist.jsx",
+          "count": 3,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 5,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ToolbarFilters.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/WishlistControls.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/CalendarPage.jsx",
+          "count": 11,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/KnowledgePage.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LearningResourcePages.jsx",
+          "count": 11,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LocationsPage.jsx",
+          "count": 14,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/SupportPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/VideoLibrary.jsx",
+          "count": 7,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/AccessPanel.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/AdminTree.jsx",
+          "count": 10,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/BinaryCard.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CabinetDestination.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CabinetDialog.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CabinetErrorState.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CardCatalog.jsx",
+          "count": 2,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Cart.jsx",
+          "count": 16,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CartAddedPreview.jsx",
+          "count": 2,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 15,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 16,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutRecipient.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 22,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceDashboard.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceDesignGallery.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceIncome.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceInfo.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceVariantCards.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceWallet.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FormControls.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GeographyPicker.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GuestCheckout.jsx",
+          "count": 5,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/IdentityVerification.jsx",
+          "count": 6,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 22,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/InviteByEmailDialog.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/InviteRecipient.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/News.jsx",
+          "count": 7,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/NotificationCenter.jsx",
+          "count": 8,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Offers.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 18,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/OverviewMetrics.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PackageUpgradeCard.jsx",
+          "count": 3,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 26,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PlacementConfirmation.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ReferralLinks.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ReferralQrDialog.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreAccountAddresses.jsx",
+          "count": 6,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreGoogleConnection.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CabinetDialog",
+      "uses": 56,
+      "catalogFamilies": [
+        "Virena / Dialog",
+        "Virena / Drawer"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/MarketChrome.jsx",
+          "count": 2,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/StoreProductExtras.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 2,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ToolbarFilters.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/CalendarPage.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/KnowledgePage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LearningResourcePages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LocationsPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/AchievementGallery.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/AdminTree.jsx",
+          "count": 3,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/BinaryCard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Cart.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceDesignGallery.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GeographyPicker.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/IdentityVerification.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/InviteByEmailDialog.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/OverviewMetrics.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ParticipantDetails.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PlacementConfirmation.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ReferralQrDialog.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreAccountAddresses.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CabinetErrorState",
+      "uses": 8,
+      "catalogFamilies": [
+        "Virena / Error state"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/StoreAccount.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/KnowledgePage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LocationsPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CabinetShell",
+      "uses": 1,
+      "catalogFamilies": [
+        "Virena / Cabinet shell"
+      ],
+      "evidence": [
+        {
+          "file": "src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "Card",
+      "uses": 12,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/FinanceVariantCards.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/News.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/TreeDirections.jsx",
+          "count": 7,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Cart",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CartTotalAmount",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Cart.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CartVersion",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CatalogToolbar",
+      "uses": 18,
+      "catalogFamilies": [
+        "Virena / Toolbar"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/StoreWishlist.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/KnowledgePage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LearningResourcePages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LocationsPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/VideoLibrary.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/News.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/NotificationCenter.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Offers.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Participants.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PurchaseFilterBar.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Checkout",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CheckoutFulfillment",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CheckoutItems",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CheckoutOrderSummary",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CheckoutPaymentOptions",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CheckoutPaymentPage",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/InviteRecipient.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CheckoutPhysicalReceiver",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CheckoutRecipient",
+      "uses": 5,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CheckoutRegion",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CheckoutStage",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CheckoutTotals",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CheckoutTriangleItems",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Choice",
+      "uses": 5,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/MerchantCheckoutStudy.jsx",
+          "count": 5,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Confirm",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/GenealogyCardIdeas.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Contacts",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/MerchantCheckoutStudy.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Cover",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/News.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "CurrentView",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "DataTable",
+      "uses": 10,
+      "catalogFamilies": [
+        "Virena / Data table"
+      ],
+      "evidence": [
+        {
+          "file": "src/StoreWishlist.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/AdminTree.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceIncome.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceVariantCards.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/MemberTable.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "DateCalendar",
+      "uses": 5,
+      "catalogFamilies": [
+        "Auth / Date"
+      ],
+      "evidence": [
+        {
+          "file": "src/BirthDateField.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "auth/src/BirthDateField.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "DateField",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/BirthDateField.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "auth/src/BirthDateField.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "DateInput",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/BirthDateField.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "auth/src/BirthDateField.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "DateSegment",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/BirthDateField.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "auth/src/BirthDateField.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "DayPicker",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/DateCalendar.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace",
+            "appAuth"
+          ]
+        },
+        {
+          "file": "auth/src/DateCalendar.jsx",
+          "count": 1,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "DeliveryDialog",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "DeliveryEditor",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "DeliverySchedule",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Demo",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "DemoShell",
+      "uses": 8,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 4,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/InteractiveDemos.jsx",
+          "count": 4,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "DialogContents",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "DSButton",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/GenealogyCardIdeas.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Empty",
+      "uses": 5,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 5,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "EmptyIllustration",
+      "uses": 31,
+      "catalogFamilies": [
+        "Virena / Empty state"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/StoreDiscovery.jsx",
+          "count": 3,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 2,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/KnowledgePage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LearningResourcePages.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LocationsPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/VideoLibrary.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CabinetDestination.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CabinetErrorState.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Cart.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/News.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Offers.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Participants.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreAccountAddresses.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ExpandingSearch",
+      "uses": 5,
+      "catalogFamilies": [
+        "Virena / Search"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/CatalogToolbar.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/AdminTree.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/ds/FilterChoiceGroup.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Facts",
+      "uses": 30,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/AdminTree.jsx",
+          "count": 2,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/FinanceVariantCards.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 9,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/InviteByEmailDialog.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/OverviewMetrics.jsx",
+          "count": 6,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 7,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Field",
+      "uses": 17,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/MerchantCheckoutStudy.jsx",
+          "count": 17,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "FileUpload",
+      "uses": 4,
+      "catalogFamilies": [
+        "Virena / File upload"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/SupportPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/IdentityVerification.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "FilterChips",
+      "uses": 2,
+      "catalogFamilies": [
+        "Virena / Filter chips"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/CatalogToolbar.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "FilterChoiceGroup",
+      "uses": 5,
+      "catalogFamilies": [
+        "Virena / Filters"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Participants.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "FilterChoiceHeading",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/ds/FilterChoiceGroup.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "FilterForm",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "FilterTrigger",
+      "uses": 1,
+      "catalogFamilies": [
+        "Virena / Filters"
+      ],
+      "evidence": [
+        {
+          "file": "src/ToolbarFilters.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "FinanceIncome",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/FinanceDashboard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceDesignGallery.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "FinanceInfo",
+      "uses": 3,
+      "catalogFamilies": [
+        "Virena / Tooltip"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "FinanceWallet",
+      "uses": 2,
+      "catalogFamilies": [
+        "Virena / Wallet"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CardCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/FinanceDashboard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Frame",
+      "uses": 10,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 5,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/InteractiveDemos.jsx",
+          "count": 5,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "FulfillmentDetails",
+      "uses": 7,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "FulfillmentRegion",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Genealogy",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/AdminTree.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "GeographyPicker",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LocationsPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "HeaderIconButton",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/StoreDiscovery.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ProductHeader.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "I18nProvider",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/BirthDateField.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "auth/src/BirthDateField.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "Icon",
+      "uses": 29,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 9,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/MerchantCheckoutStudy.jsx",
+          "count": 11,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "auth/src/InteractiveDemos.jsx",
+          "count": 9,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "IdentityCard",
+      "uses": 1,
+      "catalogFamilies": [
+        "Virena / Profile card",
+        "Virena / Sponsor card"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "IdentityStatusIcon",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/IdentityVerification.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "InteractiveDemo",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "InvitationAttention",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "InviteByEmailDialog",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "LangChips",
+      "uses": 5,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LearningResourcePages.jsx",
+          "count": 5,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "LanguageDialog",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LearningResourcePages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "LanguageLabel",
+      "uses": 4,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LearningResourcePages.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "LanguageOptions",
+      "uses": 2,
+      "catalogFamilies": [
+        "Virena / Language selector"
+      ],
+      "evidence": [
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/ds/LanguageSelector.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "appAuth",
+            "standaloneAuth"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "LanguageSelector",
+      "uses": 4,
+      "catalogFamilies": [
+        "Virena / Language selector"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/AuthFlow.jsx",
+          "count": 1,
+          "surfaces": [
+            "appAuth"
+          ]
+        },
+        {
+          "file": "auth/src/AuthFlow.jsx",
+          "count": 1,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        },
+        {
+          "file": "auth/src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "LegParticipantCount",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/TreeStrength.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/ds/TreeLegMetrics.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "LinkQr",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ReferralQrDialog.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "LocationsPage",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MarketOfferCover",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/StoreDiscovery.jsx",
+          "count": 2,
+          "surfaces": [
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MarketOfferLabels",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/StoreDiscovery.jsx",
+          "count": 2,
+          "surfaces": [
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MediaCard",
+      "uses": 1,
+      "catalogFamilies": [
+        "Virena / Media card"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MediaFace",
+      "uses": 8,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LearningResourcePages.jsx",
+          "count": 8,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MediaLibrary",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LearningResourcePages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MemberAvatar",
+      "uses": 8,
+      "catalogFamilies": [
+        "Boris / Avatar"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/AdminTree.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/MemberTable.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ParticipantDetails.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/TreeMemberNode.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MemberCard",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MemberOwnBadge",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/MemberTable.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MemberPackage",
+      "uses": 7,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/FinanceVariantCards.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/MemberTable.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MemberRank",
+      "uses": 19,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/AchievementGallery.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/AdminTree.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyCardIdeas.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/MemberTable.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Offers.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ParticipantDetails.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ProfileMenu.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/TreeDirections.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MemberStatus",
+      "uses": 6,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/AdminTree.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/MemberTable.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ParticipantDetails.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MemberTable",
+      "uses": 4,
+      "catalogFamilies": [
+        "Virena / Data table"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Participants.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/ds/TableCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "Metrics",
+      "uses": 13,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 13,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "MultilineField",
+      "uses": 5,
+      "catalogFamilies": [
+        "Virena / Multiline field"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/SupportPage.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreAccountAddresses.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Nested",
+      "uses": 4,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 2,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/InteractiveDemos.jsx",
+          "count": 2,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "NetworkSelect",
+      "uses": 6,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 6,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Node",
+      "uses": 26,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 9,
+          "surfaces": []
+        },
+        {
+          "file": "src/main.jsx",
+          "count": 6,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/InteractiveDemos.jsx",
+          "count": 9,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/main.jsx",
+          "count": 2,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "Notice",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "OfferConditions",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Offers.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "OfferCover",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Offers.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "OfferMeta",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Offers.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "OrderBadge",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Orders",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/StoreAccount.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "OrderTotal",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "OverviewCards",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CardCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "OverviewSidebar",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "PackageUpgradeCard",
+      "uses": 1,
+      "catalogFamilies": [
+        "Virena / Package card"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CardCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "Paging",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Panel",
+      "uses": 6,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 6,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ParticipantDetails",
+      "uses": 5,
+      "catalogFamilies": [
+        "Virena / Drawer"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Participants.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "PartnerOverviewLayouts",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "PaymentAction",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "PaymentOptions",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Period",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Person",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/GenealogyCardIdeas.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Pie",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/FinanceIncome.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "PlaceActions",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LocationsPage.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "PlacementConfirmation",
+      "uses": 5,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/BinaryCard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/OverviewMetrics.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "PlacePhoto",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LocationsPage.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Playground",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "Portrait",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/TreeDirections.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Product",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/MerchantCheckoutStudy.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ProductArt",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/KnowledgePage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ProductCard",
+      "uses": 5,
+      "catalogFamilies": [
+        "Virena / Product card",
+        "Virena / Product mini card"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/StoreWishlist.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 2,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Cart.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ProductHeader",
+      "uses": 2,
+      "catalogFamilies": [
+        "Virena / Header"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ProductPurchase",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/Storefront.jsx",
+          "count": 2,
+          "surfaces": [
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Profile",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/StoreAccount.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ProfileButton",
+      "uses": 32,
+      "catalogFamilies": [
+        "Boris / Button"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 32,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ProfileCard",
+      "uses": 62,
+      "catalogFamilies": [
+        "Virena / Profile section"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/BinaryCard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 11,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceDashboard.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceIncome.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceWallet.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/NotificationCenter.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/OverviewMetrics.jsx",
+          "count": 9,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 5,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 18,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreAccountAddresses.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreGoogleConnection.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ProfileCardFooter",
+      "uses": 4,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ProfileCardHeader",
+      "uses": 4,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/FinanceWallet.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ds/ProfileCard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ProfileField",
+      "uses": 73,
+      "catalogFamilies": [
+        "Auth / Input",
+        "Auth / Phone"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/SupportPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 6,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 5,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GuestCheckout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/IdentityVerification.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 49,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreAccountAddresses.jsx",
+          "count": 6,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ProfileIconButton",
+      "uses": 3,
+      "catalogFamilies": [
+        "Boris / Icon button"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ProfileMenu",
+      "uses": 3,
+      "catalogFamilies": [
+        "Virena / Profile menu"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ProfileSelect",
+      "uses": 34,
+      "catalogFamilies": [
+        "Auth / Select"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/SupportPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/VideoLibrary.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 6,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GeographyPicker.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GuestCheckout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/IdentityVerification.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/NotificationCenter.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 9,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreAccountAddresses.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "QuantityControl",
+      "uses": 6,
+      "catalogFamilies": [
+        "Virena / Quantity control"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/StoreWishlist.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Cart.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Quiz",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "RadioOptions",
+      "uses": 4,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "RankMeter",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CareerDetails.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "RankProgress",
+      "uses": 1,
+      "catalogFamilies": [
+        "Virena / Rank progress"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CardCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "RankStar",
+      "uses": 4,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/CareerDetails.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/MemberRank.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "RankTitle",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ReadOnlyHint",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "ReferralAddress",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ReferralQrDialog.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ReferralLinks",
+      "uses": 4,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ResponsiveContainer",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/FinanceIncome.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Scenario",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "SegmentedTabs",
+      "uses": 25,
+      "catalogFamilies": [
+        "Auth / Flow tabs",
+        "Virena / Toolbar"
+      ],
+      "evidence": [
+        {
+          "file": "src/AuthPrimitives.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace",
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/CatalogToolbar.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/LabSettings.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/StoreDiscovery.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/StoreProductExtras.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/CalendarPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Cart.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutComparison.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutRecipient.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceDesignGallery.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceIncome.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GuestCheckout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "auth/src/AuthPrimitives.jsx",
+          "count": 1,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ServiceLabel",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/LocationsPage.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Shared.Avatar",
+      "uses": 4,
+      "catalogFamilies": [
+        "Boris / Avatar"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/MemberAvatar.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ProfileMenu.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Shared.Button",
+      "uses": 48,
+      "catalogFamilies": [
+        "Boris / Button",
+        "Boris / Icon button",
+        "Virena / Secondary action"
+      ],
+      "evidence": [
+        {
+          "file": "src/AuthFlow.jsx",
+          "count": 3,
+          "surfaces": [
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/AuthPrimitives.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace",
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/ExpandingSearch.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/LabSettings.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 3,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ToolbarReset.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/LocationsPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CabinetButton.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 5,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyCardIdeas.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ParticipantDetails.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Participants.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ProductHeader.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ds/ActionDropdown.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ds/FilterChoiceGroup.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/ds/FilterControls.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ds/LanguageSelector.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "appAuth",
+            "standaloneAuth"
+          ]
+        },
+        {
+          "file": "src/ds/QuantityControl.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ds/TableCatalog.jsx",
+          "count": 2,
+          "surfaces": []
+        },
+        {
+          "file": "src/main.jsx",
+          "count": 2,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/AuthFlow.jsx",
+          "count": 3,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        },
+        {
+          "file": "auth/src/AuthPrimitives.jsx",
+          "count": 1,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        },
+        {
+          "file": "auth/src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "Shared.Copy",
+      "uses": 3,
+      "catalogFamilies": [
+        "Auth / Account ID"
+      ],
+      "evidence": [
+        {
+          "file": "src/AuthFlow.jsx",
+          "count": 1,
+          "surfaces": [
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/AuthFlow.jsx",
+          "count": 1,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Shared.Field",
+      "uses": 21,
+      "catalogFamilies": [
+        "Auth / Input",
+        "Auth / Phone"
+      ],
+      "evidence": [
+        {
+          "file": "src/AuthFlow.jsx",
+          "count": 3,
+          "surfaces": [
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/AuthPrimitives.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet",
+            "marketplace",
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutRecipient.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyRegistration.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/InviteByEmailDialog.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/AuthFlow.jsx",
+          "count": 3,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        },
+        {
+          "file": "auth/src/AuthPrimitives.jsx",
+          "count": 4,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Shared.Icon",
+      "uses": 92,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 3,
+          "surfaces": []
+        },
+        {
+          "file": "src/AuthFlow.jsx",
+          "count": 1,
+          "surfaces": [
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/AuthPrimitives.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace",
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 9,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ExpandingSearch.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/StoreDiscovery.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/CalendarPage.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/KnowledgePage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LocationsPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/SupportPage.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/VideoLibrary.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/AccessPanel.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/BinaryCard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CabinetButton.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CardCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Cart.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceIncome.jsx",
+          "count": 5,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceVariantCards.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FormControls.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 7,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/MemberTable.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/MerchantCheckoutStudy.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/News.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Offers.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 5,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ParticipantDetails.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Participants.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 6,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ProfileMenu.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/ds/ActionDropdown.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ds/DataTable.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ds/FilterChoiceGroup.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/ds/FilterControls.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ds/TableCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/AuthFlow.jsx",
+          "count": 2,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        },
+        {
+          "file": "auth/src/AuthPrimitives.jsx",
+          "count": 3,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Shared.Select",
+      "uses": 13,
+      "catalogFamilies": [
+        "Auth / Select"
+      ],
+      "evidence": [
+        {
+          "file": "src/AuthFlow.jsx",
+          "count": 1,
+          "surfaces": [
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceIncome.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/InviteByEmailDialog.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/NotificationCenter.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Participants.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ReferralLinks.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/ds/ProfileSelect.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/AuthFlow.jsx",
+          "count": 1,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Shared.Status",
+      "uses": 26,
+      "catalogFamilies": [
+        "Virena / Status chip"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 6,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/VideoLibrary.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/AdminTree.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceVariantCards.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceWallet.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/InvitationAttention.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/MemberStatus.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/MemberTable.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ParticipantDetails.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ProfileMenu.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreAccountAddresses.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Shared.Toggle",
+      "uses": 27,
+      "catalogFamilies": [
+        "Boris / Checkbox",
+        "Boris / Switch"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/AuthFlow.jsx",
+          "count": 2,
+          "surfaces": [
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/AuthPrimitives.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace",
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/cabinet/CalendarPage.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LearningResourcePages.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LocationsPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Checkout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/CheckoutFulfillment.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GuestCheckout.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Offers.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Profile.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/StoreAccountAddresses.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/ds/FilterChoiceGroup.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/main.jsx",
+          "count": 2,
+          "surfaces": []
+        },
+        {
+          "file": "auth/src/AuthFlow.jsx",
+          "count": 3,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        },
+        {
+          "file": "auth/src/AuthPrimitives.jsx",
+          "count": 1,
+          "surfaces": [
+            "standaloneAuth"
+          ]
+        },
+        {
+          "file": "auth/src/main.jsx",
+          "count": 1,
+          "surfaces": []
+        }
+      ]
+    },
+    {
+      "tag": "SidebarItem",
+      "uses": 5,
+      "catalogFamilies": [
+        "Virena / Sidebar item"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 3,
+          "surfaces": []
+        },
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "SortMenu",
+      "uses": 2,
+      "catalogFamilies": [
+        "Virena / Action dropdown"
+      ],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Participants.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PurchaseFilterBar.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "StatusCard",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/FinanceDashboard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerDashboard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "StatusChip",
+      "uses": 12,
+      "catalogFamilies": [
+        "Virena / Status chip"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/InteractiveDemos.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/News.jsx",
+          "count": 6,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/ds/TreeLegMetrics.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "SuccessMark",
+      "uses": 3,
+      "catalogFamilies": [
+        "Auth / Success"
+      ],
+      "evidence": [
+        {
+          "file": "src/AuthFlow.jsx",
+          "count": 1,
+          "surfaces": [
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/AuthPrimitives.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace",
+            "appAuth"
+          ]
+        },
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "TabsSurfaceExample",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/AuthPrimitives.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace",
+            "appAuth"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Terms",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/StoreDiscovery.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PublicOffer.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "TimeRing",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Overview.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Toggle",
+      "uses": 4,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/MerchantCheckoutStudy.jsx",
+          "count": 4,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "ToolbarFilters",
+      "uses": 10,
+      "catalogFamilies": [
+        "Virena / Filters"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/CalendarPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/LearningPage.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/VideoLibrary.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Finance.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Invitations.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Participants.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "TreeArrow",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 3,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "TreeLegMetrics",
+      "uses": 11,
+      "catalogFamilies": [
+        "Virena / Direction selector"
+      ],
+      "evidence": [
+        {
+          "file": "src/ApplicationCatalog.jsx",
+          "count": 1,
+          "surfaces": []
+        },
+        {
+          "file": "src/cabinet/components/BinaryCard.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/FinanceVariantCards.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/GenealogyWorkspace.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/OverviewMetrics.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ParticipantDetails.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Triangle.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "TreeMemberState",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "TreeNavIcon",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Genealogy.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "Trend",
+      "uses": 5,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/PartnerNetworkPages.jsx",
+          "count": 5,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "UnpaidActions",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/cabinet/components/Orders.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "VideoLibrary",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 2,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "VirenaWordmark",
+      "uses": 4,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/MarketChrome.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/AccessPanel.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ProductHeader.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "WishlistHeart",
+      "uses": 2,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/Storefront.jsx",
+          "count": 2,
+          "surfaces": [
+            "marketplace"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "WishlistIcon",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/CabinetShell.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/WishlistControls.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/ProfileMenu.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "WishlistNotice",
+      "uses": 3,
+      "catalogFamilies": [],
+      "evidence": [
+        {
+          "file": "src/StoreWishlist.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/Storefront.jsx",
+          "count": 1,
+          "surfaces": [
+            "marketplace"
+          ]
+        },
+        {
+          "file": "src/cabinet/components/Cart.jsx",
+          "count": 1,
+          "surfaces": [
+            "cabinet",
+            "marketplace"
+          ]
+        }
+      ]
+    }
+  ]
+}

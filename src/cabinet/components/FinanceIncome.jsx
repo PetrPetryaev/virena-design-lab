@@ -2,9 +2,9 @@ import React,{createContext,useContext,useEffect,useMemo,useState} from 'react';
 import {PieChart,Pie,ResponsiveContainer,Sector} from 'recharts';
 import {SegmentedTabs} from '../../AuthPrimitives.jsx';
 import DataTable from '../../ds/DataTable.jsx';
-import {ProfileCard as Card} from './Profile.jsx';
+import {ProfileCard as Card} from '../../ds/ProfileCard.jsx';
 import Button from './CabinetButton.jsx';
-import {euro,AS_OF} from './financeData.js';
+import {euro,AS_OF,displayDate} from './financeData.js';
 import chevron from '../../assets/navigation/alt-arrow-right-linear.svg?raw';
 
 export function RollingMoney({value,format=euro}){
@@ -19,6 +19,19 @@ function IncomeSector({payload:row,...props}){
 }
 
 const incomeSectorShape=<IncomeSector/>;
+const countForms={
+ 'Бинарный бонус':['цикл','цикла','циклов'],
+ 'ВЗР':['покупка','покупки','покупок'],
+ 'Наставнический':['неделя','недели','недель'],
+ 'ВЗР с подписок':['платёж','платежа','платежей']
+};
+const plural=new Intl.PluralRules('ru');
+function sourceNote(row){
+ const count=row.cycles||row.count,forms=countForms[row.source];
+ const description=forms?`${count} ${forms[['one','few','many'].indexOf(plural.select(count))]}`:row.ranks?.join(', ');
+ const availability=[row.hasAvailable&&'доступно',...((row.unlocks||[]).map(date=>`с ${displayDate(date).slice(0,5)}`))];
+ return [description,...availability].filter(Boolean).join(' · ');
+}
 
 export default function FinanceIncome({Shared,db,income,total,comparison,kind,period,offset,periods,loading,active,onKind,onOffset,onSource,designVariant=0,idPrefix='finance',onUpgrade,displayMode='segments',linkRowHighlight=true,onHistory}){
  const [hovered,setHover]=useState(null),[focused,setFocused]=useState(null),[reduced,setReduced]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -37,7 +50,7 @@ export default function FinanceIncome({Shared,db,income,total,comparison,kind,pe
  const dateChevron=<span className="finance-date-chevron" aria-hidden="true" dangerouslySetInnerHTML={{__html:chevron.replaceAll('black','currentColor')}}/>;
  const compactTabs=<SegmentedTabs items={periods.map(p=>p.value==='all'?{...p,label:'Всё'}:p)} value={kind} onChange={onKind} label="Период начислений: неделя, месяц, год, всё время" idPrefix={idPrefix+"-period-"} panelId={idPrefix+"-sources"} className="finance-mini-tabs"/>;
  const periodControl=(<div className="finance-income-period">{designVariant===0?null:[9,10].includes(designVariant)?<Shared.Select embedded searchable={false} group={db.components.find(c=>c.name==='Auth / Select')} label="Период начислений" value={periods.find(p=>p.value===kind)?.label} items={periods.map(p=>p.label)} onChange={label=>onKind(periods.find(p=>p.label===label).value)} leadingIcon={<Shared.Icon name="calendar-date-linear"/>}/>:<SegmentedTabs items={periods} value={kind} onChange={onKind} label="Период начислений" idPrefix={idPrefix+'-period-'} panelId={idPrefix+'-sources'} className="store-category-tabs"/>}<div className="finance-period-nav">{kind!=='all'&&<Button Shared={Shared} db={db} label="Предыдущий период" icon="Auth / Icon / Back" leadingIconContent={dateChevron} size="40" tone="Soft" onClick={()=>onOffset(n=>n-1)}/>}<span>{dateLabel}</span>{kind!=='all'&&<span className="inv-next"><Button Shared={Shared} db={db} label="Следующий период" icon="Auth / Icon / Back" leadingIconContent={dateChevron} size="40" tone="Soft" disabled={offset===0} onClick={()=>onOffset(n=>n+1)}/></span>}</div></div>);
- return <Card headingActions={!designVariant?compactTabs:undefined} title={designVariant?"Начислено за период":"Начислено"} className={'finance-income-card finance-income-reference'+(!designVariant?' finance-income-horizontal'+(displayMode==='bars'?' finance-income-bars':''):'')+(designVariant?' fv-income fv-i'+designVariant:'')}>
+ return <Card headingActions={!designVariant?compactTabs:undefined} title="Начислено за период" className={'finance-income-card finance-income-reference'+(!designVariant?' finance-income-horizontal'+(displayMode==='bars'?' finance-income-bars':''):'')+(designVariant?' fv-income fv-i'+designVariant:'')}>
  {loading?<div className="finance-skeleton" aria-label="Загрузка начислений"><span/><span/><span/></div>:<>
  {designVariant>0&&<div className="fv-income-summary"><span>Начислено · {period.label}</span><strong>{euro(total)}</strong>{trend}</div>}
  {!designVariant?<>
@@ -53,9 +66,9 @@ export default function FinanceIncome({Shared,db,income,total,comparison,kind,pe
  </div></>}
 
  {designVariant>0&&periodControl}
- <div id={idPrefix+'-sources'} data-highlighted-source={hover||undefined} className="finance-source-list" role="tabpanel" aria-labelledby={!designVariant||[9,10].includes(designVariant)?undefined:idPrefix+'-period-'+kind} aria-label={!designVariant||[9,10].includes(designVariant)?'Источники начислений':undefined} onPointerOver={e=>{if(!linkRowHighlight)return;const row=e.target.closest('[data-row-key]');if(row)setHover(row.dataset.rowKey);}} onPointerLeave={()=>setHover(null)} onFocusCapture={e=>{if(!linkRowHighlight)return;const row=e.target.closest('[data-row-key]');if(row)setFocused(row.dataset.rowKey);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(null);}}>
+ <div id={idPrefix+'-sources'} data-highlighted-source={hover||undefined} className="finance-source-list" role="tabpanel" aria-labelledby={[9,10].includes(designVariant)?undefined:idPrefix+'-period-'+kind} aria-label={[9,10].includes(designVariant)?'Источники начислений':undefined} onPointerOver={e=>{if(!linkRowHighlight)return;const row=e.target.closest('[data-row-key]');if(row)setHover(row.dataset.rowKey);}} onPointerLeave={()=>setHover(null)} onFocusCapture={e=>{if(!linkRowHighlight)return;const row=e.target.closest('[data-row-key]');if(row)setFocused(row.dataset.rowKey);}} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocused(null);}}>
  <h3>По источникам</h3><DataTable Shared={Shared} layout="records" label="Источники начислений" rows={income} rowKey={r=>r.source} columns={[
- {key:'source',label:'Источник',width:'minmax(0,2fr)',render:r=><div className={"finance-source-name"+(!r.count?" is-zero":"")}>{designVariant?<span className={'fv-source-icon finance-source-'+r.index}><Shared.Icon name={['chart-square-linear','card-transfer-linear','users-group-rounded-linear','bolt-linear','refresh-circle-linear'][r.index]||'calendar-date-linear'}/></span>:<span className={'finance-source-dot finance-source-'+r.index}/>}<span><strong>{r.source}</strong><small>Начислений: {r.count}</small>{displayMode==='bars'&&<span className="finance-source-track" aria-hidden="true"><span style={{width:gross>0?Math.max(0,r.amount)/gross*100+'%':'0%',background:`var(--finance-source-${r.index})`}}/></span>}</span></div>},
+ {key:'source',label:'Источник',width:'minmax(0,2fr)',render:r=><div className={"finance-source-name"+(!r.count?" is-zero":"")}>{designVariant?<span className={'fv-source-icon finance-source-'+r.index}><Shared.Icon name={['chart-square-linear','card-transfer-linear','users-group-rounded-linear','bolt-linear','refresh-circle-linear'][r.index]||'calendar-date-linear'}/></span>:<span className={'finance-source-dot finance-source-'+r.index}/>}<span><strong>{r.source}</strong><small>{(!designVariant&&sourceNote(r))||`Начислений: ${r.count}`}</small>{displayMode==='bars'&&<span className="finance-source-track" aria-hidden="true"><span style={{width:gross>0?Math.max(0,r.amount)/gross*100+'%':'0%',background:`var(--finance-source-${r.index})`}}/></span>}</span></div>},
  {key:'amount',label:'Сумма и доля',width:'minmax(0,1fr)',render:r=><div className={"finance-source-amount"+(!r.count?" is-zero":"")+(hover===r.source?" is-active":"")}><button type="button" className="finance-row-trigger" aria-label={`Операции: ${r.source}`} onClick={e=>{e.stopPropagation();onSource(r.source);}}>{euro(r.amount)}</button><small>{share(r)}</small></div>}
  ]} onRowClick={r=>onSource(r.source)}/>
  </div>

@@ -1,0 +1,20 @@
+/* Checked and mixed Boris checkboxes share a fill across the catalog and product screens. */
+[data-checkbox]{--check-fill:var(--lab-ink);--check-mark:var(--lab-surface)}
+[data-checkbox=Hover]{--check-fill:color-mix(in srgb,var(--lab-ink) 88%,var(--lab-surface))}
+[data-checkbox=Pressed]{--check-fill:color-mix(in srgb,var(--lab-ink) 80%,var(--lab-surface))}
+[data-checkbox=Disabled]{--check-fill:var(--lab-selected);--check-mark:var(--lab-muted)}
+[data-checkbox] > [data-node]:first-child{background-color:var(--check-fill)!important}
+[data-checkbox] span[data-node]{background-color:var(--check-mark)!important}
+
+/* The native control handles labels, keyboard input, mixed state and form submission.
+   Both visible faces are actual variants of Boris / Checkbox. */
+.ds-checkbox{position:relative;display:inline-grid;flex:none;vertical-align:middle}
+.ds-checkbox>input[type=checkbox]{position:absolute;inset:0;z-index:1;inline-size:100%;block-size:100%;min-width:0;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+.ds-checkbox>input:disabled{cursor:default}
+.ds-checkbox-face,.ds-checkbox-on{pointer-events:none}
+.ds-checkbox-on,.ds-checkbox:has(>input:checked)>.ds-checkbox-face:has(+.ds-checkbox-on){display:none}
+.ds-checkbox>input:checked~.ds-checkbox-on{display:block}
+@media(forced-colors:active){
+ .ds-checkbox>input[type=checkbox]{opacity:1;appearance:auto}
+ .ds-checkbox>span{visibility:hidden}
+}

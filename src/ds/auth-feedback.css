@@ -1,0 +1,24 @@
+.ds-auth-notice {
+ padding:16px;
+ border-radius:12px;
+ font-size:var(--type-label);
+ line-height:1.5;
+}
+.auth-notice.ds-auth-notice {background:var(--notice-fill,var(--lab-accent-soft));color:var(--notice-ink,var(--lab-ink))}
+.ds-auth-notice[data-tone=neutral] {--notice-fill:var(--lab-soft)}
+.ds-auth-notice[data-tone=warning] {--notice-fill:var(--lab-warning-surface);--notice-ink:var(--lab-warning)}
+.ds-auth-notice[data-tone=error] {--notice-fill:var(--lab-error-surface);--notice-ink:var(--lab-error)}
+.ds-auth-notice p {margin:0}
+.auth-form .ds-auth-notice .auth-lock-timer {margin-top:8px;color:var(--lab-ink)}
+.ds-auth-notice p:not(:first-child) {margin-top:4px}
+.auth-page .genealogy-rank.rank-stars {display:inline-flex;vertical-align:middle;align-items:center;gap:2px;color:var(--lab-rank-gold)}
+.field-error.ds-auth-field-error {
+ color:var(--lab-error);
+ font:400 var(--type-caption)/1.5 Inter,sans-serif;
+ margin:6px 0 0;
+}
+
+.auth-success-icon {display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--lab-success-surface)}
+.auth-result>.auth-success-icon {width:84px;height:84px;align-self:center}
+.auth-result>.auth-success-icon>* {transform:scale(1.5)}
+.auth-result:has(>.auth-success-icon) {text-align:center}

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {checkoutErrors,checkoutPayerCell,checkoutQuote,createDemoOrder,deliveryDates,deliveryMapAddress,emptyCheckout,exampleDeliverySlots,exampleShowrooms,fulfillmentDetails} from '../src/cabinet/components/commerceData.js';
+import {changeQuantity,goodsTotal,checkoutErrors,checkoutPayerCell,checkoutQuote,createDemoOrder,deliveryDates,deliveryMapAddress,emptyCheckout,exampleDeliverySlots,exampleShowrooms,fulfillmentDetails} from '../src/cabinet/components/commerceData.js';
 
 const products=[{id:'training',name:'Обучающий бот',category:'online',price:29,description:'Обучение'}];
 const lines=[{productId:'training',quantity:1}],draft={...emptyCheckout(),payment:'external'};
@@ -11,13 +11,13 @@ assert.ok(checkoutErrors(invalid,true,'payment').payment);
 assert.equal(checkoutErrors(invalid,true,'payment').address,undefined);
 assert.deepEqual(checkoutErrors({...draft,recipient:''},false),{});
 for(const payment of ['external','balance']){
- const order=createDemoOrder(lines,products,{...draft,payment,useBonus:true,saveCard:true},'DEMO');
+ const order=createDemoOrder(lines,products,{...draft,payment,useBonus:true,bonusAmount:'1,25',saveCard:true},'DEMO');
  assert.equal(order.useBonus,true);
  assert.equal(order.paymentChoice,payment==='external'?'external-bonus':'balance');
  assert.equal(order.saveCard,payment==='external');
  assert.deepEqual(order.payments,[]);
 }
-const legacy=createDemoOrder(lines,products,{...draft,useBonus:undefined,payment:'external-bonus'},'LEGACY');
+const legacy=createDemoOrder(lines,products,{...draft,bonusAmount:undefined,useBonus:undefined,payment:'external-bonus'},'LEGACY');
 assert.equal(legacy.paymentChoice,'external-bonus');
 assert.equal(legacy.useBonus,true);
 const legacyDisabled=createDemoOrder(lines,products,{...draft,payment:'external-bonus',useBonus:false},'LEGACY-OFF');
@@ -29,18 +29,22 @@ assert.equal(checkoutErrors(emptyCheckout(),false,'payment').payment,'Выбер
 assert.equal(emptyCheckout().payerCell,'VR-100024');
 assert.equal(checkoutPayerCell({payerCell:''}).id,'VR-100024');
 assert.equal(checkoutPayerCell({payerCell:'VR-100081'}),undefined);
-assert.deepEqual(checkoutQuote(lines,products,{...draft,useBonus:true}),{
+assert.deepEqual(checkoutQuote(lines,products,{...draft,useBonus:true,bonusAmount:undefined}),{
  goodsCents:2900,physical:false,deliveryCents:0,taxCents:483,bonusCapCents:1208,bonusCents:1208,payableCents:1692,
 });
+for(const [bonusAmount,expected] of [['',0],['0',0],['10,25',1025],['100',1208],['-2',0],['1.234',0]]){
+ assert.equal(checkoutQuote(lines,products,{...draft,useBonus:true,bonusAmount}).bonusCents,expected);
+}
+assert.equal(createDemoOrder(lines,products,{...draft,useBonus:true,bonusAmount:''},'ZERO').paymentChoice,'external');
 const physicalProducts=[{id:'expert',price:690,category:'device'}];
 const physicalLines=[{productId:'expert',quantity:1}];
-const courierQuote=checkoutQuote(physicalLines,physicalProducts,{...draft,useBonus:true});
+const courierQuote=checkoutQuote(physicalLines,physicalProducts,{...draft,useBonus:true,bonusAmount:undefined});
 assert.equal(courierQuote.deliveryCents,990);
 assert.equal(courierQuote.taxCents,11500);
 assert.equal(courierQuote.bonusCents,2500);
 assert.equal(courierQuote.payableCents,67490);
 assert.equal(checkoutQuote(physicalLines,physicalProducts,{...draft,fulfillment:'showroom'}).payableCents,69000);
-const courierOrder=createDemoOrder(physicalLines,physicalProducts,{...draft,useBonus:true},'COURIER');
+const courierOrder=createDemoOrder(physicalLines,physicalProducts,{...draft,useBonus:true,bonusAmount:undefined},'COURIER');
 assert.deepEqual(courierOrder.quote,courierQuote);
 assert.equal(courierOrder.taxCents,0);
 assert.equal(courierOrder.includedTaxCents,11500);
@@ -63,3 +67,11 @@ assert.ok(checkoutErrors({...selected,deliveryOther:true,deliveryName:'Анна'
 assert.equal(deliveryMapAddress({country:'Россия',city:'Москва',address:'Тестовая улица, 5 кв. 8',postal:'123456'}),'Россия, Москва, Тестовая улица, 5');
 assert.equal(deliveryMapAddress({country:'Россия',city:'Москва',address:'Тестовая улица, 5, стр. 8, кв. 2',postal:'123456'}),'Россия, Москва, Тестовая улица, 5, стр. 8');
 console.log('PASS checkout choices, fulfillment dates and branches, and legacy payment draft');
+
+const topUp={productId:'pulse-topup',quantity:1,unitCents:5240};
+const topUpCatalog=[{id:'pulse-topup',name:'Virena Pulse',category:'online',price:0}];
+assert.equal(goodsTotal([topUp],topUpCatalog),5240);
+assert.equal(checkoutQuote([topUp],topUpCatalog,draft).physical,false);
+assert.equal(createDemoOrder([topUp],topUpCatalog,draft,'order').items[0].unitCents,5240);
+assert.deepEqual(changeQuantity([topUp],'pulse-topup',2),[topUp]);
+assert.equal(changeQuantity([],'a-scan',3)[0].quantity,1);

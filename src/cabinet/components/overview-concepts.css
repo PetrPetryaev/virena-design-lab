@@ -1,0 +1,24 @@
+.overview-concept-nav {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-block-end:16px}
+.overview-concept-nav a {display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:var(--lab-badge-radius);background:var(--lab-surface);color:var(--lab-ink);text-decoration:none;font-size:var(--type-label)}
+.overview-concept-nav a[aria-current=page] {background:var(--lab-ink);color:var(--lab-surface)}
+.overview-concept-nav a:focus-visible {outline:2px solid var(--lab-link);outline-offset:2px}
+.pd-concept-layout {container-type:inline-size;min-width:0}
+.overview-brief {display:grid;grid-template-columns:minmax(15rem,1fr) minmax(0,2.5fr);gap:var(--ov-md);align-items:start}
+.overview-brief-index {display:grid;background:var(--lab-surface);padding:var(--ov-sm);border-radius:var(--cab-inner-radius);box-shadow:var(--cab-card-outline)}
+.overview-brief-index button {display:flex;align-items:center;gap:var(--tree-sm);min-height:var(--tree-control);padding:var(--tree-sm) var(--tree-md);border:0;border-radius:var(--tree-sm);background:transparent;color:inherit;text-align:start;font:inherit;cursor:pointer}
+.overview-brief-index button[aria-current],.overview-brief-index button:hover {background:var(--lab-soft)}
+.overview-brief-index button[aria-current] {font-weight:600}
+.overview-brief-index button small {margin-inline-start:auto;color:var(--lab-muted);white-space:nowrap}
+.overview-brief-index button:focus-visible {outline:var(--tree-focus) solid var(--lab-link)}
+@container (max-width:650px){
+ .overview-brief {grid-template-columns:minmax(0,1fr)}
+ .overview-brief-index {display:flex;overflow-x:auto}
+ .overview-brief-index button {flex:none}
+ .overview-brief-index button small,.overview-brief-index button>span:last-child {display:none}
+}
+.overview-concept-picker {display:none}
+@media(max-width:700px){
+ .overview-concept-nav a {display:none}
+ .overview-concept-picker {display:flex;align-items:center;justify-content:space-between;gap:var(--tree-sm);width:100%;font-size:var(--type-body)}
+ .overview-concept-picker select {max-width:65%;min-height:40px;border:var(--tree-line) solid var(--content-card-line);border-radius:var(--tree-md);padding-inline:var(--tree-md);background:var(--lab-surface);color:inherit;font:inherit}
+}

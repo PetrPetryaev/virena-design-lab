@@ -5,7 +5,7 @@
 .ci-eyebrow{font-size:var(--tree-caption);color:var(--lab-muted)}
 .ci-intro h2{font-size:var(--tree-title);font-weight:600;margin:var(--tree-sm) 0}
 .ci-intro p,.ci-intro a,.ci-controls{font-size:var(--tree-body);line-height:1.5}
-.ci-intro p{color:var(--lab-muted)}.ci-intro a{color:var(--lab-link);white-space:nowrap}
+.ci-intro p{color:var(--lab-muted)}.ci-intro a{color:var(--lab-text-link);white-space:nowrap}
 .ci-controls{display:flex;align-items:center;flex-wrap:wrap;gap:var(--tree-xl);padding:var(--tree-lg);background:var(--lab-soft);border-radius:var(--tree-lg)}
 .ci-controls label{display:flex;align-items:center;gap:var(--tree-md);font-weight:500}.ci-controls select{font:inherit;color:var(--lab-ink);background:var(--lab-surface);border:var(--tree-line) solid var(--lab-line);border-radius:var(--tree-sm);padding:var(--tree-sm) var(--tree-md);min-height:var(--tree-control)}
 .ci-controls p{color:var(--lab-muted);font-size:var(--tree-caption)}
@@ -214,7 +214,7 @@
 @media(min-width:1700px){.ci-broad-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.ci-broad-grid .ci-stage{min-height:0}.ci-design-footer-explore-rows .ci-leg{grid-template-columns:1fr}.ci-design-footer-explore-rows .ci-choice{justify-content:center}.ci-design-footer-explore-top .ci-choice{margin:calc(-1 * var(--tree-md)) calc(-1 * var(--tree-md)) 0}.ci-design-footer-explore-table .ci-leg{grid-template-columns:1fr}.ci-design-footer-explore-table .ci-leg-values{padding-bottom:var(--tree-sm)}.ci-design-footer-explore-people .ci-leg-values{gap:var(--tree-xs)}.ci-design-footer-explore-people .ci-people-count{gap:var(--tree-xs);padding:var(--tree-xs)}}
 /* Wider primary cards: structure follows the supplied exchange/pricing references. */
-.reference-ideas{--ri-display:32px;--ri-card-width:680px}
+.reference-ideas{--ri-display:var(--type-title);--ri-card-width:680px}
 .ri-gallery{display:grid;grid-template-columns:1fr;gap:var(--tree-gap)}
 .ri-example{min-width:0}.ri-example .ci-concept-heading p{max-width:70ch}
 .ri-stage{padding:var(--tree-gap);border-radius:var(--tree-xl);background:var(--lab-soft);display:flex;justify-content:center}

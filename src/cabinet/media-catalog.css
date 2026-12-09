@@ -1,0 +1,85 @@
+.media-catalog-card {
+ --status-chip-height:24px;
+ min-width:0;
+ overflow:hidden;
+ border:1px solid var(--content-card-line);
+ border-radius:16px;
+ background:var(--lab-surface);
+}
+.media-catalog-copy {
+ display:grid;
+ align-content:start;
+ gap:6px;
+ min-width:0;
+ padding:16px;
+ color:var(--lab-muted);
+ font-size:var(--type-body);
+ line-height:1.45;
+}
+.media-catalog-copy .media-catalog-title {
+ margin:0;
+ overflow-wrap:anywhere;
+ color:var(--lab-ink);
+ font:600 var(--type-heading)/1.25 Inter,sans-serif;
+}
+.media-catalog-languages {
+ display:flex;
+ align-items:center;
+ gap:4px;
+ min-width:0;
+ flex-wrap:wrap;
+}
+.media-catalog-languages > * {
+ display:inline-flex;
+ align-items:center;
+ min-height:24px;
+ box-sizing:border-box;
+ padding:2px 8px;
+ border:0;
+ border-radius:var(--lab-badge-radius);
+ background:var(--lab-soft);
+ color:var(--lab-ink);
+ font:500 var(--type-caption)/16px Inter,sans-serif;
+}
+.media-catalog-languages > button {cursor:pointer}
+.media-catalog-languages > button[aria-pressed=true] {background:var(--lab-accent-soft);color:var(--lab-link)}
+
+:is(.library-video,.resource-library,.learning-page:not(.learning-course),.content-card-row) {
+ container: media-catalog / inline-size;
+}
+:is(.library-video-grid,.resource-library .resource-grid,.learning-page .learning-grid,.content-card-strip) {
+ --catalog-columns: 1;
+ --catalog-gap: var(--space-4,16px);
+}
+@container media-catalog (min-width: 600px) {
+ :is(.library-video-grid,.resource-library .resource-grid,.learning-page .learning-grid,.content-card-strip) { --catalog-columns: 2; }
+}
+@container media-catalog (min-width: 900px) {
+ :is(.library-video-grid,.resource-library .resource-grid,.learning-page .learning-grid,.content-card-strip) { --catalog-columns: 3; }
+}
+@container media-catalog (min-width: 1200px) {
+ :is(.library-video-grid,.resource-library .resource-grid,.learning-page .learning-grid,.content-card-strip) { --catalog-columns: 4; }
+}
+:is(.library-video .library-video-grid,.resource-library .resource-grid,.learning-page .learning-grid) {
+ grid-template-columns: repeat(var(--catalog-columns),minmax(0,1fr));
+ gap: var(--catalog-gap);
+}
+.media-catalog-description {
+ display: -webkit-box;
+ -webkit-box-orient: vertical;
+ -webkit-line-clamp: 2;
+ overflow: hidden;
+}
+
+/* Inset covers share the same frame in catalogs and in the card gallery. */
+:is(.learning-card > .learning-cover,
+    .library-video-card > .library-video-cover,
+    .resource-card > :is(.resource-face,.resource-preview-button,.resource-card-preview),
+    .news-tile > .news-cover,
+    .content-cards-page .offers-card > .offers-cover) {
+ margin:var(--space-2,8px) var(--space-2,8px) 0;
+ width:auto;
+ align-self:stretch;
+ border-radius:var(--space-3,12px);
+ overflow:hidden;
+}

@@ -1,0 +1,42 @@
+:root {
+ --type-caption: .75rem;
+ --type-body: .875rem;
+ --type-label: var(--type-body);
+ --type-heading: 1rem;
+ --type-title: 1.25rem;
+}
+
+/* Defaults for semantic HTML. Component roles take precedence. */
+@layer virena-type-defaults {
+ body { font-size:var(--type-body) }
+ h1 { font-size:var(--type-title) }
+ h2,h3 { font-size:var(--type-heading) }
+ h4,h5,h6 { font-size:var(--type-body) }
+ small,sub,sup { font-size:var(--type-caption) }
+ button,input,select,textarea { font-size:inherit }
+}
+
+/* Local comparison of the overview and notification settings. */
+.cabinet[data-rhythm-trial] { --cab-card-inset:24px; line-height:20px }
+/* Profile content has its own inset beneath the full-width cover. */
+.cabinet[data-rhythm-trial] .pd-member-summary {
+ padding-inline:var(--cab-card-inset);
+ padding-bottom:var(--cab-card-inset);
+ gap:24px;
+}
+.cabinet[data-rhythm-trial] .overview[data-cover] .pd-member-summary .pd-identity-row {row-gap:8px}
+@media (max-width:700px) {
+ .cabinet[data-rhythm-trial] .pd-member-summary {gap:16px}
+}
+.cabinet[data-rhythm-trial] :is(.pd-overview-pair,.notice-settings) {gap:16px}
+.cabinet[data-rhythm-trial] :is(.pd-overview-card,.pd-invite-panel,.notice-settings .profile-card) {padding:var(--cab-card-inset);gap:12px}
+.cabinet[data-rhythm-trial] .profile-card-heading p {margin-block:4px 0}
+.cabinet[data-rhythm-trial] .pd-metric-summary {gap:16px}
+.cabinet[data-rhythm-trial] .pd-metric-summary dd {margin-block-start:4px}
+.cabinet[data-rhythm-trial] .pd-overview-legs .genealogy-leg-stat {padding:var(--cab-card-inset)}
+.cabinet[data-rhythm-trial] .pd-overview-legs .leg-value-label {margin-block-end:4px;line-height:20px}
+.cabinet[data-rhythm-trial] .notification-channels,
+.cabinet[data-rhythm-trial] .notification-channels thead th {font-size:var(--type-body);line-height:20px}
+.cabinet[data-rhythm-trial] .notification-channels tbody th {padding-block:12px}
+
+.cabinet[data-rhythm-trial] .overview .overview-notice {padding:var(--cab-card-inset)}

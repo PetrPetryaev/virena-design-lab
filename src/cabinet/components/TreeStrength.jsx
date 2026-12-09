@@ -1,6 +1,6 @@
 import {formatValue} from '../../numberFormat.js';
 import React from 'react';
-import {LegParticipantCount} from './TreeLegMetrics.jsx';
+import {LegParticipantCount} from '../../ds/TreeLegMetrics.jsx';
 import chevron from '../../assets/navigation/alt-arrow-right-linear.svg?raw';
 export const metricTone=(values,index)=>Number.isFinite(values[index])&&(!Number.isFinite(values[1-index])||values[index]>=values[1-index])?'is-larger':'is-smaller';
 const format=formatValue;

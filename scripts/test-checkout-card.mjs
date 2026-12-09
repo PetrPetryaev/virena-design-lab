@@ -30,7 +30,7 @@ try{
    const pan=form.getByRole('textbox',{name:'Номер карты',exact:true});
    const expiry=form.getByRole('textbox',{name:'Срок действия',exact:true});
    const cvv=form.getByLabel('Код безопасности',{exact:true});
-   const pay=form.getByRole('button',{name:/^Проверить оплату на /});
+   const pay=form.getByRole('button',{name:/^Оплатить /});
    const filler=form.getByRole('button',{name:'Заполнить тестовой картой'});
    const shot=async name=>{if(screenshots)await form.screenshot({path:`${screenshots}/card-${name}-${width}.png`});};
    const fits=()=>form.evaluate(el=>el.scrollWidth<=el.clientWidth);
@@ -39,9 +39,16 @@ try{
     assert.equal(await field.getAttribute('inputmode'),'numeric');
    }
    assert.deepEqual(await backOffset(),checkoutOffset);
+   const contents=form.locator('details').filter({has:page.locator('summary',{hasText:'Состав заказа'})});
+   assert.equal(await contents.evaluate(el=>el.open),false);
+   await contents.locator('summary').click();
+   await contents.getByText('A-Scan',{exact:true}).waitFor();
+   await contents.locator('summary').click();
    assert.equal(await cvv.getAttribute('type'),'password');
    assert.ok(await fits());
    assert.equal((await expiry.boundingBox()).y,(await cvv.boundingBox()).y);
+   assert.ok(await pay.isDisabled());
+   await form.getByRole('checkbox',{name:'Я принимаю условия продажи'}).check();
    await pay.click();
    assert.equal(await form.getByRole('alert').count(),3);
    await pan.and(page.locator(':focus')).waitFor();

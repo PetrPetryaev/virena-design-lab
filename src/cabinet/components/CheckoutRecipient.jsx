@@ -7,16 +7,16 @@ const recipientTabs=[{value:'self',label:'Себе'},{value:'other',label:'На 
 const recipientFields=['recipient','country','city','address','postal','addressMode','addressSnapshot','addressDetails','regionEdited','fulfillment','showroom','deliveryRate','deliveryDate','deliverySlot','deliveryOther','deliveryName','deliveryPhone','pickupOther','pickupName','pickupPhone'];
 const recipientDetails=draft=>Object.fromEntries(recipientFields.map(key=>[key,draft[key]]));
 
-function PayerCells({draft,setDraft,scenario,error,other}){
- const id=useId(),cells=ownedOrderCells(scenario);
- const selected=draft.payerCell||(cells.length===1?cells[0].id:'');
+function PayerCells({draft,setDraft,scenario,error,other,activeCell}){
+ const id=useId(),cells=activeCell?[activeCell]:ownedOrderCells(scenario,draft.guestAccount);
+ const selected=activeCell?.id||draft.payerCell||(cells.length===1?cells[0].id:'');
  return <fieldset className="checkout-options checkout-payer-options" aria-describedby={error?id:undefined}>
   <legend>{other?'Ячейка плательщика':'Ваша ячейка'}</legend>
   <div className="checkout-option-list">
    {cells.map(cell=><label className="checkout-option checkout-choice" key={cell.id}>
     <input type="radio" name={id} checked={selected===cell.id} aria-invalid={error?true:undefined}
      onChange={()=>setDraft(d=>({...d,payerCell:cell.id}))}/>
-    <strong>{cell.position}</strong><small>{cell.id}{selected===cell.id&&<> · {cell.login}</>}</small>
+    <strong>{cell.position??cell.name}</strong><small>{cell.id}{selected===cell.id&&<> · {cell.login}</>}</small>
     {selected===cell.id&&<small>{other?'Оплачивает заказ':'Получает и оплачивает заказ'}</small>}
    </label>)}
   </div>
@@ -24,7 +24,7 @@ function PayerCells({draft,setDraft,scenario,error,other}){
  </fieldset>;
 }
 
-export default function CheckoutRecipient({Shared,db,draft,setDraft,scenario,validationError,payerError,onLoadingChange,buyer,deliveryProfile}){
+export default function CheckoutRecipient({ownOnly=false,Shared,db,draft,setDraft,scenario,validationError,payerError,onLoadingChange,buyer,deliveryProfile,activeCell}){
  const id=useId(),recipientMode=draft.forOther?'other':'self';
  const [result,setResult]=useState(null),[editing,setEditing]=useState(null);
  const inputArea=useRef(null),lastFeedback=useRef(null);
@@ -80,8 +80,8 @@ export default function CheckoutRecipient({Shared,db,draft,setDraft,scenario,val
  </fieldset>:lookupMessage?<p className="profile-error" role="alert">{lookupMessage}</p>:null;
  useLayoutEffect(()=>{if(feedback)lastFeedback.current=feedback;},[feedback]);
  return <div className="checkout-recipient">
-  <SegmentedTabs className="checkout-choice-tabs" items={recipientTabs} value={recipientMode} onChange={selectRecipient}
-   label="На кого оформить заказ" idPrefix={id} panelId={id+'panel'}/>
+  {ownOnly?<p>Пополнение зачислится на ваш счёт Virena Pulse.</p>:<SegmentedTabs className="checkout-choice-tabs" items={recipientTabs} value={recipientMode} onChange={selectRecipient}
+   label="На кого оформить заказ" idPrefix={id} panelId={id+'panel'}/>}
   <div className="checkout-account-fields" role="tabpanel" id={id+'panel'} aria-labelledby={id+recipientMode}>
    {!draft.forOther&&buyer}
    {draft.forOther&&<div className="checkout-recipient-lookup" aria-busy={pending} ref={inputArea}>
@@ -100,7 +100,7 @@ export default function CheckoutRecipient({Shared,db,draft,setDraft,scenario,val
      <div inert={!feedback} aria-hidden={!feedback}>{feedback||lastFeedback.current}</div>
     </div>
    </div>}
-   {(!draft.forOther||draft.recipientCell)&&<PayerCells {...{draft,setDraft,scenario}} error={payerError} other={draft.forOther}/>}
+   {(!draft.forOther||draft.recipientCell)&&<PayerCells {...{draft,setDraft,scenario,activeCell}} error={payerError} other={draft.forOther}/>}
   </div>
  </div>;
 }

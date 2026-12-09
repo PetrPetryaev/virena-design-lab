@@ -1,0 +1,8 @@
+.invite-recipient.profile.checkout{max-width:640px;margin:clamp(24px,7vh,80px) auto;padding:0 16px}
+.invite-recipient-card,.invite-recipient-card form,.invite-recipient-card label{display:grid;gap:16px}
+.invite-recipient-card{padding:clamp(20px,4vw,40px)}
+.invite-recipient-card :is(h1,p){margin:0}
+.invite-recipient-card h1{font-size:var(--type-title)}
+.invite-recipient-card label{gap:6px}
+.invite-recipient-card input{font:inherit;color:inherit;background:var(--lab-canvas,Canvas);border:1px solid var(--lab-line,GrayText);border-radius:12px;padding:12px}
+.invite-register-submit{background:var(--lab-text,CanvasText);color:var(--lab-surface,Canvas);font:inherit;border:0;border-radius:999px;padding:12px 20px;cursor:pointer}

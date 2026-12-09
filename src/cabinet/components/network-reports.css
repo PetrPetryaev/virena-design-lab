@@ -1,0 +1,107 @@
+/* The ranking and statistics controls sit above their report surfaces. */
+html[data-gumloop-trial] .cabinet .network-page:is(.network-ranking-page,.network-statistics-page) {
+ gap:16px;
+}
+html[data-gumloop-trial] .cabinet :is(.network-ranking-page,.network-statistics-page) .network-controls,
+html[data-gumloop-trial] .cabinet .network-ranking-filter-row {
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:8px;
+}
+html[data-gumloop-trial] .cabinet :is(.network-ranking-page,.network-statistics-page) .network-select .real-field {
+ min-width:0;
+}
+html[data-gumloop-trial] .cabinet :is(.network-ranking-page,.network-statistics-page) .network-select [role=combobox] {
+ min-height:var(--tree-control);
+ box-sizing:border-box;
+}
+html[data-gumloop-trial] .cabinet .network-report-section {
+ display:grid;
+ gap:16px;
+ min-width:0;
+}
+html[data-gumloop-trial] .cabinet .network-report-section > :is(h2,h3),
+html[data-gumloop-trial] .cabinet .network-report-section > .network-panel-heading > h2 {
+ margin:0;
+ font-size:var(--type-heading);
+ line-height:24px;
+ font-weight:600;
+}
+
+html[data-gumloop-trial] .cabinet :is(.network-report-table-card,.network-report-section > .network-table,.network-report-section > .network-chart) {
+ background:var(--lab-surface);
+ border-radius:var(--cab-radius);
+ box-shadow:var(--cab-card-outline);
+}
+html[data-gumloop-trial] .cabinet .network-report-section > .network-table {
+ padding-block-end:var(--tree-xl);
+}
+html[data-gumloop-trial] .cabinet .network-report-section > .network-chart {
+ box-sizing:border-box;
+ padding:24px;
+}
+html[data-gumloop-trial] .cabinet .network-report-table-card .network-paging {
+ padding:16px 24px;
+}
+html[data-gumloop-trial] .cabinet :is(.network-ranking-page,.network-statistics-page) .network-table :is(.network-person,.network-text-button) {
+ color:var(--lab-ink);
+ font-weight:600;
+ line-height:20px;
+}
+html[data-gumloop-trial] .cabinet :is(.network-ranking-page,.network-statistics-page) .network-table .network-text-button:hover {
+ text-decoration:underline;
+}
+html[data-gumloop-trial] .cabinet :is(.network-ranking-page,.network-statistics-page) .network-table .ds-table-body>.ds-table-row {
+ height:auto;
+ min-height:var(--table-row);
+ padding-block:12px;
+}
+
+@container (min-width:1011px) {
+ html[data-gumloop-trial] .cabinet :is(.network-ranking-page,.network-statistics-page) .network-table :is(
+  [data-header=sales],[data-header=orders],[data-header=invited],[data-header=total],[data-header=totalSales],
+  [data-header=sent],[data-header=purchases],
+  [data-column=sales],[data-column=orders],[data-column=invited],[data-column=total],[data-column=totalSales],
+  [data-column=sent],[data-column=purchases]
+ ) {
+  text-align:end;
+  font-variant-numeric:tabular-nums;
+ }
+}
+
+@media (max-width:600px) {
+ html[data-gumloop-trial] .cabinet .network-report-section > .network-table {
+  padding-block-end:var(--tree-lg);
+ }
+ html[data-gumloop-trial] .cabinet .network-report-table-card .network-paging {
+  padding-inline:16px;
+ }
+ html[data-gumloop-trial] .cabinet :is(.network-ranking-page,.network-statistics-page) .catalog-toolbar-actions {
+  --field-inset:8px;
+ }
+ html[data-gumloop-trial] .cabinet .network-statistics-page .network-controls :is(.network-select,.network-period) {
+  display:flex;
+  width:auto;
+ }
+ html[data-gumloop-trial] .cabinet .network-ranking-page .catalog-toolbar-actions {
+  justify-content:flex-start;
+  gap:4px;
+ }
+ html[data-gumloop-trial] .cabinet:not(.marketplace) .network-page.network-ranking-page
+ .catalog-toolbar-actions:has(>.expanding-search-frame[data-open=true]) {
+  flex-wrap:wrap;
+ }
+ html[data-gumloop-trial] .cabinet .network-ranking-page .catalog-toolbar-actions>.catalog-toolbar-filters,
+ html[data-gumloop-trial] .cabinet:not(.marketplace) .network-page.network-ranking-page
+ .catalog-toolbar-actions:has(>.expanding-search-frame[data-open=true])>.catalog-toolbar-filters:has(.toolbar-filters),
+ html[data-gumloop-trial] .cabinet .network-ranking-filter-row {
+  display:contents;
+ }
+ html[data-gumloop-trial] .cabinet:not(.marketplace) .network-page.network-ranking-page .catalog-toolbar-actions>.expanding-search-frame {
+  margin-inline-start:auto;
+ }
+ html[data-gumloop-trial] .cabinet:not(.marketplace) .network-page.network-ranking-page .catalog-toolbar-actions>.expanding-search-frame[data-open=true] {
+  flex:1 1 100%;
+ }
+}

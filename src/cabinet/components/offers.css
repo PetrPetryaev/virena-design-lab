@@ -29,7 +29,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 14px;
+  font-size: var(--type-label);
 }
 
 .offers-filter > button { flex: none; }
@@ -43,7 +43,7 @@
 
 .offers-restricted h2 {
   margin: 8px 0 0;
-  font-size: 20px;
+  font-size: var(--type-heading);
   font-weight: 600;
 }
 
@@ -108,7 +108,7 @@
   background: var(--lab-soft);
   color: var(--lab-ink);
   overflow-wrap: anywhere;
-  font-size: 12px;
+  font-size: var(--type-caption);
   font-weight: 500;
   line-height: 1.35;
 }
@@ -123,10 +123,10 @@
 .offers-reasons strong { color: var(--lab-ink); }
 .offers-labels { align-items: center; }
 
-.offers-title,
+.offers-title {margin:0;font:var(--catalog-item-title);letter-spacing:-.02em;overflow-wrap:anywhere}
 .offers-detail-card h2 {
   margin: 0;
-  font-size: clamp(20px, 2.3vw, 28px);
+  font-size: var(--type-heading);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -.02em;
@@ -143,7 +143,7 @@
 .offers-period,
 .offers-detail-description {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--type-label);
   line-height: 1.45;
 }
 
@@ -174,7 +174,7 @@
   text-align: center;
 }
 
-.offers-feedback h2 { margin: 0; font-size: 20px; font-weight: 600; }
+.offers-feedback h2 { margin: 0; font-size: var(--type-heading); font-weight: 600; }
 
 .offers-more {
   display: flex;
@@ -211,8 +211,8 @@
   max-width: 900px;
 }
 
-.offers-detail-card h2 { font-size: clamp(24px, 4vw, 40px); }
-.offers-detail-description { max-width: 64ch; font-size: 16px; white-space: pre-wrap; }
+.offers-detail-card h2 { font-size: var(--type-title); }
+.offers-detail-description { max-width: 64ch; font-size: var(--type-body); white-space: pre-wrap; }
 
 @media (max-width: 768px) {
   .offers { --offers-inset: 12px; }
@@ -224,3 +224,6 @@
 
 .offers-rank-condition { display: inline-flex; align-items: center; gap: 4px; vertical-align: middle; }
 .offers-rank-condition .genealogy-rank { margin: 0; }
+
+.offers-detail-actions { display:flex;align-items:center;flex-wrap:wrap;gap:var(--tree-sm,8px) }
+.offers-detail-actions:empty { display:none }

@@ -1,0 +1,209 @@
+import Chevron from './ds/DatePickerChevron.jsx';
+import MaterialCard from './ds/MaterialCard.jsx';
+import BackButton from './ds/BackButton.jsx';
+import Checkbox from './ds/Checkbox.jsx';
+import StarIcon from './ds/StarIcon.jsx';
+import {OfferCard, OfferCover, OfferChip} from './cabinet/components/OfferPrimitives.jsx';
+import React,{useEffect,useRef,useState} from 'react';
+import {departments,lookup} from './storeDiscovery.js';
+import {products,AssetImage,hrefFor} from './Storefront.jsx';
+import {getOffers} from './cabinet/components/offersData.js';
+import {Terms} from './cabinet/components/PublicOffer.jsx';
+import {SegmentedTabs} from './AuthPrimitives.jsx';
+import {HeaderIconButton,useHeaderPopover} from './cabinet/components/ProductHeader.jsx';
+import Button from './cabinet/components/CabinetButton.jsx';
+import EmptyState from './ds/EmptyState.jsx';
+import {storeReferrer} from './storeReferral.js';
+import {useLocale} from './i18n.js';
+import './store-discovery.css';
+
+export function CategoryBanners({current,onSelect}){
+ return <nav className="store-departments" aria-label="Разделы каталога">{Object.entries(departments).map(([key,[name,subtitle,id]])=><a key={key} data-category={key} data-muted={!!current&&key!==current} aria-current={key===current?'page':undefined} href={hrefFor('',key,'')} onClick={e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();onSelect(key);}}}><AssetImage asset={products.find(p=>p.id===id).gallery[0]} alt=""/><strong>{current?name:({devices:'Инновационные приборы',nutrition:name,online:subtitle})[key]}</strong></a>)}</nav>;
+}
+export function StoreSearch({Shared}){
+ const params=new URLSearchParams(location.search);
+ const [open,setOpen]=useState(params.get('search')==='open'),[q,setQ]=useState(params.get('q')||''),[category,setCategory]=useState(params.get('category')||'all'),[index,setIndex]=useState(-1);
+ const [recent,setRecent]=useState(()=>{try{return JSON.parse(localStorage.getItem('virena-recent-search'))||[];}catch{return [];}});
+ const root=useRef(null),panel=useRef(null),trigger=useRef(null),input=useRef(null);
+ useHeaderPopover(root,open?'market-search-panel':undefined);
+ function save(list){setRecent(list);try{localStorage.setItem('virena-recent-search',JSON.stringify(list));}catch{}}
+ function close(){setOpen(false);trigger.current?.focus();}
+ function results(value){if(value.trim()){save([value.trim(),...recent.filter(r=>r!==value.trim())].slice(0,5));location.assign(hrefFor('',category,value.trim()).replace(/[?&]search=open/,'') );}}
+ useEffect(()=>{if(!open)return;input.current?.focus();const outside=e=>{if(!panel.current?.contains(e.target)&&!trigger.current?.contains(e.target))setOpen(false);};document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside);},[open]);
+ const matches=lookup(products.filter(p=>!['training','pulse-topup'].includes(p.id)&&(category==='all'||p.category===category)),q).items;
+ function keys(e){const options=Array.from(panel.current.querySelectorAll('[data-suggestion]'));if(e.key==='Escape'){e.preventDefault();close();}if(['ArrowDown','ArrowUp'].includes(e.key)&&options.length){e.preventDefault();const next=(index+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;setIndex(next);options[next].focus();}if(e.key==='Enter'&&e.target===input.current){e.preventDefault();results(q);}}
+ return <div className="market-search" ref={root}><HeaderIconButton buttonRef={trigger} buttonClassName="cab-icon-button" label="Поиск по товарам" expanded={open} controls="market-search-panel" icon={<Shared.Icon name="Serach"/>} onClick={()=>{const current=new URLSearchParams(location.search);setCategory(current.get('category')||'all');setQ(current.get('q')||'');setOpen(!open);}}/>{open&&<section ref={panel} id="market-search-panel" className="market-search-panel" data-header-popover aria-label="Поиск" onKeyDown={keys}><header><input ref={input} type="search" placeholder="Поиск по товарам" value={q} onChange={e=>{setQ(e.target.value);setIndex(-1);}}/><button onClick={close} aria-label="Закрыть поиск">×</button></header><select aria-label="Категория поиска" value={category} onChange={e=>setCategory(e.target.value)}><option value="all">Все категории</option>{Object.entries(departments).map(([key,[name]])=><option key={key} value={key}>{name}</option>)}</select>
+ {!q.trim()&&recent.map(r=><div key={r}><button data-suggestion onClick={()=>results(r)}>{r}</button><button aria-label={'Удалить запрос '+r} onClick={()=>save(recent.filter(s=>s!==r))}>×</button></div>)}
+ {q.trim().length>=2&&<>{Object.entries(departments).filter(([,v])=>v[0].toLowerCase().includes(q.toLowerCase())).map(([key,[name]])=><a data-suggestion key={key} href={hrefFor('',key,'')}>{name}</a>)}{matches.slice(0,5).map(p=><a data-suggestion key={p.id} href={hrefFor(p.id,category,'')}><AssetImage asset={p.image} alt=""/><strong>{p.name}</strong><span>{p.id==='pulse'?'Пополнение':p.price+' €'}</span></a>)}{matches.length?<button data-suggestion onClick={()=>results(q)}>Все результаты ({matches.length})</button>:<><p>Ничего не нашлось</p>{Object.entries(departments).map(([key,[name]])=><a key={key} data-suggestion href={hrefFor('',key,'')}>{name}</a>)}</>}</>}</section>}</div>;
+}
+const marketCopy={
+ ru:{title:'Акции',active:'Действующие',upcoming:'Скоро',empty:'Сейчас нет действующих акций',coming:'Новые акции скоро появятся',unavailable:'Недоступна вам',restricted:'Недоступные вам',show:'Показывать недоступные акции',new:'Новая',details:'Подробнее',back:'Все акции',ended:'Акция завершена',seeActive:'Смотрите действующие акции',start:'Акция начнётся',missing:'Акция не найдена',private:'Акция не найдена или недоступна',signIn:'Войти',loading:'Загрузка акций',loadingDetail:'Загрузка акции',loadFailed:'Не удалось загрузить акции',detailFailed:'Не удалось загрузить акцию',offline:'Нет интернета',retry:'Обновить',share:'Поделиться',copied:'Ссылка скопирована',link:'Ссылка на акцию',termsFile:'Условия акции',russian:'Описание доступно на русском языке'},
+ en:{title:'Offers',active:'Active',upcoming:'Coming soon',empty:'There are no active offers',coming:'New offers are coming soon',unavailable:'Unavailable to you',restricted:'Unavailable to you',show:'Show unavailable offers',new:'New',details:'Details',back:'All offers',ended:'This offer has ended',seeActive:'See active offers',start:'This offer starts on',missing:'Offer not found',private:'Offer not found or unavailable',signIn:'Sign in',loading:'Loading offers',loadingDetail:'Loading offer',loadFailed:'Could not load offers',detailFailed:'Could not load this offer',offline:'No internet connection',retry:'Refresh',share:'Share',copied:'Link copied',link:'Offer link',termsFile:'Offer terms',russian:'The description is available in Russian'},
+};
+const publicMarketOffer=offer=>offer.public&&!offer.stars;
+const marketPartner=({storeGuest,blocked,accountRole})=>!storeGuest&&!blocked&&accountRole==='partner';
+export function marketOfferBadge({storeGuest,blocked,accountRole,eligibility,language,offerAccount}){
+ const offers=getOffers({tab:'active',partner:eligibility,language}).filter(offer=>marketPartner({storeGuest,blocked,accountRole})||publicMarketOffer(offer));
+ if(storeGuest||!accountRole)return offers.length?'•':'';
+ const count=offers.filter(offer=>!offerAccount?.seenIds?.includes(offer.id)&&(offerAccount?.showUnavailable!==false||!offer.reasons.length)).length;
+ return count>9?'9+':count||'';
+}
+const publicOfferText={
+ 'expert-week':{
+  ru:{description:'Специальное предложение на комплект Virena Expert. В комплект входит прибор и доступ к вводному занятию.',details:['Комплект можно выбрать в каталоге в период акции.','Доступ к вводному занятию появится после оплаты комплекта.']},
+  en:{description:'A special offer on the Virena Expert bundle. It includes the device and access to an introductory session.',details:['Select the bundle in the catalog while the offer is active.','Access to the introductory session becomes available after payment.']},
+ },
+};
+function marketOfferCopy(offer,language,partner){
+ if(partner)return offer;
+ const hidden=/партн[её]р|ранг|структур|partner|rank|structure/i;
+ const safe=publicOfferText[offer.id]?.[language]||{description:hidden.test(offer.description)?'':offer.description,details:offer.details.filter(line=>!hidden.test(line))};
+ const attachment=offer.attachment&&safe.description?{...offer.attachment,publicText:[offer.title,safe.description,...safe.details].join('\n\n')}:null;
+ return {...offer,...safe,attachment,audience:[]};
+}
+function MarketOfferLabels({offer,labels,seen,partner,guest,detail=false}){
+ return <div className="offers-labels">
+  {!guest&&!seen&&offer.status==='active'&&<OfferChip>{labels.new}</OfferChip>}
+  {offer.timing&&offer.status!=='archive'&&!(detail&&offer.status==='upcoming')&&<OfferChip>{offer.timing}</OfferChip>}
+  {partner&&!publicMarketOffer(offer)&&<OfferChip>{labels===marketCopy.en?'For partners':'Только для партнёров'}</OfferChip>}
+  {partner&&offer.stars>0&&<OfferChip>{labels===marketCopy.en?'From':'От'} {offer.stars}<StarIcon/></OfferChip>}
+  {offer.metTerms.filter((_,index)=>index!==offer.metRankIndex).map(term=><OfferChip key={term}>{term}</OfferChip>)}
+  {!guest&&offer.reasons.length>0&&<OfferChip>{labels.unavailable}</OfferChip>}
+ </div>;
+}
+function marketAction(offer,params){
+ if(!offer.action?.href)return null;
+ const url=new URL(offer.action.href,location.href);
+ if(url.origin!==location.origin||url.searchParams.get('tab')!=='store'||!['shop','cart'].includes(url.searchParams.get('page')))return null;
+ for(const key of ['visitor','member','lang'])if(params.has(key))url.searchParams.set(key,params.get(key));
+ const referrer=storeReferrer(params);
+ if(referrer)url.searchParams.set('ref',referrer.id);
+ return url.href;
+}
+const MARKET_POSITION='virena-market-offers-position';
+export function StoreOffers({storeGuest,blocked,accountRole,Shared,db,eligibility,offerAccount:account,onSignIn,shareRef}){
+ const interfaceLanguage=useLocale();
+ const params=new URLSearchParams(location.search);
+ const requestedState=params.get('offerState');
+ const guest=storeGuest||!accountRole||requestedState==='user-missing';
+ const partner=marketPartner({storeGuest:guest,blocked,accountRole});
+ const referrer=storeReferrer(params);
+ const id=params.get('campaign');
+ const sharedLanguage=referrer&&params.get('lang');
+ const language=['ru','en'].includes(sharedLanguage)?sharedLanguage:interfaceLanguage;
+ const labels=marketCopy[language];
+ const [tab,setTab]=useState(params.get('offerTab')==='upcoming'?'upcoming':'active');
+ const [retried,setRetried]=useState(false),[message,setMessage]=useState(''),[manualLink,setManualLink]=useState('');
+ const state=retried?'ready':requestedState;
+ const filters={partner:eligibility,language};
+ const rawDetail=id&&['active','upcoming','archive'].flatMap(status=>getOffers({tab:status,...filters})).find(offer=>offer.id===id);
+ const detail=rawDetail&&(partner||publicMarketOffer(rawDetail))?marketOfferCopy(rawDetail,language,partner):null;
+ const ready=!['loading','error','offline'].includes(state);
+ const offers=getOffers({tab,scenario:state==='empty'?'empty':'ready',...filters}).filter(offer=>partner||publicMarketOffer(offer)).map(offer=>marketOfferCopy(offer,language,partner));
+ const available=offers.filter(offer=>guest||!offer.reasons.length);
+ const unavailable=guest?[]:offers.filter(offer=>offer.reasons.length>0);
+
+ const screenUrl=(campaign='',targetTab=tab)=>{
+  const query=new URLSearchParams({tab:'store',page:'store-offers'});
+  for(const key of ['visitor','member','accountAccess','ref','lang','lab'])if(params.has(key))query.set(key,params.get(key));
+  if(targetTab==='upcoming')query.set('offerTab','upcoming');
+  if(campaign)query.set('campaign',campaign);
+  return '?'+query;
+ };
+ const scrollContainer=()=>document.querySelector('.cab-main');
+ const saveScroll=()=>{try{sessionStorage.setItem(MARKET_POSITION,JSON.stringify({tab,y:scrollContainer()?.scrollTop||window.scrollY}));}catch{}};
+ useEffect(()=>{
+  if(id||!ready)return;
+  let stored;try{stored=JSON.parse(sessionStorage.getItem(MARKET_POSITION));sessionStorage.removeItem(MARKET_POSITION);}catch{}
+  if(stored?.tab!==tab)return;
+  const frame=requestAnimationFrame(()=>{const area=scrollContainer();if(area&&area.scrollHeight>area.clientHeight)area.scrollTop=stored.y;else window.scrollTo(0,stored.y);});
+  return ()=>cancelAnimationFrame(frame);
+ },[id,tab,ready]);
+ const markSeen=account.onSeen,seen=account.seenIds;
+ useEffect(()=>{
+  if(!guest&&ready&&detail?.status==='active'&&!seen.includes(id))markSeen(id);
+ },[id,detail?.status,guest,ready,seen,markSeen]);
+ useEffect(()=>{
+  if(!id||detail?.status==='active'&&publicMarketOffer(detail)&&ready)return;
+  const meta=document.createElement('meta');meta.name='robots';meta.content='noindex';document.head.append(meta);
+  return ()=>meta.remove();
+ },[id,detail?.status,detail?.public,detail?.stars,ready]);
+
+ const switchTab=value=>{setTab(value);const url=new URL(location.href);if(value==='upcoming')url.searchParams.set('offerTab',value);else url.searchParams.delete('offerTab');history.replaceState(history.state,'',url);};
+ const publicLink=()=>{
+  const url=new URL(import.meta.env.BASE_URL,location.origin);
+  url.search=new URLSearchParams({tab:'store',page:'store-offers',campaign:id,visitor:'guest'});
+  if(partner&&/^VR-\d+$/.test(shareRef)){url.searchParams.set('ref',shareRef);url.searchParams.set('lang',language);}
+  return url.href;
+ };
+ const share=async()=>{
+  setMessage('');setManualLink('');
+  const link=publicLink();
+  try{await navigator.clipboard.writeText(link);setMessage(labels.copied);}catch{setManualLink(link);}
+ };
+ const back=<BackButton {...{Shared,db}} href={screenUrl()} label={labels.back}/>;
+ const action=detail&&detail.status==='active'&&!blocked&&(guest||!detail.reasons.length)?marketAction(detail,params):null;
+ const newThisVisit=useRef({id,unread:!seen.includes(id)});
+ if(newThisVisit.current.id!==id)newThisVisit.current={id,unread:!seen.includes(id)};
+ const errorBlock=<EmptyState className="market-offer-state" role="alert" illustration="search" title={state==='offline'?labels.offline:id?labels.detailFailed:labels.loadFailed}>
+  <Button {...{Shared,db}} label={labels.retry} onClick={()=>setRetried(true)}/>{id&&back}
+ </EmptyState>;
+
+ if(id){
+  if(state==='loading')return <article className="market-offers offers">{back}<div role="status" aria-label={labels.loadingDetail} className="offers-skeleton"/></article>;
+  if(!ready)return <article className="market-offers offers">{errorBlock}</article>;
+  if(!detail)return <article className="market-offers offers"><EmptyState className="market-offer-state" illustration="search" title={rawDetail?labels.private:labels.missing}>
+   {rawDetail&&guest&&(onSignIn?<Button {...{Shared,db}} label={labels.signIn} tone="Primary" onClick={onSignIn}/>:<a className="offer-primary-action" href={`?tab=flows&screen=login${referrer?'&ref='+encodeURIComponent(referrer.id):''}`}>{labels.signIn}</a>)}{back}
+  </EmptyState></article>;
+  const publicFile=detail.attachment?.publicText;
+  const isRussian=language==='en'&&/[А-Яа-яЁё]/.test(detail.title);
+  return <article className="market-offers offers market-offer-detail">
+   {back}
+   <MaterialCard as="div" className="offers-detail-card" data-archived={detail.status==='archive'}>
+    <OfferCover key={detail.cover} cover={detail.cover} fallbackLabel="Virena"/>
+    <MarketOfferLabels {...{offer:detail,labels,partner,guest}} seen={!newThisVisit.current.unread} detail/>
+    <h1 lang={isRussian?'ru':undefined}>{detail.title}</h1>
+    <p className="offers-period">{detail.status==='upcoming'?`${labels.start} ${new Intl.DateTimeFormat(language,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(detail.start*86400000))}`:detail.status==='archive'?labels.ended:detail.period}</p>
+    {publicMarketOffer(detail)&&<div className="market-offer-share"><Button {...{Shared,db}} label={labels.share} onClick={share}/>
+     {message&&<span role="status">{message}</span>}
+     {manualLink&&<label>{labels.link}<input readOnly value={manualLink} onFocus={event=>event.target.select()}/></label>}
+    </div>}
+    {detail.status==='archive'?<a href={screenUrl('', 'active')}>{labels.seeActive}</a>:<>
+     {!guest&&detail.reasons.length>0&&<p role="status"><strong>{labels.unavailable}.</strong> {detail.reasons.join(' · ')}</p>}
+     {isRussian&&<p className="offers-period">{labels.russian}</p>}
+     <Terms offer={publicFile?{...detail,attachment:null}:detail} language={language}/>
+     {publicFile&&<div className="offer-terms"><a href={'data:text/plain;charset=utf-8,'+encodeURIComponent(publicFile)} download={detail.attachment.file}>{detail.attachment.name}</a></div>}
+     {action&&<a className="offer-primary-action" href={action}>{detail.action.label}</a>}
+    </>}
+   </MaterialCard>
+   {back}
+  </article>;
+ }
+ const cards=items=><div className="offers-panel">{items.map(offer=><OfferCard key={offer.id} cover={offer.cover} marketplace><MarketOfferLabels {...{offer,partner,guest,labels}} seen={seen.includes(offer.id)}/>
+    <h2>{offer.title}</h2><p className="offers-period">{offer.period}</p><p>{offer.description}</p>
+    <a className="offer-back" href={screenUrl(offer.id)} onClick={saveScroll} aria-label={`${labels.details}: ${offer.title}`}>{labels.details}</a>
+   </OfferCard>)}</div>;
+ return <section className="market-offers offers">
+  <h1>{labels.title}</h1>
+  <div className="offers-toolbar"><SegmentedTabs surface="page" className="offers-tabs" items={['active','upcoming'].map(value=>({value,label:labels[value]}))} value={tab} onChange={switchTab} label={labels.title} idPrefix="market-offer-tab-" panelId="market-offers-panel"/>
+   {!guest&&ready&&<label className="offers-filter"><Checkbox checked={account.showUnavailable} onChange={event=>account.onShowUnavailable(event.target.checked)}/>{labels.show}</label>}
+  </div>
+  <div id="market-offers-panel" role="tabpanel" aria-labelledby={`market-offer-tab-${tab}`}>
+   {state==='loading'?<div className="offers-panel" role="status" aria-label={labels.loading} aria-busy="true">{[0,1].map(index=><div className="offers-skeleton" key={index}><span className="offers-cover"/><div className="offers-copy"><span/><span/></div></div>)}</div>:!ready?errorBlock:<>
+    {available.length>0&&cards(available)}
+    {account.showUnavailable&&unavailable.length>0&&<section className="offers-restricted"><h2>{labels.restricted}</h2>{cards(unavailable)}</section>}
+    {!available.length&&(!account.showUnavailable||!unavailable.length)&&<EmptyState className="market-offer-state" illustration="search" titleAs="p" title={tab==='active'?labels.empty:labels.coming}/>}
+   </>}
+  </div>
+ </section>;
+}
+
+const promoGroups={devices:['deep-sleep','balance'],nutrition:['bio-life','neuro-life'],online:['a-scan','pulse']};
+export function CategoryPromo({category='all'}){
+ const ids=promoGroups[category]||['deep-sleep','bio-life','a-scan'];
+ const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),start=useRef(null);
+ const indexNow=index%ids.length,product=products.find(p=>p.id===ids[indexNow]);
+ function move(diff){setIndex(v=>(v+diff+ids.length)%ids.length);}
+ useEffect(()=>{if(paused||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const timer=setInterval(()=>setIndex(v=>(v+1)%ids.length),7500);return()=>clearInterval(timer);},[paused,ids.length]);
+ return <section className={'store-feature store-category-'+product.category} aria-label="Предложения" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false);}} onTouchStart={e=>start.current=e.touches[0].clientX} onTouchEnd={e=>{const diff=e.changedTouches[0].clientX-start.current;if(Math.abs(diff)>45)move(diff<0?1:-1);}}><div><small>VIRENA · {departments[product.category][0]}</small><h2>{product.name}</h2><p>{product.description}</p><a className="store-feature-link" href={hrefFor(product.id,category,'')}>Подробнее</a><nav className="market-promo-nav" aria-label="Баннеры"><button aria-label="Предыдущий баннер" onClick={()=>move(-1)}><Chevron orientation="left" size={20}/></button>{ids.map((id,i)=><button key={id} aria-pressed={i===indexNow} aria-label={'Баннер '+(i+1)} onClick={()=>setIndex(i)}>●</button>)}<button aria-label="Следующий баннер" onClick={()=>move(1)}><Chevron orientation="right" size={20}/></button></nav></div><AssetImage asset={product.gallery[2]||product.image} alt=""/></section>;
+}

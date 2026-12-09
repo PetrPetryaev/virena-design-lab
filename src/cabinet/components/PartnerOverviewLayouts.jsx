@@ -1,60 +1,51 @@
-import React from 'react';
+import {CabinetControlSize} from '../../ds/CabinetControlSize.js';
+import React,{useEffect,useRef} from 'react';
 import './partner-overview-layouts.css';
 
-export default function PartnerOverviewLayouts({
-  layout, identity, rank, sponsor, wallet, packageCard, binary, team, feed, upcoming, banner, invite, attentionCard, teamBrief, rankBrief, roleContent, roleNotice,
-}) {
-  const teamFirst = layout === 'team';
+export function OverviewColumns({profile,rail,children,mainFirst=false}){
+ const shortcuts=useRef(null);
+ useEffect(()=>{
+  const rail=shortcuts.current;
+  if(!rail)return;
+  const main=rail.closest('.cab-main');
+  const measure=()=>rail.style.setProperty('--rail-space',(main.clientHeight-parseFloat(getComputedStyle(main).paddingTop)-rail.getBoundingClientRect().height)+'px');
+  const observer=new ResizeObserver(measure);
+  measure();
+  observer.observe(main);
+  observer.observe(rail);
+  return ()=>observer.disconnect();
+ },[]);
+ const sidebar=<div ref={shortcuts} role="complementary" className="pd-partner-column pd-partner-shortcuts" aria-label="Быстрый доступ">{rail}</div>;
+ return <div className="pd-layout pd-desk pd-partner-columns" data-layout="desk">
+  {profile}
+  {!mainFirst&&sidebar}
+  <div className="pd-partner-column pd-partner-main">{children}</div>
+  {mainFirst&&sidebar}
+ </div>;
+}
 
-  const finances = (
-    <section id="partner-overview-finances" className="pd-layout-finances" aria-label="Финансы и пакет" tabIndex={-1}>
-      {wallet}
-      {packageCard}
-    </section>
-  );
-  const teamMetrics = (
-    <div className="pd-layout-team-metrics">
-      {binary}
-      {team}
-    </div>
-  );
+export function PartnerMemberSummary({identity,rank,sponsor,button,navigate,partner=true}){
+ const combined=partner&&document.documentElement.hasAttribute('data-gumloop-trial');
+ return <section className={`pd-member-summary${combined?' pd-member-summary-combined':''}`} aria-label="Карточка участника">
+  <div className="pd-layout-person">{identity}</div>
+  {rank&&<div className="pd-overview-profile-rank">{rank}</div>}
+  {combined&&<><div className="pd-member-cover-actions">{button('В каталог',()=>navigate('shop'))}{button('Новый заказ',()=>navigate('shop','new-order'),'Primary')}</div><CabinetControlSize.Provider value="40"><div className="pd-member-extra">{sponsor}{button('Поддержка',()=>navigate('support'))}</div></CabinetControlSize.Provider></>}
+ </section>;
+}
 
-  if(roleContent)return (
-    <div className="pd-layout pd-desk pd-role-layout" data-layout="desk">
-      {roleNotice}
-      <section className="pd-member-summary" aria-label="Карточка участника">
-        <div className="pd-layout-person">{identity}</div>
-        <div className="pd-brief-strip pd-role-brief"><div className="pd-sponsor-cell">{sponsor}</div></div>
-      </section>
-      {roleContent}
-    </div>
-  );
-  if(!teamFirst)return (
-    <div className="pd-layout pd-desk" data-layout="desk">
-      <section className="pd-member-summary" aria-label="Карточка партнёра">
-        <div className="pd-layout-person">{identity}{invite}</div>
-        <div className="pd-brief-strip">{teamBrief}{rankBrief}<div className="pd-sponsor-cell">{sponsor}</div></div>
-      </section>
-      <div id="partner-overview-finances">{wallet}</div>
-      <div className="pd-desk-row pd-summary-row">{binary}{packageCard}</div>
-      <div className="pd-desk-row">{attentionCard}{feed}</div>
-    </div>
-  );
-  return (
-    <div className="pd-layout" data-layout={layout}>
-      <div className="pd-layout-person">
-        {identity}
-        {rank}
-        {sponsor}
-      </div>
-      <section className="pd-layout-work" aria-labelledby="partner-overview-team">
-        <div className="pd-layout-heading"><h2 id="partner-overview-team">Структура и команда</h2>
-          <div className="pd-layout-actions"><a className="pd-text-link" href="#partner-overview-finances">Финансы и пакет</a>{invite}</div>
-        </div>
-        <div className="pd-layout-work-grid">{teamMetrics}<div className="pd-layout-stack">{feed}{upcoming}</div></div>
-      </section>
-      {finances}
-      <div className="pd-layout-banner">{banner}</div>
-    </div>
-  );
+export default function PartnerOverviewLayouts({version,identity,rank,sidebar,invite,lead,children,sponsor,button,navigate,partner}){
+ const profile=<PartnerMemberSummary {...{identity,rank,sponsor,button,navigate,partner}}/>;
+ return <div className="pd-layout pd-desk" data-layout="desk" data-overview-version={version}>
+  {version==='desk'?<>
+   {lead}
+   {profile}
+   <div className="pd-overview-main">{children}</div>
+   <div className="pd-overview-rail">{invite}{sidebar}</div>
+  </>:<>
+   <div className={invite?'pd-overview-intro':undefined}>{profile}{invite}</div>
+   {lead}
+   {children}
+   {sidebar}
+  </>}
+ </div>;
 }

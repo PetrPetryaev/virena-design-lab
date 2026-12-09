@@ -1,5 +1,8 @@
 const sponsor = {id:'100245',login:'marina.s',name:'Марина С.',stars:3,email:'marina.s@example.com'};
 const fixtureEmail='partner@example.com';
+export const authReviewFixture=typeof location!=='undefined'
+ &&['127.0.0.1','localhost','[::1]'].includes(location.hostname)
+ &&new URLSearchParams(location.search).get('reviewFixture')==='1';
 
 export function sponsorFor(value){
  const key=value?.trim().toLowerCase();
@@ -7,6 +10,7 @@ export function sponsorFor(value){
 }
 
 export const authScenarios={
+ 'cart-profile':'Аккаунт из корзины','phone-existing':'Телефон уже зарегистрирован',deleted:'Удалённый аккаунт',inheritance:'Наследование','sponsor-company':'Спонсор — компания','sponsor-unavailable':'Спонсор недоступен',ascan:'Регистрация из A-Scan',
  success:'Успех', loading:'Подгрузка экрана', error:'Ответ сервера: ошибка',
  network:'Нет сети', 'invalid-code':'Неверный код', expired:'Код истёк',
  'sponsor-found':'Спонсор найден', 'sponsor-invalid':'Спонсор не найден', 'sponsor-none':'Без спонсора',
@@ -66,12 +70,14 @@ const progressKey='virena-auth-fixture-progress-v1';
 const retention=30*24*60*60*1000;
 
 function readFixture(key){
+ if(authReviewFixture)return null;
  try{
   const record=JSON.parse(localStorage.getItem(key));
   return record?.until>Date.now()?record.value:null;
  }catch{return null;}
 }
 function writeFixture(key,value){
+ if(authReviewFixture)return;
  try{
   if(value)localStorage.setItem(key,JSON.stringify({value,until:Date.now()+retention}));
   else localStorage.removeItem(key);

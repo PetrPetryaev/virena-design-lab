@@ -1,5 +1,8 @@
 import {useSyncExternalStore} from 'react';
+import {authReviewFixture} from './auth-fixtures.js';
 const messages={
+  "Сохранить": "Save",
+  "Отменить": "Cancel",
   "Спонсор не найден. Проверьте ID или логин.": "Sponsor not found. Check the ID or username.",
   "Укажите ID или логин спонсора": "Enter your sponsor’s ID or username",
   "Слишком много попыток входа. Восстановите пароль или обратитесь в поддержку.": "Too many sign-in attempts. Reset your password or contact support.",
@@ -229,10 +232,10 @@ const messages={
 ,"Слишком много попыток. Запросите новый код.":"Too many attempts. Request a new code.","Если аккаунт с этим email существует, мы отправили на него код.":"If an account with this email exists, we have sent a code to it."
 };
 let locale='ru';
-try{if(localStorage.getItem('virena-auth-language')==='en')locale='en';}catch{/* Storage is optional. */}
+try{if(!authReviewFixture&&localStorage.getItem('virena-auth-language')==='en')locale='en';}catch{/* Storage is optional. */}
 document.documentElement.lang=locale;
 const listeners=new Set();
-export function setLocale(value){locale=value==='en'?'en':'ru';document.documentElement.lang=locale;try{localStorage.setItem('virena-auth-language',locale);}catch{/* Storage is optional. */}listeners.forEach(fn=>fn());}
+export function setLocale(value){locale=value==='en'?'en':'ru';document.documentElement.lang=locale;try{if(!authReviewFixture)localStorage.setItem('virena-auth-language',locale);}catch{/* Storage is optional. */}listeners.forEach(fn=>fn());}
 export function useLocale(){return useSyncExternalStore(fn=>{listeners.add(fn);return()=>listeners.delete(fn);},()=>locale);}
 export function t(value){return locale==='en'?(messages[value]??value):value;}
 export function resendLabel(seconds){return locale==='en'?`Resend in ${seconds}s`:`Отправить повторно через ${seconds} с`;}

@@ -1,6 +1,6 @@
 import React from 'react';
 import Button from './CabinetButton.jsx';
-import EmptyIllustration from './EmptyIllustration.jsx';
+import EmptyState from '../../ds/EmptyState.jsx';
 import {bv} from './financeData.js';
 import {partnerPackages,availableUpgrades} from './packageData.js';
 
@@ -17,9 +17,7 @@ export default function CabinetDestination({Shared,db,page,intent,navigate,pack}
  const current=partnerPackages.find(({name})=>name===pack);
  const [next]=availableUpgrades(pack);
  const description=intent==='upgrade'?(next?`${pack} → ${next.name}. Доплата ${bv(next.threshold-current.threshold)} €. Условия повышения и лимиты доступны в разделе «Финансы».`:'Повышение пакета недоступно.'):destination?.description;
- return <section className="cab-placeholder" aria-label={cart?'Корзина':destination.title}>
-  <EmptyIllustration kind={cart?'cart':'shop'}/>
-  <h2>{cart?'Корзина пока пуста':destination.title}</h2>
+ return <EmptyState as="section" className="cab-placeholder" aria-label={cart?'Корзина':destination.title} illustration={cart?'cart':'shop'} title={cart?'Корзина пока пуста':destination.title}>
   {intent==='packages'?<p>{partnerPackages.map(({name,threshold})=>
    <React.Fragment key={name}>{name} — {bv(threshold)} €<br/></React.Fragment>)}</p>:<p>{cart?'Посмотрите продукты Virena в каталоге.':description}</p>}
   <p>{cart?'Добавление товаров и оформление заказа сейчас недоступны.':'Покупка и оплата пакетов и активности сейчас недоступны.'}</p>
@@ -27,5 +25,5 @@ export default function CabinetDestination({Shared,db,page,intent,navigate,pack}
    <Button Shared={Shared} db={db} label="Перейти в каталог" tone="Primary" onClick={()=>navigate('shop')}/>
    <Button Shared={Shared} db={db} label={cart?'Мои покупки':'Открыть финансы'} onClick={()=>navigate(cart?'orders':'finances')}/>
   </div>
- </section>;
+ </EmptyState>;
 }

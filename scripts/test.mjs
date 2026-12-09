@@ -9,8 +9,9 @@ try {
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',r=>{if(r.status()>=400)errors.push(`${r.status()} ${r.url()}`);});
  await page.goto(url('tab=cabinet&page=overview'));
- await page.getByRole('heading',{name:/^Здравствуйте/}).first().waitFor();
- await page.getByRole('button',{name:'Тёмная тема',exact:true}).click();
+ await page.locator('h1.cab-title').filter({hasText:/^Здравствуйте/}).waitFor({state:'attached'});
+ await page.getByRole('button',{name:'Тема',exact:true}).click();
+ await page.getByRole('group',{name:'Тема интерфейса'}).getByRole('button',{name:'Тёмная тема',exact:true}).click();
  await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
  await page.goto(url('tab=flows&screen=onboard-1'));
  await page.locator('.virena-date [data-type=year]').waitFor();
@@ -19,8 +20,9 @@ try {
  await page.keyboard.type('12031990');
  assert.equal(await page.locator('.virena-date [data-type=year]').getAttribute('aria-valuenow'),'1990');
  await page.goto(url('tab=store&page=shop'));
- await page.getByRole('button',{name:'В корзину: Expert'}).click();
- await page.getByRole('button',{name:'В корзине: Expert'}).waitFor();
+ const catalog=page.getByRole('region',{name:'Каталог продуктов'});
+ await catalog.getByRole('button',{name:'В корзину: Expert',exact:true}).click();
+ await catalog.getByRole('group',{name:'Количество Expert',exact:true}).waitFor();
  await page.getByRole('button',{name:/Корзина · 1 товаров/}).click();
  const cart=page.getByRole('dialog',{name:'Корзина'});
  await cart.waitFor();

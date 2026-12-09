@@ -1,3 +1,5 @@
+import Checkbox,{CheckboxFaceContext} from '../../src/ds/Checkbox.jsx';
+import LanguageSelector from '../../src/ds/LanguageSelector.jsx';
 import React,{useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {createDemos} from './InteractiveDemos.jsx';
@@ -11,6 +13,8 @@ import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
 import './style.css';
 import './theme.css';
+import '../../src/type-scale.css';
+import {typeSize} from '../../src/type-scale.js';
 import './design-variants.css';
 import './live-catalog.css';
 import {authDestinationHref,authHref,authPath} from './auth-routes.js';
@@ -30,16 +34,16 @@ function css(n,root=false){
   const stroke=n.strokes?.find(p=>p.visible!==false&&p.type==='SOLID');
   const shadows=(n.effects||[]).filter(e=>e.visible!==false&&['DROP_SHADOW','INNER_SHADOW'].includes(e.type)).map(e=>`${e.type==='INNER_SHADOW'?'inset ':''}${e.offset.x}px ${e.offset.y}px ${e.radius}px ${e.spread||0}px ${color({color:e.color})}`);
   if(stroke)shadows.push(`inset 0 0 0 ${n.strokeWeight||1}px ${color(stroke,'line')}`);if(shadows.length)s.boxShadow=shadows.join(',');
- }else Object.assign(s,{color:ink(n.fills,'ink'),fontFamily:'Inter',fontSize:n.size,fontWeight:/bold/i.test(n.font?.style||'')?600:/medium/i.test(n.font?.style||'')?500:400,lineHeight:n.line?.unit==='PIXELS'?`${n.line.value}px`:n.line?.unit==='PERCENT'?`${n.line.value}%`:'normal',letterSpacing:n.spacing?.unit==='PERCENT'?`${n.spacing.value/100}em`:n.spacing?.value||0,textAlign:(n.align||'LEFT').toLowerCase(),whiteSpace:n.text?.includes('\n')?'pre-wrap':n.h<=(n.size||16)*1.6?'nowrap':'pre-wrap',textDecoration:n.decoration==='UNDERLINE'?'underline':undefined});
+ }else Object.assign(s,{color:ink(n.fills,'ink'),fontFamily:'Inter',fontSize:typeSize(n.size),fontWeight:/bold/i.test(n.font?.style||'')?600:/medium/i.test(n.font?.style||'')?500:400,lineHeight:n.line?.unit==='PIXELS'?`${n.line.value}px`:n.line?.unit==='PERCENT'?`${n.line.value}%`:'normal',letterSpacing:n.spacing?.unit==='PERCENT'?`${n.spacing.value/100}em`:n.spacing?.value||0,textAlign:(n.align||'LEFT').toLowerCase(),whiteSpace:n.text?.includes('\n')?'pre-wrap':n.h<=(n.size||16)*1.6?'nowrap':'pre-wrap',textDecoration:n.decoration==='UNDERLINE'?'underline':undefined});
  if(n.type==='TEXT'&&n.valign==='CENTER')Object.assign(s,{display:'flex',alignItems:'center',justifyContent:n.align==='CENTER'?'center':n.align==='RIGHT'?'flex-end':'flex-start'});
  return s;
 }
-function Node({node:n,root=false,animate=false}){
+function Node({node:n,root=false,animate=false,checkboxState}){
  if(n.visible===false)return null;
  const s=css(n,root); if(n.name==='Virena / Navigation icon / Branch'||n.master==='134:47409')s.transform=[s.transform,'scaleY(-1)'].filter(Boolean).join(' '); if(animate && (n.type==="ELLIPSE" || /spinner|loading/i.test(n.name))) s.animation="lab-spin .8s linear infinite";
  if(n.svg){const a=db.assets[n.svg];const b=n.bounds,r=n.render;const geometry={...s,backgroundColor:'transparent',boxShadow:'none',left:(root?0:n.x)+(r&&b?r.x-b.x:0),top:(root?0:n.y)+(r&&b?r.y-b.y:0),width:r?.width||n.w,height:r?.height||n.h};const paint=n.fills?.find(p=>p.type==='SOLID'&&p.visible!==false)||n.strokes?.find(p=>p.type==='SOLID'&&p.visible!==false);if(a?.url&&paint&&a.url.endsWith('.svg'))return <span data-node={n.id} style={{...geometry,display:'block',backgroundColor:color(paint,'ink'),mask:`url(${a.url}) center / 100% 100% no-repeat`,WebkitMask:`url(${a.url}) center / 100% 100% no-repeat`}}/>;return <img alt="" draggable="false" data-node={n.id} style={geometry} src={a?.url}/>;}
- return <div style={s} data-node={n.id} data-master={n.master}>
- {n.type==='TEXT'?(n.runs?.length?n.runs.map((r,i)=><span key={i} style={{color:ink(r.fills,'ink'),fontSize:r.fontSize,fontWeight:/medium/i.test(r.fontName?.style||'')?500:400,textDecoration:r.textDecoration==='UNDERLINE'?'underline':'none'}}>{displayName(r.characters)}</span>):displayName(n.text)):n.children?.map(c=><Node key={c.id} node={c} animate={animate||n.variants?.State==='Loading'}/>)}
+ return <div data-checkbox={checkboxState} style={s} data-node={n.id} data-master={n.master}>
+ {n.type==='TEXT'?(n.runs?.length?n.runs.map((r,i)=><span key={i} style={{color:ink(r.fills,'ink'),fontSize:typeSize(r.fontSize),fontWeight:/medium/i.test(r.fontName?.style||'')?500:400,textDecoration:r.textDecoration==='UNDERLINE'?'underline':'none'}}>{displayName(r.characters)}</span>):displayName(n.text)):n.children?.map(c=><Node key={c.id} node={c} animate={animate||n.variants?.State==='Loading'}/>)}
  </div>;
 }
 function Playground({group}){
@@ -61,10 +65,10 @@ function Playground({group}){
 </div><div className="preview-status" role="status">{custom||isSwitch||group.name==='Boris / Checkbox'?displayState:state} · Нажатий: {clicks}</div></div>
  <div className="controls"><strong>Настройки</strong>{Object.entries(axes).filter(([key])=>key!=='State').map(([key,vals])=><label key={key}>{({Size:'Размер',Tone:'Стиль',Value:'Значение',Type:'Тип'})[key]||key}<select aria-label={key} value={choice[key]} onChange={e=>setChoice({...choice,[key]:e.target.value})}>{vals.map(v=><option key={v}>{v}</option>)}</select></label>)}
  {textButton&&<label>Текст<input aria-label="Текст" value={label} onChange={e=>setLabel(e.target.value)}/></label>}
- {textButton&&<label className="toggle"><input type="checkbox" checked={showIcon} onChange={e=>setShowIcon(e.target.checked)}/>Показать иконку</label>}
+ {textButton&&<label className="toggle"><Checkbox checked={showIcon} onChange={e=>setShowIcon(e.target.checked)}/>Показать иконку</label>}
  {(textButton||iconButton)&&<label>Иконка<select aria-label="Иконка" disabled={textButton&&!showIcon} value={icon} onChange={e=>setIcon(e.target.value)}>{icons.map(i=><option key={i.id} value={i.id}>{i.name.split(' / ').at(-1)}</option>)}</select></label>}
- {states.includes('Disabled')&&<label className="toggle"><input type="checkbox" checked={disabled} onChange={e=>{setDisabled(e.target.checked);setLoading(false);}}/>Disabled</label>}
- {states.includes('Loading')&&<label className="toggle"><input type="checkbox" checked={loading} onChange={e=>{setLoading(e.target.checked);setDisabled(false);}}/>Loading</label>}
+ {states.includes('Disabled')&&<label className="toggle"><Checkbox checked={disabled} onChange={e=>{setDisabled(e.target.checked);setLoading(false);}}/>Disabled</label>}
+ {states.includes('Loading')&&<label className="toggle"><Checkbox checked={loading} onChange={e=>{setLoading(e.target.checked);setDisabled(false);}}/>Loading</label>}
  <small>{button?'Наведи, зажми кнопку или перейди к ней клавишей Tab.':'Состояния реагируют на наведение и фокус. On/Off переключается нажатием.'}</small>
  </div></div>;
 }
@@ -78,13 +82,15 @@ syncTheme();
 media.addEventListener('change',syncTheme);
 document.documentElement.dataset.design='soft';
 
-const componentNames=['Boris / Button','Boris / Checkbox','Boris / Switch','Auth / Input','Auth / Phone','Auth / Select','Auth / Account ID',...authPrimitiveNames];
+const componentNames=['Boris / Button','Boris / Checkbox','Boris / Switch','Auth / Input','Auth / Phone','Auth / Select','Auth / Account ID','Virena / Language selector',...authPrimitiveNames];
 function Components(){
- const [name,select]=useState(componentNames[0]);
+ const requested=new URLSearchParams(location.search).get('component');
+ const [name,select]=useState(componentNames.includes(requested)?requested:componentNames[0]);
+ const [locale,setLocale]=useState('ru');
  const group=db.components.find(item=>item.name===name);
  return <main className="handoff-index"><a href={authHref('/handoff')}>← Материалы разработчику</a><h1>Компоненты авторизации</h1>
  <label>Компонент <select value={name} onChange={event=>select(event.target.value)}>{componentNames.map(item=><option key={item} value={item}>{displayName(item)}</option>)}</select></label>
- {authPrimitiveNames.includes(name)?<AuthPrimitiveDemo key={name} name={name} Shared={Shared} db={db}/>:name.startsWith('Boris')?<Playground key={name} group={group}/>:<InteractiveDemo key={name} group={group}/>}
+ {name==='Virena / Language selector'?<LanguageSelector {...{Shared,db}} value={locale} onChange={setLocale}/>:authPrimitiveNames.includes(name)?<AuthPrimitiveDemo key={name} name={name} Shared={Shared} db={db}/>:name.startsWith('Boris')?<Playground key={name} group={group}/>:<InteractiveDemo key={name} group={group}/>}
  {group&&<a href={'https://www.figma.com/design/'+db.fileKey+'?node-id='+group.id.replace(':','-')}>Компонент в Figma</a>}</main>;
 }
 const screens=[['login','Вход'],['register','Регистрация'],['verify','Подтверждение почты'],['forgot','Восстановление пароля'],['reset-code','Код восстановления'],['new-password','Новый пароль'],['reset-success','Пароль обновлён'],['onboard-1','Личные данные'],['onboard-2','Контакты'],['onboard-3','Проверка данных'],['welcome','Аккаунт создан']];
@@ -110,4 +116,4 @@ function App(){
  return <>{new URLSearchParams(location.search).has('lab')&&<details className="auth-settings"><summary>Настройки просмотра</summary><div ref={setSettings}/><a href={authHref('/handoff')}>Все экраны и компоненты</a></details>}
  <AuthFlow Shared={Shared} db={db} settingsTarget={settings} onHome={()=>location.assign(authHref('/login'))} onEnter={target=>location.assign(authDestinationHref(target))}/></>;
 }
-createRoot(document.getElementById('root')).render(<App/>);
+createRoot(document.getElementById('root')).render(<CheckboxFaceContext.Provider value={Shared.CheckboxFace}><App/></CheckboxFaceContext.Provider>);

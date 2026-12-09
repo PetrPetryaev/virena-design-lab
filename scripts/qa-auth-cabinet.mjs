@@ -34,7 +34,7 @@ try{
   await urlMatches('page','profile');
   const tabs=page.getByRole('tablist',{name:'Разделы профиля'});
   const tab=name=>tabs.getByRole('tab',{name,exact:true});
-  for(const name of ['Личные данные','Контакты','Безопасность','Реквизиты','Преемник','Настройки']){
+  for(const name of ['Личные данные','Контакты','Безопасность','Реквизиты','Наследник','Настройки']){
    await tab(name).click();
    assert.equal(await tab(name).getAttribute('aria-selected'),'true');
   }

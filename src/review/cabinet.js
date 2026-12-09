@@ -33,7 +33,7 @@ const personal = profile('Личные данные','personal');
 const contacts = profile('Контакты','contacts');
 const security = profile('Безопасность','security');
 const requisites = profile('Реквизиты','requisites');
-const successor = profile('Преемник','successor');
+const successor = profile('Наследник','successor');
 const settings = profile('Настройки','settings');
 const changeData = profile('Запрос на изменение личных данных','personal',{intent:'change-data'});
 const deleteAccount = profile('Заявка на удаление аккаунта','settings',{intent:'delete-account'});
@@ -41,9 +41,9 @@ const profileLinks = [personal,contacts,security,requisites,successor,settings,c
  profile('Подтверждение email','contacts',{intent:'verify'}),
  profile('Окно подключения Telegram','contacts',{intent:'link-bot'}),
  profile('Восстановление финансового пароля','security',{intent:'restore-financial'}),
- profile('Преемник указан','successor',{profileScenario:'filled'}),
- profile('Преемник не указан','successor',{profileScenario:'empty'}),
- ...scenarios('profile','profileScenario',profileScenarios,{profileTab:'requisites'}),profile('Профиль без фото','personal',{avatar:'empty'})];
+ profile('Наследник указан','successor',{profileScenario:'filled'}),
+ profile('Наследник не указан','successor',{profileScenario:'empty'}),
+ ...Object.entries(profileScenarios).filter(([key])=>!['ready','deletion-pending'].includes(key)).map(([key,label])=>profile(label,({'google-created':'security','financial-hold':'security','telegram-connected':'contacts'})[key]||'requisites',{profileScenario:key})),profile('Профиль без фото','personal',{avatar:'empty'})];
 
 const tree = link('genealogy','Бинарное дерево');
 const participants = link('participants','Список участников');
@@ -83,7 +83,7 @@ const financeLinks = [finances,history,points,requests,withdraw,intent('finances
 const purchases = link('orders','Мои покупки');
 const order = (label,id) => intent('orders',label,'order:'+id);
 const orderDetails = [order('Оплаченный заказ','100245'),order('Онлайн-продукт без доставки','100244'),
- order('Частичный возврат','100231'),order('Апгрейд статуса','100198'),order('Полный возврат','98007'),
+ order('Частичный возврат','100231'),order('Отменённый заказ','100198'),order('Полный возврат','98007'),
  intent('support','Вопрос по заказу','order:100245'),intent('knowledge','Статья о товаре','article:expert')];
 const orderLinks = [purchases,...scenarios('orders','ordersScenario',ordersScenarios),...orderDetails,
  link('orders','Ошибка действия в заказе',{ordersScenario:'action-error',intent:'order:100245'})];
@@ -105,11 +105,11 @@ const calendarViews = Object.entries({month:'Месяц',week:'Неделя',day
  .map(([calendarView,label]) => link('calendar',label,{calendarView}));
 const calendarStates = scenarios('calendar','calendarScenario',calendarScenarios);
 const calendarCards = calendarEvents.map(({id:event,title}) => link('calendar',title,{event}));
-const calendarLinks = [calendar,...calendarViews,...calendarStates,...calendarCards,
- intent('calendar','Окно подключения Telegram','reminder',{event:'product-webinar'})];
+const calendarLinks = [calendar,...calendarViews,...calendarStates,...calendarCards];
 
-const materials = [link('materials','Каталог видео'),...videos.map(video=>intent('materials',video.title,'video:'+video.id))];
-const learning = [link('learning','Курсы'),link('learning','Курс в процессе',{learningCompleted:1}),
+const materials = [link('content-cards','Карточки контента'),link('materials','Каталог видео'),...videos.map(video=>intent('materials',video.title,'video:'+video.id))];
+const learning = [link('learning-path','Путь Virena'),link('speaker-school','Школа спикеров'),
+ link('learning-library','Библиотека обучения'),link('learning','Курсы'),link('learning','Курс в процессе',{learningCompleted:1}),
  ...videos.filter(video=>video.id!=='finances').map((video,index)=>intent('learning',video.title,'lesson:'+video.id,{learningCompleted:index})),
  intent('learning','Тест курса','test',{learningCompleted:3}),link('learning','Льготный доступ и ограничения',{member:'frozen'}),
  link('learning','Обучение недоступно',{member:'deactivated'})];
@@ -133,13 +133,30 @@ const issueLinks = {
   ['career-grace','Льготное окно','grace'],
  ].map(([id,label,member])=>({...intent('overview',label,id,member?{member}:{}),id}))],
  733:[{...link('finances','Финансы · перед первым выводом',{financeScenario:'verification'}),id:'before-withdrawal'},
+  {...intent('finances','Налоговый статус и тип документа','identity',{financeScenario:'verification'}),id:'verification'},
+  {...intent('finances','Паспорт · страница с фото','identity',{financeScenario:'verification',identityStep:'documents',identityDocument:'passport'}),id:'verification-passport'},
+  {...intent('finances','ID-карта · обе стороны загружены','identity',{financeScenario:'verification',identityStep:'documents',identityFiles:'filled'}),id:'verification-documents-filled'},
+  ...Object.entries({documents:'ID-карта · обе стороны',selfie:'Селфи с документом'}).map(([step,label])=>({
+   ...intent('finances',label,'identity',{financeScenario:'verification',identityStep:step}),id:'verification-'+step,
+  })),
+  {...intent('finances','Селфи · квадратное фото','identity',{financeScenario:'verification',identityStep:'selfie',identityFiles:'filled'}),id:'verification-selfie-square'},
   ...Object.entries({
-   verification:'Загрузка документов', 'verification-pending':'Документы на проверке',
-   'verification-approved':'Личность подтверждена', 'verification-rejected':'Документы отклонены',
-  }).map(([id,label])=>({...intent('finances',label,'identity',{financeScenario:id}),id}))],
+   'verification-pending':'Документы на проверке',
+   'verification-rejected':'Документы отклонены',
+  }).map(([id,label])=>({...intent('finances',label,'identity',{financeScenario:id}),id})),
+  {...intent('finances','Повторная загрузка · оборот ID-карты','identity',{financeScenario:'verification-rejected',identityStep:'retry'}),id:'verification-retry'},
+  {...intent('finances','Личность подтверждена','identity',{financeScenario:'verification-approved'}),id:'verification-approved'}],
 };
 issueLinks[261] = [...new Map([...Object.values(issueLinks).flat(),...support].map(item=>[item.url,item])).values()];
 
 export default function cabinet(issue) {
+ if(issue.id==='TES-745')return [
+  {...deleteAccount,id:'delete-account'},
+  {...profile('Заявка на удаление · отзыв','settings',{profileScenario:'deletion-pending'}),id:'deletion-pending'},
+  {...profile('Подтверждение телефона','contacts',{intent:'verify-phone'}),id:'verify-phone'},...profileLinks,
+ ];
+ if(issue.id==='TES-746')return [
+  {...purchases,id:'orders'},{...link('orders','Подарочный заказ · выбор адреса',{ordersScenario:'gift'}),id:'gift'},...orderLinks,
+ ];
  return issueLinks[Number(issue.id?.replace(/^TES-/,''))] || [];
 }

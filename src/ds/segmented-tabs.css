@@ -5,11 +5,11 @@
   min-width: 0;
   max-width: 100%;
   gap: 4px;
-  height: 48px;
+  height: var(--segmented-height,48px);
   padding: 0 4px;
   overflow-x: auto;
   scrollbar-width: none;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 28px;
   background: var(--lab-soft);
 }
@@ -21,13 +21,13 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 48px;
+  height: 100%;
   padding: 0 12px;
   border: 0;
   border-radius: 24px;
   background: transparent;
   color: var(--lab-muted);
-  font: 500 14px/20px Inter, sans-serif;
+  font: 500 var(--type-label)/20px Inter, sans-serif;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 160ms ease, color 160ms ease;
@@ -41,9 +41,8 @@
 .auth-flow-tabs > button:focus-visible { outline: none; }
 .auth-flow-tabs > button:focus-visible::before { outline: 2px solid var(--lab-link); outline-offset: -2px; }
 .auth-flow-tabs > button:disabled { opacity: .45; cursor: default; }
-.segmented-count { color: var(--lab-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.auth-flow-tabs[data-surface=page] { background: var(--lab-surface); border-color: var(--lab-line); }
-.auth-flow-tabs[data-surface=page] > button[aria-selected=true]::before { background: var(--lab-soft); box-shadow: none; }
+.segmented-count { color: var(--lab-muted); font-size: var(--type-caption); font-variant-numeric: tabular-nums; }
+.auth-flow-tabs[data-surface=page] { background: var(--button-soft); }
 @media(prefers-reduced-motion:reduce) { .auth-flow-tabs > button { transition: none; } }
 
 /* Desktop tab tracks fit their labels even inside stretching page toolbars. */
@@ -54,4 +53,35 @@
     flex: 0 1 auto !important;
   }
   .auth-flow-tabs[role=tablist] > button { flex: 0 0 auto; }
+}
+
+.segmented-badge {
+  flex: none;
+  min-inline-size: 16px;
+  padding-inline: 4px;
+  border-radius: 999px;
+  background: var(--lab-error);
+  color: var(--lab-surface);
+  font: 600 var(--type-caption)/16px Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.segmented-badge.is-dot {
+  min-inline-size: 6px;
+  block-size: 6px;
+  padding: 0;
+}
+
+.tabs-preview-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.tabs-preview-controls label { white-space: nowrap; }
+.segmented-badge-description {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 768px) {
+  .auth-flow-tabs > button[data-text-label] { min-inline-size: 0; max-inline-size: 100%; }
+  .segmented-label { min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; }
 }

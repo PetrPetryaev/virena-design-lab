@@ -36,7 +36,7 @@ try {
   assert.equal(
     await cards()
       .filter({
-        hasNot: page.locator('.news-category', { hasText: 'Продукт' }),
+        hasNot: page.getByText('Продукт', { exact: true }),
       })
       .count(),
     0,
@@ -54,6 +54,7 @@ try {
     'true',
   );
   await page.getByRole('tab', { name: 'Все', exact: true }).click();
+  await page.getByRole('button', { name: 'Поиск новостей', exact: true }).click();
   const search = page.getByRole('searchbox', { name: 'Поиск новостей' });
   await search.fill('ка');
   assert.equal(await cards().count(), 12);
@@ -77,10 +78,10 @@ try {
     title = await first.locator('h3').innerText();
   assert.equal(await first.getByText('Новая', { exact: true }).count(), 1);
   await first.click();
-  assert.equal(await page.locator('.news-article h1').textContent(), title);
+  assert.equal(await page.locator('.news-article h2.news-article-title').textContent(), title);
   assert.match(page.url(), /intent=article/);
   await page.reload();
-  assert.equal(await page.locator('.news-article h1').textContent(), title);
+  assert.equal(await page.locator('.news-article h2.news-article-title').textContent(), title);
   await page
     .getByRole('button', { name: 'Все новости', exact: true })
     .first()
@@ -132,7 +133,7 @@ try {
       await page.getByRole('alert').waitFor();
       assert.deepEqual(await page.evaluate(() => JSON.parse(sessionStorage.getItem('virena-read-news') || '[]')), []);
       await page.getByRole('button', { name: 'Повторить', exact: true }).click();
-      if (intent) await page.locator('.news-article h1').waitFor();
+      if (intent) await page.locator('.news-article h2.news-article-title').waitFor();
       else await cards().first().waitFor();
       await noOverflow();
     }

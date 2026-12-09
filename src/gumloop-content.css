@@ -1,0 +1,143 @@
+html[data-gumloop-trial] :is(.news,.offers,.resource-library,.calendar-page,.knowledge-page,.kb-detail-drawer,.learning-course,.support-page,.locations-page) {
+  --gumloop-content-inset: var(--space-6,24px);
+  --gumloop-content-gap: var(--space-2,8px);
+  --gumloop-content-section: var(--space-4,16px);
+}
+
+html[data-gumloop-trial] :is(.news,.offers,.resource-library) :is(.news-card-copy,.offers-copy,.media-catalog-copy),
+html[data-gumloop-trial] .locations-card-summary {
+  gap: var(--gumloop-content-gap);
+}
+
+html[data-gumloop-trial] :is(.news-tile,.news-grid .news-lead) .news-card-copy,
+html[data-gumloop-trial] .resource-library .media-catalog-copy {
+  padding: var(--gumloop-content-inset);
+}
+
+html[data-gumloop-trial] .news .news-badges {
+  position: static;
+  gap: var(--gumloop-content-gap);
+}
+
+html[data-gumloop-trial] :is(.news-card h3,.offers .offers-title,.resource-library .media-catalog-title,.learning-course .learning-content h3) {
+  font-size: var(--type-heading);
+  line-height: 24px;
+}
+
+html[data-gumloop-trial] :is(.news .news-card-footer,.news .news-meta,.resource-card-body small,.learning-course .learning-eyebrow,.cal-detail-meta,.cal-detail-when span) {
+  font-size: var(--type-caption);
+  line-height: 16px;
+}
+
+html[data-gumloop-trial] .news .news-card-footer {
+  padding-top: 0;
+}
+
+html[data-gumloop-trial] .news .news-article {
+  padding: var(--gumloop-content-inset);
+}
+
+html[data-gumloop-trial] .material-card {
+  width: 100%;
+  max-width: var(--material-card-width,900px);
+  box-sizing: border-box;
+}
+
+html[data-gumloop-trial] .material-card-content {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4,16px);
+}
+
+html[data-gumloop-trial] .news .news-article > * { max-width: 100%; margin: 0; }
+html[data-gumloop-trial] .news .news-article :is(.news-body,.news-attachments,.news-article-lead) { max-width: 660px; }
+html[data-gumloop-trial] .news .news-article .news-article-title { margin: 0; line-height:28px; font-weight:600; }
+html[data-gumloop-trial] .news-article .news-body h3 { font-size: var(--type-heading); line-height:24px; font-weight:600; }
+html[data-gumloop-trial] .news .news-article .news-meta { margin: 0; }
+html[data-gumloop-trial] .news .news-article-cover { width: 100%; max-width: none; margin: 0; }
+
+html[data-gumloop-trial] .library-video-player-content {
+  padding: var(--space-6,24px);
+  background: var(--lab-surface);
+  border: 1px solid var(--content-card-line);
+  border-radius: var(--cab-radius);
+}
+html[data-gumloop-trial] .library-video-description { max-width: 660px; }
+html[data-gumloop-trial] .library-video-media video { max-height: none; aspect-ratio: 16 / 9; }
+
+html[data-gumloop-trial] .news .news-article :is(.news-article-title + .news-meta,.news-meta + .news-meta) {
+  margin-block-start: calc(var(--gumloop-content-gap) - var(--gumloop-content-section));
+}
+
+html[data-gumloop-trial] :is(.news-article,.library-video-player-content) > button {
+  justify-self: start;
+}
+
+html[data-gumloop-trial] .offers {
+  --offers-inset: var(--gumloop-content-inset);
+}
+
+html[data-gumloop-trial] .offers .offers-conditions {
+  margin-block-start: 0;
+}
+
+html[data-gumloop-trial] .offers .offers-detail-card,
+html[data-gumloop-trial] :is(.support-page .support-card,.knowledge-page .kb-group) {
+  padding: var(--gumloop-content-inset);
+}
+
+html[data-gumloop-trial] .resource-card-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+html[data-gumloop-trial] .calendar-page .cal-toolbar {
+  align-items: center;
+}
+
+html[data-gumloop-trial] :is(.cal-detail,.kb-article) {
+  display: grid;
+  gap: var(--gumloop-content-section);
+}
+
+html[data-gumloop-trial] .kb-article > :is(img,svg,h3,p) {
+  margin: 0;
+}
+
+html[data-gumloop-trial] .learning-course .learning-content {
+  padding: var(--gumloop-content-inset);
+}
+
+html[data-gumloop-trial] .learning-course .learning-course-title {
+  gap: var(--gumloop-content-gap);
+}
+
+html[data-gumloop-trial] .learning-course .learning-content > .learning-eyebrow {
+  margin-block-start: calc(-1 * var(--gumloop-content-gap));
+}
+
+html[data-gumloop-trial] .support-page :is(.support-form,.support-detail) {
+  gap: var(--gumloop-content-section);
+}
+
+html[data-gumloop-trial] .support-page .support-detail-head {
+  gap: var(--gumloop-content-gap);
+  flex-wrap: wrap;
+}
+
+@media(max-width:600px) {
+  html[data-gumloop-trial] .news .catalog-toolbar-actions:has(>.expanding-search-frame[data-open=true]) {
+    flex-wrap: nowrap;
+  }
+
+  html[data-gumloop-trial] .news .catalog-toolbar-actions:has(>.expanding-search-frame[data-open=true]) > .catalog-toolbar-filters {
+    display: flex;
+  }
+
+  html[data-gumloop-trial] .news .catalog-toolbar-actions > .expanding-search-frame[data-open=true] {
+    flex: 1;
+  }
+}

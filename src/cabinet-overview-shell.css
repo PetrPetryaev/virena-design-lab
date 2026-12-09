@@ -1,9 +1,9 @@
 .cab-language-control,.cab-notification-control{position:relative;display:inline-flex}
-.cab-language-control button,.cab-notification-control button{min-width:44px;min-height:44px}
+.cab-language-control button,.cab-notification-control>button{min-width:44px;min-height:44px}
 .cab-notification-dot{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--lab-error);pointer-events:none}
 @media(max-width:720px){
  .cabinet:not(.marketplace) .cab-language-control{display:none}
- .cabinet:not(.marketplace) .cab-language-control button,.cabinet:not(.marketplace) .cab-notification-control button{width:44px!important;height:44px!important}
+ .cabinet:not(.marketplace) .cab-language-control button,.cabinet:not(.marketplace) .cab-notification-control>button{width:44px!important;height:44px!important}
 }
 
 .cab-language-menu{position:relative}
@@ -14,11 +14,10 @@
 }
 .cab-language-popover{width:200px;padding:8px}
 .cab-language-popover .cab-language-option{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:10px 12px;border-radius:8px;color:var(--lab-ink)}
-.cab-language-option img{width:24px;height:24px;flex:none;border-radius:50%;object-fit:cover}
 .cab-language-option span{flex:1}
 .cab-language-option svg{width:20px;height:20px;flex:none}
 .cab-notifications-menu{width:320px;padding:8px}
-.cab-notifications-menu .cab-notification-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:8px;color:var(--lab-ink);font-size:14px;line-height:20px;text-align:left}
+.cab-notifications-menu .cab-notification-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:8px;color:var(--lab-ink);font-size:var(--type-label);line-height:20px;text-align:left}
 .cab-notification-row span:not(.cab-solar-icon){min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .cab-notification-actions{display:flex;flex-direction:column;border-top:1px solid var(--lab-line);margin-top:4px;padding-top:4px}
 .cab-notification-actions button{min-height:40px;padding:8px 12px;border-radius:8px;color:var(--lab-ink)}

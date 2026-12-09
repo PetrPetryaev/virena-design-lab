@@ -12,7 +12,7 @@ export default function CatalogToolbar({Shared,db,items,value,onChange,label,idP
       <div className="catalog-toolbar-actions">
         {actions&&<div className="catalog-toolbar-filters">{actions}</div>}
         {sort}
-        {searchLabel&&<ExpandingSearch {...{Shared,db}} value={query} onChange={onQueryChange} label={searchLabel} triggerLabel={searchTriggerLabel}/>}
+        {searchLabel&&<ExpandingSearch size="48" {...{Shared,db}} value={query} onChange={onQueryChange} label={searchLabel} triggerLabel={searchTriggerLabel}/>}
         {trailing}
       </div>
     </div>

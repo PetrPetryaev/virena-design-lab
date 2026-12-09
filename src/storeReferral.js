@@ -3,10 +3,21 @@ import {profileInitialData,profileName} from './cabinet/components/profileData.j
 const {login,partnerId}=profileInitialData.personal;
 const invitingPartner={name:profileName,id:partnerId,login};
 
-export function marketInviteUrl(){
+export function marketInviteUrl(language){
  const url=new URL(import.meta.env.BASE_URL,location.origin);
  url.search=new URLSearchParams({tab:'store',page:'shop',visitor:'guest',ref:partnerId});
+ if(language)url.searchParams.set('lang',language);
  return url.href;
+}
+
+export function partnerInviteUrl(language){
+ const url=new URL(import.meta.env.BASE_URL,location.origin);
+ url.search=new URLSearchParams({tab:'flows',screen:'register',ref:login,lang:language||'ru'});
+ return url.href;
+}
+
+export function partnerInviteSponsor(params){
+ return params.get('tab')==='flows'&&params.get('screen')==='register'&&params.get('ref')===login?login:null;
 }
 
 export function storeReferrer(params){

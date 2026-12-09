@@ -1,0 +1,73 @@
+html[data-gumloop-trial] .cabinet:not(.marketplace) .cab-main :is(.profile-card,.access-card,.notice-message) {
+ padding:var(--cab-card-inset,24px);
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .cab-main :is(.profile-card-heading h2,.notice-message-copy h2,.access-card h2,.support-card h2,.support-empty h3,.cal-filter h3) {
+ font-size:var(--type-heading);
+ line-height:24px;
+ font-weight:600;
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .cab-main .partner-dashboard .profile-card-heading h2 {
+ font-size:var(--type-title);
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .cab-main :is(.profile-help,.notice-row-heading,.notice-description,.profile-card-heading p,.access-card p,.notice-message-copy p,.support-note,.support-hint,.support-help p,.locations-result-bar .locations-result) {
+ font-size:var(--type-body);
+ line-height:20px;
+}
+html[data-gumloop-trial] .notice-center:not(.compact) .notice-feed button {
+ padding:16px 24px;
+}
+html[data-gumloop-trial] .notice-center:not(.compact) :is(.notice-type,time) {
+ font-size:var(--type-caption);
+}
+@media(max-width:600px){
+ html[data-gumloop-trial] .notice-center:not(.compact) .notice-feed button {padding-inline:16px}
+}
+
+/* Structural dividers use the same theme-aware line as the profile. */
+html[data-gumloop-trial] .cabinet:not(.marketplace),
+html[data-gumloop-trial] .cabinet:not(.marketplace) .kb-group {--table-divider:var(--content-card-line)}
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(
+ .profile-setting-row,.profile-save-bar,.profile-request-actions,.profile-successor-footer,
+ .profile-menu-state,.profile-menu-cells,.account-menu-footer,.cab-notification-actions,
+ .fd-wallet-context,.fd-dashboard[data-direction=analytics] .fd-wallet-context>div+div,
+ .fd-dashboard .fd-schedule-group+.fd-schedule-group,.fd-summary .fd-schedule-item,
+ .own-card-summary,.tree-summary-disclosure,.news-grid .news-row,.overview-option,
+ .partner-metric-strip .partner-stat,.pd-link,.pd-profile-note,.pd-finance-stats,
+ .pd-profile-composite .overview-sponsor,.pd-package-comparison th,.pd-package-comparison td,
+ .upline-contacts>div,.pd-brief-strip>div+div,.overview[data-cover] .pd-brief-strip,
+ .pd-member-extra,.triangle-summary .triangle-metrics+.triangle-metrics,
+ .triangle-detail-grid .triangle-metrics>div+div,.triangle-detail-grid .pd-career-compact,
+ .ds-filter-choice-group+.ds-filter-choice-group,.store-address-editor,.store-address-location,
+ .cal-month-grid,.cal-month-day,.cal-list section+section,.cal-time-head,.cal-detail-actions,
+ .calendar-page .fc .fc-list-event td,.learning-sidebar,.learning-team :is(td,th),.support-list-item
+) {border-block-color:var(--content-card-line)}
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.finance-source-row) {box-shadow:inset 0 calc(-1 * var(--tree-line)) 0 var(--content-card-line)}
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is(.finance-sticky,.tree-profile-dashboard .tree-owner-placement,.inv-mobile-list>li,.order-product+.order-product,.drawer-section) {box-shadow:inset 0 var(--tree-line) 0 var(--content-card-line)}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .inv-table td {box-shadow:inset 0 var(--tree-line) 0 var(--content-card-line)}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .tree-comparison-row+.tree-comparison-row {box-shadow:0 calc(-1 * var(--tree-line)) 0 var(--content-card-line)}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .tree-next-person {box-shadow:inset 0 var(--tree-line) var(--content-card-line),inset 0 calc(-1 * var(--tree-line)) var(--content-card-line)}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .orders-summary>div+div {box-shadow:calc(-1 * var(--tree-line)) 0 0 var(--content-card-line)}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .order-total {box-shadow:0 calc(-1 * var(--tree-line)) 0 var(--content-card-line)}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace,[data-cabinet-page=overview],[data-cabinet-page=knowledge],[data-cabinet-page^=learning],[data-cabinet-page=speaker-school],[data-cabinet-page=materials],[data-cabinet-page=slides],[data-cabinet-page=certificates],[data-cabinet-page=print-materials]) :is(.cab-title,.cab-mobile-title) {
+ font-size:var(--type-title);
+ line-height:28px;
+ font-weight:600;
+}
+
+html[data-gumloop-trial] .cabinet:not(.marketplace) [data-button-kind=icon][data-control-size="40"] .demo-icon > svg {
+ width:var(--space-5,20px);
+ height:var(--space-5,20px);
+ margin:auto;
+}
+
+/* Keep the line weight of compact actions independent of their glyph size. */
+html[data-gumloop-trial] .cabinet:not(.marketplace) :is([data-button-kind=icon][data-control-size="40"], .finance-info-trigger, .pd-inline-id) .demo-icon svg :is(path,circle,rect,line,polyline,polygon,ellipse) {
+ vector-effect:non-scaling-stroke;
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .finance-info-trigger .demo-icon {
+ color:var(--lab-muted) !important;
+}
+html[data-gumloop-trial] .cabinet:not(.marketplace) .finance-info-trigger svg g {
+ stroke-width:1.7;
+}

@@ -1,0 +1,10 @@
+:root { --status-chip-height:28px }
+[data-ui="Status"].ds-status-chip[data-tone] {
+ display:inline-flex;align-items:center;align-self:start;width:fit-content;max-width:100%;min-height:var(--status-chip-height);
+ padding:4px 10px;border-radius:var(--lab-badge-radius);box-sizing:border-box;
+ font:500 var(--type-caption)/14px Inter,sans-serif;color:var(--chip-ink,var(--lab-muted));background:var(--chip-fill,var(--lab-soft));
+}
+.ds-status-chip[data-tone="Success"] {--chip-ink:var(--lab-success);--chip-fill:var(--lab-success-surface)}
+.ds-status-chip[data-tone="Info"] {--chip-ink:var(--lab-link);--chip-fill:var(--lab-accent-soft)}
+.ds-status-chip[data-tone="Warning"] {--chip-ink:var(--lab-warning);--chip-fill:var(--lab-warning-surface)}
+.ds-status-chip[data-tone="Danger"] {--chip-ink:var(--lab-error);--chip-fill:var(--lab-error-surface,var(--lab-soft))}

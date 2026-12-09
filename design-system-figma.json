@@ -1,0 +1,1038 @@
+{
+  "file": "https://www.figma.com/design/lsRChqWaDILGitU0fIsDaU",
+  "webWidth": 1440,
+  "pages": {
+    "start": "218:21997",
+    "typography": "6:1128",
+    "colors": "6:531",
+    "dimensions": "6:1418",
+    "components": "2:131",
+    "icons": "6:2508",
+    "illustrations": "103:5988",
+    "componentExamples": "376:1519",
+    "businessCenter": "1:2",
+    "marketplace": "1:3",
+    "authentication": "6:2341",
+    "businessCenterStates": "6:3066",
+    "marketplaceStates": "6:3067"
+  },
+  "families": {
+    "Auth / Account ID": {
+      "nodeId": "6:296",
+      "react": [
+        "Shared.Copy"
+      ],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Account%20ID",
+        "/components?component=Auth%20%2F%20Account%20ID"
+      ]
+    },
+    "Auth / Code": {
+      "nodeId": "6:1925",
+      "react": [
+        "Shared.Field"
+      ],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Code",
+        "/components?component=Auth%20%2F%20Code"
+      ]
+    },
+    "Auth / Date": {
+      "nodeId": "6:1935",
+      "react": [
+        "BirthDateField",
+        "DateCalendar",
+        "DateField",
+        "DateInput",
+        "DateSegment",
+        "Period",
+        "Shared.Field"
+      ],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Date",
+        "/components?component=Auth%20%2F%20Date"
+      ]
+    },
+    "Auth / Divider": {
+      "nodeId": "6:261",
+      "react": [],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Divider"
+      ]
+    },
+    "Auth / Flow tab": {
+      "nodeId": "571:86708"
+    },
+    "Auth / Flow tabs": {
+      "nodeId": "45:157",
+      "react": [
+        "AuthTabs",
+        "SegmentedTabs",
+        "TabsSurfaceExample"
+      ],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Flow%20tabs",
+        "/components?component=Auth%20%2F%20Flow%20tabs"
+      ]
+    },
+    "Auth / Input": {
+      "nodeId": "6:250",
+      "react": [
+        "Shared.Field",
+        "ProfileField",
+        "AddressFields",
+        "CheckoutPhysicalReceiver",
+        "DeliveryEditor"
+      ],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Input",
+        "/components?component=Auth%20%2F%20Input"
+      ]
+    },
+    "Auth / Link": {
+      "nodeId": "6:184",
+      "react": [],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Link"
+      ]
+    },
+    "Auth / Notice": {
+      "nodeId": "6:251",
+      "react": [],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Notice"
+      ]
+    },
+    "Auth / Password rules": {
+      "nodeId": "6:1893",
+      "react": [],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Password%20rules",
+        "/components?component=Auth%20%2F%20Password%20rules"
+      ]
+    },
+    "Auth / Phone": {
+      "nodeId": "46:3421",
+      "react": [
+        "Shared.Field",
+        "ProfileField"
+      ],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Phone",
+        "/components?component=Auth%20%2F%20Phone"
+      ]
+    },
+    "Auth / Promo": {
+      "nodeId": "263:74848"
+    },
+    "Auth / Select": {
+      "nodeId": "45:1704",
+      "react": [
+        "Shared.Select",
+        "ProfileSelect",
+        "AddressFields",
+        "DeliveryEditor"
+      ],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Select",
+        "/components?component=Auth%20%2F%20Select"
+      ]
+    },
+    "Auth / Sponsor switch": {
+      "nodeId": "6:1957",
+      "react": [
+        "Shared.Toggle"
+      ],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Sponsor%20switch",
+        "/components?component=Auth%20%2F%20Sponsor%20switch"
+      ]
+    },
+    "Auth / Success": {
+      "nodeId": "6:1972",
+      "react": [
+        "SuccessMark"
+      ],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Success",
+        "/components?component=Auth%20%2F%20Success"
+      ]
+    },
+    "Auth / Toast": {
+      "nodeId": "6:1978",
+      "react": [],
+      "catalog": [
+        "/?tab=components&component=Auth%20%2F%20Toast",
+        "/components?component=Auth%20%2F%20Toast"
+      ]
+    },
+    "Virena / AccessPanel": {
+      "nodeId": "251:8592",
+      "react": [
+        "AccessPanel"
+      ]
+    },
+    "Virena / Achievement badge": {
+      "nodeId": "6:3487",
+      "react": [
+        "AchievementBadge"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Achievement%20badge"
+      ]
+    },
+    "Virena / Action dropdown": {
+      "nodeId": "6:1590",
+      "react": [
+        "ActionDropdown",
+        "SortMenu"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Action%20dropdown"
+      ]
+    },
+    "Virena / Avatar": {
+      "nodeId": "6:178",
+      "react": [
+        "Shared.Avatar",
+        "MemberAvatar",
+        "Avatar",
+        "Portrait"
+      ],
+      "catalog": [
+        "/?tab=components&component=Boris%20%2F%20Avatar"
+      ]
+    },
+    "Virena / Badge кнопки": {
+      "nodeId": "571:90981"
+    },
+    "Virena / Banner card": {
+      "nodeId": "6:2315",
+      "react": [
+        "BannerCard"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Banner%20card"
+      ]
+    },
+    "Virena / Button": {
+      "nodeId": "6:33",
+      "react": [
+        "Shared.Button",
+        "CabinetButton",
+        "ProfileButton",
+        "Button",
+        "ButtonUI",
+        "DSButton"
+      ],
+      "catalog": [
+        "/?tab=components&component=Boris%20%2F%20Button",
+        "/components?component=Boris%20%2F%20Button"
+      ]
+    },
+    "Virena / Cabinet shell": {
+      "nodeId": "251:1450",
+      "react": [
+        "CabinetShell"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Cabinet%20shell"
+      ]
+    },
+    "Virena / CartTotalAmount": {
+      "nodeId": "376:1657",
+      "react": [
+        "CartTotalAmount"
+      ]
+    },
+    "Virena / Checkbox": {
+      "nodeId": "6:102",
+      "react": [
+        "Shared.Toggle"
+      ],
+      "catalog": [
+        "/?tab=components&component=Boris%20%2F%20Checkbox",
+        "/components?component=Boris%20%2F%20Checkbox"
+      ]
+    },
+    "Virena / CheckoutItems": {
+      "nodeId": "263:86746",
+      "react": [
+        "CheckoutItems"
+      ]
+    },
+    "Virena / CheckoutOrderSummary": {
+      "nodeId": "263:80194",
+      "react": [
+        "CheckoutOrderSummary"
+      ]
+    },
+    "Virena / CheckoutRecipient": {
+      "nodeId": "263:82486",
+      "react": [
+        "CheckoutPhysicalReceiver",
+        "CheckoutRecipient"
+      ]
+    },
+    "Virena / CheckoutTotals": {
+      "nodeId": "263:87066",
+      "react": [
+        "CartTotalAmount",
+        "CheckoutTotals",
+        "OrderTotal"
+      ]
+    },
+    "Virena / Data table": {
+      "nodeId": "218:12797",
+      "react": [
+        "DataTable",
+        "MemberTable",
+        "InvitationAttention"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Data%20table"
+      ]
+    },
+    "Virena / Dialog": {
+      "nodeId": "46:4602",
+      "react": [
+        "CabinetDialog",
+        "DialogContents",
+        "InviteByEmailDialog",
+        "LanguageDialog",
+        "LinkQr"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Dialog"
+      ]
+    },
+    "Virena / Карточка стороны": {
+      "nodeId": "549:230517",
+      "react": [
+        "TreeLegMetrics"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Direction%20selector"
+      ]
+    },
+    "Virena / Direction selector": {
+      "nodeId": "45:1358",
+      "react": [
+        "TreeLegMetrics"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Direction%20selector"
+      ]
+    },
+    "Virena / Drawer header": {
+      "nodeId": "606:181586",
+      "react": [
+        "CabinetDialog",
+        "ParticipantDetails"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Drawer"
+      ]
+    },
+    "Virena / Drawer actions": {
+      "nodeId": "606:173325",
+      "react": [
+        "CabinetDialog"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Drawer"
+      ]
+    },
+    "Virena / Drawer": {
+      "nodeId": "218:25217",
+      "react": [
+        "CabinetDialog",
+        "ParticipantDetails",
+        "DialogContents"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Drawer"
+      ]
+    },
+    "Virena / Empty state": {
+      "nodeId": "218:8485",
+      "react": [
+        "EmptyIllustration",
+        "Empty"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Empty%20state"
+      ]
+    },
+    "Virena / Error state": {
+      "nodeId": "544:22240",
+      "react": [
+        "CabinetErrorState"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Error%20state"
+      ]
+    },
+    "Virena / Строка характеристик": {
+      "nodeId": "606:51455",
+      "react": [
+        "FactRow"
+      ]
+    },
+    "Virena / Facts": {
+      "nodeId": "45:536",
+      "react": [
+        "Facts"
+      ]
+    },
+    "Virena / File upload": {
+      "nodeId": "6:371",
+      "react": [
+        "FileUpload"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20File%20upload"
+      ]
+    },
+    "Virena / Filter chips": {
+      "nodeId": "6:1704",
+      "react": [
+        "FilterChips"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Filter%20chips"
+      ]
+    },
+    "Virena / FilterChoiceHeading": {
+      "nodeId": "544:89998"
+    },
+    "Virena / Filters": {
+      "nodeId": "6:519",
+      "react": [
+        "ToolbarFilters",
+        "FilterChoiceGroup",
+        "FilterTrigger",
+        "FilterChoiceHeading",
+        "FilterForm"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Filters"
+      ]
+    },
+    "Virena / FinanceIncome": {
+      "nodeId": "45:3113",
+      "react": [
+        "FinanceIncome"
+      ]
+    },
+    "Virena / Footer": {
+      "nodeId": "218:11954"
+    },
+    "Virena / GeographyPicker": {
+      "nodeId": "395:20022",
+      "react": [
+        "GeographyPicker"
+      ]
+    },
+    "Virena / Header": {
+      "nodeId": "588:94730",
+      "react": [
+        "ProductHeader"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Header"
+      ]
+    },
+    "Virena / Icon button": {
+      "nodeId": "6:83",
+      "react": [
+        "Shared.Button",
+        "ProfileIconButton",
+        "HeaderIconButton",
+        "WishlistHeart",
+        "CopyButton"
+      ],
+      "catalog": [
+        "/?tab=components&component=Boris%20%2F%20Icon%20button"
+      ]
+    },
+    "Virena / IdentityStatusIcon": {
+      "nodeId": "46:5424",
+      "react": [
+        "IdentityStatusIcon"
+      ]
+    },
+    "Virena / LangChips": {
+      "nodeId": "263:48893",
+      "react": [
+        "LangChips",
+        "LanguageLabel",
+        "LanguageChips"
+      ]
+    },
+    "Virena / Language selector": {
+      "nodeId": "588:225413",
+      "react": [
+        "LanguageSelector",
+        "LanguageOptions"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Language%20selector",
+        "/components?component=Virena%20%2F%20Language%20selector"
+      ]
+    },
+    "Virena / LegParticipantCount": {
+      "nodeId": "45:1327",
+      "react": [
+        "LegParticipantCount"
+      ]
+    },
+    "Virena / MarketOfferCover": {
+      "nodeId": "544:165484"
+    },
+    "Virena / MarketOfferLabels": {
+      "nodeId": "544:165276"
+    },
+    "Virena / Media card": {
+      "nodeId": "6:2838",
+      "react": [
+        "MediaCard"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Media%20card"
+      ]
+    },
+    "Virena / MediaFace": {
+      "nodeId": "263:47972",
+      "react": [
+        "MediaFace"
+      ]
+    },
+    "Virena / MemberCard": {
+      "nodeId": "46:6195",
+      "react": [
+        "MemberCard"
+      ]
+    },
+    "Virena / MemberOwnBadge": {
+      "nodeId": "46:5777",
+      "react": [
+        "MemberOwnBadge"
+      ]
+    },
+    "Virena / MemberPackage": {
+      "nodeId": "46:5915",
+      "react": [
+        "MemberPackage"
+      ]
+    },
+    "Virena / MemberRank": {
+      "nodeId": "46:6142",
+      "react": [
+        "MemberRank"
+      ]
+    },
+    "Virena / Multiline field": {
+      "nodeId": "6:329",
+      "react": [
+        "MultilineField"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Multiline%20field"
+      ]
+    },
+    "Virena / NetworkSelect": {
+      "nodeId": "263:44950",
+      "react": [
+        "NetworkSelect",
+        "Period"
+      ]
+    },
+    "Virena / OfferConditions": {
+      "nodeId": "544:121512"
+    },
+    "Virena / OfferCover": {
+      "nodeId": "263:62932",
+      "react": [
+        "OfferCover"
+      ]
+    },
+    "Virena / OfferMeta": {
+      "nodeId": "263:62940",
+      "react": [
+        "OfferMeta"
+      ]
+    },
+    "Virena / Package card": {
+      "nodeId": "6:3806",
+      "react": [
+        "PackageUpgradeCard"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Package%20card"
+      ]
+    },
+    "Virena / Paging": {
+      "nodeId": "251:9568",
+      "react": [
+        "Paging"
+      ]
+    },
+    "Virena / Paging · 1086": {
+      "nodeId": "554:79359"
+    },
+    "Virena / Period": {
+      "nodeId": "376:1649",
+      "react": [
+        "Period"
+      ]
+    },
+    "Virena / PlaceActions": {
+      "nodeId": "544:146441"
+    },
+    "Virena / PlacePhoto": {
+      "nodeId": "263:51957",
+      "react": [
+        "PlacePhoto"
+      ]
+    },
+    "Virena / Product card": {
+      "nodeId": "6:2615",
+      "react": [
+        "ProductCard"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Product%20card"
+      ]
+    },
+    "Virena / Product mini card": {
+      "nodeId": "46:217",
+      "react": [
+        "ProductCard"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Product%20mini%20card"
+      ]
+    },
+    "Virena / ProductArt": {
+      "nodeId": "263:53794",
+      "react": [
+        "ProductArt"
+      ]
+    },
+    "Virena / ProductPurchase": {
+      "nodeId": "544:163084"
+    },
+    "Virena / Profile card": {
+      "nodeId": "6:3459",
+      "react": [
+        "IdentityCard"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Profile%20card"
+      ]
+    },
+    "Virena / Profile menu": {
+      "nodeId": "6:2134",
+      "react": [
+        "ProfileMenu"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Profile%20menu"
+      ]
+    },
+    "Virena / Profile section": {
+      "nodeId": "45:17",
+      "react": [
+        "ProfileCard",
+        "AccountDetails"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Profile%20section"
+      ]
+    },
+    "Virena / Profile section footer": {
+      "nodeId": "588:234714",
+      "react": [
+        "ProfileCardFooter"
+      ]
+    },
+    "Virena / Profile section header": {
+      "nodeId": "588:234709",
+      "react": [
+        "ProfileCardHeader"
+      ]
+    },
+    "Virena / Quantity control": {
+      "nodeId": "6:385",
+      "react": [
+        "QuantityControl"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Quantity%20control"
+      ]
+    },
+    "Virena / RadioOptions": {
+      "nodeId": "441:19275",
+      "react": [
+        "RadioOptions"
+      ]
+    },
+    "Virena / Rank progress": {
+      "nodeId": "6:2485",
+      "react": [
+        "RankProgress"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Rank%20progress"
+      ]
+    },
+    "Virena / RankMeter": {
+      "nodeId": "263:58628",
+      "react": [
+        "RankMeter"
+      ]
+    },
+    "Virena / RankStar": {
+      "nodeId": "45:2001",
+      "react": [
+        "RankStar"
+      ]
+    },
+    "Virena / RankTitle": {
+      "nodeId": "263:39610",
+      "react": [
+        "RankTitle"
+      ]
+    },
+    "Virena / ReferralAddress": {
+      "nodeId": "441:19960",
+      "react": [
+        "ReferralAddress"
+      ]
+    },
+    "Virena / ReferralLinks": {
+      "nodeId": "588:225030"
+    },
+    "Virena / Search": {
+      "nodeId": "6:479",
+      "react": [
+        "ExpandingSearch"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Search"
+      ]
+    },
+    "Virena / Secondary action": {
+      "nodeId": "6:462",
+      "react": [
+        "CabinetButton",
+        "Shared.Button"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Secondary%20action"
+      ]
+    },
+    "Virena / Sidebar": {
+      "nodeId": "45:4302"
+    },
+    "Virena / Sidebar item": {
+      "nodeId": "583:85578",
+      "react": [
+        "SidebarItem"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Sidebar%20item"
+      ]
+    },
+    "Virena / Sponsor card": {
+      "nodeId": "6:1806",
+      "react": [
+        "IdentityCard"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Sponsor%20card"
+      ]
+    },
+    "Virena / Status chip": {
+      "nodeId": "182:951",
+      "react": [
+        "StatusChip",
+        "Shared.Status",
+        "MemberStatus",
+        "OrderBadge",
+        "OfferChip"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Status%20chip"
+      ]
+    },
+    "Virena / Status label": {
+      "nodeId": "600:314086"
+    },
+    "Virena / StatusCard": {
+      "nodeId": "45:747",
+      "react": [
+        "StatusCard"
+      ]
+    },
+    "Virena / Switch": {
+      "nodeId": "6:111",
+      "react": [
+        "Shared.Toggle"
+      ],
+      "catalog": [
+        "/?tab=components&component=Boris%20%2F%20Switch",
+        "/components?component=Boris%20%2F%20Switch"
+      ]
+    },
+    "Virena / Terms": {
+      "nodeId": "544:176491"
+    },
+    "Virena / TimeRing": {
+      "nodeId": "395:1544",
+      "react": [
+        "TimeRing"
+      ]
+    },
+    "Virena / Toolbar": {
+      "nodeId": "46:881",
+      "react": [
+        "CatalogToolbar",
+        "SegmentedTabs",
+        "InvitationAttention"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Toolbar"
+      ]
+    },
+    "Virena / Tooltip": {
+      "nodeId": "6:1612",
+      "react": [
+        "FinanceInfo"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Tooltip"
+      ]
+    },
+    "Virena / TreeArrow": {
+      "nodeId": "544:30717"
+    },
+    "Virena / TreeMemberState": {
+      "nodeId": "46:6078",
+      "react": [
+        "TreeMemberState"
+      ]
+    },
+    "Virena / TreeNavIcon": {
+      "nodeId": "46:5683",
+      "react": [
+        "TreeArrow",
+        "TreeNavIcon"
+      ]
+    },
+    "Virena / Trend": {
+      "nodeId": "544:64152"
+    },
+    "Virena / Wallet": {
+      "nodeId": "6:1892",
+      "react": [
+        "FinanceWallet"
+      ],
+      "catalog": [
+        "/?tab=components&component=Virena%20%2F%20Wallet"
+      ]
+    },
+    "Virena / WishlistIcon": {
+      "nodeId": "46:456",
+      "react": [
+        "WishlistHeart",
+        "WishlistIcon"
+      ]
+    },
+    "Virena / WishlistNotice": {
+      "nodeId": "441:19958",
+      "react": [
+        "WishlistNotice"
+      ]
+    },
+    "Virena / Авторизация при оформлении": {
+      "nodeId": "263:80103",
+      "sourceReact": "Checkout + GuestCheckout"
+    },
+    "Virena / Доступный баланс и реквизиты": {
+      "nodeId": "600:320355",
+      "sourceReact": "FinanceWallet"
+    },
+    "Virena / Иконка шапки": {
+      "nodeId": "583:87062"
+    },
+    "Virena / Карточка адресов доставки": {
+      "nodeId": "263:83474",
+      "sourceReact": "StoreAccountAddresses"
+    },
+    "Virena / Карточка бинарных начислений": {
+      "nodeId": "600:320352",
+      "sourceReact": "BinaryCard"
+    },
+    "Virena / Карточка ближайших событий": {
+      "nodeId": "600:316935",
+      "sourceReact": "OverviewSidebar"
+    },
+    "Virena / Карточка быстрых действий": {
+      "nodeId": "600:316783",
+      "sourceReact": "OverviewSidebar"
+    },
+    "Virena / Карточка возможностей партнёрства": {
+      "nodeId": "600:320351",
+      "sourceReact": "OverviewCards"
+    },
+    "Virena / Карточка годового бонуса": {
+      "nodeId": "600:320343",
+      "sourceReact": "AnnualBonus"
+    },
+    "Virena / Карточка карьеры Virena": {
+      "nodeId": "600:320346",
+      "sourceReact": "PartnerDashboard + CareerDetails"
+    },
+    "Virena / Карточка команды": {
+      "nodeId": "600:320342",
+      "sourceReact": "OverviewTeam"
+    },
+    "Virena / Карточка первых шагов": {
+      "nodeId": "600:320350",
+      "sourceReact": "OverviewCards"
+    },
+    "Virena / Карточка последних заказов": {
+      "nodeId": "600:316937",
+      "sourceReact": "OverviewCards"
+    },
+    "Virena / Карточка спонсора": {
+      "nodeId": "600:316936",
+      "sourceReact": "OverviewCards"
+    },
+    "Virena / Карточка структуры": {
+      "nodeId": "600:320347",
+      "sourceReact": "OverviewBinary"
+    },
+    "Virena / Карточка счетов": {
+      "nodeId": "544:78558",
+      "sourceReact": "Finance"
+    },
+    "Virena / Лента событий": {
+      "nodeId": "600:316938",
+      "sourceReact": "OverviewFeed"
+    },
+    "Virena / Логотип шапки": {
+      "nodeId": "583:87063"
+    },
+    "Virena / Настройка Telegram для уведомлений": {
+      "nodeId": "564:114738",
+      "sourceReact": "NotificationCenter"
+    },
+    "Virena / Настройка каналов уведомлений": {
+      "nodeId": "564:114598",
+      "sourceReact": "NotificationCenter"
+    },
+    "Virena / Начисления за период": {
+      "nodeId": "600:320353",
+      "sourceReact": "FinanceIncome"
+    },
+    "Virena / Обязательные письма": {
+      "nodeId": "564:114697",
+      "sourceReact": "NotificationCenter"
+    },
+    "Virena / Ожидаемые начисления": {
+      "nodeId": "600:320354",
+      "sourceReact": "FinanceDashboard"
+    },
+    "Virena / Панель приглашений": {
+      "nodeId": "600:320349",
+      "sourceReact": "PartnerDashboard + ReferralLinks"
+    },
+    "Virena / Сводка статуса": {
+      "nodeId": "600:320345",
+      "sourceReact": "StatusCard"
+    },
+    "Virena / Статус профиля в шапке": {
+      "nodeId": "588:271217"
+    },
+    "Virena / Финансовая сводка": {
+      "nodeId": "600:320348",
+      "sourceReact": "OverviewFinances"
+    },
+    "Virena / Шаблоны уведомлений": {
+      "nodeId": "564:114761",
+      "sourceReact": "NotificationCenter"
+    },
+    "Virena / Карточка новости": {
+      "nodeId": "618:308884",
+      "sourceReact": "News.Card"
+    },
+    "Virena / Содержимое новости": {
+      "nodeId": "618:310603",
+      "sourceReact": "News.Card"
+    },
+    "Virena / Показатель в карточке": {
+      "nodeId": "611:8",
+      "sourceReact": "Metrics"
+    },
+    "Virena / Показатель покупок": {
+      "nodeId": "618:311734",
+      "sourceReact": "Orders"
+    },
+    "Virena / День мини-календаря": {
+      "nodeId": "618:311794",
+      "sourceReact": "CalendarDay"
+    },
+    "Virena / Сводка покупок": {
+      "nodeId": "618:322992",
+      "sourceReact": "Orders"
+    },
+    "Virena / Поле с подписью": {
+      "nodeId": "618:399272",
+      "sourceReact": "ProfileField"
+    },
+    "Virena / Строка с составным значением": {
+      "nodeId": "618:430420",
+      "sourceReact": "Facts"
+    },
+    "Virena / Показатель сети": {
+      "nodeId": "616:162440",
+      "sourceReact": "Metrics"
+    },
+    "Virena / Компактная строка характеристик": {
+      "nodeId": "611:70",
+      "sourceReact": "FactRow"
+    },
+    "Virena / Финансовый показатель": {
+      "nodeId": "611:124",
+      "sourceReact": "OverviewFinances"
+    },
+    "Virena / Подпись поля": {
+      "nodeId": "602:164130",
+      "react": [
+        "ProfileSelect"
+      ]
+    },
+    "Virena / Копирование ID": {
+      "nodeId": "618:487411",
+      "react": [
+        "InlineCopyButton"
+      ]
+    },
+    "Virena / Language chip": {
+      "nodeId": "618:494127",
+      "react": [
+        "LanguageChip"
+      ]
+    },
+    "Virena / Раскрывающийся блок": {
+      "nodeId": "618:505669",
+      "react": [
+        "Disclosure",
+        "CheckoutItemsDisclosure"
+      ]
+    }
+  }
+}

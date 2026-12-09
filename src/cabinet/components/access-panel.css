@@ -1,0 +1,18 @@
+.access-panel { min-width:0;display:grid;justify-items:start;margin-inline:auto;width:min(100%,560px);gap:var(--tree-lg,16px) }
+.access-panel.is-standalone { min-height:100dvh;align-content:center;justify-items:center;padding:var(--cab-card-inset,24px);box-sizing:border-box }
+.access-panel.is-standalone > .cabinet-error-state { min-height:0 }
+.access-brand { width:112px }
+.access-card { box-sizing:border-box;width:100%;display:grid;gap:var(--tree-lg,16px);padding:var(--cab-card-inset,24px);background:var(--lab-surface);border:1px solid var(--content-card-line);border-radius:var(--cab-radius,24px) }
+.access-card :is(h2,p) { margin:0 }
+.access-card h2 { font-size:var(--cab-card-title);line-height:1.2 }
+.access-service { color:var(--lab-muted);font-size:var(--overview-label) }
+.access-price { display:flex;align-items:baseline;gap:var(--tree-sm,8px);flex-wrap:wrap }
+.access-price strong { font-size:var(--cab-card-title) }
+.access-price span { color:var(--lab-muted) }
+.access-actions { display:flex;flex-wrap:wrap;gap:var(--tree-sm,8px) }
+.access-actions:empty { display:none }
+
+.access-restriction-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--lab-error-surface);color:var(--lab-error)}
+
+.access-panel>.cabinet-error-state {width:100%;box-sizing:border-box}
+

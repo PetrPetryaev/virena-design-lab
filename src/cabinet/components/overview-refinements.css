@@ -1,9 +1,9 @@
 /* Overview typography: 12 labels, 14 body/actions, 18 card titles, 24 identity/metrics.
    Page heading is the fifth level (32), defined by the cabinet shell. */
-.overview-comparison{--overview-label:12px;--overview-body:14px;--overview-title:18px;--overview-value:24px}
+.overview-comparison{--overview-label:var(--type-body);--overview-body:var(--type-body);--overview-title:var(--type-title);--overview-value:var(--type-title)}
 .overview-comparison .overview-profile-meta dt,.overview-comparison .overview-eyebrow{font-size:var(--overview-label)}
-.overview-comparison .overview-profile-meta dd,.overview-comparison .overview-profile-meta .overview-chip,.overview-comparison .overview-status-term,.overview-comparison .partner-stat p,.overview-comparison .partner-stat dl>div,.overview-comparison .partner-stat-title h3{font-size:var(--overview-body)}
-.overview-comparison .overview-notice h3,.overview-comparison .overview-option h3{font-size:var(--overview-title)}
+.overview-comparison .overview-profile-meta dd,.overview-comparison .overview-status-term,.overview-comparison .partner-stat p,.overview-comparison .partner-stat dl>div,.overview-comparison .partner-stat-title h3{font-size:var(--overview-body)}
+.overview-comparison .overview-notice h3,.overview-comparison .overview-option h3,.email-reminder .banner-copy h3{font-size:var(--type-title);line-height:1.4}
 .overview-comparison .partner-stat-value{font-size:var(--overview-value)}
 .overview-comparison .partner-business-grid .partner-stat-value{font-size:var(--overview-title)}
 .overview-comparison .overview-profile-meta dd{flex-wrap:wrap;gap:8px}
@@ -374,3 +374,51 @@
 .overview-page-skeleton>div span {display:block;background:var(--lab-skeleton);border-radius:8px;width:68%;height:20px;flex:none}
 .overview-page-skeleton>div span:nth-child(2){width:45%;height:28px}.overview-page-skeleton>div span:nth-child(3){width:48%;height:16px}.overview-page-skeleton>div span:nth-child(4){width:30%;height:40px}
 .overview-page-skeleton>div:first-child span:first-child {width:72px;height:72px;border-radius:50%}
+
+:is(.overview-comparison,.email-reminder) .banner-copy p {font-size:var(--type-body);line-height:1.42857143}
+
+
+.pd-orders-with-thumbnails {container-type:inline-size}
+.pd-orders-with-thumbnails .pd-overview-list button {
+ grid-template-areas:"number products amount" "date products amount";
+ grid-template-columns:minmax(0,1fr) auto auto;
+ align-items:center;
+ column-gap:var(--tree-sm);
+}
+.pd-orders-with-thumbnails button > strong {grid-area:number}
+.pd-orders-with-thumbnails button > small {grid-area:date}
+.pd-orders-with-thumbnails button > span {grid-area:amount;white-space:nowrap}
+.pd-orders-with-thumbnails .order-thumbnails {grid-area:products;width:max-content;justify-self:end}
+@container (width > 360px) {
+ .pd-recent-orders .pd-overview-list {grid-template-columns:minmax(0,1fr) auto auto;column-gap:var(--tree-sm)}
+ .pd-orders-with-thumbnails .pd-overview-list :is(li,button) {
+  display:grid;grid-column:1/-1;grid-template-columns:subgrid;
+ }
+ .pd-recent-orders button > span {text-align:end}
+}
+@container (max-width:360px) {
+ .pd-orders-with-thumbnails .pd-overview-list button {
+  grid-template-areas:"number products" "date products" "amount products";
+  grid-template-columns:minmax(0,1fr) auto;
+ }
+}
+
+
+[data-gumloop-trial] .overview-page-skeleton {
+ grid-template-columns:minmax(0,3fr) minmax(0,2fr);
+ gap:var(--ov-md);
+}
+[data-gumloop-trial] .overview-page-skeleton > div:first-child {
+ min-height:0;
+ flex-direction:row;
+ align-items:center;
+ padding:var(--ov-md);
+}
+[data-gumloop-trial] .overview-page-skeleton > div:first-child span:nth-child(3) {display:none}
+[data-gumloop-trial] .overview-page-skeleton > div:first-child span:nth-child(2) {width:26%}
+[data-gumloop-trial] .overview-page-skeleton > div:first-child span:last-child {margin-inline-start:auto;width:12%}
+[data-gumloop-trial] .overview-page-skeleton > div:nth-child(2) {grid-column:auto;min-height:300px}
+@container(max-width:780px) {
+ [data-gumloop-trial] .overview-page-skeleton {grid-template-columns:minmax(0,1fr)}
+}
+.pd-member-extra .overview-sponsor-error {display:flex;align-items:center;gap:var(--ov-sm);flex-wrap:wrap}

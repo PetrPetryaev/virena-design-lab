@@ -1,0 +1,1689 @@
+{
+  "fileKey": "lsRChqWaDILGitU0fIsDaU",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "cabinet": {
+    "pageId": "6:3066",
+    "states": [
+      {
+        "route": "?tab=cabinet&page=overview&authReview=email-reminder",
+        "name": "TES-741 · Напоминание о подтверждении email",
+        "nodeId": "471:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=newcomer",
+        "name": "TES-741 · Напоминание в кабинете",
+        "nodeId": "467:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&menu=profile&treeScenario=own-cells",
+        "name": "TES-739 · Профиль и переключение ячеек",
+        "nodeId": "472:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&treeScenario=own-cells",
+        "name": "TES-739 · Треугольник",
+        "nodeId": "470:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&menu=services",
+        "name": "TES-739 · Сервисы",
+        "nodeId": "473:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&menu=theme",
+        "name": "TES-739 · Тема",
+        "nodeId": "468:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=client",
+        "name": "TES-739 · Кабинет клиента",
+        "nodeId": "481:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=frozen",
+        "name": "TES-739 · Кабинет при заморозке",
+        "nodeId": "596:125140"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=deactivated",
+        "name": "TES-739 · Деактивированная ячейка",
+        "nodeId": "475:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&accountAccess=blocked",
+        "name": "TES-739 · Аккаунт заблокирован",
+        "nodeId": "474:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&menu=profile",
+        "name": "TES-739 · Меню профиля",
+        "nodeId": "477:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&menu=language",
+        "name": "TES-739 · Языки",
+        "nodeId": "555:67573"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&menu=notifications",
+        "name": "TES-739 · Колокольчик",
+        "nodeId": "476:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=verification",
+        "name": "TES-739 · Финансы · перед первым выводом",
+        "nodeId": "479:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=verification&intent=identity",
+        "name": "TES-739 · Налоговый статус и тип документа",
+        "nodeId": "526:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=verification&identityStep=documents&identityDocument=passport&intent=identity",
+        "name": "TES-739 · Паспорт · страница с фото",
+        "nodeId": "478:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=verification&identityStep=documents&identityFiles=filled&intent=identity",
+        "name": "TES-739 · ID-карта · обе стороны загружены",
+        "nodeId": "570:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=verification&identityStep=documents&intent=identity",
+        "name": "TES-739 · ID-карта · обе стороны",
+        "nodeId": "569:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=verification&identityStep=selfie&intent=identity",
+        "name": "TES-739 · Селфи с документом",
+        "nodeId": "487:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=verification&identityStep=selfie&identityFiles=filled&intent=identity",
+        "name": "TES-739 · Селфи · квадратное фото",
+        "nodeId": "599:126046"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=verification-pending&intent=identity",
+        "name": "TES-739 · Документы на проверке",
+        "nodeId": "573:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=verification-rejected&intent=identity",
+        "name": "TES-739 · Документы отклонены",
+        "nodeId": "489:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=verification-rejected&identityStep=retry&intent=identity",
+        "name": "TES-739 · Повторная загрузка · оборот ID-карты",
+        "nodeId": "572:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=verification-approved&intent=identity",
+        "name": "TES-739 · Личность подтверждена",
+        "nodeId": "488:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=partner&overviewLayout=cover",
+        "name": "TES-740 · Партнёр · Профиль и сводка",
+        "nodeId": "558:67573"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=partner&overviewLayout=desk",
+        "name": "TES-740 · Партнёр · Рабочая сводка",
+        "nodeId": "530:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=newcomer&overviewLayout=cover",
+        "name": "TES-740 · Новичок · Профиль и сводка",
+        "nodeId": "482:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=newcomer&overviewLayout=desk",
+        "name": "TES-740 · Новичок · Рабочая сводка",
+        "nodeId": "491:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=client&overviewLayout=cover",
+        "name": "TES-740 · Клиент · Профиль и сводка",
+        "nodeId": "494:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=client&overviewLayout=desk",
+        "name": "TES-740 · Клиент · Рабочая сводка",
+        "nodeId": "492:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&inviteReview=1",
+        "name": "TES-740 · Главная партнёра",
+        "nodeId": "498:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&intent=invite",
+        "name": "TES-740 · Окно приглашений на телефоне",
+        "nodeId": "598:126046"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&overviewScenario=renewal-no-funds",
+        "name": "TES-740 · Недостаточно средств для автопродления",
+        "nodeId": "597:125140"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&overviewScenario=sponsor-company",
+        "name": "TES-740 · Спонсор — компания",
+        "nodeId": "574:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&overviewScenario=sponsor-unavailable",
+        "name": "TES-740 · Спонсор недоступен",
+        "nodeId": "557:67573"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&overviewScenario=inheritance",
+        "name": "TES-740 · Оформляется наследство",
+        "nodeId": "556:67573"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&intent=career-max",
+        "name": "TES-740 · Максимальный ранг",
+        "nodeId": "527:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&intent=career-overdue",
+        "name": "TES-740 · Норматив пропущен",
+        "nodeId": "576:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=partner-no-package",
+        "name": "TES-740 · Партнёр без статуса",
+        "nodeId": "497:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=grace",
+        "name": "TES-740 · Льготное окно",
+        "nodeId": "528:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=partner-no-package&invitationsScenario=empty",
+        "name": "TES-740 · Команда без приглашённых",
+        "nodeId": "561:67573"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&financeScenario=package-start",
+        "name": "TES-740 · Начальный → Стандарт",
+        "nodeId": "578:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&financeScenario=package-standard",
+        "name": "TES-740 · Стандарт → Профи",
+        "nodeId": "502:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&financeScenario=package-pro",
+        "name": "TES-740 · Профи → ВИП",
+        "nodeId": "594:107944"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&financeScenario=package-vip",
+        "name": "TES-740 · ВИП → Супер ВИП",
+        "nodeId": "575:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&financeScenario=supervip",
+        "name": "TES-740 · Супер ВИП",
+        "nodeId": "500:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&overviewScenario=loading",
+        "name": "TES-740 · Загрузка",
+        "nodeId": "499:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&overviewScenario=profile-error",
+        "name": "TES-740 · Ошибка профиля",
+        "nodeId": "501:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&overviewScenario=sponsor-error",
+        "name": "TES-740 · Ошибка спонсора",
+        "nodeId": "504:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&financeScenario=expiring",
+        "name": "TES-740 · Скоро продление",
+        "nodeId": "580:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&financeScenario=upgrade-150",
+        "name": "TES-740 · Апгрейд: 91–180 дней",
+        "nodeId": "505:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&financeScenario=upgrade-300",
+        "name": "TES-740 · Апгрейд: после 180 дней",
+        "nodeId": "508:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&menu=notifications&member=client",
+        "name": "TES-735 · Колокольчик клиента",
+        "nodeId": "509:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=notifications&intent=settings",
+        "name": "TES-735 · Каналы уведомлений",
+        "nodeId": "513:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=notifications&intent=email",
+        "name": "TES-735 · Письмо",
+        "nodeId": "510:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=notifications&intent=telegram",
+        "name": "TES-735 · Сообщение Telegram",
+        "nodeId": "512:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=access&intent=restore",
+        "name": "TES-734 · Активность закончилась",
+        "nodeId": "511:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=access&intent=grace",
+        "name": "TES-734 · Льготное окно",
+        "nodeId": "514:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=access&intent=upgrade",
+        "name": "TES-734 · Нужен статус «Профи»",
+        "nodeId": "507:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=access&intent=pulse",
+        "name": "TES-734 · Доступ к Virena Pulse",
+        "nodeId": "520:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=access&intent=pulse-renewal&surface=product",
+        "name": "TES-734 · Virena Pulse · продление",
+        "nodeId": "193:2"
+      },
+      {
+        "route": "?tab=cabinet&page=links&intent=create",
+        "name": "TES-756 · Конструктор ссылки",
+        "nodeId": "563:67573"
+      },
+      {
+        "route": "?tab=cabinet&page=links&linksScenario=empty",
+        "name": "TES-756 · Нет ссылок",
+        "nodeId": "194:2"
+      },
+      {
+        "route": "?tab=cabinet&page=links&linksScenario=loading",
+        "name": "TES-756 · Загрузка",
+        "nodeId": "195:2"
+      },
+      {
+        "route": "?tab=cabinet&page=links&linksScenario=error",
+        "name": "TES-756 · Ошибка загрузки",
+        "nodeId": "197:2"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&inviteReview=1",
+        "name": "TES-743 · Путь от приглашения до оплаты",
+        "nodeId": "559:67573"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&intent=attention",
+        "name": "TES-743 · Требуют внимания",
+        "nodeId": "203:2"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&intent=stage%3Ainvited",
+        "name": "TES-743 · Приглашены",
+        "nodeId": "202:2"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&intent=stage%3Ablocked",
+        "name": "TES-743 · Заблокированы",
+        "nodeId": "212:2"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&intent=stage%3Ainactive",
+        "name": "TES-743 · Неактивны",
+        "nodeId": "209:2"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&intent=filling_01",
+        "name": "TES-743 · Заполняет данные",
+        "nodeId": "213:2"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&intent=inheritance_01",
+        "name": "TES-743 · Оформляется наследство",
+        "nodeId": "582:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&intent=alexandra92_extra",
+        "name": "TES-743 · Ваша ячейка",
+        "nodeId": "539:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&invitationsScenario=outside",
+        "name": "TES-743 · Вне вашей структуры",
+        "nodeId": "215:2"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&invitationsScenario=empty",
+        "name": "TES-743 · Пустой список",
+        "nodeId": "216:2"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&invitationsScenario=many",
+        "name": "TES-743 · Подгрузка списка",
+        "nodeId": "217:2"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&invitationsScenario=long",
+        "name": "TES-743 · Длинные данные",
+        "nodeId": "537:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&invitationsScenario=loading",
+        "name": "TES-743 · Загрузка",
+        "nodeId": "231:2"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&invitationsScenario=error",
+        "name": "TES-743 · Ошибка загрузки",
+        "nodeId": "233:2"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&invitationsScenario=calculating",
+        "name": "TES-743 · Идёт расчёт",
+        "nodeId": "234:2"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&invitationsScenario=deleted",
+        "name": "TES-743 · Удалена регистрация",
+        "nodeId": "535:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&invitationsScenario=action-error",
+        "name": "TES-743 · Ошибка действия",
+        "nodeId": "541:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&intent=anna_m",
+        "name": "TES-743 · Карточка приглашённого",
+        "nodeId": "581:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&intent=irina_demo",
+        "name": "TES-743 · Приглашённый ждёт оплаты",
+        "nodeId": "242:2496"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&intent=pavel_demo",
+        "name": "TES-743 · Приглашённый с недавним напоминанием",
+        "nodeId": "579:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&invitationsScenario=action-error&intent=irina_demo",
+        "name": "TES-743 · Ошибка напоминания",
+        "nodeId": "586:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&member=newcomer",
+        "name": "TES-743 · Новичок",
+        "nodeId": "245:2496"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&member=client",
+        "name": "TES-743 · Клиент",
+        "nodeId": "246:2496"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&member=partner-no-package",
+        "name": "TES-743 · Партнёр без статуса",
+        "nodeId": "247:2496"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&member=grace",
+        "name": "TES-743 · Льготное окно",
+        "nodeId": "249:2496"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&member=frozen",
+        "name": "TES-743 · Заморозка",
+        "nodeId": "253:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&member=deactivated",
+        "name": "TES-743 · Деактивация",
+        "nodeId": "252:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&invitationsScenario=single",
+        "name": "TES-743 · Один",
+        "nodeId": "257:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&invitationsScenario=deleted&intent=irina_demo",
+        "name": "TES-743 · Регистрация удалена",
+        "nodeId": "259:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&intent=register&inviteReview=1",
+        "name": "TES-742 · Пригласить участника",
+        "nodeId": "538:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=single&intent=register-extra",
+        "name": "TES-742 · Своя нижняя ячейка",
+        "nodeId": "255:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=slot-taken&intent=register-extra",
+        "name": "TES-742 · Место уже занято",
+        "nodeId": "540:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=own-cells",
+        "name": "TES-742 · Мои ячейки",
+        "nodeId": "258:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=cell-states",
+        "name": "TES-742 · Состояния ячеек",
+        "nodeId": "261:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&intent=member%3ALL",
+        "name": "TES-742 · Карточка без финансов",
+        "nodeId": "262:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&member=newcomer",
+        "name": "TES-742 · Первая покупка",
+        "nodeId": "264:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&member=client",
+        "name": "TES-742 · Только для партнёров",
+        "nodeId": "266:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&member=partner-no-package",
+        "name": "TES-742 · Без статуса",
+        "nodeId": "269:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&member=grace",
+        "name": "TES-742 · Льготное окно",
+        "nodeId": "267:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&member=frozen",
+        "name": "TES-742 · Заморозка",
+        "nodeId": "585:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&member=deactivated",
+        "name": "TES-742 · Деактивация",
+        "nodeId": "268:8606"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=denied",
+        "name": "TES-742 · Нет доступа",
+        "nodeId": "270:17217"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=calculating",
+        "name": "TES-742 · Идёт расчёт",
+        "nodeId": "587:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=participants&intent=member%3AL",
+        "name": "TES-742 · Карточка участника",
+        "nodeId": "275:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&intent=member%3AL",
+        "name": "TES-742 · Карточка участника в дереве",
+        "nodeId": "584:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&intent=participant%3AL",
+        "name": "TES-742 · Ветка участника",
+        "nodeId": "274:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&intent=register",
+        "name": "TES-742 · Регистрация участника",
+        "nodeId": "592:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=extra-slots&intent=register-extra",
+        "name": "TES-742 · Регистрация дополнительной ячейки",
+        "nodeId": "276:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=empty",
+        "name": "TES-742 · Пустая структура",
+        "nodeId": "272:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=single",
+        "name": "TES-742 · Один участник",
+        "nodeId": "279:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=loading",
+        "name": "TES-742 · Загрузка",
+        "nodeId": "278:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=error",
+        "name": "TES-742 · Ошибка загрузки",
+        "nodeId": "284:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=save-error",
+        "name": "TES-742 · Ошибка сохранения",
+        "nodeId": "591:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=registration-error",
+        "name": "TES-742 · Ошибка регистрации",
+        "nodeId": "553:67573"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=extra-slots",
+        "name": "TES-742 · Свободные свои ячейки",
+        "nodeId": "281:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=slot-taken",
+        "name": "TES-742 · Место уже заняли",
+        "nodeId": "542:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=participants&participantsScenario=empty",
+        "name": "TES-742 · Пусто",
+        "nodeId": "280:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=participants&participantsScenario=single",
+        "name": "TES-742 · Один участник",
+        "nodeId": "286:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=participants&participantsScenario=long",
+        "name": "TES-742 · Длинные данные",
+        "nodeId": "287:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=participants&participantsScenario=loading",
+        "name": "TES-742 · Загрузка",
+        "nodeId": "291:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=participants&participantsScenario=error",
+        "name": "TES-742 · Ошибка",
+        "nodeId": "288:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&treeScenario=registration-error&intent=register",
+        "name": "TES-742 · Ошибка регистрации",
+        "nodeId": "552:67573"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=ready",
+        "name": "TES-755 · Три ячейки",
+        "nodeId": "292:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=free",
+        "name": "TES-755 · Свободное место",
+        "nodeId": "290:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=occupied",
+        "name": "TES-755 · Место занято",
+        "nodeId": "289:17794"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=collision",
+        "name": "TES-755 · Место заняли до активации",
+        "nodeId": "294:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=no-triangle-free",
+        "name": "TES-755 · Без треугольника · есть свободные места",
+        "nodeId": "295:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=no-triangle-occupied",
+        "name": "TES-755 · Без треугольника · места заняты",
+        "nodeId": "297:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=no-triangle-client",
+        "name": "TES-755 · Без треугольника · клиент",
+        "nodeId": "296:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=partner",
+        "name": "TES-755 · Партнёр",
+        "nodeId": "301:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=partner-no-package",
+        "name": "TES-755 · Без статуса",
+        "nodeId": "300:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=grace",
+        "name": "TES-755 · Льготное окно",
+        "nodeId": "298:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=frozen",
+        "name": "TES-755 · Заморожена",
+        "nodeId": "299:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=deactivated",
+        "name": "TES-755 · Деактивирована",
+        "nodeId": "303:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=registered",
+        "name": "TES-755 · На активации",
+        "nodeId": "302:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=client",
+        "name": "TES-755 · Клиент",
+        "nodeId": "309:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=error",
+        "name": "TES-755 · Ошибка загрузки",
+        "nodeId": "308:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=switch-error",
+        "name": "TES-755 · Ошибка перехода в ячейку",
+        "nodeId": "522:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=open-error",
+        "name": "TES-755 · Ошибка открытия ячейки",
+        "nodeId": "523:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=login-error",
+        "name": "TES-755 · Логин занят",
+        "nodeId": "521:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=transfer-error",
+        "name": "TES-755 · Ошибка перевода",
+        "nodeId": "518:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleScenario=statistics-error",
+        "name": "TES-755 · Ошибка загрузки статистики",
+        "nodeId": "524:18460"
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleLayout=inspector",
+        "name": "TES-755 · Ячейки и показатели",
+        "nodeId": "311:17803",
+        "archived": true
+      },
+      {
+        "route": "?tab=cabinet&page=triangle&triangleLayout=balances",
+        "name": "TES-755 · Балансы ячеек",
+        "nodeId": "316:17803",
+        "archived": true
+      },
+      {
+        "route": "?tab=cabinet&page=upline&uplineScenario=company",
+        "name": "TES-759 · Спонсор — компания",
+        "nodeId": "315:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=upline&uplineScenario=unavailable",
+        "name": "TES-759 · Спонсор недоступен",
+        "nodeId": "312:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=upline&uplineScenario=anonymous",
+        "name": "TES-759 · Спонсор обезличен",
+        "nodeId": "314:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=upline&uplineScenario=inheritance",
+        "name": "TES-759 · Оформляется наследство",
+        "nodeId": "313:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=upline&uplineScenario=lower",
+        "name": "TES-759 · Спонсор нижней ячейки",
+        "nodeId": "319:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=key-partners&intent=career",
+        "name": "TES-758 · Карьерный рост",
+        "nodeId": "318:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=key-partners&intent=sales",
+        "name": "TES-758 · Личные продажи",
+        "nodeId": "323:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=key-partners&intent=loss",
+        "name": "TES-758 · Кого теряем",
+        "nodeId": "325:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=key-partners&keyPartnersScenario=empty",
+        "name": "TES-758 · Нет партнёров",
+        "nodeId": "326:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=key-partners&keyPartnersScenario=loading",
+        "name": "TES-758 · Загрузка",
+        "nodeId": "324:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=key-partners&keyPartnersScenario=error",
+        "name": "TES-758 · Ошибка загрузки",
+        "nodeId": "321:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=statistics&intent=link%3Abase",
+        "name": "TES-757 · Карточка базовой ссылки",
+        "nodeId": "322:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=statistics&intent=first",
+        "name": "TES-757 · Первая линия",
+        "nodeId": "327:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=statistics&intent=tree",
+        "name": "TES-757 · Вся структура",
+        "nodeId": "328:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=statistics&intent=volume",
+        "name": "TES-757 · Объём",
+        "nodeId": "334:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=statistics&statisticsScenario=empty",
+        "name": "TES-757 · Нет статистики",
+        "nodeId": "331:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=statistics&statisticsScenario=loading",
+        "name": "TES-757 · Загрузка",
+        "nodeId": "329:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=statistics&statisticsScenario=error",
+        "name": "TES-757 · Ошибка загрузки",
+        "nodeId": "332:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=october-close",
+        "name": "TES-744 · 2/16 · Сверить ближайшую выплату и расчёт бинара",
+        "nodeId": "333:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=status-return",
+        "name": "TES-744 · 3/16 · Посмотреть влияние возврата на статус",
+        "nodeId": "330:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeView=history&financeTab=points",
+        "name": "TES-744 · 5/16 · Посмотреть закрытие циклов и сгорание баллов",
+        "nodeId": "335:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=review-transfer",
+        "name": "TES-744 · 6/16 · Перевести средства участнику",
+        "nodeId": "336:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeView=history&financeTab=requests&financeScenario=request-accepted",
+        "name": "TES-744 · 13/16 · Отозвать принятую заявку",
+        "nodeId": "337:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=password-locked",
+        "name": "TES-744 · 14/16 · Проверить ограничение после пяти попыток",
+        "nodeId": "343:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=debt",
+        "name": "TES-744 · 15/16 · Проверить действия при задолженности",
+        "nodeId": "344:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&member=client",
+        "name": "TES-744 · 16/16 · Проверить доступные клиенту счета",
+        "nodeId": "340:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&calendarView=week",
+        "name": "TES-747 · Неделя",
+        "nodeId": "339:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&event=product-webinar&calendarReview=before-webinar",
+        "name": "TES-747 · Событие с напоминанием",
+        "nodeId": "545:45019"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&event=missing",
+        "name": "TES-747 · Событие не найдено",
+        "nodeId": "342:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&calendarView=month",
+        "name": "TES-747 · Месяц",
+        "nodeId": "341:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&calendarView=day",
+        "name": "TES-747 · День",
+        "nodeId": "560:67573"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&calendarView=list",
+        "name": "TES-747 · Список",
+        "nodeId": "350:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&calendarScenario=loading",
+        "name": "TES-747 · Загрузка",
+        "nodeId": "566:79681"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&calendarScenario=partial",
+        "name": "TES-747 · Часть событий не загружена",
+        "nodeId": "590:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&calendarScenario=empty",
+        "name": "TES-747 · Нет событий",
+        "nodeId": "565:79681"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&calendarScenario=error",
+        "name": "TES-747 · Ошибка загрузки",
+        "nodeId": "589:85246"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&event=product-webinar",
+        "name": "TES-747 · Вебинар по продукту",
+        "nodeId": "352:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&event=partner-qa",
+        "name": "TES-747 · Вопросы о партнёрстве",
+        "nodeId": "351:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&event=partner-briefing",
+        "name": "TES-747 · Брифинг для партнёров",
+        "nodeId": "359:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&event=team-meeting",
+        "name": "TES-747 · Встреча команды",
+        "nodeId": "360:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&event=special-offer",
+        "name": "TES-747 · Предложение для партнёров",
+        "nodeId": "593:90772"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar&event=cancelled-meeting",
+        "name": "TES-747 · Встреча с командой",
+        "nodeId": "357:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=learning&intent=lesson%3Abusiness-center",
+        "name": "TES-748 · Урок, материалы и тест",
+        "nodeId": "358:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=learning&intent=test&learningCompleted=3",
+        "name": "TES-748 · Проверка знаний",
+        "nodeId": "354:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=learning&intent=course%3Amember",
+        "name": "TES-748 · Бесплатный урок платного курса",
+        "nodeId": "355:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=learning&intent=team",
+        "name": "TES-748 · Результаты команды",
+        "nodeId": "361:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=learning&member=frozen",
+        "name": "TES-748 · Обучение при заморозке",
+        "nodeId": "368:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=learning&member=deactivated",
+        "name": "TES-748 · Купленные курсы после деактивации",
+        "nodeId": "362:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=learning&learningCompleted=1",
+        "name": "TES-748 · Курс в процессе",
+        "nodeId": "369:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=learning&learningCompleted=0&intent=lesson%3Abusiness-center",
+        "name": "TES-748 · Навигация по Бизнес-центру",
+        "nodeId": "365:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=learning&learningCompleted=1&intent=lesson%3Aprofile",
+        "name": "TES-748 · Как изменить личные данные",
+        "nodeId": "363:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=learning&learningCompleted=2&intent=lesson%3Ainvitations",
+        "name": "TES-748 · Личные приглашения",
+        "nodeId": "366:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=materials&intent=video%3Aprofile",
+        "name": "TES-749 · Видео и переход к соседним",
+        "nodeId": "364:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=materials&intent=video%3Abusiness-center",
+        "name": "TES-749 · Навигация по Бизнес-центру",
+        "nodeId": "367:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=materials&intent=video%3Ainvitations",
+        "name": "TES-749 · Личные приглашения",
+        "nodeId": "378:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=materials&intent=video%3Afinances",
+        "name": "TES-749 · Баланс и начисления",
+        "nodeId": "377:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=certificates&intent=download%3Acourse-vr-100024",
+        "name": "TES-750 · Язык сертификата за курс",
+        "nodeId": "372:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=certificates&intent=download%3Arank-vr-100024",
+        "name": "TES-750 · Язык сертификата за ранг",
+        "nodeId": "375:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=certificates&intent=public%3Acourse-vr-100024",
+        "name": "TES-750 · Сертификат с выключенной ссылкой",
+        "nodeId": "370:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=certificates&intent=empty",
+        "name": "TES-750 · Нет сертификатов",
+        "nodeId": "371:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=slides&intent=view%3Aabout",
+        "name": "TES-751 · Просмотр слайдов",
+        "nodeId": "373:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=slides&intent=download%3Aabout",
+        "name": "TES-751 · Язык скачивания",
+        "nodeId": "374:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=print-materials&intent=%D0%A0%D0%BE%D0%BB%D0%BB%D0%B0%D0%BF%D1%8B",
+        "name": "TES-752 · Роллапы",
+        "nodeId": "380:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=print-materials&intent=view%3Aleaflet",
+        "name": "TES-752 · Просмотр макета",
+        "nodeId": "381:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=print-materials&intent=download%3Astand",
+        "name": "TES-752 · Язык скачивания",
+        "nodeId": "379:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&intent=offer%3Aexpert-week",
+        "name": "TES-753 · Публичная акция с реферальной ссылкой",
+        "nodeId": "446:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&intent=offer%3Abalance-week",
+        "name": "TES-753 · Акция ещё не началась",
+        "nodeId": "449:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&intent=offer%3Amissing",
+        "name": "TES-753 · Акция не найдена",
+        "nodeId": "447:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&offersScenario=unavailable",
+        "name": "TES-753 · Недоступно по условиям покупки",
+        "nodeId": "443:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&offersScenario=many-new",
+        "name": "TES-753 · Больше девяти новых акций",
+        "nodeId": "448:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&offersTab=upcoming",
+        "name": "TES-753 · Будущие акции",
+        "nodeId": "444:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&offersTab=archive",
+        "name": "TES-753 · Архив акций",
+        "nodeId": "445:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&intent=offer%3Aexpert-workshop",
+        "name": "TES-753 · Условия недоступной акции",
+        "nodeId": "452:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&offersScenario=loading",
+        "name": "TES-753 · Загрузка",
+        "nodeId": "456:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&offersScenario=error",
+        "name": "TES-753 · Ошибка загрузки",
+        "nodeId": "450:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&offersScenario=empty",
+        "name": "TES-753 · Нет акций",
+        "nodeId": "453:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&offersScenario=eligible",
+        "name": "TES-753 · Условия выполнены",
+        "nodeId": "451:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&offersScenario=no-cover",
+        "name": "TES-753 · Без баннера",
+        "nodeId": "454:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&offersScenario=russian-only",
+        "name": "TES-753 · Перевод отсутствует",
+        "nodeId": "455:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&offersScenario=more-error&offersTab=archive",
+        "name": "TES-753 · Ошибка дозагрузки архива",
+        "nodeId": "457:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=offers&offersScenario=all-read",
+        "name": "TES-753 · Все просмотрены",
+        "nodeId": "458:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=locations&point=showrooms-3&view=map",
+        "name": "TES-754 · График с перерывом",
+        "nodeId": "462:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=locations&view=map&city=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0",
+        "name": "TES-754 · Карта шоу-румов",
+        "nodeId": "567:79681"
+      },
+      {
+        "route": "?tab=cabinet&page=locations&point=sadovaya",
+        "name": "TES-754 · Карточка шоу-рума",
+        "nodeId": "461:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=locations&intent=service",
+        "name": "TES-754 · Список сервисных центров",
+        "nodeId": "460:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=locations&intent=service&view=map&city=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0",
+        "name": "TES-754 · Карта сервисных центров",
+        "nodeId": "463:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=locations&intent=service&point=moscow-service",
+        "name": "TES-754 · Карточка сервисного центра",
+        "nodeId": "465:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=locations&locationsState=loading",
+        "name": "TES-754 · Загрузка",
+        "nodeId": "459:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=locations&locationsState=empty",
+        "name": "TES-754 · Нет точек",
+        "nodeId": "469:17803"
+      },
+      {
+        "route": "?tab=cabinet&page=locations&locationsState=error",
+        "name": "TES-754 · Ошибка загрузки",
+        "nodeId": "466:17803"
+      }
+    ]
+  },
+  "marketplace": {
+    "pageId": "6:3067",
+    "states": [
+      {
+        "route": "?tab=store&page=cart&member=partner&triangleScenario=no-triangle-free",
+        "name": "TES-755 · Первая покупка · корзина",
+        "nodeId": "531:498"
+      },
+      {
+        "route": "?tab=store&page=shop&member=partner-no-package",
+        "name": "TES-760 · Партнёр без статуса",
+        "nodeId": "244:2"
+      },
+      {
+        "route": "?tab=store&page=shop&member=newcomer",
+        "name": "TES-760 · Новичок",
+        "nodeId": "382:498"
+      },
+      {
+        "route": "?tab=store&page=shop&member=deactivated",
+        "name": "TES-760 · Деактивация",
+        "nodeId": "385:498"
+      },
+      {
+        "route": "?tab=store&page=shop&member=grace",
+        "name": "TES-760 · Льготное окно",
+        "nodeId": "384:498"
+      },
+      {
+        "route": "?tab=store&page=shop&member=frozen",
+        "name": "TES-760 · Заморозка",
+        "nodeId": "383:498"
+      },
+      {
+        "route": "?tab=store&page=shop&accountAccess=blocked",
+        "name": "TES-760 · Покупки недоступны",
+        "nodeId": "391:498"
+      },
+      {
+        "route": "?tab=store&page=shop&marketState=unpaid",
+        "name": "TES-760 · Неоплаченный заказ",
+        "nodeId": "392:498"
+      },
+      {
+        "route": "?tab=store&page=shop&marketState=expiring",
+        "name": "TES-760 · Активность заканчивается",
+        "nodeId": "393:498"
+      },
+      {
+        "route": "?tab=store&page=shop&visitor=guest",
+        "name": "TES-760 · Гость",
+        "nodeId": "390:498"
+      },
+      {
+        "route": "?tab=store&page=shop&marketState=error",
+        "name": "TES-760 · Ошибка загрузки",
+        "nodeId": "386:498"
+      },
+      {
+        "route": "?tab=store&page=shop&marketState=loading",
+        "name": "TES-760 · Загрузка",
+        "nodeId": "389:498"
+      },
+      {
+        "route": "?tab=store&page=shop&marketState=offline",
+        "name": "TES-760 · Нет соединения",
+        "nodeId": "387:498"
+      },
+      {
+        "route": "?tab=store&page=shop&category=nutrition",
+        "name": "TES-761 · Внутриклеточное питание",
+        "nodeId": "394:498"
+      },
+      {
+        "route": "?tab=store&page=shop&category=online",
+        "name": "TES-761 · Онлайн-продукты",
+        "nodeId": "403:498"
+      },
+      {
+        "route": "?tab=store&page=shop&category=training",
+        "name": "TES-761 · Неизвестная категория",
+        "nodeId": "404:498"
+      },
+      {
+        "route": "?tab=store&page=shop&category=devices&marketState=empty",
+        "name": "TES-761 · Нет товаров",
+        "nodeId": "402:498"
+      },
+      {
+        "route": "?tab=store&page=shop&category=online&marketState=error",
+        "name": "TES-761 · Ошибка",
+        "nodeId": "405:498"
+      },
+      {
+        "route": "?tab=store&page=shop&search=open",
+        "name": "TES-763 · Поиск в шапке",
+        "nodeId": "406:498"
+      },
+      {
+        "route": "?tab=store&page=shop&q=%D0%B1%D0%B8%D0%BE%D0%BB%D0%B0%D0%B9%D1%84",
+        "name": "TES-763 · Поиск · биолайф",
+        "nodeId": "401:498"
+      },
+      {
+        "route": "?tab=store&page=shop&q=%D0%B1%D0%B0%D0%BB%D0%B0%D0%BD%D0%B7",
+        "name": "TES-763 · Поиск · баланз",
+        "nodeId": "399:498"
+      },
+      {
+        "route": "?tab=store&page=shop&q=%D0%B0%D0%B1%D0%B2%D0%B3%D0%B4",
+        "name": "TES-763 · Поиск · абвгд",
+        "nodeId": "400:498"
+      },
+      {
+        "route": "?tab=store&page=shop&category=devices&q=%D0%B1%D0%B8%D0%BE%D0%BB%D0%B0%D0%B9%D1%84",
+        "name": "TES-763 · В категории ничего не найдено",
+        "nodeId": "413:498"
+      },
+      {
+        "route": "?tab=store&page=shop&q=%D1%81%D0%BE%D0%BD&marketState=loading",
+        "name": "TES-763 · Загрузка результатов",
+        "nodeId": "408:498"
+      },
+      {
+        "route": "?tab=store&page=shop&q=%D1%81%D0%BE%D0%BD&marketState=error",
+        "name": "TES-763 · Ошибка поиска",
+        "nodeId": "411:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=a-scan",
+        "name": "TES-762 · Первый год A-Scan",
+        "nodeId": "410:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=pulse",
+        "name": "TES-762 · Пополнение Virena Pulse",
+        "nodeId": "412:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=missing",
+        "name": "TES-762 · Товар не найден",
+        "nodeId": "409:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=a-scan&marketState=ascan-early",
+        "name": "TES-762 · Рано продлевать A-Scan",
+        "nodeId": "414:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=a-scan&marketState=ascan-renewal",
+        "name": "TES-762 · Окно продления A-Scan",
+        "nodeId": "415:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=a-scan&marketState=ascan-paid",
+        "name": "TES-762 · Следующий срок A-Scan оплачен",
+        "nodeId": "417:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=expert&marketState=loading",
+        "name": "TES-762 · Загрузка",
+        "nodeId": "416:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=expert&marketState=reviews-populated",
+        "name": "TES-762 · Отзывы покупателей",
+        "nodeId": "422:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=expert&marketState=reviews-eligible",
+        "name": "TES-762 · Форма отзыва",
+        "nodeId": "420:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=expert&marketState=reviews-error",
+        "name": "TES-762 · Ошибка загрузки отзывов",
+        "nodeId": "421:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=expert&marketState=video-error",
+        "name": "TES-762 · Видео недоступно",
+        "nodeId": "419:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=expert&marketState=unavailable",
+        "name": "TES-762 · Нет в наличии",
+        "nodeId": "418:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=expert&marketState=withdrawn",
+        "name": "TES-762 · Товар больше не продаётся",
+        "nodeId": "423:498"
+      },
+      {
+        "route": "?tab=store&page=shop&product=expert&marketState=add-error",
+        "name": "TES-762 · Ошибка добавления",
+        "nodeId": "427:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&visitor=guest",
+        "name": "TES-764 · Действующие · гость",
+        "nodeId": "425:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&offerTab=upcoming",
+        "name": "TES-764 · Скоро",
+        "nodeId": "431:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&campaign=expert-week&visitor=guest",
+        "name": "TES-764 · Публичная акция и ссылка",
+        "nodeId": "426:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&campaign=expert-week&visitor=guest&ref=VR-100024&lang=en",
+        "name": "TES-764 · Публичная акция на английском",
+        "nodeId": "429:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&campaign=balance-week",
+        "name": "TES-764 · Акция ещё не началась",
+        "nodeId": "430:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&campaign=water-week",
+        "name": "TES-764 · Акция завершена",
+        "nodeId": "428:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&campaign=expert-workshop&member=partner",
+        "name": "TES-764 · Требования к участнику",
+        "nodeId": "432:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&campaign=expert-workshop&visitor=guest",
+        "name": "TES-764 · Закрытая ссылка для гостя",
+        "nodeId": "433:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&campaign=expert-week&accountAccess=blocked",
+        "name": "TES-764 · Аккаунт заблокирован",
+        "nodeId": "436:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&campaign=missing",
+        "name": "TES-764 · Акция не найдена",
+        "nodeId": "435:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&offerState=error",
+        "name": "TES-764 · Ошибка списка",
+        "nodeId": "438:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&campaign=expert-week&offerState=error",
+        "name": "TES-764 · Ошибка страницы",
+        "nodeId": "439:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&offerState=loading",
+        "name": "TES-764 · Загрузка",
+        "nodeId": "434:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&offerState=empty",
+        "name": "TES-764 · Нет акций",
+        "nodeId": "440:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&offerState=user-missing",
+        "name": "TES-764 · Нет данных аккаунта",
+        "nodeId": "437:498"
+      },
+      {
+        "route": "?tab=store&page=store-offers&offerState=offline",
+        "name": "TES-764 · Нет интернета",
+        "nodeId": "442:498"
+      }
+    ]
+  },
+  "exceptions": [],
+  "excluded": {
+    "baselineDuplicates": [
+      {
+        "route": "?tab=store&page=checkout&visitor=guest&commerceScenario=guest-code&checkoutStage=register",
+        "name": "TES-741 · Регистрация из корзины",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=overview",
+        "name": "TES-739 · Меню Бизнес-центра",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=service-centers",
+        "name": "TES-739 · Сервисные центры",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=overview&member=partner",
+        "name": "TES-740 · Партнёр со статусом",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=notifications",
+        "name": "TES-735 · Все уведомления",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=access&intent=activity",
+        "name": "TES-734 · Нужно оплатить активность",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=links",
+        "name": "TES-756 · Список ссылок",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations",
+        "name": "TES-743 · Воронка и список приглашённых",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=invitations&member=partner",
+        "name": "TES-743 · Партнёр со статусом",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy",
+        "name": "TES-742 · Размещение и структура",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=participants",
+        "name": "TES-742 · Список участников",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=genealogy&member=partner",
+        "name": "TES-742 · Партнёр со статусом",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=upline",
+        "name": "TES-759 · Спонсор",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=key-partners",
+        "name": "TES-758 · Рейтинг приглашений",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=statistics",
+        "name": "TES-757 · Статистика ссылок",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=finances",
+        "name": "TES-744 · 1/16 · Посмотреть остатки и начисления",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeView=history&financeScenario=account-history",
+        "name": "TES-744 · 4/16 · Раскрыть операцию и выгрузить выборку",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=finances&financeScenario=review-withdraw&intent=withdraw",
+        "name": "TES-744 · 12/16 · Оформить заявку на вывод",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=calendar",
+        "name": "TES-747 · Календарь",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=learning",
+        "name": "TES-748 · Семь состояний курсов",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=learning&learningCompleted=3&intent=test",
+        "name": "TES-748 · Тест курса",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=materials",
+        "name": "TES-749 · Видеотека",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=certificates",
+        "name": "TES-750 · Мои сертификаты",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=slides",
+        "name": "TES-751 · Презентации по языкам",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=print-materials",
+        "name": "TES-752 · Категории и макеты",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=store&page=shop",
+        "name": "TES-760 · Главная",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=store&page=shop&member=partner",
+        "name": "TES-760 · Партнёр со статусом",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=store&page=shop&category=devices",
+        "name": "TES-761 · Техника",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=store&page=shop&q=%D1%81%D0%BE%D0%BD",
+        "name": "TES-763 · Поиск · сон",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=store&page=shop&product=expert",
+        "name": "TES-762 · Прибор",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=store&page=shop&product=bio-life",
+        "name": "TES-762 · Питание",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=store&page=store-offers",
+        "name": "TES-764 · Действующие · клиент",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=store&page=store-offers&member=partner",
+        "name": "TES-764 · Действующие · партнёр",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=offers",
+        "name": "TES-753 · Действующие акции",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=locations&view=list",
+        "name": "TES-754 · Шоу-румы и фильтры списка",
+        "reason": "same normalized route present in baseline or scenario plan"
+      },
+      {
+        "route": "?tab=cabinet&page=locations",
+        "name": "TES-754 · Список шоу-румов",
+        "reason": "same normalized route present in baseline or scenario plan"
+      }
+    ],
+    "otherSurface": 55,
+    "standaloneAScan": [
+      {
+        "route": "?tab=cabinet&page=access&intent=a-scan",
+        "name": "TES-734 · Первый год A-Scan"
+      },
+      {
+        "route": "?tab=cabinet&page=access&intent=a-scan&surface=product",
+        "name": "TES-734 · A-Scan · отдельный продукт"
+      },
+      {
+        "route": "?tab=cabinet&page=access&intent=a-scan-renewal&surface=product",
+        "name": "TES-734 · A-Scan · срок закончился"
+      }
+    ]
+  }
+}

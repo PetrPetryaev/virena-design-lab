@@ -117,10 +117,10 @@ function eligibility(offer, partner, locale) {
   if (offer.stars) {
     if (Number(partner.stars ?? 0) < offer.stars) {
       reasonRankIndex = reasons.length;
-      reasons.push(english ? `Requires ${offer.stars}★ or more` : `Нужно от ${offer.stars}★`);
+      reasons.push(english ? `Requires rank ${offer.stars} or higher` : `Нужен ранг ${offer.stars} или выше`);
     } else {
       metRankIndex = metTerms.length;
-      metTerms.push(english ? `From ${offer.stars}★` : `От ${offer.stars}★`);
+      metTerms.push(english ? `From rank ${offer.stars}` : `От ранга ${offer.stars}`);
     }
   }
   if (offer.product) {
@@ -142,7 +142,6 @@ function timingText(status, delta, locale) {
   }
   if (delta === 0) return 'Заканчивается сегодня';
   const days = { one: 'день', few: 'дня', many: 'дней', other: 'дня' }[unit];
-  if (status === 'upcoming') return `Старт через ${delta} ${days}`;
   return `${unit === 'one' ? 'Остался' : 'Осталось'} ${delta} ${days}`;
 }
 
@@ -186,7 +185,7 @@ export function getOffers({ tab = 'active', scenario = 'ready', partner = closed
       cover: primary && scenario === 'no-cover' ? null : copy.cover ?? null,
       period,
       ...eligibility(offer, partner, locale),
-      timing: timingText(status, status === 'upcoming' ? start - today : end == null ? null : end - today, locale),
+      timing: status==='upcoming'&&locale==='ru'?'Акция начнётся '+formatter.format(new Date(start*DAY_MS)).replace(/\sг\.$/u,''):timingText(status,status==='upcoming'?start-today:end==null?null:end-today,locale),
       pinned: Boolean(offer.pinned),
       start,
       end,

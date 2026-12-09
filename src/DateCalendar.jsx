@@ -3,6 +3,7 @@ const calendarIcon=calendarSource.replaceAll('stroke="black"','stroke="currentCo
 import {t,useLocale} from './i18n.js';
 import React,{useRef,useState,useEffect,useId} from 'react';
 import {DayPicker} from '@daypicker/react';
+import DatePickerChevron from './ds/DatePickerChevron.jsx';
 import {ru,enUS} from '@daypicker/react/locale';
 import '@daypicker/react/style.css';
 // Normalize only on commit; never rewrite the draft or caret while the user edits.
@@ -29,6 +30,6 @@ export default function DateCalendar({value,onChange,disabled,inputRef,allowedDa
  useEffect(()=>{if(disabled)setOpen(false);},[disabled]);
  return <div ref={root} className="date-calendar" onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();setOpen(false);trigger.current?.focus();}}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setOpen(false);}}>
  <button ref={trigger} type="button" className={bounded?"calendar-trigger checkout-calendar-trigger":"field-tool calendar-trigger"} disabled={disabled} aria-label={triggerLabel||t("Открыть календарь")} aria-expanded={open} aria-controls={id} onMouseDown={e=>{if(!bounded)e.preventDefault();}} onClick={()=>{setMonth(parseDate(value)||month);setOpen(!open);}}><span aria-hidden="true" style={{display:'flex',width:20,height:20}} dangerouslySetInnerHTML={{__html:calendarIcon}}/>{triggerLabel}</button>
- {open&&<div className="calendar-popover" id={id} role="dialog" aria-label={dialogLabel|| (bounded?"Выберите дату доставки":t("Выберите дату рождения"))}><DayPicker locale={locale==='en'?enUS:ru} mode="single" selected={parseDate(value)} month={month} onMonthChange={setMonth} captionLayout={bounded?"label":"dropdown"} startMonth={bounded?allowedDates[0]:new Date(1900,0)} endMonth={bounded?allowedDates.at(-1):unrestricted?new Date(2100,11,1):new Date()} disabled={bounded?d=>!allowedDates.some(allowed=>+allowed===+d):unrestricted?undefined:{after:new Date()}} autoFocus={bounded} onSelect={d=>{if(d){onChange(`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`);setOpen(false);(inputRef?.current||trigger.current)?.focus();}}}/></div>}
+ {open&&<div className="calendar-popover" id={id} role="dialog" aria-label={dialogLabel|| (bounded?"Выберите дату доставки":t("Выберите дату рождения"))}><DayPicker components={{Chevron:DatePickerChevron}} locale={locale==='en'?enUS:ru} mode="single" selected={parseDate(value)} month={month} onMonthChange={setMonth} captionLayout={bounded?"label":"dropdown"} startMonth={bounded?allowedDates[0]:new Date(1900,0)} endMonth={bounded?allowedDates.at(-1):unrestricted?new Date(2100,11,1):new Date()} disabled={bounded?d=>!allowedDates.some(allowed=>+allowed===+d):unrestricted?undefined:{after:new Date()}} autoFocus={bounded} onSelect={d=>{if(d){onChange(`${String(d.getDate()).padStart(2,'0')}.${String(d.getMonth()+1).padStart(2,'0')}.${d.getFullYear()}`);setOpen(false);(inputRef?.current||trigger.current)?.focus();}}}/></div>}
  </div>;
 }

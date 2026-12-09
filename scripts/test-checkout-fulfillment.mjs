@@ -31,7 +31,13 @@ const section=page.locator('.checkout-fulfillment');
 const summary=page.getByRole('complementary',{name:'Итоги оформления'});
 const address=section.getByRole('region',{name:'Адрес доставки'});
 const editor=address.getByRole('region',{name:'Редактирование адреса',exact:true});
-const edit=()=>address.getByRole('button',{name:'Изменить адрес',exact:true});
+const addressSelect=address.getByRole('combobox',{name:'Адрес доставки',exact:true});
+const editAddress=address.getByRole('button',{name:'Изменить адрес',exact:true});
+const openAddressEditor=async(action)=>{
+ if(!action){await editAddress.click();return;}
+ await addressSelect.click();
+ await page.getByRole('option',{name:action,exact:true}).click();
+};
 const addressInput=()=>editor.getByRole('textbox',{name:'Адрес',exact:true});
 const apartment=()=>editor.getByRole('textbox',{name:'Квартира',exact:true});
 const calendarButton=()=>section.locator('.checkout-calendar-trigger');
@@ -111,22 +117,25 @@ try{
   else await button('Отмена',regionDialog).click();
   await regionDialog.waitFor({state:'hidden'});
   await page.getByRole('button',{name:'Изменить город получения: Москва'}).and(page.locator(':focus')).waitFor();
-  await edit().waitFor();
+  await addressSelect.waitFor();
  }
  await page.setViewportSize({width:1440,height:1000});
  assert.equal(await section.getByRole('radio',{name:/Курьером/}).count(),0);
  await section.getByText('Доставка курьером',{exact:true}).waitFor();
  assert.equal(await anySlot.count(),0);
  await times.getByRole('status').getByText('Сначала выберите дату доставки.').waitFor();
- assert.ok(await edit().isVisible());
- const [addressTitle,editBox]=await Promise.all([address.getByRole('heading').boundingBox(),edit().boundingBox()]);
- assert.ok(addressTitle.x+addressTitle.width<editBox.x);
- assert.ok(Math.abs((addressTitle.y+addressTitle.height/2)-(editBox.y+editBox.height/2))<2);
- assert.equal(await address.getByRole('group',{name:'Сохранённые адреса'}).count(),0);
+ assert.ok(await addressSelect.isVisible());
+ assert.match(await addressSelect.innerText(),/Тверская/);
+ assert.match(await address.locator('.checkout-selected-address p').innerText(),/Россия.*Москва.*Тверская.*125009/);
+ await addressSelect.click();
+ assert.equal(await page.getByRole('option',{name:/Изменить/}).count(),0);
+ assert.ok(await page.getByRole('option',{name:'Добавить адрес'}).locator('.demo-icon').isVisible());
+ await page.keyboard.press('Escape');
  assert.equal(await address.locator('iframe').count(),0);
  const priorAddress=await summary.innerText(),savedWidth=(await address.boundingBox()).width;
- await edit().click();
+ await openAddressEditor();
  await editor.waitFor();
+ assert.ok(await addressSelect.isVisible());
  await addressInput().and(page.locator(':focus')).waitFor();
  assert.equal(await page.getByRole('dialog',{name:'Адрес доставки',exact:true}).count(),0);
  assert.ok(Math.abs((await address.boundingBox()).width-savedWidth)<2);
@@ -141,15 +150,15 @@ try{
  assert.equal(await editor.getByRole('button',{name:'Определить местоположение'}).count(),0);
  await button('Отменить',editor).click();
  await editor.waitFor({state:'hidden'});
- await edit().click();
+ await openAddressEditor();
  await addressInput().fill('Екатеринбург, Гагарина, 9');
  await editor.getByText('Подсказки недоступны. Введите адрес вручную.').waitFor();
  await button('Отменить',editor).click();
  await editor.waitFor({state:'hidden'});
- await edit().and(page.locator(':focus')).waitFor();
+ await editAddress.and(page.locator(':focus')).waitFor();
  assert.equal(await summary.innerText(),priorAddress);
 
- await edit().click();
+ await openAddressEditor();
  assert.equal(await apartment().inputValue(),'8');
  await addressInput().fill('Старый');
  await page.waitForRequest(request=>request.url().endsWith('/api/checkout/address')&&request.postDataJSON()?.query==='Старый');
@@ -177,14 +186,14 @@ try{
  await shot('address-selected-desktop');
  await button('Сохранить',editor).click();
  await editor.waitFor({state:'hidden'});
- await edit().and(page.locator(':focus')).waitFor();
+ await editAddress.and(page.locator(':focus')).waitFor();
  await address.getByText(/Мира, 48, кв. 2, 129110/).waitFor();
  assert.equal(await summary.getByText(/Мира, 48, кв. 2, 129110/).count(),0);
  assert.equal(await address.locator('iframe').count(),0);
 
  for(const width of [390,320]){
   await page.setViewportSize({width,height:920});
-  await edit().click();
+  await openAddressEditor();
   await editor.waitFor();
   assert.ok(await fits(editor));
   assert.ok(await fits(address));
@@ -197,7 +206,7 @@ try{
   await button('Отменить',editor).click();
   await editor.waitFor({state:'hidden'});
  }
- await edit().click();
+ await openAddressEditor();
  const house=editor.getByRole('switch',{name:'Частный дом',exact:true});
  await house.click();
  await apartment().waitFor({state:'hidden'});
@@ -214,7 +223,7 @@ try{
  await page.setViewportSize({width:1440,height:1000});
  await page.getByRole('button',{name:'Тёмная тема',exact:true}).click();
  await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
- await edit().click();
+ await openAddressEditor();
  assert.equal(await editor.getByRole('switch',{name:'Частный дом',checked:true}).count(),1);
  await shot('address-inline-desktop-dark');
  await page.setViewportSize({width:390,height:920});
@@ -302,7 +311,7 @@ try{
  await pickupTab.click();
  assert.equal(await pickupTab.getAttribute('aria-selected'),'true');
  assert.equal(await methodRegion.getAttribute('aria-busy'),'true');
- assert.equal(await section.getByRole('button',{name:'Изменить адрес'}).count(),0);
+ assert.equal(await section.getByRole('combobox',{name:'Адрес доставки'}).count(),0);
  assert.ok(await apply().isDisabled());
  assert.ok(Math.abs((await methodRegion.boundingBox()).height-methodHeight)<2);
  await deliveryTab.click();
@@ -366,11 +375,16 @@ try{
  await deliveryTab.click();
  await readyMethod();
  assert.equal(await dates.count(),0);
- await button('Указать адрес',address).click();
+ await openAddressEditor('Добавить адрес');
+ assert.equal(await addressInput().inputValue(),'');
  await addressInput().fill('Мира');
  await results.getByRole('button',{name:/просп. Мира, 48 Москва/}).click();
  await button('Сохранить',editor).click();
  await readyMethod();
+ assert.match(await addressSelect.innerText(),/Мира, 48/);
+ await addressSelect.click();
+ assert.equal(await page.getByRole('option',{name:/Мира, 48/}).count(),1);
+ await page.keyboard.press('Escape');
  assert.equal(await dates.getByRole('radio',{checked:true}).count(),0);
  assert.equal(await anySlot.count(),0);
  await day(0).check();

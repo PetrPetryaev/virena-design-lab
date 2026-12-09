@@ -1,0 +1,18 @@
+.notification-channels {
+ width:100%;
+ border-collapse:collapse;
+ table-layout:fixed;
+ font-size:var(--tree-body);
+ line-height:1.4;
+}
+.notification-channels th { text-align:start;font-weight:500;padding-block:var(--tree-md,12px) }
+.notification-channels thead th { color:var(--lab-muted);font-size:var(--tree-body);padding-top:0 }
+.notification-channels thead th:not(:first-child) { width:18%;text-align:center }
+.notification-channels tbody tr { border-top:1px solid var(--content-card-line) }
+.notification-channels tbody th { padding-inline-end:var(--tree-sm,8px) }
+.notification-channels td { text-align:center;padding:0 }
+.notification-channels td button { margin-inline:auto;min-width:44px;min-height:44px }
+.notification-channels td button > div { width:fit-content;margin-inline:auto }
+@media(max-width:600px){
+ .notification-channels thead th:not(:first-child) { width:21%;font-size:var(--type-caption) }
+}

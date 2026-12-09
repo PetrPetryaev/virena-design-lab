@@ -1,9 +1,9 @@
 /* Selected Literal composition: identity row and compact actions. */
 .overview-identity{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
 .overview-comparison .overview-profile,.overview-comparison .overview-sponsor{padding:32px 24px;box-shadow:var(--cab-card-outline);background:transparent;border-radius:24px}
-.overview-comparison .overview-person h2{font-size:24px}
-.overview-profile-initials{font-size:2em;line-height:1}
-.overview-comparison .overview-avatar{width:48px;height:48px;font-size:18px}
+.overview-comparison .overview-person h2{font-size:var(--type-title)}
+.overview-profile-initials{font-size:var(--type-title);line-height:1}
+.overview-comparison .overview-avatar{width:48px;height:48px;font-size:var(--type-heading)}
 .overview-comparison .overview-profile-meta{margin-top:16px;gap:16px}
 .overview-comparison .overview-deadline{flex-basis:100%;margin-left:0}
 .overview-comparison .overview-sponsor h3{margin-top:12px}
@@ -39,7 +39,7 @@
 @media(max-width:720px){
  .overview-identity{gap:16px}
  .overview-comparison .overview-profile,.overview-comparison .overview-sponsor,.overview-comparison .overview-option{padding:28px 20px}
- .overview-comparison .overview-person h2{font-size:22px}
+ .overview-comparison .overview-person h2{font-size:var(--type-heading)}
  .overview-comparison .overview-option{grid-template-columns:1fr;gap:16px}
  .overview-comparison .overview-option>button{justify-self:end;max-width:100%}
 }
@@ -66,9 +66,9 @@
 
 /* Profile facts use a consistent label/value rhythm; deadline lives in the notice. */
 .overview-comparison .overview-profile-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0 0;padding-top:20px;border-top:1px solid var(--lab-line)}
-.overview-profile-meta dt{font-size:12px;color:var(--lab-muted);margin-bottom:8px}
-.overview-profile-meta dd{margin:0;min-height:32px;display:flex;align-items:center;font-size:14px;color:var(--lab-ink)}
-.overview-profile-meta .overview-chip{font-size:12px;padding:6px 10px}
+.overview-profile-meta dt{font-size:var(--type-caption);color:var(--lab-muted);margin-bottom:8px}
+.overview-profile-meta dd{margin:0;min-height:32px;display:flex;align-items:center;font-size:var(--type-label);color:var(--lab-ink)}
+.overview-profile-meta .overview-chip{font-size:var(--type-caption);padding:6px 10px}
 .overview-comparison .overview-notice{background:var(--lab-surface);color:var(--lab-ink);box-shadow:var(--cab-card-outline)}
 .overview-comparison .overview-notice p{color:var(--lab-muted)}
 .overview-notice-icon{padding:12px;background:var(--lab-soft);border-radius:50%}
@@ -109,7 +109,7 @@
 .overview-profile-meta .overview-fact-empty{color:var(--lab-muted)}
 
 /* Shared action-card hierarchy and aligned text/CTA groups. */
-.overview-comparison .overview-option h3,.overview-comparison .overview-notice strong{font-size:18px;font-weight:600;line-height:1.4}
+.overview-comparison .overview-option h3,.overview-comparison .overview-notice strong{font-size:var(--type-heading);font-weight:600;line-height:1.4}
 .overview-product-content{display:flex;flex-direction:column;align-items:flex-start;gap:20px;min-width:0}
 .overview-product-content>button{max-width:100%}
 .overview-comparison .overview-package .overview-art-package{border-radius:50%}

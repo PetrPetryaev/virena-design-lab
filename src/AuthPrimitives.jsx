@@ -1,43 +1,42 @@
-import React,{useEffect,useRef,useState} from 'react';
+import Checkbox from './ds/Checkbox.jsx';
+import {SuccessMark} from './ds/AuthFeedback.jsx';
+export {SuccessMark};
+import React,{useState} from 'react';
+import {SegmentedTabs} from './ds/SegmentedTabs.jsx';
+export {SegmentedTabs};
 import {t} from './i18n.js';
-import './ds/segmented-tabs.css';
 
 const authTabs=[['login','Вход'],['register','Регистрация']];
 
-export function SuccessMark({Shared}){
- return <span className="auth-success-icon" aria-hidden="true"><Shared.Icon name="Auth / Icon / Success" tintColor="#28734b"/></span>;
-}
-
-export function SegmentedTabs({items,value,onChange,disabled=false,label,idPrefix,panelId,className='',surface='card'}){
- const track=useRef(null);
- useEffect(()=>{const el=track.current,selected=el?.querySelector('[aria-selected=true]');if(!selected)return;const a=el.getBoundingClientRect(),b=selected.getBoundingClientRect();if(b.left<a.left)el.scrollLeft+=b.left-a.left;else if(b.right>a.right)el.scrollLeft+=b.right-a.right;},[value]);
- function keyDown(e){
-  if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;
-  e.preventDefault();
-  const tabs=[...e.currentTarget.parentElement.querySelectorAll('[role="tab"]')].filter(tab=>!tab.disabled&&tab.getClientRects().length);
-  if(!tabs.length)return;
-  const index=tabs.indexOf(e.currentTarget);
-  const next=tabs[e.key==='Home'?0:e.key==='End'?tabs.length-1:(index+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];
-  next.click();
-  requestAnimationFrame(()=>next.focus());
- }
- return <div ref={track} className={'auth-flow-tabs '+className} data-surface={surface} role="tablist" aria-label={label}>
-  {items.map(item=><button key={item.value} id={idPrefix+item.value} type="button" role="tab" aria-selected={value===item.value} aria-controls={panelId} tabIndex={value===item.value?0:-1} disabled={disabled||item.disabled} onClick={()=>onChange(item.value)} onKeyDown={keyDown}>{item.label}{item.count!==undefined&&<span className="segmented-count">{item.count}</span>}</button>)}
- </div>;
-}
 export function AuthTabs({value,onChange,disabled=false}){
  return <SegmentedTabs items={authTabs.map(([value,label])=>({value,label:t(label)}))} value={value} onChange={onChange} disabled={disabled} label={t('Вход или регистрация')} idPrefix="auth-tab-" panelId="auth-mode-panel"/>;
 }
 
-function TabsSurfaceExample({surface, title}){
+function TabsSurfaceExample({surface,title}){
  const [value,setValue]=useState('login');
+ const [showExtra,setShowExtra]=useState(true);
+ const [showCount,setShowCount]=useState(true);
+ const [showBadge,setShowBadge]=useState(true);
+ const [extraDisabled,setExtraDisabled]=useState(false);
  const prefix='catalog-'+surface+'-';
- const selected=authTabs.find(([id])=>id===value)[1];
+ const page=surface==='page';
+ const items=[
+  ...authTabs.map(([id,label])=>({value:id,label:t(label)})),
+  {value:'attention',label:'Приглашённые, которым нужно напомнить об оплате',visible:page&&showExtra,
+   disabled:extraDisabled,count:showCount?12:undefined,badge:showBadge?2:undefined,badgeLabel:'Новых: 2'},
+ ];
+ const selected=items.find(item=>item.value===value);
  return <section className="tabs-surface-example" data-surface={surface}>
    <h3>{title}</h3>
-   <SegmentedTabs surface={surface} items={authTabs.map(([value,label])=>({value,label:t(label)}))}
-     value={value} onChange={setValue} label={title} idPrefix={prefix} panelId={prefix+'panel'}/>
-   <div id={prefix+'panel'} role="tabpanel" aria-labelledby={prefix+value}>{t(selected)}</div>
+   <SegmentedTabs surface={surface} items={items} value={value} onChange={setValue} label={title}
+     idPrefix={prefix} panelId={prefix+'panel'}/>
+   <div id={prefix+'panel'} role="tabpanel" aria-labelledby={prefix+value}>{selected.label}</div>
+   {page&&<div className="tabs-preview-controls">
+    <label><Checkbox checked={showExtra} onChange={event=>{setShowExtra(event.target.checked);if(!event.target.checked&&value==='attention')setValue('login');}}/> Третья вкладка</label>
+    <label><Checkbox checked={showCount} onChange={event=>setShowCount(event.target.checked)}/> Счётчик</label>
+    <label><Checkbox checked={showBadge} onChange={event=>setShowBadge(event.target.checked)}/> Красный бейдж</label>
+    <label><Checkbox checked={extraDisabled} onChange={event=>{setExtraDisabled(event.target.checked);if(event.target.checked&&value==='attention')setValue('login');}}/> Отключить третью вкладку</label>
+   </div>}
  </section>;
 }
 

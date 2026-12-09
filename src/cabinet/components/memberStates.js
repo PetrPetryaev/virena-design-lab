@@ -4,8 +4,8 @@ import {ownerActivity} from './ownerActivity.js';
 export const memberStates = {
  newcomer: {label:'Новичок',status:'Зарегистрирован'},
  client: {label:'Клиент',status:'Клиент'},
- 'partner-no-package': {label:'Партнёр без пакета',status:'Партнёр',partner:true},
- partner: {label:'Партнёр с пакетом',status:'Партнёр',partner:true,package:'Стандарт'},
+ 'partner-no-package': {label:'Партнёр без статуса',status:'Партнёр',partner:true},
+ partner: {label:'Партнёр со статусом',status:'Партнёр',partner:true,package:'Стандарт'},
  grace: {label:'Льготное окно',status:'Льготное окно',partner:true,package:'Стандарт'},
  frozen: {label:'Заморозка',status:'Заморожен',partner:true,package:'Стандарт',locked:true},
  deactivated: {label:'Деактивация',status:'Клиент',deactivated:true},

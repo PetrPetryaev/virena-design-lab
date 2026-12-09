@@ -1,10 +1,14 @@
+import MaterialCard from '../../ds/MaterialCard.jsx';
+import BackButton from '../../ds/BackButton.jsx';
+import {OfferCard, OfferCover, OfferChip} from './OfferPrimitives.jsx';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import CatalogToolbar from '../../CatalogToolbar.jsx';
 import Button from './CabinetButton.jsx';
 import MemberRank from './MemberRank.jsx';
-import EmptyIllustration from './EmptyIllustration.jsx';
+import EmptyState from '../../ds/EmptyState.jsx';
 import { getOffers } from './offersData.js';
-import logo from '../../assets/virena-logo.svg';
+import { publicOfferUrl } from './PublicOffer.jsx';
+import { shareIcon, shareLink } from '../../ds/linkActions.js';
 import './offers.css';
 
 const tabs = ['active', 'upcoming', 'archive'];
@@ -19,6 +23,7 @@ const copy = {
     loading: 'Загрузка акций', error: 'Не удалось загрузить акции', retry: 'Повторить',
     detail: 'Страница акции', missing: 'Акция не найдена', back: 'Все акции',
     more: 'Показать ещё', loadingMore: 'Загружаем акции…', moreError: 'Не удалось загрузить ещё акции',
+    share:'Поделиться', copied:'Ссылка скопирована', shareError:'Не удалось поделиться ссылкой',
   },
   en: {
     active: 'Active', upcoming: 'Upcoming', archive: 'Archive',
@@ -29,27 +34,22 @@ const copy = {
     loading: 'Loading offers', error: 'Could not load offers', retry: 'Try again',
     detail: 'Offer details', missing: 'Offer not found', back: 'All offers',
     more: 'Show more', loadingMore: 'Loading offers…', moreError: 'Could not load more offers',
+    share:'Share', copied:'Link copied', shareError:'Could not share the link',
   },
 };
 
 function offerHref(id) {
   const url = new URL(location.href);
+  url.searchParams.set('page', 'offers');
   url.searchParams.set('intent', 'offer:' + id);
   return url.pathname + url.search;
-}
-
-function OfferCover({ offer }) {
-  const [failed, setFailed] = useState('');
-  return offer.cover && failed !== offer.cover
-    ? <img className="offers-cover-image" src={offer.cover} alt="" onError={() => setFailed(offer.cover)} />
-    : <div className="offers-cover-fallback"><img src={logo} alt="" /></div>;
 }
 
 function OfferMeta({ offer, unread, labels }) {
   return <div className="offers-labels">
     <span className="offers-period">{offer.period}</span>
-    {offer.timing && <span className="offers-label">{offer.timing}</span>}
-    {unread && <span className="offers-label is-new">{labels.new}</span>}
+    {offer.timing && <OfferChip>{offer.timing}</OfferChip>}
+    {unread && <OfferChip variant="new">{labels.new}</OfferChip>}
   </div>;
 }
 
@@ -59,35 +59,30 @@ function OfferConditions({ offer, labels, locale }) {
   if (!offer.metTerms.length && !offer.reasons.length) return null;
   return <div className="offers-conditions">
     {(offer.metTerms.length > 0 || offer.reasonCountryIndex >= 0) && <div className="offers-labels">
-      {offer.metTerms.map((term, index) => <span className={index === offer.metRankIndex ? undefined : "offers-label"} key={term}>{index === offer.metRankIndex ? rankTerm(false) : term}</span>)}
-      {offer.reasonCountryIndex >= 0 && <span className="offers-label is-restricted">{offer.reasons[offer.reasonCountryIndex]}</span>}
+      {offer.metTerms.map((term, index) => index === offer.metRankIndex ? <span key={term}>{rankTerm(false)}</span> : <OfferChip key={term}>{term}</OfferChip>)}
+      {offer.reasonCountryIndex >= 0 && <OfferChip variant="restricted">{offer.reasons[offer.reasonCountryIndex]}</OfferChip>}
     </div>}
     {otherReasons.length > 0 && <p className="offers-reasons"><strong>{labels.restricted}</strong> · {otherReasons.map(({reason, index}, position) => <React.Fragment key={reason}>{position > 0 && ' · '}{index === offer.reasonRankIndex ? rankTerm(true) : reason}</React.Fragment>)}</p>}
   </div>;
 }
 
-function OfferCard({ offer, tab, unread, onOpen, button, labels, locale }) {
+function CabinetOfferCard({ offer, tab, unread, onOpen, button, labels, locale }) {
   const openLink = event => {
     if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
     onOpen();
   };
-  return <article className="offers-card cab-action-card" data-offer-id={offer.id} data-archived={tab === 'archive'}>
-    <div className="offers-cover">
-      <OfferCover offer={offer} />
-    </div>
-    <div className="offers-copy">
+  return <OfferCard cover={offer.cover} offerId={offer.id} archived={tab === 'archive'}>
       <h3 className="offers-title"><a href={offerHref(offer.id)} onClick={openLink}>{offer.title}</a></h3>
       <OfferMeta offer={offer} unread={unread} labels={labels} />
       <p className="offers-description">{offer.description}</p>
       <OfferConditions offer={offer} labels={labels} locale={locale} />
       <div className="offers-card-action">{button(labels.details, onOpen, { size: '40' })}</div>
-    </div>
-  </article>;
+  </OfferCard>;
 }
 
 export default function Offers({
-  Shared, db, scenario = 'ready', partner, language, intent = '', navigate,
+  Shared, db, scenario = 'ready', partner, language, shareRef='', intent = '', navigate, cardsOnly = false,
   onRetry, onSeen, seenIds = [], showUnavailable = true, onShowUnavailable,
 }) {
   const locale = /^(en(?:-|$)|english$|английский$)/i.test(language) ? 'en' : 'ru';
@@ -96,6 +91,7 @@ export default function Offers({
   const [limit, setLimit] = useState(pageSize);
   const [pagination, setPagination] = useState('ready');
   const [failedMore, setFailedMore] = useState(false);
+  const [shareStatus,setShareStatus]=useState('');
   const root = useRef(null);
   const returnPoint = useRef(null);
   const detailTitle = useRef(null);
@@ -118,6 +114,7 @@ export default function Offers({
   }, [detailId, unreadDetail, loading, error, onSeen]);
 
   useLayoutEffect(() => {
+    setShareStatus('');
     const scroller = root.current?.closest('.cab-main');
     if (detailId) {
       if (scroller) scroller.scrollTop = 0;
@@ -173,14 +170,12 @@ export default function Offers({
   const restricted = showUnavailable ? byTab[tab].filter(offer => offer.reasons.length) : [];
   const visibleLimit = tab === 'archive' ? limit : Infinity;
   const visibleRestricted = restricted.slice(0, Math.max(0, visibleLimit - available.length));
-  const card = offer => <OfferCard locale={locale} key={offer.id} offer={offer} tab={tab} unread={tab === 'active' && isUnread(offer.id)} button={button} labels={labels} onOpen={() => openOffer(offer.id)} />;
+  const card = offer => <CabinetOfferCard locale={locale} key={offer.id} offer={offer} tab={tab} unread={tab === 'active' && isUnread(offer.id)} button={button} labels={labels} onOpen={() => openOffer(offer.id)} />;
 
   function feedback(title, action, error = false) {
-    return <div className="offers-feedback">
-      <EmptyIllustration kind="offers" />
-      <h2 role={error ? 'alert' : undefined}>{title}</h2>
+    return <EmptyState className="offers-feedback" illustration="offers" title={title} headingProps={{ role: error ? 'alert' : undefined }}>
       {action}
-    </div>;
+    </EmptyState>;
   }
 
   const loadingState = <div className="offers-skeleton" role="status" aria-label={labels.loading} aria-busy="true">
@@ -189,38 +184,51 @@ export default function Offers({
   </div>;
   const errorState = feedback(labels.error, button(labels.retry, onRetry), true);
 
-  const backButton = () => button(labels.back, back, {
-    size: '40',
-    leadingIcon: 'return-to-list',
-    leadingIconContent: <Shared.Icon name="return-to-list" />,
-  });
+  const backButton = <BackButton {...{Shared,db}} label={labels.back} onClick={back}/>;
 
+  const canShare=detail?.public&&/^VR-\d+$/.test(shareRef);
+  async function shareOffer(){
+    setShareStatus('');
+    try{
+      const url=publicOfferUrl(detail.id,locale,shareRef);
+      if(await shareLink({title:detail.title,url:url.href})==='copied')setShareStatus(labels.copied);
+    }catch{
+      setShareStatus(labels.shareError);
+    }
+  }
+
+  const gumloop = document.documentElement.hasAttribute('data-gumloop-trial');
   if (detailId) return <section className="offers offers-detail" ref={root} aria-label={labels.detail}>
-    <div>{backButton()}</div>
-    {loading ? loadingState : error ? errorState : detail ? <article className="offers-detail-card" data-archived={detailTab === 'archive'}>
-      <div className="offers-cover"><OfferCover offer={detail} /></div>
+    <div>{backButton}</div>
+    {loading ? loadingState : error ? errorState : detail ? <MaterialCard className="offers-detail-card" data-archived={detailTab === 'archive'}>
+      {!gumloop && <OfferCover cover={detail.cover}/>}
       <h2 ref={detailTitle} tabIndex={-1}>{detail.title}</h2>
       <OfferMeta offer={detail} labels={labels} />
       <OfferConditions offer={detail} labels={labels} locale={locale} />
       <p className="offers-detail-description">{detail.description}</p>
+      {gumloop && <OfferCover cover={detail.cover}/>}
       {detail.details?.filter(paragraph => paragraph !== detail.description).map(paragraph => (
         <p className="offers-detail-description" key={paragraph}>{paragraph}</p>
       ))}
-      {detailTab === 'active' && !detail.reasons.length && detail.action && <div>
-        {button(detail.action.label, () => window.location.assign(detail.action.href), { tone: 'Primary' })}
-      </div>}
-    </article> : feedback(labels.missing)}
+      <div className="offers-detail-actions">
+        {detailTab==='active'&&!detail.reasons.length&&detail.action&&button(detail.action.label,()=>window.location.assign(detail.action.href),{tone:'Primary'})}
+        {canShare&&button(labels.share,shareOffer,{icon:shareIcon,size:'40'})}
+      </div>
+      {shareStatus&&<p role="status">{shareStatus}</p>}
+    </MaterialCard> : feedback(labels.missing)}
   </section>;
 
   const tabItems = tabs.map((value) => ({
     value,
     label: labels[value],
-    count: value === 'active' && unreadCount && !loading && !error
-      ? <span aria-hidden="true">{unreadCount > 9 ? '9+' : unreadCount}</span>
+    badge: value === 'active' && unreadCount > 0 && !loading && !error
+      ? unreadCount > 9 ? '9+' : unreadCount
       : undefined,
+    badgeLabel: locale === 'en' ? 'New offers: '+unreadCount : 'Новых акций: '+unreadCount,
   }));
   const allHidden = !showUnavailable && byTab[tab].length > 0 && available.length === 0;
 
+  if (cardsOnly) return <div className="offers" ref={root}><div className="offers-panel">{[...available,...visibleRestricted].map(card)}</div></div>;
   return <section className="offers" ref={root} aria-label={labels.offers}>
     <CatalogToolbar {...{Shared,db}} items={tabItems} value={tab} onChange={changeTab} label={labels.status} idPrefix="offers-tab-" panelId="offers-panel" actions={<label className="offers-filter">
         <Shared.Toggle group={db.components.find(item => item.name === 'Boris / Switch')} value={showUnavailable} onChange={onShowUnavailable} ariaLabel={labels.show} />

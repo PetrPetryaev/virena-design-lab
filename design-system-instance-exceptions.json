@@ -1,0 +1,1511 @@
+{
+  "file": "https://www.figma.com/design/lsRChqWaDILGitU0fIsDaU",
+  "scope": "Экземпляры сверхразмерных мастеров на 37 проверенных сценариях Virena в Figma",
+  "method": "Сверены габариты, видимые подписи и их размещение с браузером 1440 × 900. Порог существенного расхождения внешней коробки — 3 px. Смещения текста свыше 7 px вынесены отдельно. В «Роллапах» дополнительно сравнена видимая отрисовка RU/EN. Попиксельное равенство этим отчётом не утверждается.",
+  "totals": {
+    "master-size-only": 33,
+    "minor-label-offset": 16,
+    "hidden-in-loading": 1,
+    "render-mismatch": 1
+  },
+  "linkageSamples": [
+    {
+      "frameId": "382:498",
+      "changedPixels": 12,
+      "totalPixels": 361000
+    },
+    {
+      "frameId": "390:498",
+      "changedPixels": 20,
+      "totalPixels": 361000
+    }
+  ],
+  "pairs": [
+    {
+      "frameId": "203:2",
+      "name": "TES-743 · Требуют внимания",
+      "route": "?tab=cabinet&page=invitations&intent=attention",
+      "instanceId": "218:11207",
+      "masterId": "218:11206",
+      "family": "Auth / Flow tabs",
+      "status": "master-size-only",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        6,
+        2
+      ]
+    },
+    {
+      "frameId": "202:2",
+      "name": "TES-743 · Приглашены",
+      "route": "?tab=cabinet&page=invitations&intent=stage%3Ainvited",
+      "instanceId": "218:12664",
+      "masterId": "218:12663",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        9.4,
+        2
+      ]
+    },
+    {
+      "frameId": "209:2",
+      "name": "TES-743 · Неактивны",
+      "route": "?tab=cabinet&page=invitations&intent=stage%3Ainactive",
+      "instanceId": "218:13578",
+      "masterId": "218:13577",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        11.5,
+        2
+      ]
+    },
+    {
+      "frameId": "253:8606",
+      "name": "TES-743 · Заморозка",
+      "route": "?tab=cabinet&page=invitations&member=frozen",
+      "instanceId": "263:25938",
+      "masterId": "218:17390",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        246,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        246,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        11.5,
+        2
+      ]
+    },
+    {
+      "frameId": "259:8606",
+      "name": "TES-743 · Регистрация удалена",
+      "route": "?tab=cabinet&page=invitations&invitationsScenario=deleted&intent=irina_demo",
+      "instanceId": "263:29585",
+      "masterId": "218:17390",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        11.5,
+        2
+      ]
+    },
+    {
+      "frameId": "247:2496",
+      "name": "TES-743 · Партнёр без статуса",
+      "route": "?tab=cabinet&page=invitations&member=partner-no-package",
+      "instanceId": "263:15409",
+      "masterId": "218:17390",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        246,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        246,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        11.5,
+        2
+      ]
+    },
+    {
+      "frameId": "249:2496",
+      "name": "TES-743 · Льготное окно",
+      "route": "?tab=cabinet&page=invitations&member=grace",
+      "instanceId": "263:17670",
+      "masterId": "218:17390",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        246,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        246,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        11.5,
+        2
+      ]
+    },
+    {
+      "frameId": "242:2496",
+      "name": "TES-743 · Приглашённый ждёт оплаты",
+      "route": "?tab=cabinet&page=invitations&intent=irina_demo",
+      "instanceId": "218:35751",
+      "masterId": "218:17390",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        11.5,
+        2
+      ]
+    },
+    {
+      "frameId": "535:18460",
+      "name": "TES-743 · Удалена регистрация",
+      "route": "?tab=cabinet&page=invitations&invitationsScenario=deleted",
+      "instanceId": "544:96646",
+      "masterId": "218:17390",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        11.5,
+        2
+      ]
+    },
+    {
+      "frameId": "234:2",
+      "name": "TES-743 · Идёт расчёт",
+      "route": "?tab=cabinet&page=invitations&invitationsScenario=calculating",
+      "instanceId": "263:9959",
+      "masterId": "218:17390",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        155,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        155,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        11.5,
+        2
+      ]
+    },
+    {
+      "frameId": "215:2",
+      "name": "TES-743 · Вне вашей структуры",
+      "route": "?tab=cabinet&page=invitations&invitationsScenario=outside",
+      "instanceId": "218:26615",
+      "masterId": "218:17390",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        11.5,
+        2
+      ]
+    },
+    {
+      "frameId": "541:18460",
+      "name": "TES-743 · Ошибка действия",
+      "route": "?tab=cabinet&page=invitations&invitationsScenario=action-error",
+      "instanceId": "544:99097",
+      "masterId": "218:17390",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        11.5,
+        2
+      ]
+    },
+    {
+      "frameId": "213:2",
+      "name": "TES-743 · Заполняет данные",
+      "route": "?tab=cabinet&page=invitations&intent=filling_01",
+      "instanceId": "218:24333",
+      "masterId": "218:17390",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        11.5,
+        2
+      ]
+    },
+    {
+      "frameId": "212:2",
+      "name": "TES-743 · Заблокированы",
+      "route": "?tab=cabinet&page=invitations&intent=stage%3Ablocked",
+      "instanceId": "218:22723",
+      "masterId": "218:22722",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        10.7,
+        2
+      ]
+    },
+    {
+      "frameId": "216:2",
+      "name": "TES-743 · Пустой список",
+      "route": "?tab=cabinet&page=invitations&invitationsScenario=empty",
+      "instanceId": "218:28851",
+      "masterId": "218:28850",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        7.6,
+        2
+      ]
+    },
+    {
+      "frameId": "217:2",
+      "name": "TES-743 · Подгрузка списка",
+      "route": "?tab=cabinet&page=invitations&invitationsScenario=many",
+      "instanceId": "218:30640",
+      "masterId": "218:30639",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        11.5,
+        2
+      ]
+    },
+    {
+      "frameId": "231:2",
+      "name": "TES-743 · Загрузка",
+      "route": "?tab=cabinet&page=invitations&invitationsScenario=loading",
+      "instanceId": "218:33465",
+      "masterId": "218:33464",
+      "family": "Auth / Flow tabs",
+      "status": "hidden-in-loading",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        84,
+        1136,
+        40
+      ]
+    },
+    {
+      "frameId": "233:2",
+      "name": "TES-743 · Ошибка загрузки",
+      "route": "?tab=cabinet&page=invitations&invitationsScenario=error",
+      "instanceId": "218:34140",
+      "masterId": "218:34139",
+      "family": "Auth / Flow tabs",
+      "status": "master-size-only",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        84,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        84,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        3.1,
+        1
+      ]
+    },
+    {
+      "frameId": "257:8606",
+      "name": "TES-743 · Один",
+      "route": "?tab=cabinet&page=invitations&invitationsScenario=single",
+      "instanceId": "263:27940",
+      "masterId": "263:27939",
+      "family": "Auth / Flow tabs",
+      "status": "minor-label-offset",
+      "masterSize": [
+        1628.1,
+        40
+      ],
+      "instanceBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "webBox": [
+        280,
+        118,
+        1136,
+        40
+      ],
+      "maxLabelOffset": [
+        7.6,
+        2
+      ]
+    },
+    {
+      "frameId": "196:2",
+      "name": "TES-756 · Конструктор ссылки",
+      "route": "?tab=cabinet&page=links&intent=create",
+      "instanceId": "218:7873",
+      "masterId": "218:7872",
+      "family": "Virena / Paging",
+      "status": "render-mismatch",
+      "masterSize": [
+        6133,
+        29285
+      ],
+      "instanceBox": [
+        -2218.5,
+        -13737.5,
+        6133,
+        29285
+      ],
+      "webBox": [
+        305,
+        885,
+        1086,
+        40
+      ],
+      "maxLabelOffset": [
+        5047,
+        14623
+      ],
+      "figmaLink": "https://www.figma.com/design/lsRChqWaDILGitU0fIsDaU?node-id=196-2",
+      "note": "Экземпляр пагинации выходит за отведённый контейнер. В браузере здесь строка 1086 × 40. Исходный узел сохранён для ревью.",
+      "repair": {
+        "frameId": "563:67573",
+        "instanceId": "588:145594",
+        "masterId": "554:79359",
+        "figmaLink": "https://www.figma.com/design/lsRChqWaDILGitU0fIsDaU?node-id=563-67573",
+        "instanceBox": [
+          305,
+          885,
+          1086,
+          40
+        ],
+        "visibleRegion": [
+          1086,
+          15
+        ],
+        "figmaPixelsChanged": 0,
+        "pixelsDifferentFromChromeAt4PercentTolerance": 10
+      }
+    },
+    {
+      "frameId": "309:17803",
+      "name": "TES-755 · Клиент",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=client",
+      "instanceId": "544:52095",
+      "masterId": "263:58669",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11708.8
+      ],
+      "instanceBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "webBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "maxLabelOffset": [
+        0.7,
+        1
+      ]
+    },
+    {
+      "frameId": "301:17803",
+      "name": "TES-755 · Партнёр",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=partner",
+      "instanceId": "544:47160",
+      "masterId": "263:58669",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11708.8
+      ],
+      "instanceBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "webBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "maxLabelOffset": [
+        0.7,
+        1
+      ]
+    },
+    {
+      "frameId": "300:17803",
+      "name": "TES-755 · Без статуса",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=partner-no-package",
+      "instanceId": "544:48002",
+      "masterId": "263:58669",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11708.8
+      ],
+      "instanceBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "webBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "maxLabelOffset": [
+        0.7,
+        1
+      ]
+    },
+    {
+      "frameId": "298:17803",
+      "name": "TES-755 · Льготное окно",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=grace",
+      "instanceId": "544:48853",
+      "masterId": "263:58669",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11708.8
+      ],
+      "instanceBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "webBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "maxLabelOffset": [
+        0.7,
+        1
+      ]
+    },
+    {
+      "frameId": "518:18460",
+      "name": "TES-755 · Ошибка перевода",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=transfer-error",
+      "instanceId": "544:105474",
+      "masterId": "263:58669",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11708.8
+      ],
+      "instanceBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "webBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "maxLabelOffset": [
+        0.7,
+        1
+      ]
+    },
+    {
+      "frameId": "299:17803",
+      "name": "TES-755 · Заморожена",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=frozen",
+      "instanceId": "544:49687",
+      "masterId": "263:58669",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11708.8
+      ],
+      "instanceBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "webBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "maxLabelOffset": [
+        0.7,
+        1
+      ]
+    },
+    {
+      "frameId": "302:17803",
+      "name": "TES-755 · На активации",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=registered",
+      "instanceId": "544:51305",
+      "masterId": "263:58669",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11708.8
+      ],
+      "instanceBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "webBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "maxLabelOffset": [
+        0.7,
+        1
+      ]
+    },
+    {
+      "frameId": "303:17803",
+      "name": "TES-755 · Деактивирована",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=deactivated",
+      "instanceId": "544:50513",
+      "masterId": "263:58669",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11708.8
+      ],
+      "instanceBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "webBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "maxLabelOffset": [
+        0.7,
+        1
+      ]
+    },
+    {
+      "frameId": "292:17794",
+      "name": "TES-755 · Три ячейки",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=ready",
+      "instanceId": "544:41413",
+      "masterId": "263:58669",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11708.8
+      ],
+      "instanceBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "webBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "maxLabelOffset": [
+        0.7,
+        1
+      ]
+    },
+    {
+      "frameId": "522:18460",
+      "name": "TES-755 · Ошибка перехода в ячейку",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=switch-error",
+      "instanceId": "544:103118",
+      "masterId": "263:58669",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11708.8
+      ],
+      "instanceBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "webBox": [
+        304,
+        521.6,
+        512,
+        108.9
+      ],
+      "maxLabelOffset": [
+        0.7,
+        1
+      ]
+    },
+    {
+      "frameId": "292:17794",
+      "name": "TES-755 · Три ячейки",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=ready",
+      "instanceId": "544:41423",
+      "masterId": "263:58693",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11725.8
+      ],
+      "instanceBox": [
+        304,
+        646.5,
+        512,
+        162.2
+      ],
+      "webBox": [
+        304,
+        646.5,
+        512,
+        162.2
+      ],
+      "maxLabelOffset": [
+        4,
+        1
+      ]
+    },
+    {
+      "frameId": "301:17803",
+      "name": "TES-755 · Партнёр",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=partner",
+      "instanceId": "544:47170",
+      "masterId": "263:58693",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11725.8
+      ],
+      "instanceBox": [
+        304,
+        646.5,
+        512,
+        162.2
+      ],
+      "webBox": [
+        304,
+        646.5,
+        512,
+        162.2
+      ],
+      "maxLabelOffset": [
+        4,
+        1
+      ]
+    },
+    {
+      "frameId": "522:18460",
+      "name": "TES-755 · Ошибка перехода в ячейку",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=switch-error",
+      "instanceId": "544:103128",
+      "masterId": "263:58693",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11725.8
+      ],
+      "instanceBox": [
+        304,
+        646.5,
+        512,
+        162.2
+      ],
+      "webBox": [
+        304,
+        646.5,
+        512,
+        162.2
+      ],
+      "maxLabelOffset": [
+        4,
+        1
+      ]
+    },
+    {
+      "frameId": "518:18460",
+      "name": "TES-755 · Ошибка перевода",
+      "route": "?tab=cabinet&page=triangle&triangleScenario=transfer-error",
+      "instanceId": "544:105484",
+      "masterId": "263:58693",
+      "family": "Virena / Facts",
+      "status": "master-size-only",
+      "masterSize": [
+        512,
+        11725.8
+      ],
+      "instanceBox": [
+        304,
+        646.5,
+        512,
+        162.2
+      ],
+      "webBox": [
+        304,
+        646.5,
+        512,
+        162.2
+      ],
+      "maxLabelOffset": [
+        4,
+        1
+      ]
+    },
+    {
+      "frameId": "375:17803",
+      "name": "TES-750 · Язык сертификата за ранг",
+      "route": "?tab=cabinet&page=certificates&intent=download%3Arank-vr-100024",
+      "instanceId": "544:110860",
+      "masterId": "263:47957",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        297,
+        425.8,
+        238,
+        28
+      ],
+      "webBox": [
+        297,
+        425.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "frameId": "372:17803",
+      "name": "TES-750 · Язык сертификата за курс",
+      "route": "?tab=cabinet&page=certificates&intent=download%3Acourse-vr-100024",
+      "instanceId": "544:110132",
+      "masterId": "263:47957",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        297,
+        425.8,
+        238,
+        28
+      ],
+      "webBox": [
+        297,
+        425.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "frameId": "372:17803",
+      "name": "TES-750 · Язык сертификата за курс",
+      "route": "?tab=cabinet&page=certificates&intent=download%3Acourse-vr-100024",
+      "instanceId": "544:110145",
+      "masterId": "263:47957",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        585,
+        401.8,
+        238,
+        28
+      ],
+      "webBox": [
+        585,
+        401.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "frameId": "379:17803",
+      "name": "TES-752 · Язык скачивания",
+      "route": "?tab=cabinet&page=print-materials&intent=download%3Astand",
+      "instanceId": "544:115577",
+      "masterId": "263:47957",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        297,
+        401.8,
+        238,
+        28
+      ],
+      "webBox": [
+        297,
+        401.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "frameId": "375:17803",
+      "name": "TES-750 · Язык сертификата за ранг",
+      "route": "?tab=cabinet&page=certificates&intent=download%3Arank-vr-100024",
+      "instanceId": "544:110873",
+      "masterId": "263:47957",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        585,
+        401.8,
+        238,
+        28
+      ],
+      "webBox": [
+        585,
+        401.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "frameId": "381:17803",
+      "name": "TES-752 · Просмотр макета",
+      "route": "?tab=cabinet&page=print-materials&intent=view%3Aleaflet",
+      "instanceId": "544:114812",
+      "masterId": "263:47957",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        873,
+        401.8,
+        238,
+        28
+      ],
+      "webBox": [
+        873,
+        401.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "frameId": "381:17803",
+      "name": "TES-752 · Просмотр макета",
+      "route": "?tab=cabinet&page=print-materials&intent=view%3Aleaflet",
+      "instanceId": "544:114790",
+      "masterId": "263:47957",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        297,
+        401.8,
+        238,
+        28
+      ],
+      "webBox": [
+        297,
+        401.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "frameId": "379:17803",
+      "name": "TES-752 · Язык скачивания",
+      "route": "?tab=cabinet&page=print-materials&intent=download%3Astand",
+      "instanceId": "544:115599",
+      "masterId": "263:47957",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        873,
+        401.8,
+        238,
+        28
+      ],
+      "webBox": [
+        873,
+        401.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "frameId": "374:17803",
+      "name": "TES-751 · Язык скачивания",
+      "route": "?tab=cabinet&page=slides&intent=download%3Aabout",
+      "instanceId": "544:113194",
+      "masterId": "263:48892",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        297,
+        373.8,
+        238,
+        28
+      ],
+      "webBox": [
+        297,
+        373.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "frameId": "373:17803",
+      "name": "TES-751 · Просмотр слайдов",
+      "route": "?tab=cabinet&page=slides&intent=view%3Aabout",
+      "instanceId": "544:112397",
+      "masterId": "263:48892",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        297,
+        373.8,
+        238,
+        28
+      ],
+      "webBox": [
+        297,
+        373.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0.8,
+        0.6
+      ]
+    },
+    {
+      "frameId": "380:17803",
+      "name": "TES-752 · Роллапы",
+      "route": "?tab=cabinet&page=print-materials&intent=%D0%A0%D0%BE%D0%BB%D0%BB%D0%B0%D0%BF%D1%8B",
+      "instanceId": "544:114111",
+      "masterId": "263:48892",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        297,
+        465.8,
+        238,
+        28
+      ],
+      "webBox": [
+        297,
+        465.8,
+        238,
+        28
+      ],
+      "verification": "Повторная отрисовка и сравнение положения, размера и видимых RU/EN с Figma."
+    },
+    {
+      "frameId": "374:17803",
+      "name": "TES-751 · Язык скачивания",
+      "route": "?tab=cabinet&page=slides&intent=download%3Aabout",
+      "instanceId": "544:113207",
+      "masterId": "263:48925",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        585,
+        373.8,
+        238,
+        28
+      ],
+      "webBox": [
+        585,
+        373.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        1.1,
+        0.6
+      ]
+    },
+    {
+      "frameId": "373:17803",
+      "name": "TES-751 · Просмотр слайдов",
+      "route": "?tab=cabinet&page=slides&intent=view%3Aabout",
+      "instanceId": "544:112410",
+      "masterId": "263:48925",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        585,
+        373.8,
+        238,
+        28
+      ],
+      "webBox": [
+        585,
+        373.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        1.1,
+        0.6
+      ]
+    },
+    {
+      "frameId": "381:17803",
+      "name": "TES-752 · Просмотр макета",
+      "route": "?tab=cabinet&page=print-materials&intent=view%3Aleaflet",
+      "instanceId": "544:114803",
+      "masterId": "263:49847",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        585,
+        401.8,
+        238,
+        28
+      ],
+      "webBox": [
+        585,
+        401.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0,
+        0.6
+      ]
+    },
+    {
+      "frameId": "381:17803",
+      "name": "TES-752 · Просмотр макета",
+      "route": "?tab=cabinet&page=print-materials&intent=view%3Aleaflet",
+      "instanceId": "544:114825",
+      "masterId": "263:49847",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        1161,
+        401.8,
+        238,
+        28
+      ],
+      "webBox": [
+        1161,
+        401.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0,
+        0.6
+      ]
+    },
+    {
+      "frameId": "379:17803",
+      "name": "TES-752 · Язык скачивания",
+      "route": "?tab=cabinet&page=print-materials&intent=download%3Astand",
+      "instanceId": "544:115590",
+      "masterId": "263:49847",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        585,
+        401.8,
+        238,
+        28
+      ],
+      "webBox": [
+        585,
+        401.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0,
+        0.6
+      ]
+    },
+    {
+      "frameId": "379:17803",
+      "name": "TES-752 · Язык скачивания",
+      "route": "?tab=cabinet&page=print-materials&intent=download%3Astand",
+      "instanceId": "544:115612",
+      "masterId": "263:49847",
+      "family": "Virena / LangChips",
+      "status": "master-size-only",
+      "masterSize": [
+        197,
+        23065
+      ],
+      "instanceBox": [
+        1161,
+        401.8,
+        238,
+        28
+      ],
+      "webBox": [
+        1161,
+        401.8,
+        238,
+        28
+      ],
+      "maxLabelOffset": [
+        0,
+        0.6
+      ]
+    }
+  ]
+}

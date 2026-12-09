@@ -1,0 +1,143 @@
+.referral-builder-dialog .network-link-result {
+ border: 0;
+ padding: 0;
+}
+
+html[data-gumloop-trial] .referral-builder .referral-filter-actions {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: var(--tree-sm);
+}
+
+html[data-gumloop-trial] .referral-builder .referral-filter-actions .network-period {
+ min-width: 0;
+}
+
+@media (max-width: 760px) {
+ html[data-gumloop-trial] .referral-builder .catalog-toolbar-filters:has(.network-period input) {
+  flex-basis: 100%;
+ }
+ html[data-gumloop-trial] .referral-builder .referral-filter-actions:has(.network-period input) {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: repeat(2,minmax(0,1fr)) auto;
+ }
+ html[data-gumloop-trial] .referral-builder .network-period:has(input) {
+  display: contents;
+ }
+ .referral-builder .referral-filter-actions .network-period:has(input) .network-select {
+  grid-column: 1 / 3;
+ }
+ .referral-builder .referral-filter-actions .network-period label {
+  grid-row: 2;
+  display: grid;
+  min-width: 0;
+ }
+ .referral-builder .referral-filter-actions .toolbar-filters {
+  grid-column: 3;
+  grid-row: 1;
+ }
+}
+
+.referral-builder .triangle-banner {
+ --art-width: clamp(80px, 14%, 168px);
+ display: grid;
+ grid-template-columns: var(--art-width) minmax(0, 1fr);
+ align-items: center;
+ gap: var(--tree-md);
+ min-height: 112px;
+ padding: 0 var(--tree-lg) 0 0;
+}
+.referral-builder .triangle-banner-content {
+ grid-area: 1 / 2;
+ grid-template-columns: minmax(0, 1fr) auto;
+ align-items: center;
+ gap: var(--tree-md);
+ width: 100%;
+ max-width: none;
+ padding-block: var(--tree-md);
+}
+.referral-builder .triangle-banner-art {
+ grid-area: 1 / 1;
+ position: static;
+ align-self: stretch;
+ width: 100%;
+ height: 100%;
+ object-position: center;
+ mask-image: linear-gradient(to right, #000 72%, transparent);
+}
+
+.referral-builder-dialog .network-wizard {
+ gap: var(--tree-lg);
+ justify-items: stretch;
+}
+.referral-builder-dialog .network-wizard .profile-field, .referral-wizard-note .profile-field {
+ display: grid;
+ gap: var(--tree-sm);
+ width: 100%;
+}
+.referral-builder-dialog .network-wizard .profile-field-label, .referral-wizard-note .profile-field-label {
+ margin: 0;
+}
+.referral-builder-dialog .network-wizard .select-demo {
+ margin: 0;
+}
+.referral-wizard-progress, .referral-wizard-note, .referral-wizard-message {
+ display: grid;
+ gap: var(--tree-sm);
+}
+.referral-wizard-progress {
+ --chart-green: var(--lab-link);
+}
+.referral-wizard-progress p, .referral-wizard-message :is(h3,p) {
+ margin: 0;
+}
+.referral-wizard-note > small {
+ justify-self: end;
+ line-height: 1.4;
+}
+.referral-builder-dialog:has(.network-wizard) > .participant-actions > :first-child {
+ margin-inline-end: auto;
+}
+.referral-builder-dialog > .participant-actions {
+ flex-wrap: wrap;
+ gap: var(--tree-sm);
+}
+
+@media (max-width: 600px) {
+ .referral-builder .triangle-banner {
+  --art-width: 64px;
+  gap: var(--tree-sm);
+  min-height: 88px;
+  padding-right: var(--tree-md);
+ }
+ .referral-builder .triangle-banner-content {gap:var(--tree-sm)}
+ .referral-builder-dialog > .participant-actions > button {
+  width: auto;
+ }
+}
+
+@media (max-width: 420px) {
+ .referral-builder .triangle-banner {--art-width: 30%}
+ .referral-builder .triangle-banner-content {grid-template-columns: 1fr}
+ .referral-builder .triangle-banner-content > button {justify-self: end}
+}
+
+.referral-builder-dialog .network-link-result > img {
+ justify-self: center;
+ max-width: 100%;
+ height: auto;
+}
+
+.referral-result-url {
+ display: grid;
+ grid-template-columns: minmax(0, 1fr) auto;
+ align-items: center;
+ gap: var(--tree-sm);
+}
+
+.referral-builder-dialog .network-link-result > p {
+ margin: 0;
+}

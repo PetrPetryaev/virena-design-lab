@@ -1,0 +1,51 @@
+html[data-gumloop-trial] :is(.library-video,.resource-library,.learning-page:not(.learning-course)) {
+ --gumloop-catalog-inset:var(--space-4,16px);
+ --gumloop-catalog-gap:var(--space-2,8px);
+}
+
+html[data-gumloop-trial] :is(.library-video,.resource-library,.learning-page:not(.learning-course)) .media-catalog-copy {
+ gap:var(--gumloop-catalog-gap);
+ padding:var(--gumloop-catalog-inset);
+ font-size:var(--type-body);
+ line-height:20px;
+}
+
+html[data-gumloop-trial] :is(.library-video,.resource-library) .media-catalog-title {
+ font-size:var(--type-heading);
+ line-height:20px;
+}
+
+html[data-gumloop-trial] .library-video .library-video-copy {
+ padding-bottom:var(--space-4,16px);
+}
+
+html[data-gumloop-trial] .library-video .library-video-category {
+ display:flex;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:var(--space-1,4px);
+}
+
+html[data-gumloop-trial] .library-video .library-video-languages {
+ padding:0 var(--gumloop-catalog-inset) var(--gumloop-catalog-inset);
+ gap:var(--space-1,4px);
+}
+
+html[data-gumloop-trial] .learning-empty h3 {margin:0}
+
+@media(max-width:600px) {
+ html[data-gumloop-trial] :is(.library-video,.resource-library,.learning-page:not(.learning-course))
+ .catalog-toolbar-actions:has(>.expanding-search-frame[data-open=true]) {
+  flex-wrap:nowrap;
+ }
+
+ html[data-gumloop-trial] :is(.library-video,.resource-library,.learning-page:not(.learning-course))
+ .catalog-toolbar-actions:has(>.expanding-search-frame[data-open=true])>.catalog-toolbar-filters {
+  display:flex;
+ }
+
+ html[data-gumloop-trial] :is(.library-video,.resource-library,.learning-page:not(.learning-course))
+ .catalog-toolbar-actions>.expanding-search-frame[data-open=true] {
+  flex:1;
+ }
+}

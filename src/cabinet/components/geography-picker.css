@@ -5,7 +5,6 @@ dialog.geography-picker-dialog{max-height:min(640px,85dvh)}
 .geography-picker-dialog .participant-actions{flex-wrap:wrap}
 .geography-picker-fields{display:grid;gap:20px}
 .geography-picker-fields>div{display:grid;gap:8px;min-width:0}
-.geography-picker-fields strong{font-size:14px;color:var(--lab-ink)}
 .geography-picker-fields :is(.select-demo,.real-field){width:100%!important;max-width:100%}
 .geography-picker-fields .option-menu{position:relative;inset:auto;max-height:180px;overflow:auto;margin-top:4px}
 .geography-picker-dialog .participant-actions>.preview-control:only-child,.geography-picker-dialog .participant-actions>.preview-control:only-child>.motion-surface{width:100%!important}

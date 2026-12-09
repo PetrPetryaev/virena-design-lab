@@ -3,3 +3,8 @@
 .inv-attention-title{font-size:var(--tree-body);line-height:1.5;color:var(--lab-ink)}
 .inv-attention-copy>small{font-size:var(--tree-caption);line-height:1.4;color:var(--lab-muted)}
 .inv-attention-copy [data-ui=Status]{max-width:100%;white-space:normal}
+
+.inv-attention-copy.is-expanded {gap:var(--tree-xs)}
+.inv-attention-copy.is-expanded .inv-attention-title {font-weight:600}
+.inv-attention-copy.is-expanded > small {font-size:var(--type-label);line-height:1.45}
+.inv-attention-copy.is-expanded [data-ui=Status] {margin-block-start:var(--tree-xs)}

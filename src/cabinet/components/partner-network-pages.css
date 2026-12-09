@@ -1,0 +1,101 @@
+.network-page{display:grid;gap:var(--tree-xl);min-width:0;color:var(--lab-ink)}
+.network-panel{display:grid;gap:var(--tree-lg);min-width:0;padding:var(--tree-xl);background:var(--lab-surface);border:1px solid var(--content-card-line);border-radius:var(--tree-xl)}
+.network-panel-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--tree-md);min-width:0;flex-wrap:wrap}
+.network-panel :is(h2,h3,p),.network-notice p,.network-empty h3{margin:0}
+.network-panel h2{font-size:var(--tree-title)}
+.network-panel h3{font-size:var(--tree-body)}
+.network-period,.network-controls,.network-actions,.network-paging{display:flex;align-items:center;gap:var(--tree-sm);flex-wrap:wrap}
+.network-controls{gap:var(--tree-lg)}
+.network-field,.network-period label,.network-controls>label,.network-paging label{display:flex;flex-wrap:wrap;align-items:center;gap:var(--tree-sm);font-size:var(--tree-caption);font-weight:600}
+.network-period input[type=date],.network-field input{min-height:var(--tree-control);min-width:0;max-width:100%;padding:0 var(--tree-md);background:var(--lab-soft);color:var(--lab-ink);border:1px solid var(--lab-line);border-radius:var(--tree-md);font:inherit}
+.network-page :is(select,input,button,a):not(:where(.select-search,.select-trigger)):focus-visible{outline:var(--tree-focus) solid var(--lab-link);outline-offset:var(--tree-xs)}
+.network-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,132px),1fr));gap:var(--tree-sm);margin:0}
+.network-metrics>div{display:grid;align-content:start;gap:var(--tree-xs);padding:var(--tree-lg);background:var(--lab-soft);border-radius:var(--tree-md)}
+.network-metrics dt,.network-metrics small,.network-link-result p{color:var(--lab-muted);font-size:var(--tree-caption)}
+.network-metrics dd{font-weight:700;margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.network-notice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--tree-lg);padding:var(--tree-lg);background:var(--lab-accent-soft);border-radius:var(--tree-lg);font-size:var(--tree-body)}
+.network-notice p{color:var(--lab-muted);margin-top:var(--tree-xs)}
+.network-empty{display:grid;justify-items:center;gap:var(--tree-lg);text-align:center;padding:var(--tree-xl);background:var(--lab-surface);border-radius:var(--tree-xl)}
+.network-text-button{border:0;background:none;color:var(--lab-text-link);font:inherit;text-align:left;padding:0;cursor:pointer;overflow-wrap:anywhere}
+.network-text-button:hover{text-decoration:none}
+.network-person,.network-upline{display:flex;gap:var(--tree-md);align-items:center;min-width:0}
+.network-person strong,.network-upline h3{overflow-wrap:anywhere}
+.upline-card{width:min(100%,35rem);box-sizing:border-box}
+.upline-symbol{display:grid;place-items:center;flex:none;width:calc(var(--tree-control) + var(--tree-lg));height:calc(var(--tree-control) + var(--tree-lg));border-radius:var(--tree-lg);background:var(--lab-soft);color:var(--lab-ink)}
+.upline-identity{display:grid;justify-items:start;gap:var(--tree-xs);min-width:0}
+.upline-status{display:grid;justify-items:start;gap:var(--tree-lg)}
+.upline-status p{color:var(--lab-muted)}
+.upline-contacts{display:grid;margin:0}
+.upline-contacts>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:var(--tree-md);padding-block:var(--fact-row-padding-block);border-top:1px solid var(--lab-line)}
+.upline-contacts dt{color:var(--lab-muted);font-size:var(--tree-caption)}
+.upline-contacts dd{display:flex;justify-content:space-between;align-items:center;gap:var(--tree-sm);min-width:0;margin:0}
+.upline-contacts a{display:flex;align-items:center;min-height:var(--tree-control);overflow-wrap:anywhere;color:var(--lab-ink);text-decoration:none}
+.upline-contacts a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:var(--tree-xs)}
+.upline-contacts dd>button{flex:none}
+.network-paging{justify-content:flex-end;font-size:var(--tree-caption)}
+.network-paging>span:first-child{margin-right:auto}
+.network-table{min-width:0;overflow-x:auto}
+.network-table .ds-data-table{min-width:0}
+.network-table .ds-table-header>[role=columnheader]{white-space:normal;overflow-wrap:normal;font-size:var(--tree-caption)}
+.network-table .ds-table-row>[role=cell]{overflow-wrap:anywhere}
+.network-table .ds-table-row [data-ui=Status]{white-space:normal;height:auto!important;max-width:100%}
+.network-table .network-actions{flex-wrap:nowrap;gap:0}
+.network-table .ds-table-row [data-column=action]::before{display:none}
+.network-tabs{overflow:auto;max-width:100%;min-width:0}
+.network-tabs [role=tablist]{display:inline-flex;width:max-content}
+.network-chart{width:100%;min-width:0;font-size:var(--tree-caption)}
+.network-trend-empty{padding:var(--tree-xl);color:var(--lab-muted);background:var(--lab-soft);border-radius:var(--tree-lg)}
+.network-link-result{display:grid;gap:var(--tree-lg);border:1px solid var(--lab-line);border-radius:var(--tree-lg);padding:var(--tree-lg)}
+.network-wizard{display:grid;gap:var(--tree-lg);justify-items:start;min-width:0}
+.network-wizard .profile-field{width:min(100%,32rem)}
+.network-wizard-step{color:var(--lab-muted);font-size:var(--tree-caption)}
+.referral-builder>.network-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.referral-builder>.network-metrics>div{background:var(--lab-surface)}
+.referral-builder>.network-metrics dd{font-size:var(--tree-title)}
+.referral-builder-heading h2{margin:0;font-size:var(--tree-title)}
+.network-referral-link{justify-items:start;text-align:start}
+.referral-builder .network-check{min-height:var(--tree-control)}
+.network-feedback{padding:var(--tree-md);background:var(--lab-soft);border-radius:var(--tree-md);margin:0}
+.network-check{display:flex;align-items:center;gap:var(--tree-sm);width:fit-content}
+.network-qr .participant-scroll{display:grid;justify-items:center;gap:var(--tree-lg)}
+@media(max-width:600px){
+ .network-panel{padding:var(--tree-lg)}
+ .network-table .ds-table-records .ds-table-row>[data-column=action]{grid-column:1/-1}
+ .network-table .ds-table-row>[data-column=link]{grid-column:1/-1}
+ .network-qr.inv-modal{max-height:100dvh;height:100dvh;width:100%;border-radius:0}
+}
+
+.network-select{display:flex;align-items:center;gap:var(--tree-sm);min-width:0;font-size:var(--tree-caption)}
+.network-select>span{white-space:nowrap}
+.network-select .select-demo{width:max-content;min-width:96px;max-width:100%;margin:0}
+.network-select .real-field{width:auto!important;min-width:120px;max-width:100%}
+.network-paging .network-select :is(.select-demo,.real-field){min-width:0}
+.network-stat-block{min-width:0;display:grid;gap:var(--catalog-toolbar-gap)}
+.network-tabs>.auth-flow-tabs{max-width:100%;overflow-x:auto;flex-wrap:nowrap}
+.network-tabs>.auth-flow-tabs>button{flex:none}
+.network-table [data-column=link] .ds-table-line{white-space:nowrap}
+.network-metrics[data-columns="4"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+.network-table .ds-table-records:not(:where(.referral-table-card.network-report-table-card *)){--table-gap:var(--tree-md)}
+.network-table .ds-table-sort{white-space:normal}
+@container(max-width:1010px){
+ .network-table .ds-table-records .ds-table-row>[data-column=member]{grid-column:1/-1;grid-row:1}
+ .network-table .ds-table-records .ds-table-row>[data-column=action]{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .network-panel-heading,.network-controls{display:grid;gap:var(--tree-md)}
+ .network-panel-heading>.network-period{width:100%}
+ .network-controls>.network-select,.network-controls .network-period .network-select{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+ .network-controls .network-select .select-demo,.network-controls .network-select .real-field{width:100%!important;min-width:0}
+ .network-metrics[data-columns="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .upline-contacts>div{grid-template-columns:minmax(0,1fr);gap:0}
+ .network-tabs .auth-flow-tabs{width:max-content}
+}
+
+@media(max-width:720px){
+ .referral-builder>.network-metrics>div{padding:var(--tree-sm)}
+ .referral-builder>.network-metrics dd{font-size:var(--tree-body)}
+ .referral-builder .network-check{font-size:var(--tree-caption)}
+}
+.network-link-result .referral-address{min-width:0;overflow-wrap:anywhere;color:var(--lab-text-link)}
+
+.upline-identity .genealogy-rank{margin:0}

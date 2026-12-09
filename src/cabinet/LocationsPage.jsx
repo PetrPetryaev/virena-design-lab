@@ -1,4 +1,6 @@
-import {shareIcon, copyIcon, shareLink} from '../ds/linkActions.js';
+import CatalogSwitch from '../ds/CatalogSwitch.jsx';
+import {CopyButton} from '../ds/CopyAction.jsx';
+import {shareIcon, shareLink} from '../ds/linkActions.js';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import L from 'leaflet';
@@ -10,7 +12,7 @@ import shopMark from '../assets/navigation/shop-linear.svg?raw';
 import serviceMark from '../assets/directory-icons/wrench-outline.svg?raw';
 import Button from './components/CabinetButton.jsx';
 import CabinetErrorState from './components/CabinetErrorState.jsx';
-import EmptyIllustration from './components/EmptyIllustration.jsx';
+import EmptyState from '../ds/EmptyState.jsx';
 import Dialog from './components/CabinetDialog.jsx';
 import GeographyPicker from './components/GeographyPicker.jsx';
 import whatsappIcon from '../assets/location-offices/whatsapp.svg?raw';
@@ -24,7 +26,7 @@ const showrooms=[
  ['almaty','Шоу-рум в Алматы','Казахстан','Алматы','просп. Абая, 44',[43.242,76.93],'Asia/Almaty',11,20],
  ["showrooms-1", "Шоу-рум «Тверская»", "Россия", "Москва", "Тверская ул., 9", [55.7598, 37.6114], "Europe/Moscow", 9, 19, "office-1"],
  ["showrooms-2", "Шоу-рум «Арбат»", "Россия", "Москва", "ул. Арбат, 19", [55.7508, 37.5927], "Europe/Moscow", 10, 20, "office-2"],
- ["showrooms-3", "Шоу-рум «Чистые пруды»", "Россия", "Москва", "Чистопрудный бул., 12", [55.7612, 37.646], "Europe/Moscow", 11, 21, "office-3", [[5,11,21],[1,12,18],[1]]],
+ ["showrooms-3", "Шоу-рум «Чистые пруды»", "Россия", "Москва", "Чистопрудный бул., 12", [55.7612, 37.646], "Europe/Moscow", 11, 21, "office-3", [[5,11,21,[14,15]],[1,12,18],[1]]],
  ["showrooms-4", "Шоу-рум «Китай-город»", "Россия", "Москва", "ул. Маросейка, 9", [55.7575, 37.6358], "Europe/Moscow", 9, 19, "office-4"],
  ["showrooms-5", "Шоу-рум «Патриаршие пруды»", "Россия", "Москва", "Малая Бронная ул., 22", [55.7632, 37.5948], "Europe/Moscow", 10, 20, "office-5"],
  ["showrooms-6", "Шоу-рум «Замоскворечье»", "Россия", "Москва", "Пятницкая ул., 31", [55.7406, 37.6277], "Europe/Moscow", 11, 21, "office-6"],
@@ -122,9 +124,10 @@ function hours(place,now){
  const {weekday,hour,minute}=Object.fromEntries(parts.map(({type,value})=>[type,value]));
  const today=weekdays.indexOf(weekday);
  const days=place.schedule.flatMap(group=>Array(group[0]).fill(group));
- const [,opens,closes]=days[today];
+ const [,opens,closes,pause]=days[today];
  const time=Number(hour)*60+Number(minute);
  const remaining=closes*60-time;
+ if(pause&&time>=pause[0]*60&&time<pause[1]*60)return {status:`Перерыв · до ${pad(pause[1])}`,tone:'closed'};
  if(time>=opens*60&&remaining>0){
   return remaining<=30?{status:`Закрывается через ${remaining} мин`,tone:'soon'}:{status:`Открыто · до ${pad(closes)}`,tone:'open'};
  }
@@ -133,18 +136,18 @@ function hours(place,now){
   const start=days[index][1];
   if(start==null||(!offset&&time>=start*60))continue;
   const when=offset===0?'сегодня':offset===1?'завтра':dayNames[index].toLowerCase();
-  return {status:`Закрыто · ${when} с ${pad(start)}`,tone:'closed'};
+  return {status:`Закрыто · откроется ${when} в ${pad(start)}`,tone:'closed'};
  }
  return {status:'Закрыто',tone:'closed'};
 }
 
 function Schedule({groups}){
  let end=0;
- return <dl className="locations-schedule" aria-label="График работы">{groups.map(([count,opens,closes])=>{
+ return <dl className="locations-schedule" aria-label="График работы">{groups.map(([count,opens,closes,pause])=>{
   const first=end;
   end+=count;
   const label=count===7?'Ежедневно':count===1?dayNames[first]:dayNames[first]+'–'+dayNames[end-1];
-  return <div key={first}><dt>{label}</dt><dd>{opens==null?'Выходной':pad(opens)+'–'+pad(closes)}</dd></div>;
+  return <div key={first}><dt>{label}</dt><dd>{opens==null?'Выходной':pad(opens)+'–'+pad(closes)}{pause&&<small>Перерыв {pad(pause[0])}–{pad(pause[1])}</small>}</dd></div>;
  })}</dl>;
 }
 
@@ -161,14 +164,14 @@ function PlaceActions({place,ui,notify}){
   catch{notify('Не удалось скопировать. Выделите номер и скопируйте его вручную.');}
  }
  return <div className="locations-details-body"><div className="locations-card-actions"><span className="locations-route-address">{place.city}, {place.address}</span><div className="locations-route-buttons">
-   <Button {...ui} size="40" icon={copyIcon} label="Скопировать адрес" onClick={copyAddress}/>
+   <CopyButton {...ui} label="Скопировать адрес" onClick={copyAddress}/>
    <Button {...ui} size="40" tone="Primary" label="Маршрут" onClick={()=>window.open(`https://yandex.ru/maps/?rtext=~${place.point.join(',')}&rtt=auto`,'_blank','noopener,noreferrer')}/>
    </div>
   </div>
   <section className="locations-hours"><h3>Часы работы</h3><Schedule groups={place.schedule}/></section>
   {(phone||contacts?.whatsapp||contacts?.email)&&<section className="locations-contacts" aria-label="Контакты точки">
   <h3>Контакты</h3>
-  {phone&&<div><Button {...ui} size="40" href={'tel:'+phone} ariaLabel={'Позвонить: '+contacts.phone} label={contacts.phone} leadingIconContent={<ui.Shared.Icon name="phone-linear"/>}/><Button {...ui} size="40" icon={copyIcon} label="Скопировать номер" onClick={copyPhone}/></div>}
+  {phone&&<div><Button {...ui} size="40" href={'tel:'+phone} ariaLabel={'Позвонить: '+contacts.phone} label={contacts.phone} leadingIconContent={<ui.Shared.Icon name="phone-linear"/>}/><CopyButton {...ui} label="Скопировать номер" onClick={copyPhone}/></div>}
   {contacts.whatsapp&&<Button {...ui} size="40" href={'https://wa.me/'+contacts.whatsapp.replace(/[^0-9]/g,'')} target="_blank" rel="noopener noreferrer" label="Написать в WhatsApp" leadingIconContent={<span className="locations-whatsapp-icon" aria-hidden="true" dangerouslySetInnerHTML={{__html:whatsappIcon}}/>}/>}
   {contacts.email&&<Button {...ui} size="40" href={'mailto:'+contacts.email} label={contacts.email} leadingIconContent={<ui.Shared.Icon name="letter-linear"/>}/>}
  </section>}
@@ -338,7 +341,9 @@ export default function LocationsPage({Shared,db,service=false,navigate,scenario
  const pointId=params.get('point')?.replace(/^service-(?=[a-z])/, 'showroom-');
  const ui={Shared,db};
  const [state,setState]=useState(()=>scenario||params.get('locationsState')||'ready');
- const [view,setView]=useState(()=>params.get('view')==='map'||params.has('point')?'map':'list');
+ const [view,setView]=useState(()=>params.get('view')==='list'?'list':params.get('view')==='map'||params.has('point')||!matchMedia(mobile).matches?'map':'list');
+ const [coords,setCoords]=useState(null),[locating,setLocating]=useState(false),[geoError,setGeoError]=useState('');
+ const [limit,setLimit]=useState(12);
  const [filter,setFilter]=useState(()=>{
   const explicit=['city','country','point','radius'].some(key=>params.has(key));
   const selectedPoint=places.find(place=>place.id===pointId);
@@ -367,8 +372,10 @@ export default function LocationsPage({Shared,db,service=false,navigate,scenario
   return()=>{media.removeEventListener('change',resize);clearInterval(tick);clearTimeout(retry.current);};
  },[]);
  const items=useMemo(()=>{
-  return places.filter(place=>(!filter.country||place.country===filter.country)&&(!filter.city||place.city===filter.city));
- },[places,filter]);
+  const filtered=places.filter(place=>(!filter.country||place.country===filter.country)&&(!filter.city||place.city===filter.city));
+  if(!coords)return filtered;
+  return filtered.map(place=>({...place,distance:L.latLng(coords).distanceTo(place.point)})).sort((a,b)=>a.distance-b.distance);
+ },[places,filter,coords]);
  const active=items.find(place=>place.id===selected);
  useEffect(()=>{
   if(narrow||!active||!resultList.current)return;
@@ -380,21 +387,39 @@ export default function LocationsPage({Shared,db,service=false,navigate,scenario
   if(offset)list.scrollBy({top:offset,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 
  },[narrow,active]);
- const showMap=!narrow||view==='map';
+ const showMap=view==='map';
  const showList=!narrow||view==='list';
  useEffect(()=>{
   if(narrow&&view==='map'&&active)mapPanel.current?.scrollIntoView({block:'nearest'});
  },[narrow,view,active,focusRequest]);
  const groups=new Map();
- for(const place of items){
-  const group=filter.country?place.city:place.country;
+ for(const place of items.slice(0,limit)){
+  const group=coords?'':filter.country?place.city:place.country;
   if(!groups.has(group))groups.set(group,[]);
   groups.get(group).push(place);
  }
  const countWords={one:'Найдена {n} точка',few:'Найдено {n} точки',many:'Найдено {n} точек'};
  const count=(countWords[plural.select(items.length)]||countWords.many).replace('{n}',items.length);
  function clearSelection(){setSelected('');}
- function setRegion(value){setFilter(value);clearSelection();}
+ function setRegion(value){setFilter(value);setLimit(12);clearSelection();}
+ function findNearby(){
+  if(coords){setCoords(null);setGeoError('');return;}
+  if(!navigator.geolocation){setGeoError('Геолокация недоступна. Выберите город вручную.');return;}
+  setLocating(true);setGeoError('');
+  navigator.geolocation.getCurrentPosition(({coords:{latitude,longitude}})=>{
+   setCoords([latitude,longitude]);setLocating(false);setRegion(emptyFilter);
+  },error=>{
+   setLocating(false);
+   if(error.code!==1)setGeoError('Не удалось определить местоположение. Попробуйте ещё раз.');
+  },{timeout:8000,maximumAge:60000});
+ }
+ async function shareList(){
+  const url=new URL(location.href);
+  url.search=new URLSearchParams({tab:'cabinet',page:'locations',view,country:filter.country,city:filter.city});
+  if(service)url.searchParams.set('intent','service');
+  try{if(await shareLink({title:service?'Сервисные центры':'Шоу-румы',url:url.href})==='copied')notify('Ссылка на список скопирована');}
+  catch{notify('Не удалось поделиться ссылкой');}
+ }
  const selectedCountry=filter.city?cityCountries.get(filter.city)||filter.country:filter.country;
  const geographyLabel=[filter.city,selectedCountry].filter(Boolean).join(', ')||'Все страны';
  function changeGeography(country,city){
@@ -430,34 +455,33 @@ export default function LocationsPage({Shared,db,service=false,navigate,scenario
  }
  const reset=()=>setRegion(emptyFilter);
  const hasFilters=Boolean(filter.country||filter.city);
+ const gumloop=document.documentElement.hasAttribute('data-gumloop-trial');
  const noun=service?'точек с сервисом':'точек';
  function changeService(enabled){
   if(enabled&&!active?.hasService)clearSelection();
   navigate?.('locations',enabled?'service':'');
  }
  return <section className="locations-page genealogy">
-  <CatalogToolbar {...ui} leading={<label className="offers-filter">
-   <Shared.Toggle group={db.components.find(item=>item.name==='Boris / Switch')} value={service} onChange={changeService} ariaLabel="Есть сервис"/>
-   <span>Есть сервис</span>
-  </label>} actions={<>
+  <CatalogToolbar {...ui} leading={<CatalogSwitch {...ui} value={service} onChange={changeService} label="Есть сервис"/>} actions={<>
+    <Button {...ui} size="40" label={locating?'Определяем местоположение…':'Рядом со мной'} pressed={Boolean(coords)} disabled={locating} onClick={findNearby}/>
+    <Button {...ui} size="40" icon={shareIcon} label="Поделиться списком" onClick={shareList}/>
     <div className="locations-city">
-     <Shared.Button group={db.components.find(component=>component.name==='Boris / Button')} choice={{Tone:'Ghost',Size:'40'}}
+     <Shared.Button group={db.components.find(component=>component.name==='Boris / Button')} choice={{Tone:'Soft',Size:'40'}}
       label={geographyLabel} ariaLabel={`Выбрать страну или город. ${geographyLabel}`} ariaExpanded={geographyOpen}
       iconContent={<span aria-hidden="true" className="cab-solar-icon" style={{maskImage:'url('+JSON.stringify(pinIcon)+')'}}/>} onClick={event=>{event.currentTarget.focus({preventScroll:true});setGeographyOpen(true);}}/>
      {geographyOpen&&<GeographyPicker {...ui} places={places} value={filter} allowAll onSelect={changeGeography} onClose={()=>setGeographyOpen(false)}/>}
     </div>
    </>}/>
+  {geoError&&<p className="locations-geo-error" role="alert">{geoError}</p>}
   {state==='error'?<CabinetErrorState {...ui} illustration="locations" title="Не удалось загрузить точки" onRetry={()=>{setState('loading');retry.current=setTimeout(()=>setState('ready'),350);}}/>
-   :state==='empty'||(state!=='loading'&&!items.length)?<div className="cab-placeholder" role="status">
-    <EmptyIllustration kind={state==='empty'?'locations':'search'}/>
-    <h2>{state==='empty'?`${service?'Сервисные центры':'Шоу-румы'} скоро появятся`:`По выбранным условиям пока нет ${noun}`}</h2>
+   :state==='empty'||(state!=='loading'&&!items.length)?<EmptyState className="cab-placeholder" role="status" illustration={state==='empty'?'locations':'search'} title={state==='empty'?`${service?'Сервисные центры':'Шоу-румы'} скоро появятся`:`По выбранным условиям пока нет ${noun}`}>
     {hasFilters&&state!=='empty'&&<Button {...ui} label="Сбросить фильтры" onClick={reset}/>}
-   </div>
+   </EmptyState>
    :<>
     <div className="locations-result-bar">
      {state==='loading'?<span className="locations-skeleton-count" role="status" aria-label="Загрузка точек"/>:
-      <h2 className="locations-result" aria-live="polite">{count}</h2>}
-     {narrow&&<Button {...ui} label={view==='map'?'Показать список':'Показать карту'} size="40" onClick={toggleMobileView}/>}
+      <p className="locations-result" role="status">{count}</p>}
+     {(!gumloop||!showList||!showMap)&&<Button {...ui} label={view==='map'?'Показать список':'Показать карту'} size="40" onClick={toggleMobileView}/>}
     </div>
     <div className="locations-results" aria-busy={state==='loading'?'true':undefined}>
      {showMap&&<div className="locations-map" ref={mapPanel}>
@@ -480,14 +504,20 @@ export default function LocationsPage({Shared,db,service=false,navigate,scenario
            {place.hasService&&!place.serviceOnly&&<ServiceLabel Shared={Shared}/>}
            {(narrow||place.id!==selected)&&<span>{filter.city?place.address:place.city+', '+place.address}</span>}
            <span className="locations-status" data-tone={tone}><span/>{status}</span>
+           {Number.isFinite(place.distance)&&<span>{new Intl.NumberFormat('ru-RU',{maximumFractionDigits:1}).format(place.distance/1000)} км</span>}
           </span>
          </button>
-         {!narrow&&place.id===selected&&<Button {...ui} size="40" icon={shareIcon} label="Поделиться точкой" onClick={()=>share(place)}/>}</div>
+         {view==='list'&&<Button {...ui} size="40" label="На карте" onClick={()=>showOnMap(place.id)}/>}
+         {!narrow&&view==='map'&&place.id===selected&&<Button {...ui} size="40" icon={shareIcon} label="Поделиться точкой" onClick={()=>share(place)}/>}</div>
          {!narrow&&place.id===selected&&<div className="locations-row-actions">
           <PlaceActions place={place} ui={ui} notify={notify}/>
          </div>}
        </article>;})}
       </section>)}
+      {state==='ready'&&<div className="locations-list-pagination">
+       <span>Показано {Math.min(limit,items.length)} из {items.length}</span>
+       {limit<items.length&&<Button {...ui} size="40" label="Показать ещё" onClick={()=>setLimit(value=>value+12)}/>}
+      </div>}
      </div>}
     </div>
    </>}

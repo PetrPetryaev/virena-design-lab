@@ -1,4 +1,5 @@
-import React, { useEffect, useState } from 'react';
+import {OfferCover, OfferChip} from './OfferPrimitives.jsx';
+import React, { useEffect } from 'react';
 import { getOffers } from './offersData.js';
 import wordmark from '../../assets/virena-logo.svg';
 import './offers.css';
@@ -42,7 +43,6 @@ export default function PublicOffer({ params }) {
   const labels = copy[language];
   const offer = ['active', 'upcoming', 'archive'].flatMap(tab => getOffers({ tab, language })).find(item => item.public && item.id === id);
   const ended = offer?.status === 'archive';
-  const [coverFailed, setCoverFailed] = useState(false);
   useEffect(() => {
     document.documentElement.lang = language;
     document.title = (offer?.title || labels.missing) + ' · Virena';
@@ -63,12 +63,10 @@ export default function PublicOffer({ params }) {
     </header>
     <main className="offer-public-body">
       {offer ? <article className="offers offers-detail-card" data-archived={ended}>
-        {offer.cover && !coverFailed && <div className="offers-cover">
-          <img className="offers-cover-image" src={offer.cover} alt="" onError={() => setCoverFailed(true)}/>
-        </div>}
+        <OfferCover cover={offer.cover} fallback={false}/>
         <div className="offers-labels"><span className="offers-period">{offer.period}</span>
-          {offer.timing && !ended && <span className="offers-label">{offer.timing}</span>}
-          {!ended && offer.audience.map(label => <span className="offers-label" key={label}>{label}</span>)}
+          {offer.timing && !ended && <OfferChip>{offer.timing}</OfferChip>}
+          {!ended && offer.audience.map(label => <OfferChip key={label}>{label}</OfferChip>)}
         </div>
         <h1>{offer.title}</h1>
         {ended ? <p className="offer-ended">{labels.ended}</p> : <>

@@ -1,6 +1,23 @@
 import {defineConfig,loadEnv} from 'vite';
+import {existsSync} from 'node:fs';
+import {join} from 'node:path';
+import {localReviewNotes} from './scripts/local-review-notes.mjs';
 
 const dadataEndpoint='https://suggestions.dadata.ru/suggestions/api/4_1/rs/suggest/address';
+
+// Vite serves public files by exact path. Resolve the auth build's directory indexes before SPA fallback.
+const localAuthRoutes={
+ name:'local-auth-routes',
+ configureServer(server){
+  server.middlewares.use((req,_res,next)=>{
+   const match=req.url?.match(/^(\/auth(?:\/[a-zA-Z0-9_-]+)*)\/?(\?.*)?$/);
+   if(match&&existsSync(join(server.config.publicDir,match[1],'index.html'))){
+    req.url=match[1]+'/index.html'+(match[2]||'');
+   }
+   next();
+  });
+ },
+};
 
 function localAddressSuggestions(token){
  return {
@@ -50,8 +67,23 @@ function localAddressSuggestions(token){
  };
 }
 
+// Paint both entry documents in the saved theme before modules and snapshot.json arrive.
+const initialTheme={
+ name:'virena-initial-theme',
+ transformIndexHtml(){
+  return [
+   {tag:'style',children:':root{color-scheme:light;background:var(--lab-canvas,Canvas)}:root[data-theme=dark]{color-scheme:dark}',injectTo:'head-prepend'},
+   {tag:'script',children:`{
+    let theme;
+    try{theme=localStorage.getItem('virena-theme')}catch{}
+    document.documentElement.dataset.theme=theme==='dark'||(theme!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+   }`,injectTo:'head-prepend'},
+  ];
+ },
+};
+
 export default defineConfig(({mode,command})=>({
  base:process.env.DEPLOY_BASE||'/',
  build:{target:'esnext',rollupOptions:{input:{app:'index.html',tasks:'tasks/index.html'}}},
- plugins:command==='serve'?[localAddressSuggestions(loadEnv(mode,process.cwd(),'DADATA_API_TOKEN').DADATA_API_TOKEN?.trim())]:[],
+ plugins:[initialTheme,...(command==='serve'?[localAuthRoutes,localReviewNotes(),localAddressSuggestions(loadEnv(mode,process.cwd(),'DADATA_API_TOKEN').DADATA_API_TOKEN?.trim())]:[])],
 }));

@@ -7,7 +7,7 @@
 .card-demo-stage .cab-solar-icon{display:inline-block;width:24px;height:24px;flex-shrink:0;background:currentColor;mask-size:contain;mask-position:center;mask-repeat:no-repeat}
 .card-demo-stage .overview-profile-meta .cab-solar-icon{width:20px;height:20px}
 .card-demo-stage .overview-notice>div:first-child{flex:0 0 64px}
-.card-demo-status{padding:0 24px 20px;color:var(--lab-muted);font-size:13px}
+.card-demo-status{padding:0 24px 20px;color:var(--lab-muted);font-size:var(--type-label)}
 @media(max-width:600px){.card-demo-stage{padding:16px}}
 
 .overview-comparison .card-loading{position:relative;background:var(--lab-skeleton);box-shadow:none;pointer-events:none}
@@ -60,3 +60,5 @@
  .overview-comparison .overview-notice.is-attention > :not(.banner-copy):not(.overview-notice-icon){grid-column:2;grid-row:2}
 }
 .overview-comparison .overview-notice.is-attention .overview-time-ring .time-remaining{stroke:currentColor}
+.market-banner{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:14px 18px;border:1px solid var(--lab-line);border-radius:16px;background:var(--lab-surface);margin-bottom:20px}
+.market-banner button{background:var(--lab-soft);border:none;border-radius:24px;padding:8px 14px;color:inherit}

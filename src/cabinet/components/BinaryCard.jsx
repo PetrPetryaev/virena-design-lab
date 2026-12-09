@@ -1,29 +1,41 @@
 import {formatUserTime} from '../../userTime.js';
 import React,{useState} from 'react';
-import {ProfileCard} from './Profile.jsx';
-import TreeLegMetrics from './TreeLegMetrics.jsx';
+import {ProfileCard} from '../../ds/ProfileCard.jsx';
+import TreeLegMetrics from '../../ds/TreeLegMetrics.jsx';
 import Button from './CabinetButton.jsx';
-import Dialog from './CabinetDialog.jsx';
+import Disclosure from '../../ds/Disclosure.jsx';
+import Facts from './Facts.jsx';
 import PlacementConfirmation from './PlacementConfirmation.jsx';
-import {bv,displayDate,lastCalculation,financeSnapshot as snapshot} from './financeData.js';
+import {bv,displayDate,lastCalculation,octoberClose,financeSnapshot as snapshot} from './financeData.js';
 
-export default function BinaryCard({Shared,db,points,counts,placementSide,onPlacementChange,loading,skeleton,frozen,noPackage,inactive,isEmpty,navigate,goPoints}){
+export default function BinaryCard({Shared,db,points,counts,placementSide,onPlacementChange,loading,skeleton,frozen,noPackage,inactive,isEmpty,navigate,goPoints,scenario}){
  const [dialog,setDialog]=useState(null);
  const controls={Shared,db};
- const hasCycleSnapshot=!isEmpty&&!frozen&&!noPackage&&points[0]===600&&points[1]===160;
+ const hasCycleSnapshot=!isEmpty&&!frozen&&!noPackage;
+ const october=scenario===octoberClose;
+ const calculationAt=october?'2026-10-28T09:40:00+03:00':lastCalculation;
+ const calculation=`за ${october?'27.10':'04.11'}, выполнен ${formatUserTime(calculationAt,{day:'2-digit',month:'2-digit',timeZone:'Europe/Moscow'})} в ${formatUserTime(calculationAt,{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'})} GMT+3`;
+ const remaining=hasCycleSnapshot&&points[1]>=0&&points[1]<300?bv(300-points[1]):null;
  const note=frozen?'Баллы сгорели при заморозке. Продлите активность, чтобы снова получать объём.':
-  noPackage?'Баллы начисляются после покупки пакета от 369 €.':
-  isEmpty?'Объём появится после покупок в структуре.':hasCycleSnapshot?<>До цикла осталось <strong>{bv(snapshot.cycleNeeded)} BV</strong> в правой ноге</>:null;
- const expiry=hasCycleSnapshot&&<button type="button" className="fd-expiry finance-row-trigger" onClick={goPoints}><Shared.Icon name="clock-circle-linear"/><span>{displayDate(snapshot.expiryDate)} сгорит {bv(snapshot.expiryBV)} BV левой ноги</span></button>;
- return <ProfileCard title="Бинар" className="fd-binary fd-card" headingActions={<div className="fd-package-heading-actions">
-  <Button {...controls} icon="Auth / Icon / Info" label="Расчёт и статистика" tone="Ghost" size="40" onClick={()=>setDialog('stats')}/>
+  noPackage?'Баллы начнут начисляться после получения статуса. Начальный статус доступен с 369 € покупок.':
+  isEmpty?'Объём появится после покупок в структуре.':null;
+ const expiry=hasCycleSnapshot&&<button type="button" className="fd-expiry finance-row-trigger" onClick={goPoints}><Shared.Icon name="clock-circle-linear"/><span>{bv(snapshot.expiryBV)} баллов левой ноги {displayDate(snapshot.expiryDate).slice(0,5)} сгорят</span></button>;
+ return <ProfileCard title="Бинар" className="fd-binary fd-card finance-metric-card" headingActions={<div className="fd-package-heading-actions">
   <Button {...controls} label="В дерево" size="40" tone="Soft" leadingIcon="Virena / Navigation icon / Branch" onClick={()=>navigate('genealogy')}/>
  </div>}>
   {loading?skeleton('бинар'):<>
-   <TreeLegMetrics db={db} placementSide={placementSide} className="fd-legs" counts={counts} onSelect={!frozen&&!inactive&&onPlacementChange?side=>{if(side!==placementSide)setDialog(side)}:undefined} points={points} showStrength={!isEmpty&&!frozen} valueLabel="Остаток" unit="BV"/>
-   {note&&<div className="fd-binary-context"><p>{note}</p></div>}
+   <TreeLegMetrics db={db} placementSide={placementSide} className="fd-legs" counts={counts} onSelect={!frozen&&!inactive&&onPlacementChange?side=>{if(side!==placementSide)setDialog(side)}:undefined} points={points} showStrength={!isEmpty&&!frozen} weakerLabel="Слабая" valueLabel="Остаток" unit="BV"/>
+   {note&&<p className="fd-note">{note}</p>}
+   {remaining!==null&&<div className="finance-metric-highlight"><span>До цикла</span><strong>{remaining} BV</strong><small>Осталось в правой ноге</small></div>}
+   {expiry}
+   <Disclosure variant="card" summary="Расчёт и статистика">
+    {hasCycleSnapshot?<Facts className="finance-metric-facts" rows={[
+     [october?'Циклов в октябре':'Циклов в этом месяце',october?14:snapshot.cycles],
+     ['Шагов всего',snapshot.steps],
+     ['Последний расчёт',calculation]
+    ]}/>:<p className="fd-note">Данные расчёта пока недоступны.</p>}
+   </Disclosure>
   </>}
-  {dialog==='stats'&&<Dialog {...controls} title="Расчёт и статистика" onClose={()=>setDialog(null)}><div className="fd-package-conditions">{hasCycleSnapshot?<><p>{snapshot.cycles} цикл в ноябре · {snapshot.steps} шага за всё время</p><p>Расчёт за 04.11 выполнен {formatUserTime(lastCalculation,{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}.</p>{expiry}</>:<p>Данные расчёта пока недоступны.</p>}</div></Dialog>}
   {(dialog==='L'||dialog==='R')&&<PlacementConfirmation {...controls} side={dialog} onClose={()=>setDialog(null)} onConfirm={()=>{onPlacementChange(dialog);setDialog(null)}}/>}
  </ProfileCard>;
 }

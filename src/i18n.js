@@ -1,5 +1,7 @@
 import {useSyncExternalStore} from 'react';
 const messages={
+  "Сохранить": "Save",
+  "Отменить": "Cancel",
   "Вход": "Sign in",
   "Регистрация": "Sign up",
   "Подтверждение email": "Email verification",
@@ -175,6 +177,9 @@ const messages={
 };
 let locale='ru';
 try { if (localStorage.getItem('virena-locale') === 'en') locale='en'; } catch {}
+const entryParams=new URLSearchParams(location.search);
+const entryLanguage=entryParams.get('lang');
+if(entryParams.has('ref')&&['ru','en'].includes(entryLanguage))locale=entryLanguage;
 document.documentElement.lang=locale;
 const listeners=new Set();
 export function setLocale(value){locale=value==='en'?'en':'ru';document.documentElement.lang=locale;try { localStorage.setItem('virena-locale',locale); } catch {} listeners.forEach(fn=>fn());}

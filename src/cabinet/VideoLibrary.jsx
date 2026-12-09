@@ -1,21 +1,34 @@
+import {CopyButton} from '../ds/CopyAction.jsx';
+import ReferralLinkActions from './components/ReferralLinkActions.jsx';
+import MaterialCard from '../ds/MaterialCard.jsx';
+import BackButton from '../ds/BackButton.jsx';
+import './media-catalog.css';
+import CatalogPlayMark from './components/CatalogPlayMark.jsx';
+import LanguageChips, {LanguageChip} from './components/LanguageChips.jsx';
 import {videos} from './videoData.js';
 import {shareIcon, shareLink} from '../ds/linkActions.js';
 import React, { useState } from 'react';
 import CatalogToolbar from '../CatalogToolbar.jsx';
-import ToolbarFilters from '../ToolbarFilters.jsx';
 import Button from './components/CabinetButton.jsx';
-import EmptyIllustration from './components/EmptyIllustration.jsx';
+import EmptyState from '../ds/EmptyState.jsx';
 import { ProfileSelect } from './components/Profile.jsx';
 import './video-library.css';
 
 const categories = ['Все', 'Презентации', 'Обучение', 'Отзывы'];
 const tabs = categories.map(value => ({ value, label: value }));
 const allLanguages = 'Все языки';
+const languageCodes={Русский:'RU',English:'EN',Українська:'UK',Български:'BG',Deutsch:'DE',Español:'ES',Français:'FR',Italiano:'IT'};
+function VideoLanguages({video,onOpen}){
+ return <LanguageChips items={video.versions} className="library-video-languages" label="Языки видео"
+  renderItem={version=><LanguageChip key={version.language} label={languageCodes[version.language]||version.language} onClick={()=>onOpen(video.id,version.language)}/>}/>;
+}
+const isNew=publishedAt=>{const age=Date.now()-Date.parse(publishedAt);return age>=0&&age<14*86400000;};
 const languages = [...new Set(videos.flatMap(video => video.versions.map(version => version.language)))];
 
-function VideoPlayer({ Shared, db, video, preferredLanguage, previous, next, onOpen, onClose }) {
+function VideoPlayer({ Shared, db, route, video, preferredLanguage, previous, next, onOpen, onClose, gumloop }) {
   const [language, setLanguage] = useState(video.versions.some(version => version.language === preferredLanguage)
     ? preferredLanguage : video.versions[0].language);
+  const [descriptionExpanded,setDescriptionExpanded]=useState(false);
   const [failed, setFailed] = useState(false);
   const [shareUrl, setShareUrl] = useState('');
   const [notice, setNotice] = useState('');
@@ -23,7 +36,7 @@ function VideoPlayer({ Shared, db, video, preferredLanguage, previous, next, onO
 
   async function share() {
     const url = new URL(location.pathname, location.origin);
-    url.search = new URLSearchParams({ tab: 'cabinet', page: 'materials', intent: 'video:' + video.id });
+    url.search = new URLSearchParams({ tab: 'cabinet', page: route, intent: 'video:' + video.id });
     setNotice('');
     setShareUrl('');
     try {
@@ -33,23 +46,31 @@ function VideoPlayer({ Shared, db, video, preferredLanguage, previous, next, onO
     }
   }
 
-  return <article className="library-video-player">
-    <div className="library-video-player-nav">
-      <Button {...{ Shared, db }} label="К списку видео" size="40" onClick={onClose}
-        leadingIconContent={<Shared.Icon name="return-to-list" />} />
-      <nav aria-label="Видео из списка" className="drawer-navigation">
-        <Button {...{ Shared, db }} icon="Auth / Icon / Back" size="40" label="Предыдущее видео"
-          disabled={!previous} onClick={() => onOpen(previous.id)} />
-        <span className="drawer-next">
-          <Button {...{ Shared, db }} icon="Auth / Icon / Back" size="40" label="Следующее видео"
-            disabled={!next} onClick={() => onOpen(next.id)} />
-        </span>
-      </nav>
-    </div>
+  const providerUrl=version.providerUrl;
+  const provider=providerUrl?.includes('rutube.ru')?'Rutube':'YouTube';
+  async function copyProvider(){
+    try { await navigator.clipboard.writeText(providerUrl); setNotice('Ссылка скопирована'); }
+    catch { setShareUrl(providerUrl); }
+  }
+  const longDescription=video.description.length>220;
+  const description=<><p className="library-video-description">{!longDescription||descriptionExpanded?video.description:video.description.slice(0,220)+'…'}</p>
+    {longDescription&&<Button {...{Shared,db}} label={descriptionExpanded?'Свернуть':'Показать полностью'} onClick={()=>setDescriptionExpanded(!descriptionExpanded)}/>}</>;
+  return <MaterialCard className="library-video-player" contentClassName="library-video-player-content"
+    before={<div className="library-video-player-nav">
+      <BackButton {...{Shared,db}} label="К списку видео" onClick={onClose}/>
+      <ReferralLinkActions>
+        {providerUrl&&<CopyButton {...{Shared,db}} tone="Ghost" label={`Копировать ссылку на ${provider}`} onClick={copyProvider}/>}
+        <Button {...{Shared,db}} tone="Ghost" label="Поделиться видео" size="40" icon={shareIcon} onClick={share}/>
+      </ReferralLinkActions>
+    </div>}
+    after={<nav aria-label="Видео из списка" className="library-video-neighbors">
+     {[[previous,'Предыдущее видео'],[next,'Следующее видео']].map(([neighbor,label])=>neighbor&&<button key={neighbor.id} onClick={()=>onOpen(neighbor.id)} type="button"><img src={neighbor.poster} alt=""/><span><small>{label}</small><strong>{neighbor.title}</strong></span></button>)}
+    </nav>}>
     <div className="library-video-player-title">
       <h2>{video.title}</h2>
-      <p>{video.category} · {video.duration}</p>
+      <p>{video.category} · {video.duration}{video.versions.length===1&&' · '+language}</p>
     </div>
+    {gumloop && description}
     <div className="library-video-media">
       {failed ? <div className="library-video-error" role="alert">
         <p>Не удалось загрузить видео</p>
@@ -57,21 +78,23 @@ function VideoPlayer({ Shared, db, video, preferredLanguage, previous, next, onO
       </div> : <video key={version.src} controls playsInline preload="metadata" src={version.src}
         poster={video.poster} aria-label={video.title} onError={() => setFailed(true)} />}
     </div>
-    <div className="profile library-video-options">
+    {video.versions.length>1&&<div className="profile library-video-options">
       <ProfileSelect {...{ Shared, db }} surface="page" label="Язык видео" value={language}
         items={video.versions.map(item => item.language)} searchable={false}
         onChange={value => { setLanguage(value); setFailed(false); }} />
-      <Button {...{ Shared, db }} label="Поделиться" size="48" leadingIconContent={<Shared.Icon name={shareIcon}/>} onClick={share} />
-    </div>
+    </div>}
     {notice && <p role="status">{notice}</p>}
     {shareUrl && <label className="library-video-share">Ссылка на видео
       <input type="url" value={shareUrl} readOnly onFocus={event => event.target.select()} />
     </label>}
-    <p className="library-video-description">{video.description}</p>
-  </article>;
+    {!gumloop && description}
+  </MaterialCard>;
 }
 
-export default function VideoLibrary({ Shared, db, intent = '', navigate }) {
+export default function VideoLibrary({ Shared, db, intent = '', navigate, cardsOnly = false, libraryRoute }) {
+  const route = libraryRoute || (new URLSearchParams(location.search).get('page') === 'learning-library' ? 'learning-library' : 'materials');
+  const gumloop = document.documentElement.hasAttribute('data-gumloop-trial');
+  const [preferred,setPreferred]=useState('');
   const [category, setCategory] = useState('Все');
   const [query, setQuery] = useState('');
   const [language, setLanguage] = useState(allLanguages);
@@ -85,52 +108,44 @@ export default function VideoLibrary({ Shared, db, intent = '', navigate }) {
   const active = videos.find(video => video.id === activeId);
   const queue = filtered.some(video => video.id === activeId) ? filtered : [];
   const index = queue.indexOf(active);
-  const open = id => navigate('materials', 'video:' + id);
-  const close = () => navigate('materials');
-  const clearLanguage = () => setLanguage(allLanguages);
+  const open = (id,choice='') => {setPreferred(choice);navigate(route,'video:'+id);};
+  const close = () => navigate(route);
+  const reset = () => { setCategory('Все'); setQuery(''); setLanguage(allLanguages); };
 
-  if (active) return <VideoPlayer key={active.id} {...{ Shared, db }} video={active} preferredLanguage={language}
+  if (active) return <VideoPlayer key={active.id} {...{ Shared, db, route, gumloop }} video={active} preferredLanguage={preferred||language}
     previous={queue[index - 1]} next={queue[index + 1]} onOpen={open} onClose={close} />;
-  if (activeId) return <div className="library-video-empty">
-    <h2>Видео не найдено</h2>
-    <Button {...{ Shared, db }} label="К списку видео" onClick={close} />
-  </div>;
+  if (activeId) return <EmptyState className="library-video-empty" role="status" illustration="search" title="Видео не найдено">
+    <Button {...{Shared,db}} label="К списку видео" onClick={close}/>
+  </EmptyState>;
 
   return <div className="library-video">
-    <CatalogToolbar {...{ Shared, db, query }} items={tabs} value={category} onChange={setCategory}
+    {!cardsOnly && <CatalogToolbar {...{ Shared, db, query }} items={tabs} value={category} onChange={setCategory}
       label="Категории видео" idPrefix="library-video-tab-" panelId="library-video-results"
       searchLabel="Найти видео" onQueryChange={setQuery}
-      chips={language === allLanguages ? [] : [{ key: 'language', label: language, clear: clearLanguage }]}
-      onReset={clearLanguage}
-      actions={<ToolbarFilters {...{ Shared, db }} label="Фильтры видео" value={language}
-        count={language === allLanguages ? 0 : 1} onApply={setLanguage}>
-        {(draft, setDraft) => <div className="profile">
-          <ProfileSelect {...{ Shared, db }} label="Язык видео" value={draft}
-            items={[allLanguages, ...languages]} onChange={setDraft} searchable={false} />
-        </div>}
-      </ToolbarFilters>}
-    />
-    <div id="library-video-results" role="tabpanel" aria-labelledby={'library-video-tab-' + category}>
+      actions={<Shared.Select embedded compact fitMenu surface="page" searchable={false}
+        group={db.components.find(component=>component.name==='Auth / Select')}
+        label="Язык видео" value={language} items={[allLanguages, ...languages]} onChange={setLanguage}/>}
+    />}
+    <div id="library-video-results" role={cardsOnly ? undefined : "tabpanel"} aria-labelledby={cardsOnly ? undefined : 'library-video-tab-' + category}>
       {filtered.length ? <div className="library-video-grid">
-        {filtered.map(video => <button className="cab-action-card library-video-card" type="button" key={video.id}
-          onClick={() => open(video.id)}>
+        {filtered.map(video => {
+          const title = <strong className="media-catalog-title">{video.title}</strong>;
+          return <article className="library-video-item media-catalog-card" key={video.id}><button className="library-video-card" type="button" onClick={() => open(video.id)}>
           <span className="library-video-cover">
             <img src={video.poster} alt="" loading="lazy" />
-            <span className="library-video-play" aria-hidden="true" />
+            <CatalogPlayMark Shared={Shared}/>
             <span className="library-video-duration">{video.duration}</span>
           </span>
-          <span className="library-video-copy">
-            <span className="library-video-category">{video.category}</span>
-            <strong>{video.title}</strong>
-            <span>{video.description}</span>
+          <span className="library-video-copy media-catalog-copy">
+            {title}
+            <span className="library-video-category"><Shared.Status label={video.category}/> {isNew(video.publishedAt)&&<Shared.Status tone="Info" label="Новое"/>}</span>
+            <span className="media-catalog-description">{video.description}</span>
           </span>
-        </button>)}
-      </div> : <div className="library-video-empty" role="status">
-        <EmptyIllustration kind="search" />
-        <h2>{needle ? 'Видео не найдены' : 'В этой категории пока нет видео'}</h2>
-        <Button {...{ Shared, db }} label="Сбросить поиск и фильтры"
-          onClick={() => { setCategory('Все'); setQuery(''); clearLanguage(); }} />
-      </div>}
+        </button><VideoLanguages video={video} onOpen={open}/></article>;
+        })}
+      </div> : <EmptyState className="library-video-empty" role="status" illustration="search" title={needle || language !== allLanguages ? 'Видео не найдены' : 'В этой категории пока нет видео'}>
+        <Button {...{ Shared, db }} label="Сбросить поиск и фильтры" onClick={reset} />
+      </EmptyState>}
     </div>
   </div>;
 }

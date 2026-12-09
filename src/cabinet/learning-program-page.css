@@ -1,0 +1,33 @@
+.learning-program-page {
+  display: grid;
+  gap: var(--space-8, 32px);
+  min-width: 0;
+}
+.learning-program-page > section { min-width: 0; }
+.learning-program-page > section:not(.triangle-banner) {
+  display: grid;
+  gap: var(--space-4, 16px);
+}
+
+.learning-program-page > .triangle-banner {
+  background: #b8bdf1;
+  color: #191e36;
+}
+.learning-program-page .triangle-banner-art {
+  width: 100%;
+  object-fit: cover;
+  object-position: right center;
+  mask-image: none;
+}
+@media (max-width: 600px) {
+  .learning-program-page > .triangle-banner { padding-inline: 0; }
+  .learning-program-page .triangle-banner-content {
+    box-sizing: border-box;
+    padding-inline: var(--space-6,24px);
+  }
+  .learning-program-page .triangle-banner-art {
+    height: 128px;
+    object-position: right 55%;
+    mask-image: linear-gradient(to bottom, transparent, black 24%);
+  }
+}

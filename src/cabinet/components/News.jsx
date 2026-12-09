@@ -1,8 +1,12 @@
+import MaterialCard from '../../ds/MaterialCard.jsx';
+import BackButton from '../../ds/BackButton.jsx';
+import StatusChip from '../../ds/StatusChip.jsx';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import CatalogToolbar from '../../CatalogToolbar.jsx';
 import ActionDropdown from '../../ds/ActionDropdown.jsx';
 import Button from './CabinetButton.jsx';
-import EmptyIllustration from './EmptyIllustration.jsx';
+import EmptyState from '../../ds/EmptyState.jsx';
+import CabinetErrorState from './CabinetErrorState.jsx';
 import businessCover from '../../assets/partnership-editorial.png';
 import productCover from '../../assets/virena-expert.png';
 import eventsCover from '../../assets/networking-group.jpg';
@@ -21,10 +25,14 @@ function Cover({ item, className, noCover }) {
 
 function Loading({ article }) {
   return <div className="news-loading" role="status" aria-busy="true" aria-label={article ? 'Загрузка новости' : 'Загрузка новостей'}>
-    <div className="news-skeleton" aria-hidden="true"><span/><span/><span/><span/></div>
+    {article ? <div className="news-skeleton" aria-hidden="true"><span/><span/><span/><span/></div> :
+      <div className="news-list-surface" aria-hidden="true">{[0,1,2].map(row =>
+        <div className="news-skeleton-row" key={row}><div className="news-skeleton"><span/><span/><span/></div><i/></div>
+      )}</div>}
   </div>;
 }
 
+const categoryTone={Бизнес:'Info',Продукт:'Success',Мероприятия:'Neutral',Акция:'Warning'};
 const categories = ['Все', 'Бизнес', 'Продукт', 'Мероприятия', 'Акция'];
 const date = (value) => {
   const d = new Date(value);
@@ -61,7 +69,8 @@ function bodyText(node) {
   if (Array.isArray(node)) return node.map(bodyText).join(' ');
   return React.isValidElement(node) ? bodyText(node.props.children) : '';
 }
-function Card({ item, query, read, onOpen, variant, noCover }) {
+export function NewsCard({ item, query, read, onOpen, variant, noCover, gumloop }) {
+  const title = <h3>{highlight(item.title, query)}</h3>;
   return (
     <button type="button" className={`news-card news-${variant} ${variant === 'row' ? 'ds-hover-row' : 'cab-action-card'}`} onClick={() => onOpen(item.id)}>
       <div className="news-cover">
@@ -69,19 +78,14 @@ function Card({ item, query, read, onOpen, variant, noCover }) {
 
       </div>
       <div className="news-card-copy">
+        {gumloop && title}
         <div className="news-badges">
-        <span
-          className={
-            'news-category category-' + categories.indexOf(item.category)
-          }
-        >
-          {item.category}
-        </span>
-          {!read && <span>Новая</span>}
-          {item.pinned && <span>Закреплено</span>}
-          {item.important && <span>Важно</span>}
+        <StatusChip tone={gumloop ? 'Neutral' : categoryTone[item.category]}>{item.category}</StatusChip>
+          {!read && <StatusChip tone="Info">Новая</StatusChip>}
+          {item.pinned && <StatusChip tone="Neutral">Закреплено</StatusChip>}
+          {item.important && <StatusChip tone="Warning">Важно</StatusChip>}
         </div>
-        <h3>{highlight(item.title, query)}</h3>
+        {!gumloop && title}
         <p>{highlight(item.description, query)}</p>
         <div className="news-card-footer">
           <time dateTime={item.date}>{date(item.date)}</time>
@@ -104,6 +108,8 @@ export default function News({
   scenario,
   onRetry,
 }) {
+  const gumloop = document.documentElement.hasAttribute('data-gumloop-trial');
+  const resetSearch = () => setQuery('');
   const [query, setQuery] = useState(''),
     [category, setCategory] = useState('Все'),
     [limit, setLimit] = useState(12),
@@ -164,7 +170,7 @@ export default function News({
     onOpen?.(id);
   };
   const card = (item, variant = 'tile') => (
-    <Card
+    <NewsCard
       key={item.id}
       variant={variant}
       item={item}
@@ -172,27 +178,27 @@ export default function News({
       read={readIds.includes(item.id)}
       onOpen={open}
       noCover={scenario === 'no-cover'}
+      gumloop={gumloop}
     />
   );
   const backButton = (
-    <Button {...{ Shared, db }} label="Все новости"
-      leadingIconContent={<Shared.Icon name="return-to-list" />} onClick={onBack} />
+    <BackButton {...{Shared,db}} label="Все новости" onClick={onBack} />
   );
   if (scenario === 'loading') return <div ref={root} className="news">{articleId && backButton}<Loading article={!!articleId} /></div>;
-  if (scenario === 'error') return <div ref={root} className="news news-empty" role="alert">
-    <h2>{articleId ? 'Не удалось загрузить новость' : 'Не удалось загрузить новости'}</h2>
-    <p>Попробуйте ещё раз.</p>
-    <Button {...{ Shared, db }} label="Повторить" onClick={onRetry} />
+  if (scenario === 'error') return <div ref={root} className="news">
     {articleId && backButton}
+    <CabinetErrorState {...{Shared,db,onRetry}} illustration="news" title={articleId ? 'Не удалось загрузить новость' : 'Не удалось загрузить новости'}/>
   </div>;
   if (articleId && !article)
     return (
-      <div ref={root} className="news news-empty">
-        <h2>Новость не найдена</h2>
-        {backButton}
+      <div ref={root} className="news">{backButton}
+        <EmptyState className="news-empty" role="status" illustration="search" title="Новость не найдена"/>
       </div>
     );
   if (article) {
+    const firstParagraph = React.Children.toArray(article.body?.props?.children).find(child => React.isValidElement(child) && child.type === 'p');
+    const lead = article.description?.trim();
+    const showLead = lead && lead.replace(/\s+/g, ' ') !== bodyText(firstParagraph).trim().replace(/\s+/g, ' ');
     const related = items
       .filter((item) => item.id !== article.id)
       .slice()
@@ -201,19 +207,14 @@ export default function News({
     return (
       <div ref={root} className="news news-detail">
         {backButton}
-        <article className="news-article">
-          <Cover item={article} className="news-article-cover" noCover={scenario === 'no-cover'} />
+        <MaterialCard className="news-article">
+          {!gumloop && <Cover item={article} className="news-article-cover" noCover={scenario === 'no-cover'} />}
+          {gumloop && <h2 className="news-article-title">{article.title}</h2>}
           <div className="news-meta">
-            <span
-              className={
-                'news-category category-' + categories.indexOf(article.category)
-              }
-            >
-              {article.category}
-            </span>
-            {article.important && <span>Важно</span>}
+            <StatusChip tone={gumloop ? 'Neutral' : categoryTone[article.category]}>{article.category}</StatusChip>
+            {article.important && <StatusChip tone="Warning">Важно</StatusChip>}
           </div>
-          <h1>{article.title}</h1>
+          {!gumloop && <h2 className="news-article-title">{article.title}</h2>}
           <div className="news-meta">
             <time dateTime={article.date}>{date(article.date)}</time>
             {article.updated &&
@@ -221,13 +222,15 @@ export default function News({
                 <span>Обновлено {date(article.updated)}</span>
               )}
           </div>
+          {gumloop && showLead && <p className="news-article-lead">{lead}</p>}
+          {gumloop && <Cover item={article} className="news-article-cover" noCover={scenario === 'no-cover'} />}
           {(article.russianOnly || scenario === 'russian-only') && (
             <p>Новость пока доступна только на русском языке</p>
           )}
           <div className="news-body">{article.body}</div>
           {article.attachments?.length > 0 && (
             <section className="news-attachments">
-              <h2>Материалы</h2>
+              <h3>Материалы</h3>
               {article.attachments.map((file) => (
                 <a key={file.url} href={file.url} download>
                   {file.name} ↓
@@ -243,7 +246,7 @@ export default function News({
               onClick={() => navigate(article.action.page)}
             />
           )}
-        </article>
+        </MaterialCard>
         {related.length > 0 && (
           <section className="news-related">
             <h2>Другие новости</h2>
@@ -298,23 +301,18 @@ export default function News({
       )}
       {readError && <div className="news-read-error" role="alert"><span>Не удалось отметить новости как прочитанные.</span><Button {...{ Shared, db }} label="Повторить" onClick={onReadAll} /></div>}
       {scenario === 'empty' || !filtered.length ? (
-        <div className="news-empty">
-          <EmptyIllustration kind={items.length && scenario !== 'empty' ? 'search' : 'news'} />
-          <h2>
-            {items.length && scenario !== 'empty'
+        <EmptyState className="news-empty" role={gumloop ? 'status' : undefined} illustration={items.length && scenario !== 'empty' ? 'search' : 'news'} title={items.length && scenario !== 'empty'
               ? needle ? `По запросу «${query}» ничего не найдено` : 'В этой категории пока нет новостей'
-              : 'Новостей пока нет'}
-          </h2>
-          <p>{items.length && scenario !== 'empty' && needle ? 'Попробуйте изменить поисковый запрос.' : ''}</p>
+              : 'Новостей пока нет'} description={items.length && scenario !== 'empty' && needle ? 'Попробуйте изменить поисковый запрос.' : ''}>
           {items.length > 0 && scenario !== 'empty' && (
             <Button
               {...{ Shared, db }}
               label={needle ? 'Сбросить поиск' : 'Все новости'}
               tone="Primary"
-              onClick={() => { setQuery(''); if (!needle) setCategory('Все'); }}
+              onClick={() => { resetSearch(); if (!needle) setCategory('Все'); }}
             />
           )}
-        </div>
+        </EmptyState>
       ) : (
         <>
           <section id="news-results" className="news-grid" aria-label="Новости">

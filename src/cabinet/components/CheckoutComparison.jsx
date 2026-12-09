@@ -8,8 +8,8 @@ import Cart from './Cart.jsx';
 import Checkout,{CheckoutOrderSummary,CheckoutPaymentOptions,paymentLabels} from './Checkout.jsx';
 import CheckoutRecipient from './CheckoutRecipient.jsx';
 import CheckoutFulfillment,{CheckoutPhysicalReceiver,DeliverySchedule,FulfillmentDetails} from './CheckoutFulfillment.jsx';
-import {ProfileCard as Card} from './Profile.jsx';
-import {changeQuantity,checkoutErrors,deliveryDates,deliveryDateLabel,emptyCheckout,exampleDeliverySlots,fulfillmentDetails,goodsTotal,orderCell} from './commerceData.js';
+import {ProfileCard as Card} from '../../ds/ProfileCard.jsx';
+import {changeQuantity,checkoutQuote,checkoutErrors,deliveryDates,deliveryDateLabel,emptyCheckout,exampleDeliverySlots,fulfillmentDetails,goodsTotal,orderCell} from './commerceData.js';
 import cardIcon from '../../assets/navigation/card-linear.svg';
 import walletIcon from '../../assets/navigation/wallet-linear.svg';
 import './checkout-comparison.css';
@@ -194,7 +194,7 @@ function CurrentView({ui,stage}){
  if(stage==='receiver')return <Card title="Кто получит заказ"><CheckoutPhysicalReceiver {...ui} {...{draft,update,errors}}/></Card>;
  if(stage==='delivery')return <Card title="Получение"><DeliveryEditor {...{ui,draft,setDraft,errors,setErrors}} fieldRef={ref}/></Card>;
  if(stage==='schedule')return <Card title="Дата и время доставки"><DeliverySchedule {...{draft,update,errors}}/></Card>;
- if(stage==='payment')return <Card title="Способ оплаты"><CheckoutPaymentOptions {...ui} {...{draft,setDraft}}/></Card>;
+ if(stage==='payment')return <Card title="Способ оплаты"><CheckoutPaymentOptions {...ui} {...{draft,setDraft}} quote={checkoutQuote(exampleLines,products,draft)}/></Card>;
  if(stage==='review')return <CheckoutOrderSummary lines={exampleLines} draft={draft}/>;
  return <Checkout {...ui} {...{draft,setDraft}} lines={exampleLines} scenario="recipient-ready" navigate={()=>setDraft(startDraft())}/>;
 }

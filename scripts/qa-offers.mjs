@@ -6,7 +6,7 @@ const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
 page.setDefaultTimeout(8000);
 page.setDefaultNavigationTimeout(15000);
 const errors = [];
-page.on('pageerror', error => errors.push(error.message));
+page.on('pageerror', error => errors.push(error.stack || error.message));
 const base = (process.env.TEST_URL || 'http://127.0.0.1:5174/') + '?tab=cabinet&page=offers';
 const tab = name => page.getByRole('tab', { name: new RegExp(`^${name}`) });
 const cards = () => page.locator('.offers-card');
@@ -21,6 +21,8 @@ try {
   for (const width of [1440, 375]) {
     await page.setViewportSize({ width, height: 1000 });
     await open();
+    // The first reload can otherwise abort the snapshot fetch during app startup.
+    await tab('Действующие').waitFor();
     await page.evaluate(() => localStorage.clear());
     await page.reload({ waitUntil: 'domcontentloaded' });
     await tab('Действующие').waitFor();
@@ -89,13 +91,16 @@ try {
     const workshop = card('expert-workshop');
     await workshop.waitFor();
     assert.equal(await toggle.getAttribute('aria-checked'), 'true');
-    await workshop.getByText(/Только для: Казахстан.*Нужно от 3★.*Только для владельцев Expert/).waitFor();
+    await workshop.getByText('Только для: Казахстан', { exact:true }).waitFor();
+    await workshop.locator('.offers-reasons').getByLabel('Ранг: 3 из 9').waitFor();
+    assert.match(await workshop.locator('.offers-reasons').innerText(), /Нужно от[\s\S]*Только для владельцев Expert/);
     await overflow();
 
     await open('eligible');
-    for (const term of ['Казахстан', 'От 3★', 'Владельцы Expert']) {
+    for (const term of ['Казахстан', 'Владельцы Expert']) {
       await workshop.getByText(term, { exact: true }).waitFor();
     }
+    await workshop.locator('.offers-rank-condition').filter({ hasText:'От' }).getByLabel('Ранг: 3 из 9').waitFor();
     assert.equal(await workshop.locator('.offers-reasons').count(), 0);
     await overflow();
 
@@ -128,13 +133,15 @@ try {
     for (const [id, name, status, returnTab] of [
       ['unknown-offer', 'Акция не найдена', null, 'Действующие'],
       ['water-week', 'Неделя Water', 'Завершена', 'Архив'],
-      ['balance-week', 'Неделя Balance', /^Старт через/, 'Скоро'],
-      ['expert-workshop', 'Практикум для владельцев Expert', 'Недоступна вам', 'Действующие'],
+      ['balance-week', 'Неделя Balance', /^Акция начнётся/, 'Скоро'],
+      ['expert-workshop', 'Практикум для владельцев Expert', 'Только для: Казахстан', 'Действующие'],
     ]) {
       await open(undefined, id);
       await detail.getByRole('heading', { name, exact: true }).waitFor();
       if (status) await detail.getByText(status, { exact: true }).waitFor();
-      assert.equal(await detail.getByRole('button').count(), 1);
+      const publicDetail = ['water-week', 'balance-week'].includes(id);
+      assert.equal(await detail.getByRole('button', { name:'Поделиться', exact:true }).count(), Number(publicDetail));
+      assert.equal(await detail.getByRole('button').count(), publicDetail ? 2 : 1);
       await overflow();
       await detail.getByRole('button', { name: 'Все акции' }).click();
       await tab(returnTab).and(page.locator('[aria-selected="true"]')).waitFor();

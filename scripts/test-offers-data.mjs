@@ -28,7 +28,7 @@ assert.equal(workshop(offers({ scenario: 'unavailable', partner: eligible })).re
 
 const upcoming = offers({ tab: 'upcoming' });
 assert.deepEqual(upcoming.map(({ id }) => id), ['balance-week', 'kazakhstan-meeting']);
-assert.equal(upcoming[0].timing, 'Старт через 4 дня');
+assert.equal(upcoming[0].timing, 'Акция начнётся 30 ноября 2026');
 const archive = offers({ tab: 'archive' });
 assert.equal(archive.length, 13);
 assert.ok(archive.every(offer => offer.timing === 'Завершена'));
@@ -39,7 +39,7 @@ const beforeStart = new Date('2026-11-21T23:59:59');
 const startsToday = new Date('2026-11-22T00:00:00');
 const endsToday = new Date('2026-11-29T23:59:59');
 const dayAfterEnd = new Date('2026-11-30T00:00:00');
-assert.equal(expert(offers({ tab: 'upcoming', now: beforeStart })).timing, 'Старт через 1 день');
+assert.equal(expert(offers({ tab: 'upcoming', now: beforeStart })).timing, 'Акция начнётся 22 ноября 2026');
 assert.equal(expert(offers({ now: startsToday })).status, 'active');
 assert.equal(expert(offers({ now: endsToday })).timing, 'Заканчивается сегодня');
 assert.equal(expert(offers({ tab: 'archive', now: dayAfterEnd })).status, 'archive');

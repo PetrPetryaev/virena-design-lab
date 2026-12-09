@@ -7,11 +7,17 @@ const base=new URL('tasks/',root);
 const browser=await chromium.launch({channel:'chrome'});
 try{
  const page=await browser.newPage({viewport:{width:1440,height:900}});
+ page.setDefaultTimeout(15000);
  const errors=[];
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto(base.href);
  const index=page.getByRole('navigation',{name:'Дизайн-задачи'});
  assert.equal(await index.locator('a').count(),reviewIssues.length);
+ const bookmark='TES-261:page=content-cards&tab=cabinet';
+ await page.goto(base.href+'?flow=continuous&scope=cabinet&state='+encodeURIComponent(bookmark));
+ const preview=page.locator('#review-preview iframe');
+ await preview.waitFor();
+ assert.equal(new URL(await preview.getAttribute('src'),base).searchParams.get('page'),'content-cards');
  const counts={};
  for(const {id} of reviewIssues){
   await page.goto(base.href+'?issue='+id);
@@ -44,6 +50,20 @@ try{
  const controls=await page.locator('.review-controls').boundingBox();
  assert.ok(controls.x>=0&&controls.x+controls.width<=391&&controls.y+controls.height<=845);
  assert.equal(await page.frameLocator('iframe').locator('body').evaluate(()=>innerWidth),390);
+ await page.goto(base.href+'?issue=TES-744&device=mobile');
+ await page.getByRole('link',{name:'Маршрут ревью'}).click();
+ await page.getByRole('link',{name:'Все состояния'}).waitFor();
+ const steps=await select.locator('option').evaluateAll(options=>options.map(o=>o.value));
+ assert.equal(new Set(steps).size,steps.length);
+ assert.ok(steps.includes('verification-retry'));
+ for(const step of steps){
+  await select.selectOption(step);
+  await page.waitForFunction(()=>document.querySelector('iframe')?.contentDocument?.querySelector('.cab-main')?.textContent?.trim());
+  assert.equal(new URL(page.url()).searchParams.get('flow'),'finance');
+ }
+ await page.getByRole('link',{name:'Все состояния'}).click();
+ await page.getByRole('link',{name:'Маршрут ревью'}).waitFor();
+ assert.ok(await select.locator('option').count()>steps.length);
  assert.deepEqual(errors,[]);
  console.log(JSON.stringify(counts));
 }finally{await browser.close();}

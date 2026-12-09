@@ -1,4 +1,5 @@
 import {validatePhoneNumber} from '../../phone-utils.js';
+import {profileAccountBalances} from './profileAccountBalances.js';
 import {profileInitialData} from './profileData.js';
 // In-memory prototype only. Never produces a payment or a binary event.
 export const profileDelivery=(location=profileInitialData.personal)=>{
@@ -6,16 +7,17 @@ export const profileDelivery=(location=profileInitialData.personal)=>{
  return {recipient:location?firstName+' '+lastName:'',country:location?.country||'',city:location?.city||'',
   address:location?.address||'',postal:location?.postalCode||''};
 };
-export const emptyCheckout=location=>({forOther:false,account:'',payerCell:orderCell().id,recipientCell:null,fulfillment:'delivery',showroom:'',deliveryRate:exampleDeliveryRates[0],deliveryDate:'',deliverySlot:'',deliveryOther:false,deliveryName:'',deliveryPhone:'',pickupOther:false,pickupName:'',pickupPhone:'',...profileDelivery(location),addressMode:'profile',payment:'',bonus:'',useBonus:false,saveCard:false});
+export const emptyCheckout=location=>({forOther:false,account:'',payerCell:orderCell().id,recipientCell:null,fulfillment:'delivery',showroom:'',deliveryRate:exampleDeliveryRates[0],deliveryDate:'',deliverySlot:'',deliveryOther:false,deliveryName:'',deliveryPhone:'',pickupOther:false,pickupName:'',pickupPhone:'',...profileDelivery(location),addressMode:'profile',payment:'',bonusAmount:'',useBonus:false,saveCard:false});
 export const orderCell=()=>{const p=profileInitialData.personal;return {id:p.partnerId,name:p.firstName+' '+p.lastName,login:p.login};};
-export function ownedOrderCells(scenario){
+export function ownedOrderCells(scenario,guestAccount){
+ if(guestAccount)return [{...guestAccount,position:'Основная'}];
  const main={...orderCell(),position:'Основная'};
  const left={...main,id:'VR-100025',login:main.login+'l',position:'Слева'};
  const right={...main,id:'VR-100026',login:main.login+'r',position:'Справа'};
  return scenario==='cells-three'?[main,left,right]:scenario==='cells-two'?[main,right]:[main];
 }
 export function checkoutPayerCell(draft,scenario){
- const cells=ownedOrderCells(scenario);
+ const cells=ownedOrderCells(scenario,draft.guestAccount);
  return draft.payerCell?cells.find(cell=>cell.id===draft.payerCell):cells.length===1?cells[0]:undefined;
 }
 export const exampleRecipient={id:'VR-100081',login:'anna.volkova'};
@@ -55,7 +57,7 @@ export function fulfillmentDetails(draft){
   method:pickup?'Самовывоз':'Курьером',
   address:pickup?draft.showroom:deliveryAddress(draft),
   schedule:!pickup&&draft.deliveryDate&&draft.deliverySlot?`${deliveryDateLabel(draft.deliveryDate)}, ${draft.deliverySlot}`:'',
-  name:explicitReceiver?draft[prefix+'Name']?.trim():orderCell().name,
+  name:explicitReceiver?draft[prefix+'Name']?.trim():draft.guestAccount?.name||orderCell().name,
   phone:explicitReceiver?draft[prefix+'Phone']?.trim():'',
   ...(!pickup&&draft.addressDetails?{addressDetails:draft.addressDetails}:{}),
  };
@@ -81,20 +83,40 @@ export function recipientError(value,scenario){
 }
 export function changeQuantity(lines,productId,quantity){
  if(!Number.isSafeInteger(quantity)||quantity<1)return lines;
+ if(productId==='pulse-topup'||productId==='pulse')return lines;
+ if(productId==='a-scan')quantity=1;
  return lines.some(l=>l.productId===productId)?lines.map(l=>l.productId===productId?{...l,quantity}:l):[...lines,{productId,quantity}];
 }
-export const goodsTotal=(lines,products)=>lines.reduce((total,line)=>total+Math.round((products.find(p=>p.id===line.productId)?.price||0)*100)*line.quantity,0);
+export function unitPriceCents(line,product){
+ if(line.productId==='pulse-topup')return Number.isSafeInteger(line.unitCents)&&line.unitCents>0?line.unitCents:0;
+ return Math.round((product?.price||0)*100);
+}
+export const goodsTotal=(lines,products)=>lines.reduce((total,line)=>total+unitPriceCents(line,products.find(p=>p.id===line.productId))*line.quantity,0);
+export const triangleCellLabels={main:'Основная ячейка',left:'Левая ячейка',right:'Правая ячейка'};
+const triangleAdditions=[
+ {id:'activity',name:'Активность',category:'online',price:120},
+];
+export const triangleProducts=products=>[...products,...triangleAdditions.filter(extra=>!products.some(product=>product.id===extra.id))];
+export const startTriangle=()=>({left:[{productId:'activity',quantity:1}],right:[{productId:'activity',quantity:1}]});
+export const triangleGroups=(lines,triangle)=>[['main',lines],['left',triangle.left],['right',triangle.right]];
 export const needsDelivery=(lines,products)=>lines.some(line=>products.find(p=>p.id===line.productId)?.category!=='online');
 // Fictional checkout quote, in euro cents, used only by local storefront fixtures.
 export const fixtureCourierCents=990;
-const fixtureBonusCents=2500;
+
+export function parseBonusAmount(value){
+ const amount=String(value??'').replace(',','.');
+ if(!/^\d{1,8}(?:\.\d{0,2})?$/.test(amount))return 0;
+ return Math.round(Number(amount)*100);
+}
 export function checkoutQuote(lines,products,draft){
  const goodsCents=goodsTotal(lines,products);
  const physical=needsDelivery(lines,products);
  const deliveryCents=physical&&draft.fulfillment!=='showroom'?fixtureCourierCents:0;
  const taxCents=Math.round(goodsCents/6);
- const bonusCapCents=Math.min(fixtureBonusCents,Math.floor((goodsCents-taxCents)/2));
- const bonusCents=(draft.useBonus??draft.payment==='external-bonus')?bonusCapCents:0;
+ const bonusGoods=goodsTotal(lines.filter(line=>line.productId!=='pulse-topup'),products);
+ const bonusCapCents=Math.max(0,Math.min(profileAccountBalances.bonus,Math.floor((bonusGoods-Math.round(bonusGoods/6))/2)));
+ const requested=draft.bonusAmount==null?bonusCapCents:parseBonusAmount(draft.bonusAmount);
+ const bonusCents=(draft.useBonus??draft.payment==='external-bonus')?Math.min(requested,bonusCapCents):0;
  return {goodsCents,physical,deliveryCents,taxCents,bonusCapCents,bonusCents,payableCents:goodsCents+deliveryCents-bonusCents};
 }
 export function checkoutErrors(draft,physical,stage='all',now=new Date()){
@@ -117,11 +139,41 @@ export function checkoutErrors(draft,physical,stage='all',now=new Date()){
  }
  return errors;
 }
-export function createDemoOrder(lines,products,draft,id){
- const quote=checkoutQuote(lines,products,draft);
+export function createDemoOrder(lines,products,draft,id,quote=checkoutQuote(lines,products,draft)){
  const receiving=quote.physical?(draft.committedFulfillment||fulfillmentDetails(draft)):null;
  return {id,date:new Date().toISOString(),status:'demo',demo:true,partnerLabel:'Без оплаты',receiptId:null,
- items:lines.map(line=>{const product=products.find(p=>p.id===line.productId);return {id:line.productId,productId:line.productId,name:product.name,quantity:line.quantity,unitCents:Math.round(product.price*100),discountCents:0,bv:0,description:product.description};}),
+ items:lines.map(line=>{const product=products.find(p=>p.id===line.productId);return {id:line.productId,productId:line.productId,name:product.name,quantity:line.quantity,unitCents:unitPriceCents(line,product),discountCents:0,bv:0,description:product.description};}),
  quote,recipient:draft.committedRecipient??null,deliveryCents:quote.deliveryCents,taxCents:0,includedTaxCents:quote.taxCents,bonusCents:quote.bonusCents,delivery:receiving?{recipient:receiving.name,address:receiving.address,method:receiving.method,schedule:receiving.schedule,phone:receiving.phone,...(receiving.addressDetails?{addressDetails:receiving.addressDetails}:{})}:null,
- payments:[],paymentChoice:draft.payment!=='balance'&&(draft.useBonus??draft.payment==='external-bonus')?'external-bonus':draft.payment==='external-bonus'?'external':draft.payment,useBonus:draft.useBonus??draft.payment==='external-bonus',saveCard:draft.payment!=='balance'&&!!draft.saveCard,unknownBV:true};
+ payments:[],paymentChoice:draft.payment!=='balance'&&quote.bonusCents>0?'external-bonus':draft.payment==='external-bonus'?'external':draft.payment,useBonus:quote.bonusCents>0,saveCard:draft.payment!=='balance'&&!!draft.saveCard,unknownBV:true};
+}
+
+
+export function triangleQuote(lines,products,draft,triangle){
+ const catalog=triangleProducts(products);
+ const groups=triangleGroups(lines,triangle).map(([role,items])=>({
+  role,items,quote:checkoutQuote(items,catalog,{...draft,useBonus:false}),
+ }));
+ const total=key=>groups.reduce((sum,group)=>sum+group.quote[key],0);
+ const goodsCents=total('goodsCents'),taxCents=total('taxCents');
+ const deliveryCents=Math.max(...groups.map(group=>group.quote.deliveryCents));
+ const physical=groups.some(group=>group.quote.physical);
+ const bonusCapCents=Math.min(profileAccountBalances.bonus,total('bonusCapCents'));
+ const requested=draft.bonusAmount==null?bonusCapCents:parseBonusAmount(draft.bonusAmount);
+ const bonusCents=(draft.useBonus??draft.payment==='external-bonus')?Math.min(requested,bonusCapCents):0;
+ let remainingBonus=bonusCents,remainingDelivery=deliveryCents;
+ for(const {quote} of groups){
+  quote.bonusCents=Math.min(remainingBonus,quote.bonusCapCents);
+  remainingBonus-=quote.bonusCents;
+  quote.deliveryCents=quote.physical?remainingDelivery:0;
+  remainingDelivery-=quote.deliveryCents;
+  quote.payableCents=quote.goodsCents+quote.deliveryCents-quote.bonusCents;
+ }
+ return {groups,goodsCents,physical,deliveryCents,taxCents,bonusCapCents,bonusCents,payableCents:goodsCents+deliveryCents-bonusCents};
+}
+
+export function createTriangleOrders(lines,products,draft,triangle,ids){
+ const catalog=triangleProducts(products),date=new Date().toISOString();
+ return triangleQuote(lines,catalog,draft,triangle).groups.map(({role,items,quote},index)=>({
+  ...createDemoOrder(items,catalog,draft,ids[index],quote),date,cellRole:role,paymentGroupId:ids[0],
+ }));
 }

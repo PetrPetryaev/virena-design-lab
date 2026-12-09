@@ -1,8 +1,9 @@
-:root{--chart-bar-height:16px;--chart-green:#20c67b;--cab-card-title:24px;--content-card-line:color-mix(in srgb,var(--lab-line) 50%,transparent);--cab-card-outline:inset 0 0 0 1px var(--content-card-line);--cab-card-inset:32px;--lab-badge-radius:8px;color-scheme:light;--lab-canvas:#f2f3f6;--lab-ink:#202124;--lab-surface:#ffffff;--lab-line:#d8d9de;--lab-muted:#616267;--lab-accent-soft:#e7ecf9;--lab-link:#1657ff;--lab-accent-line:#c9d3f4;--lab-hover:#e8e9ed;--lab-line-strong:#c5c6cc;--lab-error:#bd303b;--lab-soft:#eff0f4;--lab-success:#28734b;--lab-selected:#dcdde3;--lab-selected-hover:#d2d3d9;--lab-subtle:#85868b;--lab-success-surface:#edf5ef;}
+@import './type-scale.css';
+:root{--chart-bar-height:16px;--chart-green:#20c67b;--cab-card-title:var(--type-title);--catalog-item-title:600 var(--cab-card-title)/1.4 Inter,sans-serif;--content-card-line:color-mix(in srgb,var(--lab-line) 50%,transparent);--cab-card-outline:inset 0 0 0 1px var(--content-card-line);--cab-card-inset:24px;--cab-inner-radius:16px;--cab-panel-radius:24px;--fact-row-padding-block:12px;--lab-badge-radius:8px;color-scheme:light;--lab-canvas:#f2f3f6;--lab-ink:#202124;--lab-surface:#ffffff;--lab-line:#d8d9de;--lab-muted:#616267;--lab-accent-soft:#e7ecf9;--lab-link:#1657ff;--lab-accent-line:#c9d3f4;--lab-hover:#e8e9ed;--lab-line-strong:#c5c6cc;--lab-error:#bd303b;--lab-soft:#eff0f4;--lab-success:#28734b;--lab-selected:#dcdde3;--lab-selected-hover:#d2d3d9;--lab-subtle:#85868b;--lab-success-surface:#edf5ef;}
 :root[data-theme=dark]{color-scheme:dark;--lab-canvas:#101117;--lab-ink:#f1f3f6;--lab-surface:#191a20;--lab-line:#40424b;--lab-muted:#b5b6c3;--lab-accent-soft:#23345c;--lab-link:#99b6ff;--lab-accent-line:#48669f;--lab-hover:#31323c;--lab-line-strong:#585a65;--lab-error:#ff929b;--lab-soft:#272830;--lab-success:#78d6a1;--lab-selected:#40414d;--lab-selected-hover:#4d4f5d;--lab-subtle:#a2acbc;--lab-success-surface:#18382c;}
 :root { --neutral-hover: color-mix(in srgb, var(--lab-soft) 60%, var(--lab-surface)); }
 button,input,select{color:inherit}input,select{background-color:var(--lab-surface)}
-.theme-control{display:flex;align-items:center;gap:8px;font-size:13px;white-space:nowrap}.theme-control select{padding:8px;border:1px solid var(--lab-line);border-radius:8px}
+.theme-control{display:flex;align-items:center;gap:8px;font-size:var(--type-caption);white-space:nowrap}.theme-control select{padding:8px;border:1px solid var(--lab-line);border-radius:8px}
 :root{--auth-ink:var(--lab-ink);--auth-muted:var(--lab-muted);--auth-panel:var(--lab-soft);--auth-link:var(--lab-link)}
 [data-theme=dark] .auth-top>img{filter:brightness(0) invert(1)}
 [data-theme=dark] .auth-page{--auth-link:var(--lab-link)}
@@ -68,20 +69,14 @@ header .theme-control{position:relative;display:flex;align-items:center;justify-
 
 
 /* Shared action surfaces, used by the live button in every screen and catalog. */
-:root{--button-soft:#e8e9ee;--button-soft-hover:var(--neutral-hover);--button-soft-pressed:var(--lab-selected-hover);--button-on-surface:var(--lab-canvas);--button-on-surface-hover:var(--neutral-hover);--button-on-surface-pressed:var(--lab-selected)}
-:root[data-theme=dark]{--button-soft:var(--lab-soft);--button-soft-hover:var(--neutral-hover);--button-soft-pressed:var(--lab-selected);--button-on-surface:var(--lab-hover);--button-on-surface-hover:var(--neutral-hover);--button-on-surface-pressed:#4c5869}
+:root{--button-soft:#e8e9ee;--button-soft-hover:color-mix(in srgb,var(--button-soft),var(--button-soft-pressed));--button-soft-pressed:var(--lab-selected-hover);--button-on-surface:var(--lab-canvas);--button-on-surface-hover:color-mix(in srgb,var(--button-on-surface),var(--button-on-surface-pressed));--button-on-surface-pressed:var(--lab-selected)}
+:root[data-theme=dark]{--button-soft:var(--lab-soft);--button-soft-pressed:var(--lab-selected);--button-on-surface:var(--lab-hover);--button-on-surface-pressed:#4c5869}
 
 /* Cards and dialogs use secondary action colors for their surface. */
 :is([data-surface=white],.profile-card,.participant-dialog,.profile-dialog,.store-product,.partnership-dialog,.cab-placeholder){--button-soft:var(--button-on-surface);--button-soft-hover:var(--button-on-surface-hover);--button-soft-pressed:var(--button-on-surface-pressed)}
 [data-design] .overview-comparison :is(.overview-card,.overview-option,.overview-notice){--button-soft:var(--button-on-surface);--button-soft-hover:var(--button-on-surface-hover);--button-soft-pressed:var(--button-on-surface-pressed)}
 
-@media(max-width:800px){:root{--cab-card-inset:16px}}
 
-/* Checked and mixed Boris checkboxes share a fill across the catalog and product screens. */
-[data-checkbox]{--check-fill:var(--lab-ink);--check-mark:var(--lab-surface)}
-[data-checkbox=Hover]{--check-fill:color-mix(in srgb,var(--lab-ink) 88%,var(--lab-surface))}
-[data-checkbox=Pressed]{--check-fill:color-mix(in srgb,var(--lab-ink) 80%,var(--lab-surface))}
-[data-checkbox=Disabled]{--check-fill:var(--lab-selected);--check-mark:var(--lab-muted)}
-[data-checkbox] > [data-node]:first-child{background-color:var(--check-fill)!important}
-[data-checkbox] span[data-node]{background-color:var(--check-mark)!important}
-input[type=checkbox]{accent-color:var(--lab-ink)}
+
+
+:root{--directory-enter:180ms;--directory-exit:120ms;--directory-ease:cubic-bezier(.16,1,.3,1)}

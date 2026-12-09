@@ -1,0 +1,14 @@
+/* Trial typography and spacing for finance and binary metrics. */
+html[data-gumloop-trial] :is(.pd-overview-finances,.pd-overview-binary,.finances .fd-dashboard) .profile-card-heading h2 {font-size:var(--type-heading);line-height:1.3}
+html[data-gumloop-trial] :is(.pd-overview-finances,.pd-overview-binary,.finances .fd-dashboard) :is(p,dt,dd,.fd-note,.genealogy-leg-label,.genealogy-stat-people) {font-size:var(--type-body)}
+html[data-gumloop-trial] :is(.pd-overview-finances,.pd-overview-binary,.finances .fd-dashboard,.genealogy .own-card-legs) :is(.tree-leg-strength-label,.fd-current-badge,[data-ui="Status"] > span) {font-size:var(--type-caption)}
+html[data-gumloop-trial] :is(.pd-overview-finances,.pd-overview-binary,.finances .fd-dashboard,.genealogy .own-card-legs) :is(.pd-metric-summary dt+dd,.genealogy-leg-stat>b,.fd-balance,.fd-balance-value,.finance-rolling-money,.finance-metric-highlight strong) {font-size:var(--type-title)}
+html[data-gumloop-trial] :is(.pd-overview-finances,.pd-overview-binary,.finances .fd-dashboard) .participant-facts>div {padding-block:12px;column-gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+html[data-gumloop-trial] :is(.pd-overview-finances,.pd-overview-binary) {gap:16px}
+html[data-gumloop-trial] :is(.pd-overview-legs,.fd-dashboard .fd-legs,.genealogy .own-card-legs) {gap:8px}
+html[data-gumloop-trial] :is(.pd-overview-legs,.fd-dashboard .fd-legs,.genealogy .own-card-legs) .genealogy-leg-stat {padding:16px}
+html[data-gumloop-trial] .pd-overview-finances .pd-metric-summary {gap:16px}
+html[data-gumloop-trial] .finances .fd-dashboard {--fd-inset:24px;--fd-gap:16px}
+html[data-gumloop-trial] .cabinet :is(.pd-overview-finances,.pd-overview-binary) {padding:24px;gap:16px}
+html[data-gumloop-trial] .pd-overview-finances .pd-metric-summary dd {margin-block-start:4px}
+html[data-gumloop-trial] :is(.pd-overview-legs,.fd-legs,.genealogy .own-card-legs) .leg-value-label {font-size:var(--type-body);line-height:20px}

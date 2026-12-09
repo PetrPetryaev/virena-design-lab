@@ -28,7 +28,11 @@ try {
    assert.equal(await promo.getByRole('link',{name:/Подробнее/}).getAttribute('href'),'/forgot-password');
    await visit('/login?scenario=promo-empty');
    assert.equal(await promo.getByRole('button').count(),0);
-   assert.match(await promo.evaluate(el=>getComputedStyle(el).backgroundImage),/gradient/);
+   assert.ok(await promo.evaluate(async el=>{
+    const url=getComputedStyle(el).backgroundImage.match(/url\("(.*?)"\)/)?.[1];
+    if(!url)return false;
+    const image=new Image();image.src=url;await image.decode();return image.naturalWidth>0;
+   }));
    await visit('/login');
   }
   await click('Войти');
@@ -56,7 +60,8 @@ try {
   await page.keyboard.type('12031990');
   await select('Страна','Россия');await select('Город','Москва');
   await click('Далее');await step('/onboarding/contacts');
-  await field('Телефон').fill('9123456789');await click('Далее');
+  await field('Телефон').fill('9123456789');await click('Получить код из SMS');
+  await field('Код из SMS').fill('123456');await click('Подтвердить телефон');
   await step('/onboarding/review');await fits();
   await click('Всё верно');await step('/welcome');await fits();
   await click('Перейти в кабинет');await page.waitForURL('**/complete');
@@ -70,7 +75,11 @@ try {
   await field('Пароль').press('Enter');await page.waitForURL('**/complete');
   await page.goto('/components');const library=page.locator('main > label select');
   const options=await library.locator('option').evaluateAll(nodes=>nodes.map(node=>node.value));
-  for(const option of options){await library.selectOption(option);await page.locator('main .preview').first().waitFor();}
+  for(const option of options){
+   await library.selectOption(option);
+   if(option==='Virena / Language selector')await page.getByRole('button',{name:'Язык',exact:true}).waitFor();
+   else await page.locator('main .preview').first().waitFor();
+  }
   await fits();
   await visit('/register?scenario=sponsor-invalid');
   await page.getByText(/Спонсор не найден|Ссылка приглашения недействительна/).first().waitFor();
@@ -84,7 +93,7 @@ try {
   await page.goto('/handoff');
   await page.getByRole('link',{name:'Письма',exact:true}).click();
   const emailLinks=await page.locator('a[href]').evaluateAll(links=>links.map(link=>link.href).filter(href=>new URL(href).pathname.endsWith('.html')&&!href.endsWith('index.html')));
-  assert.equal(new Set(emailLinks).size,16,'eight email events in two languages');
+  assert.equal(new Set(emailLinks).size,18,'nine email events in two languages');
   for(const href of emailLinks){
    const response=await page.request.get(href);
    assert.equal(response.status(),200);

@@ -4,3 +4,8 @@
 .toolbar-filter-dialog .participant-actions > button,.toolbar-filter-dialog .participant-actions > button > .motion-surface{width:100%!important;justify-content:center}
 
 .toolbar-filter-dialog .participant-actions{box-shadow:none;border-block-start:0}
+
+html[data-gumloop-trial] .toolbar-filter-dialog :is(.finance-filter-fields,.inv-filter-fields) {
+ grid-template-columns:minmax(0,1fr);
+ gap:var(--tree-xl,24px);
+}

@@ -7,3 +7,13 @@
   border-color:var(--lab-line);
 }
 [data-theme=dark] .leaflet-container:has(.virena-street-tiles) .leaflet-control-attribution a {color:var(--lab-link)}
+
+div.leaflet-container {
+  font-size: var(--type-caption);
+}
+.leaflet-container :is(.leaflet-control-zoom-in, .leaflet-control-zoom-out) {
+  font-size: var(--type-heading);
+}
+.leaflet-container a.leaflet-popup-close-button {
+  font-size: var(--type-body);
+}

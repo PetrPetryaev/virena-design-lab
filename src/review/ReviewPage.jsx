@@ -1,3 +1,8 @@
+import {cabinetReviewStyle} from './fixtureReplay.js';
+import {activeIds,activeUrl,reviewChapters} from './activeReview.js';
+import ReviewNote,{ReviewInbox} from './ReviewNote.jsx';
+import ContinuousReview, {cabinetReviewUrl, continuousEntryUrl} from './ContinuousReview.jsx';
+import {todoStates,todoTitles} from './todo.js';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import arrowRight from '../assets/navigation/alt-arrow-right-linear.svg';
 import logo from '../assets/virena-logo.svg';
@@ -14,6 +19,7 @@ const devices = [
   {value: 'desktop', label: 'Десктоп'},
   {value: 'mobile', label: 'Телефон'},
 ];
+const previouslyReviewed=new Set(['TES-737','TES-745','TES-746','TES-765']);
 const screenSections = {
   overview: 'Главная', profile: 'Профиль', genealogy: 'Бинарное дерево',
   participants: 'Участники', invitations: 'Приглашения', finances: 'Финансы',
@@ -24,7 +30,7 @@ const screenSections = {
 
 function selection() {
   const params = new URLSearchParams(location.search);
-  return {issue: params.get('issue'), state: params.get('state'), device: params.get('device')};
+  return {flow:params.get('flow'), issue: params.get('issue'), state: params.get('state'), device: params.get('device')};
 }
 
 function screenUrl(value) {
@@ -37,12 +43,14 @@ function screenUrl(value) {
   }
 }
 
-function usableStates(issue) {
-  const states = statesFor(issue).flatMap(({id, key, label, url}) => {
+function usableStates(issue,flow,active) {
+  const curated=active&&flow!=='all'&&todoStates[issue.id.slice(4)];
+  const entries=active&&flow!=='all'&&issue.id==='TES-744'?statesFor(issue,'finance'):curated||statesFor(issue,flow);
+  const states = entries.flatMap(({id, key, label, url, section: group}) => {
     const href = screenUrl(url);
     if (!href) return [];
     const parsedUrl = new URL(href);
-    const section = screenSections[parsedUrl.searchParams.get('page')]
+    const section = active ? issue.title : group ?? screenSections[parsedUrl.searchParams.get('page')]
       ?? (parsedUrl.pathname.startsWith(appRoot.pathname + 'auth/') ? 'Авторизация' : undefined);
     return [{value: String(id ?? key ?? label).replace(/\s+/g, '-'), label, href, section}];
   });
@@ -102,7 +110,7 @@ function ReviewControls({states,state,device,onState,onDevice}) {
   </div>;
 }
 
-function ScreenPreview({url, title, device, selectedTab}) {
+function ScreenPreview({url, title, device, selectedTab, onFrameLoad}) {
   const stage = useRef(null);
   const [size, setSize] = useState({width: 0, height: 0});
   useEffect(() => {
@@ -116,15 +124,22 @@ function ScreenPreview({url, title, device, selectedTab}) {
   const height = phone ? 844 : Math.max(900, Math.floor(size.height / scale));
   return <div className="review-stage" ref={stage} role={selectedTab ? 'tabpanel' : 'region'} id="review-preview" aria-labelledby={selectedTab} aria-label={selectedTab ? undefined : title}>
     <div className="review-viewport" data-device={device} style={{width: width * scale, height: height * scale}}>
-      <iframe key={url} src={url} title={title} style={{width, height, transform: 'scale(' + scale + ')'}}/>
+      <iframe key={url} src={url} title={title} onLoad={onFrameLoad && (event => onFrameLoad(event.currentTarget))} style={{width, height, transform: 'scale(' + scale + ')'}}/>
     </div>
   </div>;
 }
 
 export function PublicReviewPage(){
+  return selection().flow === 'continuous' ? <ContinuousReview ScreenPreview={ScreenPreview} cabinetReview={new URLSearchParams(location.search).get('scope') === 'cabinet'}/> : <TaskReviewPage/>;
+}
+
+function TaskReviewPage(){
   const [chosen,setChosen]=useState(selection);
-  const issue=reviewIssues.find(item=>item.id===chosen.issue);
-  const states=useMemo(()=>issue?usableStates(issue):[],[issue]);
+  const batch=new URLSearchParams(location.search).get('batch')==='todo';
+  const active=new URLSearchParams(location.search).get('batch')==='active';
+  const issue=reviewIssues.find(item=>item.id===chosen.issue&&(!active||activeIds.includes(item.id)));
+  const states=useMemo(()=>issue?usableStates(issue,chosen.flow,active):[],[issue,chosen.flow,active]);
+  const taskIndex=active&&issue?activeIds.indexOf(issue.id):-1;
   const state=states.find(item=>item.value===chosen.state)||states.find(item=>item.alias===chosen.state)||states[0];
   const device=devices.some(item=>item.value===chosen.device)?chosen.device:matchMedia('(max-width:760px)').matches?'mobile':'desktop';
   useEffect(()=>{
@@ -133,6 +148,10 @@ export function PublicReviewPage(){
     return ()=>window.removeEventListener('popstate',read);
   },[]);
   useEffect(()=>{document.title=issue?issue.title+' · '+issue.id+' · Virena':'Дизайн-задачи · Virena';},[issue]);
+  useEffect(()=>{
+    if(active&&issue&&state&&(chosen.state!==state.value||chosen.device!==device))
+      history.replaceState(null,'',activeUrl(issue.id,device,state.value,chosen.flow));
+  },[active,issue,state,chosen.state,chosen.device,chosen.flow,device]);
   function change(nextState,nextDevice){
     const url=new URL(location.href);
     url.searchParams.set('state',nextState);
@@ -142,16 +161,23 @@ export function PublicReviewPage(){
   }
   return <div className="review-app review-public">
     <header className="review-top">
-      <a href="./" className="review-brand" aria-label="Все дизайн-задачи"><img src={logo} alt="Virena"/></a>
-      <h1>{issue?issue.id+' · '+issue.title:'Дизайн-задачи'}</h1>
+      <a href={active?'?batch=active':batch?'?batch=todo':'./'} className="review-brand" aria-label="Все дизайн-задачи"><img src={logo} alt="Virena"/></a>
+      <h1>{issue?issue.id+' · '+issue.title:active?'Задачи в работе · 7 декабря':batch?'Задачи к ревью':'Дизайн-задачи'}</h1>
+      {active&&issue&&state&&<ReviewNote key={JSON.stringify([issue.id,state.value,device,chosen.flow])} {...{issue,state,device}} flow={chosen.flow}/>}
+      {!active&&issue?.id==='TES-744'&&<a className="review-top-link" href={'?issue=TES-744&device='+device+(chosen.flow==='finance'?'':'&flow=finance')}>{chosen.flow==='finance'?'Все состояния':'Маршрут ревью'}</a>}
       {issue?<a className="review-top-link" href={'https://linear.app/teslavita/issue/'+issue.id} target="_blank" rel="noreferrer">Обсудить в Linear ↗</a>:<a className="review-top-link" href={appRoot.href}>Витрина ↗</a>}
     </header>
-    {issue&&state?<main className="review-main">
-      <ScreenPreview url={state.href} title={issue.id+' — '+state.label} device={device}/>
+    {issue&&state?<main className={active?"review-main review-active-main":"review-main"}>
+      <ScreenPreview url={cabinetReviewStyle(new URL(state.href)).href} title={issue.id+' — '+state.label} device={device}/>
+      {active&&<nav className="review-active-nav" aria-label="Маршрут задач"><a href="?batch=active">Все задачи</a><a className="review-continuous-task-link" href={continuousEntryUrl(state.href)}>Непрерывное ревью →</a><span>{taskIndex+1} из {activeIds.length}</span>{taskIndex>0&&<a href={activeUrl(activeIds[taskIndex-1],device)}>← Предыдущая задача</a>}{taskIndex<activeIds.length-1&&<a href={activeUrl(activeIds[taskIndex+1],device)}>Следующая задача →</a>}<a href={activeUrl(issue.id,device,null,chosen.flow==='all'?null:'all')}>{chosen.flow==='all'?'Шаги маршрута':'Все состояния'}</a></nav>}
       <ReviewControls states={states} state={state} device={device} onState={value=>change(value,device)} onDevice={value=>change(state.value,value)}/>
     </main>:<main className="review-public-list">
       {chosen.issue&&<p role="status">Задача не найдена. Выберите экран из списка.</p>}
-      <nav aria-label="Дизайн-задачи">{reviewIssues.map(item=><a key={item.id} href={'?issue='+item.id}><span>{item.title}</span><small>{item.id}</small></a>)}</nav>
+      {!active&&!batch&&<a className="review-active-entry" href="?batch=active">Задачи в работе · {activeIds.length} →</a>}
+      {active&&<a className="review-active-entry review-continuous-entry" href="?flow=continuous">Непрерывное ревью экранов 1440 px →</a>}
+      {!batch&&<a className="review-active-entry review-continuous-entry" href={cabinetReviewUrl}>Ревью Бизнес-центра · Было и стало →</a>}
+      {active&&<ReviewInbox/>}
+      {active?reviewChapters.map(chapter=><section className="review-chapter" key={chapter.title}><header><h2>{chapter.title}</h2><a href={'https://mobbin.com/flows/'+chapter.reference[1]} target="_blank" rel="noreferrer">Mobbin · {chapter.reference[0]} ↗</a></header><nav aria-label={chapter.title}>{chapter.ids.map(n=>{const id='TES-'+n;return <a key={id} href={activeUrl(id)}><span>{reviewIssues.find(item=>item.id===id).title}</span><small>{id}</small></a>})}</nav></section>):<nav aria-label="Дизайн-задачи">{reviewIssues.filter(item=>!batch||todoTitles[item.id.slice(4)]).map(item=><a key={item.id} href={(batch?'?batch=todo&issue=':'?issue=')+item.id}><span>{item.title}</span><small>{batch&&previouslyReviewed.has(item.id)?'Ранее готово · ':''}{item.id}</small></a>)}</nav>}
     </main>}
   </div>;
 }

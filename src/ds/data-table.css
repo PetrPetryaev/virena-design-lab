@@ -1,6 +1,6 @@
 /* Approved directory contract: header 72/16/700, row 88, inset divider 24, hover inset 12. */
 :root{--table-divider:color-mix(in srgb,var(--lab-line) 65%,var(--lab-surface));}
-.ds-data-table{--table-header:72px;--table-row:88px;--table-inset:24px;--table-hover-inset:12px;--table-gap:16px;--table-font:14px;--table-heading:16px;--table-caption:12px;--table-radius:16px;container-type:inline-size;width:100%;font-family:Inter,sans-serif;color:var(--lab-ink)}
+.ds-data-table{--table-header:72px;--table-row:88px;--table-inset:24px;--table-hover-inset:12px;--table-gap:16px;--table-font:var(--type-label);--table-heading:var(--type-body);--table-caption:var(--type-caption);--table-radius:16px;container-type:inline-size;width:100%;font-family:Inter,sans-serif;color:var(--lab-ink)}
 .ds-table-row{display:grid;grid-template-columns:var(--table-columns);align-items:center;gap:var(--table-gap);padding:0 var(--table-inset);height:var(--table-row);position:relative;isolation:isolate;font-size:var(--table-font)}
 .ds-table-row>[role=cell],.ds-table-row>[role=columnheader]{min-width:0}
 .ds-table-header{height:var(--table-header);font-size:var(--table-heading);font-weight:700}
@@ -11,9 +11,11 @@
 .ds-table-header::after{bottom:0}:is(.ds-table-body>.ds-table-row+.ds-table-row,.ds-divided-list>.ds-hover-row+.ds-hover-row)::after{top:0}
 :is(.ds-table-body>.ds-table-row,.ds-hover-row)::before{content:'';position:absolute;inset:0 var(--table-hover-inset);border-radius:var(--table-radius);background:transparent;z-index:-1}
 :is(.ds-table-body>.ds-table-row,.ds-hover-row):is(:hover,:focus-within)::before{background:var(--neutral-hover)}
+.ds-table-body .preview-control[data-button-kind="icon"][data-tone="Ghost"][data-state="Hover"]::before{background-color:color-mix(in srgb,var(--lab-ink) 8%,var(--neutral-hover))}
 :is(.ds-table-body>.ds-table-row,.ds-divided-list>.ds-hover-row):is(:hover,:focus-within)::after,:is(.ds-table-body>.ds-table-row,.ds-divided-list>.ds-hover-row):is(:hover,:focus-within)+:is(.ds-table-row,.ds-hover-row)::after,.ds-data-table:has(.ds-table-body>.ds-table-row:first-child:is(:hover,:focus-within)) .ds-table-header::after{opacity:0}
 .ds-table-body>.ds-table-row{cursor:pointer}.ds-table-row small{font-size:var(--table-caption);color:var(--lab-muted)}
 .ds-table-line{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ds-table-stack:has(>.ds-status-chip:only-child){min-height:0}
 .ds-table-stack{display:flex;flex-direction:column;gap:4px;align-items:flex-start;min-width:0}
 .ds-table-placeholder{display:block;width:80%;height:12px;background:var(--lab-skeleton);border-radius:4px}.ds-table-skeleton{pointer-events:none}
 .ds-table-action{position:relative;z-index:2;justify-self:end}.ds-table-action>button{flex:none}
@@ -30,7 +32,7 @@
 @container(min-width:769px){.ds-table-purchases .ds-table-head{position:static;width:auto;height:auto;clip-path:none;overflow:visible}.ds-table-purchases .ds-table-body>.ds-table-row{grid-template-columns:var(--table-columns);height:var(--table-row);padding-block:0;gap:var(--table-gap)}.ds-table-purchases .ds-table-row>[role=cell]{grid-column:auto;grid-row:auto}}
 @container(max-width:768px){.ds-table-purchases .ds-table-body>.ds-table-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) var(--table-action-size)}.ds-table-purchases .ds-table-row>[data-column=order]{grid-column:1/3;grid-row:1}.ds-table-purchases .ds-table-row>[data-column=action]{grid-column:3;grid-row:1}.ds-table-purchases .ds-table-row>[data-column=amount]{grid-column:1;grid-row:2}.ds-table-purchases .ds-table-row>[data-column=points]{grid-column:2/4;grid-row:2}.ds-table-purchases .ds-table-row>[data-column=status]{grid-column:1/-1;grid-row:3}.ds-table-purchases .ds-table-row>[data-column=amount]::before,.ds-table-purchases .ds-table-row>[data-column=points]::before{content:attr(data-label);display:block;color:var(--lab-muted);font-size:var(--table-caption);margin-bottom:calc(var(--table-gap) / 4)}}
 
-.ds-table-purchases{--table-action-size:40px}
+.ds-table-purchases{--table-action-size:var(--cab-control-size,40px)}
 
 /* Narrow cards use both columns for content; actions follow the details. */
 @container(max-width:600px){
@@ -46,7 +48,7 @@
  .ds-table-purchases .ds-table-row>[data-column=status]{grid-column:1/-1;grid-row:2}
  .ds-table-purchases .ds-table-row>[data-column=amount]{grid-column:1;grid-row:3}
  .ds-table-purchases .ds-table-row>[data-column=points]{grid-column:2;grid-row:3}
- .ds-table-purchases .ds-table-row>:is([data-column=amount],[data-column=points])>*{font-size:16px;line-height:20px;font-weight:600}
+ .ds-table-purchases .ds-table-row>:is([data-column=amount],[data-column=points])>*{font-size:var(--type-body);line-height:20px;font-weight:600}
  .ds-table-purchases .ds-table-row>[data-column=action]{grid-column:3;grid-row:3;align-self:center;justify-self:end}
  .ds-table-records .ds-table-body>.ds-table-row{padding:var(--table-gap)}
  .ds-table-records .ds-table-row>[data-column=action],.ds-table-records .ds-table-row>[data-column=info]{justify-self:end}

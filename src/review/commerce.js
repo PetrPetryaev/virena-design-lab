@@ -120,6 +120,30 @@ const invitedBuyer={visitor:'guest',ref:'VR-100024'};
 const bundleCart={...invitedBuyer,commerceScenario:'bundle-cart'};
 
 const pages={
+ 'TES-737':[
+  {...store('Личные данные','account-data'),id:'data'},
+  {...store('Заявка на изменение рассматривается','account-data',{accountScenario:'pending'}),id:'pending'},
+  {...store('После короткой регистрации','account-data',{accountScenario:'incomplete'}),id:'incomplete'},
+  {...store('Контакты','account-contacts'),id:'contacts'},
+  ...[['delete-account','Удаление аккаунта','account-data'],['deletion-pending','Заявка на удаление','account-data'],['verify-phone','Подтверждение телефона','account-contacts'],['verify-email','Подтверждение почты','account-contacts']].map(([id,label,page])=>({...store(label,page,{accountScenario:id}),id})),
+  {...store('Безопасность','account-security'),id:'security'},
+  ...[['google-connecting','Google · подключение'],['google-connected','Google · подключён'],['google-error','Google · ошибка подключения']].map(([id,label])=>({...store(label,'account-security',{accountScenario:id}),id})),
+  {...store('Сохранённые адреса','account-addresses'),id:'addresses'},
+  {...store('Первый адрес','account-addresses',{accountScenario:'empty'}),id:'empty'},
+  {...store('Добавление адреса','account-addresses',{accountScenario:'add'}),id:'add'},
+  {...store('Сохранены 10 адресов','account-addresses',{accountScenario:'limit'}),id:'limit'},
+  ...[['orders','Мои покупки','ready'],['unpaid','Неоплаченные заказы','unpaid'],['orders-empty','Заказов пока нет','empty'],['cancelled','Отменённый заказ','cancelled'],['gift','Подарочный заказ · выбор адреса','gift'],['orders-error','Ошибка загрузки заказов','error']].map(([id,label,accountScenario])=>({...store(label,'account-orders',{accountScenario}),id})),
+  {...store('Покупки партнёра','account-orders',{member:'partner'}),id:'partner-orders'},
+  {...store('Покупки заблокированы','account-orders',{accountAccess:'blocked'}),id:'blocked-orders'},
+  ...[['wishlist','Список желаний','ready'],['wishlist-empty','Пустой список желаний','empty'],['wishlist-unavailable','Товар снят с витрины','unavailable'],['wishlist-limit','В списке 100 товаров','limit']].map(([id,label,accountScenario])=>({...store(label,'account-wishlist',{accountScenario}),id})),
+  {...store('Загрузка данных','account-data',{accountScenario:'loading'}),id:'account-loading'},
+  {...store('Ошибка загрузки данных','account-data',{accountScenario:'error'}),id:'account-error'},
+  {...store('Вход для просмотра адресов','account-addresses',{visitor:'guest'}),id:'guest'},
+ ],
+ 'TES-765':[{...cart('Из корзины в список желаний','single'),id:'cart-wishlist'},
+  {...store('Список желаний покупателя','account-wishlist'),id:'wishlist'},
+  {...checkout('Получение · сохранённые адреса','physical','fulfillment'),id:'address-book'},
+  {...store('Оплата заказа из истории','checkout',{intent:'pay-order:737001'}),id:'order-payment'},...cartStates,...checkoutStates],
  'TES-255':[...catalogue,...cartStates,...checkoutStates,...marketInvite],
  'TES-736':[
   {...store('Витрина по приглашению','shop',invitedBuyer),id:'invited-store'},

@@ -1,0 +1,14 @@
+.auth-language{position:relative}.auth-language .option-menu{left:auto;right:0;width:260px}
+@media(max-width:720px){.auth-language .option-menu{min-width:220px;width:240px}}
+.auth-language .option-menu{scrollbar-gutter:auto;overflow:visible;padding:8px}
+.auth-language .option-menu button{min-height:40px;justify-content:flex-start;line-height:20px;padding:10px 12px;border-radius:8px}
+.auth-language .option-menu button:disabled{cursor:default;color:var(--auth-muted);opacity:.55;background:transparent}
+@media (prefers-reduced-motion:no-preference) {
+ .auth-language:not(:has(:focus-visible)) .option-menu {
+  transition:opacity var(--directory-exit,120ms) ease-out,transform var(--directory-exit,120ms) var(--directory-ease,ease-out),display var(--directory-exit,120ms) allow-discrete;
+ }
+ .auth-language .option-menu[hidden] {opacity:0;transform:translateY(-4px);pointer-events:none}
+ .auth-language:not(:has(:focus-visible)) .option-menu:not([hidden]) {transition-duration:var(--directory-enter,180ms)}
+ @starting-style {.auth-language .option-menu:not([hidden]) {opacity:0;transform:translateY(-4px)}}
+}
+.auth-language .option-menu button[aria-pressed=true]{background:var(--lab-selected)}

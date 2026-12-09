@@ -1,0 +1,29 @@
+.auth-form .auth-result>h1+p {margin-top:calc(8px - var(--auth-block-gap))}
+.auth-account-summary {
+ display:grid;
+ gap:16px;
+}
+.auth-form .auth-account-summary .copy-demo {
+ padding:12px 16px;
+ border:1px solid var(--lab-line-strong);
+ border-radius:16px;
+ background:transparent;
+ justify-content:space-between;
+ flex-wrap:wrap;
+ gap:8px;
+}
+.auth-form .auth-account-summary .copy-demo button {
+ width:auto;
+ min-width:0;
+ min-height:40px;
+ padding-inline:16px;
+}
+.auth-form .auth-completion-actions {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--auth-field-gap) 8px;
+}
+.auth-completion-actions>:first-child {grid-column:1/-1}
+@media(max-width:480px){
+ .auth-form .auth-completion-actions {grid-template-columns:1fr}
+}

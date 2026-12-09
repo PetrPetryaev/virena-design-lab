@@ -1,0 +1,53 @@
+[data-disclosure=card], .ds-outlined-cell {
+ border:var(--tree-line) solid var(--content-card-line);
+ border-radius:var(--cab-inner-radius);
+ background:var(--lab-surface);
+ min-width:0;
+}
+[data-disclosure=card]>summary {
+ display:flex;align-items:center;gap:var(--tree-sm);
+ min-height:var(--tree-control);padding:var(--tree-sm) var(--tree-lg);
+ font-weight:500;list-style:none;cursor:pointer;
+ border-radius:inherit;position:relative;isolation:isolate;
+}
+@media (hover:hover) {
+ [data-disclosure=card]>summary:hover::before {
+  content:"";position:absolute;inset:var(--tree-xs);z-index:-1;pointer-events:none;
+  border-radius:calc(var(--cab-inner-radius) - var(--tree-xs));background:var(--neutral-hover);
+ }
+}
+[data-disclosure=card]>summary:focus-visible {outline:var(--tree-focus) solid var(--lab-link);outline-offset:var(--tree-xs)}
+[data-disclosure=card]>.disclosure-body {
+ display:grid;gap:var(--tree-md);padding:var(--tree-md) var(--tree-lg) var(--tree-lg);
+ border-top:var(--tree-line) solid var(--content-card-line);
+}
+
+:where([data-disclosure]) > summary {display:flex;align-items:center;gap:8px;list-style:none}
+[data-disclosure]>summary::-webkit-details-marker {display:none}
+.ds-disclosure-chevron {
+ display:inline-flex;align-items:center;justify-content:center;flex:0 0 16px;width:16px;height:16px;
+ margin-inline-start:auto;color:inherit;transform:rotate(90deg);pointer-events:none;
+}
+.ds-disclosure-chevron[aria-hidden] > svg[viewBox] {display:block;width:16px;height:16px}
+details[open]>summary>.ds-disclosure-chevron,
+[aria-expanded=true]>.ds-disclosure-chevron {transform:rotate(-90deg)}
+
+@media (prefers-reduced-motion:no-preference) {
+ [data-disclosure]:not(:has(>summary:focus-visible))>summary>.ds-disclosure-chevron {
+  transition:transform var(--directory-enter) var(--directory-ease);
+ }
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+  [data-disclosure]::details-content {
+   interpolate-size:allow-keywords;
+   block-size:0;
+   opacity:0;
+   overflow:clip;
+  }
+  [data-disclosure][open]::details-content {block-size:auto;opacity:1}
+  [data-disclosure]:not(:has(>summary:focus-visible))::details-content {
+   transition:block-size var(--directory-exit) var(--directory-ease),
+    opacity var(--directory-exit) ease-out,content-visibility var(--directory-exit) allow-discrete;
+  }
+  [data-disclosure][open]:not(:has(>summary:focus-visible))::details-content {transition-duration:var(--directory-enter)}
+ }
+}

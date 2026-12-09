@@ -1,0 +1,12 @@
+.ds-star-icon {
+  display:inline-block;
+  width:20px;
+  height:20px;
+  flex:none;
+  vertical-align:middle;
+  background-color:currentColor;
+  mask:url('../assets/tree-icons/star-bold.svg') center / contain no-repeat;
+}
+
+.ds-rating-stars {display:inline-flex;align-items:center;vertical-align:middle;color:var(--lab-rank-gold)}
+.ds-rating-stars .is-dimmed {color:var(--lab-line-strong)}
