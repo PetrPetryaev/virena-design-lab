@@ -1,3 +1,4 @@
+import {formatPrice} from './numberFormat.js';
 import Chevron from './ds/DatePickerChevron.jsx';
 import MaterialCard from './ds/MaterialCard.jsx';
 import BackButton from './ds/BackButton.jsx';
@@ -18,23 +19,32 @@ import {useLocale} from './i18n.js';
 import './store-discovery.css';
 
 export function CategoryBanners({current,onSelect}){
- return <nav className="store-departments" aria-label="Разделы каталога">{Object.entries(departments).map(([key,[name,subtitle,id]])=><a key={key} data-category={key} data-muted={!!current&&key!==current} aria-current={key===current?'page':undefined} href={hrefFor('',key,'')} onClick={e=>{if(!e.ctrlKey&&!e.metaKey){e.preventDefault();onSelect(key);}}}><AssetImage asset={products.find(p=>p.id===id).gallery[0]} alt=""/><strong>{current?name:({devices:'Инновационные приборы',nutrition:name,online:subtitle})[key]}</strong></a>)}</nav>;
+ return <nav className="store-departments" aria-label="Разделы каталога">
+  {Object.entries(departments).map(([key,[,name,id]])=>{
+   const selected=key===current, destination=selected?'all':key;
+   return <a key={key} data-category={key} data-muted={!!current&&!selected} aria-current={selected?'page':undefined}
+    aria-label={selected?name+' — снять фильтр':name} href={hrefFor('',destination,'')}
+    onClick={e=>{if(e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();onSelect(destination);}}}>
+    <AssetImage asset={products.find(p=>p.id===id).gallery[0]} alt=""/><strong>{name}</strong>
+   </a>;
+  })}
+ </nav>;
 }
-export function StoreSearch({Shared}){
+export function StoreSearch({Shared,db,onOpen}){
  const params=new URLSearchParams(location.search);
  const [open,setOpen]=useState(params.get('search')==='open'),[q,setQ]=useState(params.get('q')||''),[category,setCategory]=useState(params.get('category')||'all'),[index,setIndex]=useState(-1);
  const [recent,setRecent]=useState(()=>{try{return JSON.parse(localStorage.getItem('virena-recent-search'))||[];}catch{return [];}});
  const root=useRef(null),panel=useRef(null),trigger=useRef(null),input=useRef(null);
  useHeaderPopover(root,open?'market-search-panel':undefined);
  function save(list){setRecent(list);try{localStorage.setItem('virena-recent-search',JSON.stringify(list));}catch{}}
- function close(){setOpen(false);trigger.current?.focus();}
+ function close(){setOpen(false);trigger.current?.querySelector('button')?.focus();}
  function results(value){if(value.trim()){save([value.trim(),...recent.filter(r=>r!==value.trim())].slice(0,5));location.assign(hrefFor('',category,value.trim()).replace(/[?&]search=open/,'') );}}
- useEffect(()=>{if(!open)return;input.current?.focus();const outside=e=>{if(!panel.current?.contains(e.target)&&!trigger.current?.contains(e.target))setOpen(false);};document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside);},[open]);
+ useEffect(()=>{if(!open)return;input.current?.focus();const outside=e=>{if(!root.current?.contains(e.target))setOpen(false);};document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside);},[open]);
  const matches=lookup(products.filter(p=>!['training','pulse-topup'].includes(p.id)&&(category==='all'||p.category===category)),q).items;
  function keys(e){const options=Array.from(panel.current.querySelectorAll('[data-suggestion]'));if(e.key==='Escape'){e.preventDefault();close();}if(['ArrowDown','ArrowUp'].includes(e.key)&&options.length){e.preventDefault();const next=(index+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;setIndex(next);options[next].focus();}if(e.key==='Enter'&&e.target===input.current){e.preventDefault();results(q);}}
- return <div className="market-search" ref={root}><HeaderIconButton buttonRef={trigger} buttonClassName="cab-icon-button" label="Поиск по товарам" expanded={open} controls="market-search-panel" icon={<Shared.Icon name="Serach"/>} onClick={()=>{const current=new URLSearchParams(location.search);setCategory(current.get('category')||'all');setQ(current.get('q')||'');setOpen(!open);}}/>{open&&<section ref={panel} id="market-search-panel" className="market-search-panel" data-header-popover aria-label="Поиск" onKeyDown={keys}><header><input ref={input} type="search" placeholder="Поиск по товарам" value={q} onChange={e=>{setQ(e.target.value);setIndex(-1);}}/><button onClick={close} aria-label="Закрыть поиск">×</button></header><select aria-label="Категория поиска" value={category} onChange={e=>setCategory(e.target.value)}><option value="all">Все категории</option>{Object.entries(departments).map(([key,[name]])=><option key={key} value={key}>{name}</option>)}</select>
+ return <div className="market-search" ref={root} onKeyDown={keys}><span ref={trigger}><HeaderIconButton Shared={Shared} group={db.components.find(c=>c.name==='Boris / Icon button')} tone="Soft" label="Поиск по товарам" expanded={open} controls="market-search-panel" tooltip icon={<Shared.Icon name="Serach"/>} onClick={()=>{const current=new URLSearchParams(location.search);setCategory(current.get('category')||'all');setQ(current.get('q')||'');if(!open)onOpen?.();setOpen(!open);}}/></span>{open&&<><div className="expanding-search market-search-field"><span className="expanding-search-leading"><Shared.Icon name="Serach"/></span><input ref={input} type="search" aria-label="Найти продукт" placeholder="Найти продукт" value={q} onChange={e=>{setQ(e.target.value);setIndex(-1);}}/><HeaderIconButton Shared={Shared} group={db.components.find(c=>c.name==='Boris / Icon button')} tone="Ghost" label="Закрыть поиск" tooltip icon={<Shared.Icon name="Cross"/>} onClick={close}/></div><section ref={panel} id="market-search-panel" className="market-search-panel" data-header-popover aria-label="Поиск"><select aria-label="Категория поиска" value={category} onChange={e=>setCategory(e.target.value)}><option value="all">Все категории</option>{Object.entries(departments).map(([key,[name]])=><option key={key} value={key}>{name}</option>)}</select>
  {!q.trim()&&recent.map(r=><div key={r}><button data-suggestion onClick={()=>results(r)}>{r}</button><button aria-label={'Удалить запрос '+r} onClick={()=>save(recent.filter(s=>s!==r))}>×</button></div>)}
- {q.trim().length>=2&&<>{Object.entries(departments).filter(([,v])=>v[0].toLowerCase().includes(q.toLowerCase())).map(([key,[name]])=><a data-suggestion key={key} href={hrefFor('',key,'')}>{name}</a>)}{matches.slice(0,5).map(p=><a data-suggestion key={p.id} href={hrefFor(p.id,category,'')}><AssetImage asset={p.image} alt=""/><strong>{p.name}</strong><span>{p.id==='pulse'?'Пополнение':p.price+' €'}</span></a>)}{matches.length?<button data-suggestion onClick={()=>results(q)}>Все результаты ({matches.length})</button>:<><p>Ничего не нашлось</p>{Object.entries(departments).map(([key,[name]])=><a key={key} data-suggestion href={hrefFor('',key,'')}>{name}</a>)}</>}</>}</section>}</div>;
+ {q.trim().length>=2&&<>{Object.entries(departments).filter(([,v])=>v[0].toLowerCase().includes(q.toLowerCase())).map(([key,[name]])=><a data-suggestion key={key} href={hrefFor('',key,'')}>{name}</a>)}{matches.slice(0,5).map(p=><a data-suggestion key={p.id} href={hrefFor(p.id,category,'')}><AssetImage asset={p.image} alt=""/><strong>{p.name}</strong><span>{p.id==='pulse'?'Пополнение':formatPrice(p.price)}</span></a>)}{matches.length?<button data-suggestion onClick={()=>results(q)}>Все результаты ({matches.length})</button>:<><p>Ничего не нашлось</p>{Object.entries(departments).map(([key,[name]])=><a key={key} data-suggestion href={hrefFor('',key,'')}>{name}</a>)}</>}</>}</section></>}</div>;
 }
 const marketCopy={
  ru:{title:'Акции',active:'Действующие',upcoming:'Скоро',empty:'Сейчас нет действующих акций',coming:'Новые акции скоро появятся',unavailable:'Недоступна вам',restricted:'Недоступные вам',show:'Показывать недоступные акции',new:'Новая',details:'Подробнее',back:'Все акции',ended:'Акция завершена',seeActive:'Смотрите действующие акции',start:'Акция начнётся',missing:'Акция не найдена',private:'Акция не найдена или недоступна',signIn:'Войти',loading:'Загрузка акций',loadingDetail:'Загрузка акции',loadFailed:'Не удалось загрузить акции',detailFailed:'Не удалось загрузить акцию',offline:'Нет интернета',retry:'Обновить',share:'Поделиться',copied:'Ссылка скопирована',link:'Ссылка на акцию',termsFile:'Условия акции',russian:'Описание доступно на русском языке'},
@@ -201,9 +211,26 @@ export function StoreOffers({storeGuest,blocked,accountRole,Shared,db,eligibilit
 const promoGroups={devices:['deep-sleep','balance'],nutrition:['bio-life','neuro-life'],online:['a-scan','pulse']};
 export function CategoryPromo({category='all'}){
  const ids=promoGroups[category]||['deep-sleep','bio-life','a-scan'];
- const [index,setIndex]=useState(0),[paused,setPaused]=useState(false),start=useRef(null);
- const indexNow=index%ids.length,product=products.find(p=>p.id===ids[indexNow]);
- function move(diff){setIndex(v=>(v+diff+ids.length)%ids.length);}
- useEffect(()=>{if(paused||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const timer=setInterval(()=>setIndex(v=>(v+1)%ids.length),7500);return()=>clearInterval(timer);},[paused,ids.length]);
- return <section className={'store-feature store-category-'+product.category} aria-label="Предложения" onMouseEnter={()=>setPaused(true)} onMouseLeave={()=>setPaused(false)} onFocus={()=>setPaused(true)} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))setPaused(false);}} onTouchStart={e=>start.current=e.touches[0].clientX} onTouchEnd={e=>{const diff=e.changedTouches[0].clientX-start.current;if(Math.abs(diff)>45)move(diff<0?1:-1);}}><div><small>VIRENA · {departments[product.category][0]}</small><h2>{product.name}</h2><p>{product.description}</p><a className="store-feature-link" href={hrefFor(product.id,category,'')}>Подробнее</a><nav className="market-promo-nav" aria-label="Баннеры"><button aria-label="Предыдущий баннер" onClick={()=>move(-1)}><Chevron orientation="left" size={20}/></button>{ids.map((id,i)=><button key={id} aria-pressed={i===indexNow} aria-label={'Баннер '+(i+1)} onClick={()=>setIndex(i)}>●</button>)}<button aria-label="Следующий баннер" onClick={()=>move(1)}><Chevron orientation="right" size={20}/></button></nav></div><AssetImage asset={product.gallery[2]||product.image} alt=""/></section>;
+ const [index,setIndex]=useState(0),[cycle,setCycle]=useState(0),start=useRef(null);
+ const slides=ids.map(id=>products.find(p=>p.id===id));
+ const active=index%ids.length,product=slides[active];
+ function select(i){setIndex(i);setCycle(v=>v+1);}
+ function move(diff){select((active+diff+ids.length)%ids.length);}
+ useEffect(()=>{setIndex(0);setCycle(v=>v+1);},[category]);
+ return <section className="store-feature" aria-label="Предложения"
+  onTouchStart={e=>start.current=e.touches[0].clientX}
+  onTouchEnd={e=>{const diff=e.changedTouches[0].clientX-start.current;if(Math.abs(diff)>45)move(diff<0?1:-1);}}>
+  {slides.map((item,i)=><article key={item.id} aria-hidden={active!==i} className={'market-slide store-category-'+item.category}>
+   <div className="market-promo-copy">
+    <small>Virena · {departments[item.category][0]}</small>
+    <h2>{item.name}</h2>
+    <p>{item.description}</p>
+   </div>
+   <div className="market-promo-image"><AssetImage className="market-promo-visual" asset={item.gallery[2]||item.image} alt=""/></div>
+  </article>)}
+  <a className="store-feature-link" href={hrefFor(product.id,category,'')} aria-label={'Подробнее: '+product.name}>Подробнее</a>
+  <nav className="market-promo-nav" style={{'--slides':ids.length}} aria-label="Баннеры">
+   {ids.map((id,i)=><button type="button" key={id} aria-pressed={i===active} aria-label={'Баннер '+(i+1)} onClick={()=>select(i)}><span>{i===active&&<i key={cycle} onAnimationEnd={()=>move(1)}/>}</span></button>)}
+  </nav>
+ </section>;
 }

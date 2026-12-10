@@ -5,6 +5,7 @@ import captures from './continuousCaptures.json';
 import {normalizeCommerceUrl} from '../commerceRoutes.js';
 import {reviewIssues} from './groups.js';
 import {statesFor} from './states.js';
+import {marketplaceRows} from './marketplace.js';
 
 const cabinetArea='Бизнес-центр';
 const areas={'6:2341':'Вход и регистрация','1:2':cabinetArea,'1:3':'Маркетплейс'};
@@ -81,3 +82,42 @@ for(const issue of reviewIssues){
 }
 export const cabinetStates=[...cabinetRegistry,...cabinetExtraStates].sort((a,b)=>
  groupOrder.get(pageGroup(a))-groupOrder.get(pageGroup(b)));
+
+const marketplaceArea='Маркетплейс';
+function marketplaceKey(route){
+ const params=new URL(route,'https://review.local/').searchParams;
+ if(params.get('tab')!=='store')return '';
+ if(params.get('accountScenario')==='ready')params.delete('accountScenario');
+ params.sort();
+ return params.toString();
+}
+
+const marketplaceExisting=new Map();
+for(const row of rows){
+ const key=marketplaceKey(row.route);
+ if(key&&row.area===marketplaceArea&&!marketplaceExisting.has(key))marketplaceExisting.set(key,row);
+}
+export const marketplaceAliases=new Map();
+const marketplaceRegistry=new Map();
+const marketplaceOriginalRoutes=new Map();
+for(const {label,url,originalUrl,section,issue,issues} of marketplaceRows){
+ const key=marketplaceKey(url);
+ if(!key)continue;
+ const existing=marketplaceRegistry.get(key);
+ if(existing){
+  existing.issues=[...new Set([...existing.issues,issue,...issues])].filter(id=>id!==existing.issue);
+  continue;
+ }
+ const sourceKey=marketplaceKey(originalUrl??url);
+ const source=marketplaceExisting.get(sourceKey);
+ if(originalUrl)marketplaceOriginalRoutes.set(sourceKey,key);
+ const state=reviewState({...source,action:originalUrl?undefined:source?.action,nodeId:source?.nodeId??issue+':'+key,name:label,area:marketplaceArea,route:url});
+ marketplaceRegistry.set(key,{...state,section,issue,issues});
+}
+for(const row of rows){
+ if(row.area!==marketplaceArea)continue;
+ const key=marketplaceKey(row.route);
+ const canonical=marketplaceRegistry.get(marketplaceOriginalRoutes.get(key)??key);
+ if(canonical&&row.nodeId!==canonical.id)marketplaceAliases.set(row.nodeId,canonical.id);
+}
+export const marketplaceStates=[...marketplaceRegistry.values()];

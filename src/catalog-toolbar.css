@@ -3,6 +3,7 @@
 .catalog-toolbar-block>.store-toolbar.shared-catalog-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--catalog-toolbar-gap);min-width:0;margin:0;padding:var(--space-2,8px) 0;background:transparent}
 .catalog-toolbar-block .catalog-toolbar-actions,.catalog-toolbar-filters{display:flex;align-items:center;gap:8px;min-width:0}
 .catalog-toolbar-block .catalog-toolbar-actions{flex-wrap:wrap;justify-content:flex-end;margin-left:auto}
+.catalog-toolbar-block .catalog-toolbar-actions:empty{display:none}
 .catalog-toolbar-actions:only-child{width:100%}
 .catalog-toolbar-actions:only-child>.catalog-toolbar-filters:first-child{margin-right:auto}
 .catalog-toolbar-actions .preview-control[data-kind=button]:not(.expanding-search .preview-control, .ds-action-popover *, .toolbar-filter-dialog *){height:48px!important}

@@ -1,4 +1,4 @@
-export const departments={devices:['Техника','Инновационные приборы','expert'],nutrition:['Внутриклеточное питание','Еда для клеток, а не для желудка','bio-life'],online:['Онлайн-продукты','Уникальное программное обеспечение','a-scan']};
+export const departments={devices:['Приборы','Инновационные приборы','expert'],nutrition:['Питание','Внутриклеточное питание','bio-life'],online:['Программное обеспечение','Уникальное программное обеспечение','a-scan']};
 const synonyms={'bio-life':'биолайф иммунитет','more-life':'морлайф','neuro-life':'нейролайф','deep-sleep':'сон дипслип','expert':'эксперт','balance':'баланс','a-scan':'аскан эйскан','pulse':'пульс','water':'вода','beauty':'бьюти красота'};
 const normalize=s=>s.toLocaleLowerCase().replace(/[\s-]/g,'');
 function closeWord(a,b){
@@ -9,7 +9,7 @@ function closeWord(a,b){
 }
 export function lookup(items,query){
  const needle=normalize(query.trim());
- const words=p=>[p.name,p.description,departments[p.category]?.[0]||'',synonyms[p.id]||''];
+ const words=p=>[p.name,p.description,...(departments[p.category]?.slice(0,2)||[]),synonyms[p.id]||''];
  const exact=items.filter(p=>words(p).some(w=>normalize(w).includes(needle)));
  if(exact.length||!needle)return {items:exact,similar:false};
  const matches=items.filter(p=>words(p).some(w=>w.split(/\s+/).some(token=>closeWord(needle,normalize(token)))));

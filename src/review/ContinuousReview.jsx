@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import logo from '../assets/virena-logo.svg';
 import ReviewNote from './ReviewNote.jsx';
-import {cabinetAliases, cabinetExtraStates, cabinetStates, continuousStates} from './continuousStates.js';
+import {cabinetAliases, cabinetExtraStates, cabinetStates, continuousStates, marketplaceAliases, marketplaceStates} from './continuousStates.js';
 import {cabinetReviewStyle, isFixtureOrigin, prepareFixtureRoute, replayFixture} from './fixtureReplay.js';
 
 const progressKey = 'virena-review-progress';
@@ -10,6 +10,9 @@ const stateIndexes = new Map(allStates.map(({id}, index) => [id, index]));
 const currentIndexes = continuousStates.flatMap((state, index) => state.archived ? [] : [index]);
 const cabinetIndexes = cabinetStates.map(state => stateIndexes.get(state.id));
 export const cabinetReviewUrl = '?flow=continuous&scope=cabinet';
+export const marketplaceReviewUrl = '?flow=continuous&scope=marketplace';
+const marketplaceIndexes = marketplaceStates.map((_, index) => index);
+const marketplaceById = new Map(marketplaceStates.map(({id}, index) => [id, index]));
 const passes = [[1, 'Первый проход'], [2, 'Второй проход']];
 
 function noteContext(id, pass, version) {
@@ -24,10 +27,16 @@ function readProgress(key = progressKey) {
   }
 }
 
-function readPosition(cabinetReview) {
+function readPosition(scope) {
+  const cabinetReview = scope === 'cabinet';
   const params = new URLSearchParams(location.search);
   const indexes = cabinetReview ? cabinetIndexes : currentIndexes;
-  const progress = readProgress(cabinetReview ? progressKey + '-cabinet' : progressKey);
+  const progress = readProgress(scope ? progressKey + '-' + scope : progressKey);
+  if (scope === 'marketplace') {
+    const indexFor = id => marketplaceById.get(marketplaceAliases.get(id) ?? id);
+    const index = indexFor(params.get('state')) ?? indexFor(progress[1]) ?? 0;
+    return {pass: 1, index, view: 'after'};
+  }
   const pass = cabinetReview ? 2 : params.has('pass')
     ? (params.get('pass') === '2' ? 2 : 1)
     : (params.has('state') ? 1 : progress.pass === 2 ? 2 : 1);
@@ -39,11 +48,11 @@ function readPosition(cabinetReview) {
   return {pass, index, view: pass === 2 && params.get('view') === 'before' ? 'before' : 'after'};
 }
 
-function positionUrl({pass, index, view}, cabinetReview) {
+function positionUrl({pass, index, view}, scope) {
   const params = new URLSearchParams({flow: 'continuous'});
-  if (cabinetReview) params.set('scope', 'cabinet');
+  if (scope) params.set('scope', scope);
   else params.set('pass', pass);
-  params.set('state', allStates[index].id);
+  params.set('state', (scope === 'marketplace' ? marketplaceStates : allStates)[index].id);
   if (pass === 2 && view === 'before') params.set('view', view);
   return '?' + params;
 }
@@ -105,17 +114,28 @@ function Snapshot({src, title, missing, scrollTop}) {
   </div>;
 }
 
-export default function ContinuousReview({ScreenPreview, cabinetReview = false}) {
-  const indexes = cabinetReview ? cabinetIndexes : currentIndexes;
-  const storageKey = cabinetReview ? progressKey + '-cabinet' : progressKey;
-  const [position, setPosition] = useState(() => readPosition(cabinetReview));
+export default function ContinuousReview({ScreenPreview, scope}) {
+  const cabinetReview = scope === 'cabinet';
+  const marketplace = scope === 'marketplace';
+  const registry = marketplace ? marketplaceStates : allStates;
+  const [mobile, setMobile] = useState(() => matchMedia('(max-width:760px)').matches);
+  useEffect(() => {
+    const media = matchMedia('(max-width:760px)');
+    const update = () => setMobile(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  const device = marketplace && mobile ? 'mobile' : 'desktop';
+  const indexes = marketplace ? marketplaceIndexes : cabinetReview ? cabinetIndexes : currentIndexes;
+  const storageKey = scope ? progressKey + '-' + scope : progressKey;
+  const [position, setPosition] = useState(() => readPosition(scope));
   const {pass, index, view} = position;
-  const state = allStates[index];
+  const state = registry[index];
   const order = indexes.indexOf(index);
   const nextIndex = order < 0 ? indexes.find(item => item > index) : indexes[order + 1];
   const previousIndex = order < 0 ? indexes.findLast(item => item < index) : indexes[order - 1];
-  const passLabel = cabinetReview ? 'Ревью Бизнес-центра' : passes[pass - 1][1];
-  const version = cabinetReview ? 'cabinet-gumloop' : pass === 1 ? state?.beforeId : state?.afterId;
+  const passLabel = marketplace ? 'Ревью Маркетплейса' : cabinetReview ? 'Ревью Бизнес-центра' : passes[pass - 1][1];
+  const version = marketplace ? 'marketplace' : cabinetReview ? 'cabinet-gumloop' : pass === 1 ? state?.beforeId : state?.afterId;
   const context = state && noteContext(state.id, pass, version);
   const previousContexts = state && pass === 2 ? [
     ...(cabinetReview && state.afterId ? [noteContext(state.id, 2, state.afterId)] : []),
@@ -125,27 +145,27 @@ export default function ContinuousReview({ScreenPreview, cabinetReview = false})
 
   useEffect(() => {
     const read = () => {
-      const next = readPosition(cabinetReview);
+      const next = readPosition(scope);
       const scrollTop = reviewScrollTop();
       setPosition(current => ({...next, scrollTop: next.index === current.index ? scrollTop : 0}));
     };
     window.addEventListener('popstate', read);
     return () => window.removeEventListener('popstate', read);
-  }, [cabinetReview]);
+  }, [scope]);
 
   useEffect(() => {
     if (!state) return;
-    const url = positionUrl(position, cabinetReview);
+    const url = positionUrl(position, scope);
     if (location.search !== url) history.replaceState(null, '', url);
     document.title = state.name + ' · Ревью Virena';
     try {
       localStorage.setItem(storageKey, JSON.stringify({...readProgress(storageKey), pass, [pass]: state.id}));
     } catch {}
-  }, [position, state, pass, cabinetReview, storageKey]);
+  }, [position, state, pass, scope, storageKey]);
 
   function change(nextPosition) {
     const next = {...position, ...nextPosition};
-    const url = positionUrl(next, cabinetReview);
+    const url = positionUrl(next, scope);
     if (location.search === url) return;
     const scrollTop = next.index === index ? reviewScrollTop() : 0;
     history.pushState(null, '', url);
@@ -155,10 +175,11 @@ export default function ContinuousReview({ScreenPreview, cabinetReview = false})
   const before = pass === 2 && view === 'before';
   const previewTitle = state && ((before ? 'Было · ' : pass === 2 ? 'Стало · ' : '') + state.name);
   const localFixtures = import.meta.env.DEV && isFixtureOrigin(location);
-  const replay = localFixtures && (state?.hasAction || state?.stateAction);
+  const replay = !marketplace && localFixtures && (state?.hasAction || state?.stateAction);
   const [replayFailure, setReplayFailure] = useState(null);
 
   const liveUrl = state && cabinetReviewStyle(new URL(state.route, location.href), cabinetReview && before);
+  if (marketplace && liveUrl) liveUrl.searchParams.set('marketReview', '1');
   const frameRoute = liveUrl && (localFixtures ? prepareFixtureRoute(liveUrl).href : liveUrl.href);
   async function loadPreview(frame) {
     const doc = frame.contentDocument;
@@ -181,23 +202,23 @@ export default function ContinuousReview({ScreenPreview, cabinetReview = false})
     }
   }
 
-  return <div className="review-app review-public review-continuous">
+  return <div className="review-app review-public review-continuous" data-scope={scope}>
     <header className="review-top">
       <a href="?batch=active&flow=all" className="review-brand" aria-label="Задачи в работе"><img src={logo} alt="Virena"/></a>
-      <h1>{cabinetReview ? 'Ревью Бизнес-центра' : 'Ревью Бизнес-центра и Маркетплейса'}</h1>
+      <h1>{scope ? passLabel : 'Ревью Бизнес-центра и Маркетплейса'}</h1>
       {state && <ReviewNote key={JSON.stringify(context)}
-        issue={{id: state.area}} state={{label: state.name, value: state.id}} device="desktop"
+        issue={{id: state.issue ?? state.area}} state={{label: state.name, value: state.id}} device={device}
         context={context} contextLabel={passLabel} previousContexts={previousContexts}/>}
       <a className="review-top-link" href="?batch=active&flow=all">К задачам</a>
     </header>
     {state ? <main className="review-main review-continuous-main">
       <div className="review-continuous-bar">
         <div>
-          <p className="review-meta">{state.area} · {state.archived && !cabinetReview ? 'Архив' : (order + 1) + ' из ' + indexes.length} · 1440 px</p>
+          <p className="review-meta">{marketplace ? [state.issue, ...state.issues].map((id, i) => <React.Fragment key={id}>{i > 0 && ' / '}<a href={'https://linear.app/teslavita/issue/' + id} target="_blank" rel="noreferrer">{id}</a></React.Fragment>) : state.area} · {state.archived && !cabinetReview ? 'Архив' : (order + 1) + ' из ' + indexes.length} · {device === 'mobile' ? 390 : 1440} px</p>
           <h2 aria-live="polite">{state.name}</h2>
         </div>
         <div className="review-continuous-tools">
-          {!cabinetReview && <div className="review-device-buttons" role="group" aria-label="Проход">
+          {!scope && <div className="review-device-buttons" role="group" aria-label="Проход">
             {passes.map(([value, label]) => <button key={value} type="button" aria-pressed={pass === value}
               onClick={() => {
                 if (pass !== value) change({pass: value, index: stateIndexes.get(readProgress()[value]) ?? 0, view: 'after'});
@@ -214,12 +235,12 @@ export default function ContinuousReview({ScreenPreview, cabinetReview = false})
       </div>
       {before && !cabinetReview
         ? <Snapshot key={state.id} src={state.before} title={previewTitle} missing="Исходный снимок недоступен." scrollTop={position.scrollTop ?? 0}/>
-        : <ScreenPreview key={state.id + ':' + pass + (cabinetReview ? ':' + view : '')} url={frameRoute} title={previewTitle} device="desktop"
-            onFrameLoad={loadPreview}/>}
+        : <ScreenPreview key={state.id + ':' + pass + (cabinetReview ? ':' + view : '')} url={frameRoute} title={previewTitle} device={device}
+            onFrameLoad={loadPreview} fitHeight={marketplace}/>}
       <nav className="review-continuous-nav" aria-label="Последовательность экранов">
         <select aria-label="Состояние экрана" value={index} onChange={event => change({index: Number(event.target.value)})}>
           {state.archived && !cabinetReview && <option value={index}>{state.area} · {state.name}</option>}
-          {indexes.map((item, i) => <option key={item} value={item}>{i + 1}. {allStates[item].area} · {allStates[item].name}</option>)}
+          {indexes.map((item, i) => <option key={item} value={item}>{i + 1}. {registry[item].section ?? registry[item].area} · {registry[item].name}</option>)}
         </select>
         <button className="review-note-trigger" type="button" disabled={previousIndex === undefined} onClick={() => change({index: previousIndex})}>← Назад</button>
         <button className="review-note-trigger" type="button" disabled={nextIndex === undefined} onClick={() => change({index: nextIndex})}>Дальше →</button>

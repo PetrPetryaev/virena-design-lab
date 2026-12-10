@@ -10,3 +10,6 @@
 .quantity-control [data-ui=Button]>.motion-surface>span:last-child{font-size:var(--type-title)!important;line-height:var(--profile-px-28)!important;font-weight:400!important}
 .quantity-control [data-ui=Button]:not(:disabled):active>.motion-surface{transform:scale(.96)}
 @media(prefers-reduced-motion:reduce){.quantity-control [data-ui=Button]>.motion-surface{transition:none}.quantity-control [data-ui=Button]:active>.motion-surface{transform:none}}
+
+.quantity-plus{display:inline-grid;place-items:center;width:20px;height:20px;font:400 var(--type-title)/1 Inter,sans-serif;letter-spacing:normal}
+.quantity-control{--button-busy-cursor:default}

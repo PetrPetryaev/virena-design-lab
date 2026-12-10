@@ -5,7 +5,6 @@
  --heart-size:40px;--heart-icon:30px;
 }
 .store-detail-art .store-wish-heart {--heart-size:48px;--heart-icon:36px}
-.store-product-compact .store-wish-heart {--heart-size:32px;--heart-icon:24px;inset:4px 4px auto auto}
 @media(max-width:767px){.store-detail-art .store-wish-heart {--heart-size:40px;--heart-icon:30px}}
 .store-wish-heart [data-ui=Button] {
  display:grid;place-items:center;width:max(44px,var(--heart-size))!important;height:max(44px,var(--heart-size))!important;

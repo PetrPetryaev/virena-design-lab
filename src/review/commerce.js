@@ -68,7 +68,7 @@ const catalogue=[
  store('Каталог для авторизованного покупателя'),
  store('Приборы','shop',{category:'devices'}),
  store('Питание','shop',{category:'nutrition'}),
- store('Онлайн-продукты','shop',{category:'online'}),
+ store('Программное обеспечение','shop',{category:'online'}),
  store('Поиск по названию','shop',{q:'expert'}),
  store('Поиск без результатов','shop',{q:'xyz'}),
  store('Карточка прибора Expert','shop',{product:'expert'}),

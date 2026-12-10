@@ -1,7 +1,7 @@
 import {cabinetReviewStyle} from './fixtureReplay.js';
 import {activeIds,activeUrl,reviewChapters} from './activeReview.js';
 import ReviewNote,{ReviewInbox} from './ReviewNote.jsx';
-import ContinuousReview, {cabinetReviewUrl, continuousEntryUrl} from './ContinuousReview.jsx';
+import ContinuousReview, {cabinetReviewUrl, marketplaceReviewUrl, continuousEntryUrl} from './ContinuousReview.jsx';
 import {todoStates,todoTitles} from './todo.js';
 import React, {useEffect, useMemo, useRef, useState} from 'react';
 import arrowRight from '../assets/navigation/alt-arrow-right-linear.svg';
@@ -110,7 +110,7 @@ function ReviewControls({states,state,device,onState,onDevice}) {
   </div>;
 }
 
-function ScreenPreview({url, title, device, selectedTab, onFrameLoad}) {
+function ScreenPreview({url, title, device, selectedTab, onFrameLoad, fitHeight = false}) {
   const stage = useRef(null);
   const [size, setSize] = useState({width: 0, height: 0});
   useEffect(() => {
@@ -121,7 +121,7 @@ function ScreenPreview({url, title, device, selectedTab, onFrameLoad}) {
   const phone = device === 'mobile';
   const width = phone ? 390 : 1440;
   const scale = Math.min(1, (size.width || width) / width);
-  const height = phone ? 844 : Math.max(900, Math.floor(size.height / scale));
+  const height = fitHeight && size.height ? Math.floor(size.height / scale) : phone ? 844 : Math.max(900, Math.floor(size.height / scale));
   return <div className="review-stage" ref={stage} role={selectedTab ? 'tabpanel' : 'region'} id="review-preview" aria-labelledby={selectedTab} aria-label={selectedTab ? undefined : title}>
     <div className="review-viewport" data-device={device} style={{width: width * scale, height: height * scale}}>
       <iframe key={url} src={url} title={title} onLoad={onFrameLoad && (event => onFrameLoad(event.currentTarget))} style={{width, height, transform: 'scale(' + scale + ')'}}/>
@@ -130,7 +130,8 @@ function ScreenPreview({url, title, device, selectedTab, onFrameLoad}) {
 }
 
 export function PublicReviewPage(){
-  return selection().flow === 'continuous' ? <ContinuousReview ScreenPreview={ScreenPreview} cabinetReview={new URLSearchParams(location.search).get('scope') === 'cabinet'}/> : <TaskReviewPage/>;
+  const scope = new URLSearchParams(location.search).get('scope');
+  return selection().flow === 'continuous' ? <ContinuousReview ScreenPreview={ScreenPreview} scope={['cabinet','marketplace'].includes(scope) ? scope : undefined}/> : <TaskReviewPage/>;
 }
 
 function TaskReviewPage(){
@@ -176,6 +177,7 @@ function TaskReviewPage(){
       {!active&&!batch&&<a className="review-active-entry" href="?batch=active">Задачи в работе · {activeIds.length} →</a>}
       {active&&<a className="review-active-entry review-continuous-entry" href="?flow=continuous">Непрерывное ревью экранов 1440 px →</a>}
       {!batch&&<a className="review-active-entry review-continuous-entry" href={cabinetReviewUrl}>Ревью Бизнес-центра · Было и стало →</a>}
+      {!batch&&<a className="review-active-entry review-continuous-entry" href={marketplaceReviewUrl}>Ревью Маркетплейса →</a>}
       {active&&<ReviewInbox/>}
       {active?reviewChapters.map(chapter=><section className="review-chapter" key={chapter.title}><header><h2>{chapter.title}</h2><a href={'https://mobbin.com/flows/'+chapter.reference[1]} target="_blank" rel="noreferrer">Mobbin · {chapter.reference[0]} ↗</a></header><nav aria-label={chapter.title}>{chapter.ids.map(n=>{const id='TES-'+n;return <a key={id} href={activeUrl(id)}><span>{reviewIssues.find(item=>item.id===id).title}</span><small>{id}</small></a>})}</nav></section>):<nav aria-label="Дизайн-задачи">{reviewIssues.filter(item=>!batch||todoTitles[item.id.slice(4)]).map(item=><a key={item.id} href={(batch?'?batch=todo&issue=':'?issue=')+item.id}><span>{item.title}</span><small>{batch&&previouslyReviewed.has(item.id)?'Ранее готово · ':''}{item.id}</small></a>)}</nav>}
     </main>}
