@@ -723,9 +723,6 @@ function CabinetContent({Shared,db,dark,onTheme,onLogout,design,settingsTarget,m
  {!marketplace&&headerAction(cartLabel,icon('cart'),openCart,{
   className:'cab-bc-cart cab-desktop',badge:cartCount>0&&<small className="cab-nav-count" aria-hidden="true">{badgeText(cartCount)}</small>,
  })}
- {!marketplace&&headerAction('Тема',<Shared.Icon name={dark?'sun-linear':'moon-linear'}/>,openTheme,{
-  className:'cab-desktop',expanded:popup==='theme',controls:'cab-theme-menu',
- })}
  {marketplace&&!storeGuest&&headerAction('Список желаний',<WishlistIcon/>,()=>nav('account-wishlist'),{
   className:'cab-wishlist-trigger',badge:<WishCount/>,
  })}
@@ -735,6 +732,9 @@ function CabinetContent({Shared,db,dark,onTheme,onLogout,design,settingsTarget,m
  })}
  {marketplace&&headerAction('Язык',<span className="demo-icon" aria-hidden="true" dangerouslySetInnerHTML={{__html:globeIcon}}/>,()=>setPopup(popup==='market-language'?'':'market-language'),{
   expanded:popup==='market-language',controls:'market-language-panel',
+ })}
+ {(!marketplace||storeGuest)&&headerAction('Тема',<Shared.Icon name={dark?'sun-linear':'moon-linear'}/>,openTheme,{
+  className:marketplace?undefined:'cab-desktop',expanded:popup==='theme',controls:'cab-theme-menu',
  })}
  {marketplace&&storeGuest&&<CabinetButton Shared={Shared} db={db} label="Войти" tone="Primary" size="40" onClick={()=>onAuth?.(isStoreAccountPage(page)?'account':'store')}/>}
  {marketplace&&popup==='market-language'&&<div id="market-language-panel" className="cab-popover cab-language-popover" data-header-popover>
@@ -760,14 +760,15 @@ function CabinetContent({Shared,db,dark,onTheme,onLogout,design,settingsTarget,m
  })}
  {accountAvatar()}
  <ProfileMenu open={popup==='profile'} Shared={Shared} photo={avatarPhoto} page={page} member={member} rank={offerStars} treeScenario={treeScenario} activeCell={triangleCellPath||treeCell} triangleCells={tri.cells} onOwnCells={ownCells} onThemeMenu={openTheme} onCabinetCart={openCart} navigate={nav} onClose={()=>setPopup('')} onLogout={logout} dark={dark} onTheme={onTheme} onServices={()=>setPopup('services')}/>
- {['theme','services'].includes(popup)&&<div className="cab-popover" data-header-popover id={popup==='theme'?'cab-theme-menu':'cab-services-menu'} key={popup}>
- {popup==='theme'?<div className="cab-chrome-menu" role="group" aria-label="Тема интерфейса">
-  {renderThemeOptions()}
- </div>:<div className="cab-chrome-menu" role="group" aria-label="Сервисы">
+ {popup==='services'&&<div className="cab-popover" data-header-popover id="cab-services-menu">
+ <div className="cab-chrome-menu" role="group" aria-label="Сервисы">
   <button type="button" onClick={()=>nav('shop')}>{icon('shop')}Маркетплейс</button><button type="button" onClick={()=>openService('pulse')}>{icon('headphones-round')}Virena Pulse</button><button type="button" onClick={()=>openService('a-scan')}><Shared.Icon name="phone-linear"/>A-Scan</button>
- </div>}
+ </div>
  </div>}
  </>}
+ {popup==='theme'&&(!marketplace||storeGuest)&&<div className="cab-popover" data-header-popover id="cab-theme-menu">
+  <div className="cab-chrome-menu" role="group" aria-label="Тема интерфейса">{renderThemeOptions()}</div>
+ </div>}
  </ProductHeader>
  <main className="cab-main" key={isStoreAccountPage(page)?'store-account':profilePages[page]?'profile':page}>
  {page==='overview'&&((createdAtCheckout&&emailVerified===false)||commerceParams.get('authReview')==='email-reminder'&&emailVerified!==true)&&<div className="overview email-reminder"><BannerCard label="Подтвердите email" title="Подтвердите email" description="Подтвердите адрес, указанный при регистрации в магазине." icon={icon('letter-linear')} action={<CabinetButton Shared={Shared} db={db} label="Перейти к подтверждению" onClick={()=>nav('profile','verify')}/>}/></div>}
