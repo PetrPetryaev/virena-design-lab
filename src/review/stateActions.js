@@ -1,8 +1,8 @@
 export function stateAction(q){
  if(q.get('treeScenario')==='registration-error')return 'tree-registration-error';
- if(q.get('marketState')==='reviews-eligible')return 'review-form';
- if(q.get('marketState')==='reviews-error')return 'review-error';
- if(q.get('marketState')==='add-error')return 'add-error';
+ if(q.get('marketState')==='reviews-eligible'&&!q.has('productStage'))return 'review-form';
+ if(q.get('marketState')==='reviews-error'&&!q.has('productStage'))return 'review-error';
+ if(q.get('marketState')==='add-error'&&!q.has('productStage'))return 'add-error';
  if(q.get('offersScenario')==='more-error')return 'offer-more-error';
  if(q.get('invitationsScenario')==='action-error'&&q.get('intent')==='irina_demo')return 'reminder-error';
  if(q.get('invitationsScenario')==='action-error')return 'invitation-note-error';
@@ -10,7 +10,7 @@ export function stateAction(q){
  if(q.get('treeScenario')==='save-error')return 'placement-error';
  if(q.get('treeScenario')==='slot-taken')return 'tree-slot-taken';
  const triangle=q.get('triangleScenario');
- if(q.get('page')==='cart'&&triangle==='no-triangle-free')return 'triangle-cart';
+ if(q.get('page')==='cart'&&triangle==='no-triangle-free'&&!q.has('cartStage'))return 'triangle-cart';
  if(['switch-error','open-error','login-error','transfer-error','statistics-error'].includes(triangle))return 'triangle-'+triangle;
  return '';
 }

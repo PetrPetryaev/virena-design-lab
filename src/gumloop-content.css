@@ -19,7 +19,8 @@ html[data-gumloop-trial] .news .news-badges {
   gap: var(--gumloop-content-gap);
 }
 
-html[data-gumloop-trial] :is(.news-card h3,.offers .offers-title,.resource-library .media-catalog-title,.learning-course .learning-content h3) {
+html[data-gumloop-trial] :is(.news-card h3,.offers .offers-title,.resource-library .media-catalog-title,.learning-course .learning-content h3),
+.market-offers.offers .offers-title {
   font-size: var(--type-heading);
   line-height: 24px;
 }

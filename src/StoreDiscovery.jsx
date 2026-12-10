@@ -1,17 +1,15 @@
-import ProductArt from './cabinet/components/ProductArt.jsx';
-import ActionDropdown from './ds/ActionDropdown.jsx';
-import {formatPrice} from './numberFormat.js';
-import MaterialCard from './ds/MaterialCard.jsx';
+import {shareIcon,shareLink} from './ds/linkActions.js';
 import BackButton from './ds/BackButton.jsx';
-import Checkbox from './ds/Checkbox.jsx';
-import StarIcon from './ds/StarIcon.jsx';
-import {OfferCard, OfferCover, OfferChip} from './cabinet/components/OfferPrimitives.jsx';
+import ActionDropdown from './ds/ActionDropdown.jsx';
+import CatalogToolbar from './CatalogToolbar.jsx';
+import {OfferCard, OfferDetailCard, OfferChip, OfferRankChip} from './cabinet/components/OfferPrimitives.jsx';
+import {formatPrice} from './numberFormat.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {departments,lookup} from './storeDiscovery.js';
 import {products,AssetImage,hrefFor} from './Storefront.jsx';
 import {getOffers} from './cabinet/components/offersData.js';
 import {Terms} from './cabinet/components/PublicOffer.jsx';
-import {SegmentedTabs} from './AuthPrimitives.jsx';
+import ProductArt from './cabinet/components/ProductArt.jsx';
 import {HeaderIconButton} from './cabinet/components/ProductHeader.jsx';
 import Button from './cabinet/components/CabinetButton.jsx';
 import EmptyState from './ds/EmptyState.jsx';
@@ -19,14 +17,14 @@ import {storeReferrer} from './storeReferral.js';
 import {useLocale} from './i18n.js';
 import './store-discovery.css';
 
-export function CategoryBanners({current,onSelect}){
- return <nav className="store-departments" aria-label="Разделы каталога">
+export function CategoryBanners({current,onSelect,loading=false}){
+ return <nav className="store-departments" data-loading={loading||undefined} inert={loading} aria-label="Разделы каталога">
   {Object.entries(departments).map(([key,[,name,id]])=>{
    const selected=key===current, destination=selected?'all':key;
-   return <a key={key} data-category={key} data-muted={!!current&&!selected} aria-current={selected?'page':undefined}
+   return <a key={key} data-category={key} aria-current={selected?'page':undefined}
     aria-label={selected?name+' — снять фильтр':name} href={hrefFor('',destination,'')}
-    onClick={e=>{if(e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();onSelect(destination);}}}>
-    <AssetImage asset={products.find(p=>p.id===id).gallery[0]} alt=""/><strong>{name}</strong>
+    onClick={e=>{if(onSelect&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();onSelect(destination);}}}>
+    {!loading&&<AssetImage asset={products.find(p=>p.id===id).gallery[0]} alt=""/>}<strong>{name}</strong>
    </a>;
   })}
  </nav>;
@@ -57,7 +55,7 @@ const publicMarketOffer=offer=>offer.public&&!offer.stars;
 const marketPartner=({storeGuest,blocked,accountRole})=>!storeGuest&&!blocked&&accountRole==='partner';
 export function marketOfferBadge({storeGuest,blocked,accountRole,eligibility,language,offerAccount}){
  const offers=getOffers({tab:'active',partner:eligibility,language}).filter(offer=>marketPartner({storeGuest,blocked,accountRole})||publicMarketOffer(offer));
- if(storeGuest||!accountRole)return offers.length?'•':'';
+ if(storeGuest||!accountRole)return offers.length>9?'9+':offers.length||'';
  const count=offers.filter(offer=>!offerAccount?.seenIds?.includes(offer.id)&&(offerAccount?.showUnavailable!==false||!offer.reasons.length)).length;
  return count>9?'9+':count||'';
 }
@@ -79,7 +77,7 @@ function MarketOfferLabels({offer,labels,seen,partner,guest,detail=false}){
   {!guest&&!seen&&offer.status==='active'&&<OfferChip>{labels.new}</OfferChip>}
   {offer.timing&&offer.status!=='archive'&&!(detail&&offer.status==='upcoming')&&<OfferChip>{offer.timing}</OfferChip>}
   {partner&&!publicMarketOffer(offer)&&<OfferChip>{labels===marketCopy.en?'For partners':'Только для партнёров'}</OfferChip>}
-  {partner&&offer.stars>0&&<OfferChip>{labels===marketCopy.en?'From':'От'} {offer.stars}<StarIcon/></OfferChip>}
+  {partner&&offer.stars>0&&<OfferRankChip rank={offer.stars} locale={labels===marketCopy.en?'en':'ru'}/>}
   {offer.metTerms.filter((_,index)=>index!==offer.metRankIndex).map(term=><OfferChip key={term}>{term}</OfferChip>)}
   {!guest&&offer.reasons.length>0&&<OfferChip>{labels.unavailable}</OfferChip>}
  </div>;
@@ -152,55 +150,54 @@ export function StoreOffers({storeGuest,blocked,accountRole,Shared,db,eligibilit
  const share=async()=>{
   setMessage('');setManualLink('');
   const link=publicLink();
-  try{await navigator.clipboard.writeText(link);setMessage(labels.copied);}catch{setManualLink(link);}
+  try{if(await shareLink({title:detail.title,url:link})==='copied')setMessage(labels.copied);}catch{setManualLink(link);}
  };
  const back=<BackButton {...{Shared,db}} href={screenUrl()} label={labels.back}/>;
  const action=detail&&detail.status==='active'&&!blocked&&(guest||!detail.reasons.length)?marketAction(detail,params):null;
  const newThisVisit=useRef({id,unread:!seen.includes(id)});
  if(newThisVisit.current.id!==id)newThisVisit.current={id,unread:!seen.includes(id)};
  const errorBlock=<EmptyState className="market-offer-state" role="alert" illustration="search" title={state==='offline'?labels.offline:id?labels.detailFailed:labels.loadFailed}>
-  <Button {...{Shared,db}} label={labels.retry} onClick={()=>setRetried(true)}/>{id&&back}
+  <Button {...{Shared,db}} label={labels.retry} onClick={()=>setRetried(true)}/>
  </EmptyState>;
 
  if(id){
   if(state==='loading')return <article className="market-offers offers">{back}<div role="status" aria-label={labels.loadingDetail} className="offers-skeleton"/></article>;
-  if(!ready)return <article className="market-offers offers">{errorBlock}</article>;
-  if(!detail)return <article className="market-offers offers"><EmptyState className="market-offer-state" illustration="search" title={rawDetail?labels.private:labels.missing}>
-   {rawDetail&&guest&&(onSignIn?<Button {...{Shared,db}} label={labels.signIn} tone="Primary" onClick={onSignIn}/>:<a className="offer-primary-action" href={`?tab=flows&screen=login${referrer?'&ref='+encodeURIComponent(referrer.id):''}`}>{labels.signIn}</a>)}{back}
+  if(!ready)return <article className="market-offers offers offers-detail"><div>{back}</div>{errorBlock}</article>;
+  if(!detail)return <article className="market-offers offers offers-detail"><div>{back}</div><EmptyState className="market-offer-state" illustration="search" title={rawDetail?labels.private:labels.missing}>
+   {rawDetail&&guest&&(onSignIn?<Button {...{Shared,db}} label={labels.signIn} tone="Primary" onClick={onSignIn}/>:<a className="offer-primary-action" href={`?tab=flows&screen=login${referrer?'&ref='+encodeURIComponent(referrer.id):''}`}>{labels.signIn}</a>)}
   </EmptyState></article>;
   const publicFile=detail.attachment?.publicText;
   const isRussian=language==='en'&&/[А-Яа-яЁё]/.test(detail.title);
   return <article className="market-offers offers market-offer-detail">
-   {back}
-   <MaterialCard as="div" className="offers-detail-card" data-archived={detail.status==='archive'}>
-    <OfferCover key={detail.cover} cover={detail.cover} fallbackLabel="Virena"/>
-    <MarketOfferLabels {...{offer:detail,labels,partner,guest}} seen={!newThisVisit.current.unread} detail/>
-    <h1 lang={isRussian?'ru':undefined}>{detail.title}</h1>
-    <p className="offers-period">{detail.status==='upcoming'?`${labels.start} ${new Intl.DateTimeFormat(language,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(detail.start*86400000))}`:detail.status==='archive'?labels.ended:detail.period}</p>
-    {publicMarketOffer(detail)&&<div className="market-offer-share"><Button {...{Shared,db}} label={labels.share} onClick={share}/>
-     {message&&<span role="status">{message}</span>}
-     {manualLink&&<label>{labels.link}<input readOnly value={manualLink} onFocus={event=>event.target.select()}/></label>}
-    </div>}
-    {detail.status==='archive'?<a href={screenUrl('', 'active')}>{labels.seeActive}</a>:<>
+   <div>{back}</div>
+   <OfferDetailCard offer={detail} archived={detail.status==='archive'}
+    share={publicMarketOffer(detail)&&<div className="market-offer-share"><Button {...{Shared,db}} label={labels.share} icon={shareIcon} size="40" onClick={share}/></div>}
+    heading={<h2 lang={isRussian?'ru':undefined}>{detail.title}</h2>}
+    summary={<><p className="offers-period">{detail.status==='upcoming'?`${labels.start} ${new Intl.DateTimeFormat(language,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(detail.start*86400000))}`:detail.status==='archive'?labels.ended:detail.period}</p><MarketOfferLabels {...{offer:detail,labels,partner,guest}} seen={!newThisVisit.current.unread} detail/></>}>
+    {detail.status==='archive'?<a className="offers-archive-link" href={screenUrl('', 'active')}>{labels.seeActive}</a>:<>
      {!guest&&detail.reasons.length>0&&<p role="status"><strong>{labels.unavailable}.</strong> {detail.reasons.join(' · ')}</p>}
      {isRussian&&<p className="offers-period">{labels.russian}</p>}
      <Terms offer={publicFile?{...detail,attachment:null}:detail} language={language}/>
      {publicFile&&<div className="offer-terms"><a href={'data:text/plain;charset=utf-8,'+encodeURIComponent(publicFile)} download={detail.attachment.file}>{detail.attachment.name}</a></div>}
-     {action&&<a className="offer-primary-action" href={action}>{detail.action.label}</a>}
+
     </>}
-   </MaterialCard>
-   {back}
+    <div className="offers-detail-actions">
+     {action&&<Button {...{Shared,db}} tone="Primary" href={action} label={detail.action.label}/>}
+
+    </div>
+    {message&&<span role="status">{message}</span>}
+    {manualLink&&<label className="market-offer-share">{labels.link}<input readOnly value={manualLink} onFocus={event=>event.target.select()}/></label>}
+   </OfferDetailCard>
   </article>;
  }
- const cards=items=><div className="offers-panel">{items.map(offer=><OfferCard key={offer.id} cover={offer.cover} marketplace><MarketOfferLabels {...{offer,partner,guest,labels}} seen={seen.includes(offer.id)}/>
-    <h2>{offer.title}</h2><p className="offers-period">{offer.period}</p><p>{offer.description}</p>
-    <a className="offer-back" href={screenUrl(offer.id)} onClick={saveScroll} aria-label={`${labels.details}: ${offer.title}`}>{labels.details}</a>
-   </OfferCard>)}</div>;
+ const cards=items=><div className="offers-panel">{items.map(offer=><OfferCard key={offer.id} offer={offer} href={screenUrl(offer.id)} onOpen={saveScroll}
+  meta={<div className="offers-labels"><span className="offers-period">{offer.period}</span><MarketOfferLabels {...{offer,partner,guest,labels}} seen={seen.includes(offer.id)}/></div>}
+  action={<Button {...{Shared,db}} href={screenUrl(offer.id)} onClick={saveScroll} size="40" label={labels.details} ariaLabel={labels.details+': '+offer.title}/>}/>)}</div>;
  return <section className="market-offers offers">
   <h1>{labels.title}</h1>
-  <div className="offers-toolbar"><SegmentedTabs surface="page" className="offers-tabs" items={['active','upcoming'].map(value=>({value,label:labels[value]}))} value={tab} onChange={switchTab} label={labels.title} idPrefix="market-offer-tab-" panelId="market-offers-panel"/>
-   {!guest&&ready&&<label className="offers-filter"><Checkbox checked={account.showUnavailable} onChange={event=>account.onShowUnavailable(event.target.checked)}/>{labels.show}</label>}
-  </div>
+  <CatalogToolbar {...{Shared,db}} items={['active','upcoming'].map(value=>({value,label:labels[value]}))} value={tab}
+   onChange={switchTab} label={labels.title} idPrefix="market-offer-tab-" panelId="market-offers-panel"
+   actions={!guest&&ready&&<label className="offers-filter"><Shared.Toggle group={db.components.find(c=>c.name==='Boris / Switch')} value={account.showUnavailable} onChange={account.onShowUnavailable} ariaLabel={labels.show}/><span>{labels.show}</span></label>}/>
   <div id="market-offers-panel" role="tabpanel" aria-labelledby={`market-offer-tab-${tab}`}>
    {state==='loading'?<div className="offers-panel" role="status" aria-label={labels.loading} aria-busy="true">{[0,1].map(index=><div className="offers-skeleton" key={index}><span className="offers-cover"/><div className="offers-copy"><span/><span/></div></div>)}</div>:!ready?errorBlock:<>
     {available.length>0&&cards(available)}
@@ -212,15 +209,14 @@ export function StoreOffers({storeGuest,blocked,accountRole,Shared,db,eligibilit
 }
 
 const promoGroups={devices:['deep-sleep','balance'],nutrition:['bio-life','neuro-life'],online:['a-scan','pulse']};
-export function CategoryPromo({category='all'}){
+export function CategoryPromo({category='all',loading=false}){
  const ids=promoGroups[category]||['deep-sleep','bio-life','a-scan'];
  const [index,setIndex]=useState(0),[cycle,setCycle]=useState(0),start=useRef(null);
  const slides=ids.map(id=>products.find(p=>p.id===id));
  const active=index%ids.length,product=slides[active];
  function select(i){setIndex(i);setCycle(v=>v+1);}
  function move(diff){select((active+diff+ids.length)%ids.length);}
- useEffect(()=>{setIndex(0);setCycle(v=>v+1);},[category]);
- return <section className="store-feature" aria-label="Предложения"
+ return <section className="store-feature" data-loading={loading||undefined} data-slide-changed={cycle>0||undefined} inert={loading} aria-label="Предложения"
   onTouchStart={e=>start.current=e.touches[0].clientX}
   onTouchEnd={e=>{const diff=e.changedTouches[0].clientX-start.current;if(Math.abs(diff)>45)move(diff<0?1:-1);}}>
   {slides.map((item,i)=><article key={item.id} aria-hidden={active!==i} className={'market-slide store-category-'+item.category}>
@@ -229,11 +225,11 @@ export function CategoryPromo({category='all'}){
     <h2>{item.name}</h2>
     <p>{item.description}</p>
    </div>
-   <div className="market-promo-image"><AssetImage className="market-promo-visual" asset={item.gallery[2]||item.image} alt=""/></div>
+   <div className="market-promo-image">{!loading&&<AssetImage className="market-promo-visual" asset={item.gallery[2]||item.image} alt=""/>}</div>
   </article>)}
   <a className="store-feature-link" href={hrefFor(product.id,category,'')} aria-label={'Подробнее: '+product.name}>Подробнее</a>
   <nav className="market-promo-nav" style={{'--slides':ids.length}} aria-label="Баннеры">
-   {ids.map((id,i)=><button type="button" key={id} aria-pressed={i===active} aria-label={'Баннер '+(i+1)} onClick={()=>select(i)}><span>{i===active&&<i key={cycle} onAnimationEnd={()=>move(1)}/>}</span></button>)}
+   {ids.map((id,i)=><button type="button" key={id} aria-pressed={i===active} aria-label={'Баннер '+(i+1)} onClick={()=>select(i)}><span>{!loading&&i===active&&<i key={cycle} onAnimationEnd={()=>move(1)}/>}</span></button>)}
   </nav>
  </section>;
 }

@@ -1,16 +1,17 @@
+import {departments} from '../../storeDiscovery.js';
 import BackButton from '../../ds/BackButton.jsx';
-import Checkbox from '../../ds/Checkbox.jsx';
-import Disclosure from '../../ds/Disclosure.jsx';
+import FinanceInfo from './FinanceInfo.jsx';
+import ProgressMeter from '../../ds/ProgressMeter.jsx';
 import React,{useId,useLayoutEffect,useRef,useState} from 'react';
 import {useWishlist,requestWishlistSignIn} from '../../useWishlist.js';
 import {SegmentedTabs} from '../../AuthPrimitives.jsx';
-import {WishlistNotice} from '../../WishlistControls.jsx';
+import {WishlistHeart,WishlistNotice} from '../../WishlistControls.jsx';
 import {products,AssetImage,ProductCard} from '../../Storefront.jsx';
-import {formatCents} from '../../numberFormat.js';
+import {formatStoreCents as formatCents,formatPoints,linePoints} from '../../storePrices.js';
 import Button from './CabinetButton.jsx';
 import EmptyState from '../../ds/EmptyState.jsx';
 import CabinetDialog from './CabinetDialog.jsx';
-import {changeQuantity,goodsTotal,unitPriceCents,parseBonusAmount,startTriangle,triangleCellLabels,triangleGroups,triangleProducts} from './commerceData.js';
+import {changeQuantity,goodsTotal,goodsPoints,unitPriceCents,parseBonusAmount,startTriangle,triangleCellLabels,triangleGroups,triangleProducts} from './commerceData.js';
 import './profile.css';
 import './cart.css';
 
@@ -50,7 +51,7 @@ function CartLoading(){
 }
 
 const catalog=triangleProducts(products);
-const categories=[['','Все продукты'],['devices','Приборы'],['nutrition','Питание'],['online','Онлайн-продукты'],['bundles','Наборы']];
+const categories=[['','Все продукты'],...Object.entries(departments).map(([key,[label]])=>[key,label]),['bundles','Наборы']];
 const cellTarget={main:'основную',left:'левую',right:'правую'};
 const onePerCell=id=>['a-scan','activity','pulse-topup'].includes(id);
 
@@ -77,7 +78,7 @@ function TrianglePicker({ui,role,lines,update,onClose}){
  </CabinetDialog>;
 }
 
-function TriangleCart({ui,lines,triangle,setTriangle,updateMain,onCheckout,blocked,triangleActivityPaid,triangleStatusThreshold}){
+function TriangleCart({ui,lines,triangle,setTriangle,updateMain,onCheckout,blocked,showPoints,triangleActivityPaid,triangleStatusThreshold}){
  const [tab,setTab]=useState('main'),[picker,setPicker]=useState('');
  const id=useId();
  const groups=triangleGroups(lines,triangle);
@@ -86,6 +87,7 @@ function TriangleCart({ui,lines,triangle,setTriangle,updateMain,onCheckout,block
  const statusCents=items=>goodsTotal(items.filter(line=>!['activity','pulse-topup'].includes(line.productId)),catalog);
  const lackingStatus=Number.isSafeInteger(triangleStatusThreshold)&&statusCents(lines)<triangleStatusThreshold;
  const total=groups.reduce((sum,[,items])=>sum+goodsTotal(items,catalog),0);
+ const points=showPoints?goodsPoints(groups.flatMap(([,items])=>items)):null;
  const update=(role,productId,quantity,unitCents)=>{
   const change=items=>{
    if(!quantity)return items.filter(item=>item.productId!==productId);
@@ -99,28 +101,34 @@ function TriangleCart({ui,lines,triangle,setTriangle,updateMain,onCheckout,block
   <SegmentedTabs items={groups.map(([role,items])=>({value:role,label:<><span>{triangleCellLabels[role]}</span><strong>{formatCents(goodsTotal(items,catalog))}</strong></>}))}
    value={tab} onChange={setTab} label="Ячейки корзины" className="triangle-cart-tabs" idPrefix={id} panelId={id+'cells'}/>
   <div className="triangle-cart-columns" id={id+'cells'} role="region" aria-label="Товары по ячейкам">
-   {groups.map(([role,items])=><section key={role} id={`triangle-cart-${role}`} className="triangle-cart-cell" data-active={tab===role} aria-label={triangleCellLabels[role]}>
-    <h2>{triangleCellLabels[role]}</h2>
+   {groups.map(([role,items])=>{
+    const cellPoints=showPoints?goodsPoints(items):null;
+    return <section key={role} id={`triangle-cart-${role}`} className="triangle-cart-cell" data-active={tab===role} aria-label={triangleCellLabels[role]}>
+    <div className="triangle-cart-cell-heading"><h2>{triangleCellLabels[role]}</h2>{cellPoints!=null&&<span className="triangle-cart-points" aria-label={'Баллы за товары: '+formatPoints(cellPoints)}>{formatPoints(cellPoints)}</span>}</div>
     <div className="triangle-cart-lines">{items.map(line=>{
      const product=catalog.find(item=>item.id===line.productId);
      if(!product)return null;
+     const points=showPoints?linePoints(line):null;
      return <article className="triangle-cart-line" key={line.productId}>
-      <strong>{product.name}</strong><span>{formatCents(unitPriceCents(line,product)*line.quantity)}</span>
+      <strong>{product.name}</strong><span className="triangle-line-price">{formatCents(unitPriceCents(line,product)*line.quantity)}</span>
+      {points!=null&&<span className="triangle-cart-line-points">{formatPoints(points)}</span>}
       {!onePerCell(product.id)&&<QuantityControl {...ui} value={line.quantity} increaseDisabled={blocked} label={product.name} onChange={value=>update(role,product.id,value)}/>}
       <Button {...ui} icon="Boris / Icon / Trash action" label={`Удалить ${product.name}`} size="40" tone="Ghost" onClick={()=>update(role,product.id,0)}/>
      </article>;
     })}{!items.length&&<p>Добавьте хотя бы один товар в {cellTarget[role]} ячейку.</p>}</div>
     <Button {...ui} label="+ Добавить товар" size="40" disabled={blocked} onClick={()=>setPicker(role)}/>
-    <div className="triangle-cart-cell-total"><span>Итого</span><strong>{formatCents(goodsTotal(items,catalog))}</strong></div>
+    <div className="triangle-cart-cell-facts"><div className="triangle-cart-cell-total"><span>Итого</span><strong>{formatCents(goodsTotal(items,catalog))}</strong></div>
     {triangleStatusThreshold>0&&<div className="triangle-cart-status">
      <div className="triangle-cart-cell-total"><span>До статуса</span><strong>{formatCents(Math.max(0,triangleStatusThreshold-statusCents(items)))}</strong></div>
-     <progress value={Math.min(triangleStatusThreshold,statusCents(items))} max={triangleStatusThreshold} aria-label={`Сумма для статуса, ${triangleCellLabels[role].toLowerCase()}`}/>
-    </div>}
-   </section>)}
+     <ProgressMeter compact value={statusCents(items)} max={triangleStatusThreshold} label={`Сумма для статуса, ${triangleCellLabels[role].toLowerCase()}`}/>
+    </div>}</div>
+    </section>;
+   })}
   </div>
   <aside className="cart-summary triangle-cart-summary" aria-label="Общий итог">
    <h2>Три заказа · один платёж</h2>
-   <dl><div className="cart-total"><dt>Итого без доставки и налогов</dt><CartTotalAmount value={formatCents(total)}/></div></dl>
+   <dl><div className="cart-total"><dt>Итого без доставки и налогов</dt><CartTotalAmount value={formatCents(total)}/></div>
+    {points!=null&&<div><dt>Баллы за товары</dt><dd>{formatPoints(points)}</dd></div>}</dl>
    {(missingActivity||lackingStatus)&&<div className="triangle-cart-warning" role="status">
     <p>ВЗР и баллы с покупок нижних ячеек уйдут компании: у основной ячейки не будет {missingActivity?(lackingStatus?'активности и статуса':'активности'):'статуса'}.</p>
     {missingActivity&&<Button {...ui} label="Добавить активность" size="40" disabled={blocked} onClick={()=>update('main','activity',1)}/>}
@@ -132,15 +140,20 @@ function TriangleCart({ui,lines,triangle,setTriangle,updateMain,onCheckout,block
  </>;
 }
 
-export default function Cart({referringPartner,Shared,db,lines=[],onQuantity,onRemove,onCheckout,navigate,scenario='ready',onRetry,modal=false,onAdd,storeGuest=false,onWishlistSignIn,blocked=false,triangle,setTriangle,setLines,triangleEligible=false,triangleOccupied=false,triangleActivityPaid=false,triangleStatusThreshold}){
+export default function Cart({referringPartner,Shared,db,lines=[],onQuantity,onRemove,onCheckout,navigate,scenario='ready',onRetry,modal=false,onAdd,storeGuest=false,onWishlistSignIn,blocked=false,showPoints=false,triangle,setTriangle,setLines,triangleEligible=false,triangleOccupied=false,triangleActivityPaid=false,triangleStatusThreshold}){
  const wishes=useWishlist(),[removeTriangle,setRemoveTriangle]=useState(false);
  const recommendations=storeGuest?[]:wishes.ids.map(id=>products.find(p=>p.id===id&&p.id!=='training')).filter(Boolean);
  function saveWish(product){
   if(storeGuest){requestWishlistSignIn(product.id,onWishlistSignIn);return;}
+  if(wishes.ids.includes(product.id)){wishes.remove(product.id);return;}
   if(wishes.add(product.id))wishes.notify('Добавлено в список желаний');
  }
- const resolved=lines.map(line=>{const product=catalog.find(p=>p.id===line.productId);return {product,quantity:quantityOf(line.quantity),unit:unitPriceCents(line,product)};}).filter(line=>line.product);
+ const resolved=lines.map(line=>{
+  const product=catalog.find(p=>p.id===line.productId);
+  return {...line,product,quantity:quantityOf(line.quantity),unit:unitPriceCents(line,product)};
+ }).filter(line=>line.product);
  const totalCents=resolved.reduce((total,{unit,quantity})=>total+unit*quantity,0);
+ const points=showPoints?goodsPoints(resolved):null;
  const itemCount=resolved.reduce((sum,line)=>sum+line.quantity,0);
  const empty=scenario==='empty'||!resolved.length;
  const canBuild=!storeGuest&&setTriangle&&setLines&&(triangle||triangleEligible||triangleOccupied);
@@ -150,23 +163,29 @@ export default function Cart({referringPartner,Shared,db,lines=[],onQuantity,onR
   {canBuild&&scenario!=='loading'&&scenario!=='error'&&<section className="triangle-cart-recipient">
    <p><strong>На кого</strong><span>На себя</span></p>
    {triangleOccupied&&!triangle?<p className="cart-summary-details">Место под ячейкой уже занято. Нижние ячейки можно открыть в Бизнес-центре после оплаты активности.</p>:<div className="triangle-cart-switch">
-    <label><Checkbox checked={!!triangle} disabled={blocked} onChange={()=>triangle?setRemoveTriangle(true):setTriangle(startTriangle())}/>Строю треугольник</label>
-    <Disclosure summary="Что такое треугольник"><p>Две ваши ячейки встают прямо под основной — слева и справа. Вы получаете ВЗР с их покупок. Три заказа — один платёж.</p></Disclosure>
+    <span>Строю треугольник</span>
+    <FinanceInfo {...ui} label="Что такое треугольник" text="Две ваши ячейки встают прямо под основной — слева и справа. Вы получаете ВЗР с их покупок. Три заказа — один платёж."/>
+    <Shared.Toggle group={db.components.find(item=>item.name==='Boris / Switch')} value={!!triangle} disabled={blocked} ariaLabel="Строю треугольник" onChange={enabled=>enabled?setTriangle(startTriangle()):setRemoveTriangle(true)}/>
    </div>}
   </section>}
   {removeTriangle&&<CabinetDialog {...ui} title="Убрать корзины левой и правой ячеек?" onClose={()=>setRemoveTriangle(false)} footer={dismiss=><><Button {...ui} label="Отмена" onClick={dismiss}/><Button {...ui} label="Убрать корзины" tone="Primary" onClick={()=>{setTriangle(null);setRemoveTriangle(false);}}/></>}><p>Товары основной ячейки останутся в корзине.</p></CabinetDialog>}
-  {scenario==='loading'?<CartLoading/>:scenario==='error'?<section className="cart-state" role="alert"><h2>Не удалось загрузить корзину</h2><p>Попробуйте ещё раз.</p><Button {...{Shared,db}} label="Повторить" tone="Primary" onClick={onRetry}/></section>:triangle&&canBuild?<TriangleCart {...{ui,lines,triangle,setTriangle,onCheckout,blocked,triangleActivityPaid,triangleStatusThreshold}} updateMain={setLines}/>:empty?<><EmptyState as="section" className="cart-state" illustration="cart" title="В корзине пока пусто" description="Выберите продукты в маркетплейсе."><Button {...{Shared,db}} label="Перейти в маркетплейс" tone="Primary" onClick={()=>navigate('shop')}/></EmptyState>
+  {scenario==='loading'?<CartLoading/>:scenario==='error'?<section className="cart-state" role="alert"><h2>Не удалось загрузить корзину</h2><p>Попробуйте ещё раз.</p><Button {...{Shared,db}} label="Повторить" tone="Primary" onClick={onRetry}/></section>:triangle&&canBuild?<TriangleCart {...{ui,lines,triangle,setTriangle,onCheckout,blocked,showPoints,triangleActivityPaid,triangleStatusThreshold}} updateMain={setLines}/>:empty?<><EmptyState as="section" className="cart-state" illustration="cart" title="В корзине пока пусто" description="Выберите продукты в маркетплейсе."><Button {...{Shared,db}} label="Перейти в маркетплейс" tone="Primary" onClick={()=>navigate('shop')}/></EmptyState>
   {recommendations.length>0&&<section className="cart-wishes"><h2>Из списка желаний</h2><div className="cart-wish-list">{recommendations.map(product=><div key={product.id} className="cart-wish-item"><AssetImage asset={product.image} alt=""/><span>{product.name}</span><Button {...{Shared,db}} label="В корзину" ariaLabel={'В корзину: '+product.name} size="40" disabled={blocked||!onAdd} onClick={()=>onAdd(product.id,1)}/></div>)}</div></section>}</>:<div className="cart-layout">
-   <section className="cart-items" aria-label="Товары в корзине">{resolved.map(({product,quantity,unit})=><article className="cart-item" key={product.id}>
+   <section className="cart-items" aria-label="Товары в корзине">{resolved.map(line=>{
+    const {product,quantity,unit}=line;
+    const points=showPoints?linePoints(line):null;
+    return <article className="cart-item" key={product.id}>
     <div className="cart-art">{product.image&&<AssetImage asset={product.image} alt={product.name}/>}</div>
-    <div className="cart-product-copy"><h2>{product.name}</h2><p>{product.description}</p><span className="cart-unit-price">{formatCents(unit)} за {product.items?'набор':'шт.'}</span></div>
-    <div className="cart-item-bottom"><div className="cart-item-controls">{!['pulse-topup','a-scan'].includes(product.id)&&<QuantityControl {...{Shared,db}} value={quantity} increaseDisabled={blocked} label={`Количество ${product.name}`} onChange={value=>onQuantity(product.id,value)}/>}</div>
-    <div className="cart-line-actions">{product.id!=='pulse-topup'&&<Button {...{Shared,db}} label={!storeGuest&&wishes.ids.includes(product.id)?"В списке желаний":"В список желаний"} size="40" tone="Ghost" disabled={!storeGuest&&wishes.ids.includes(product.id)} onClick={()=>saveWish(product)}/>}<strong className="cart-line-total" aria-label={`Сумма за ${product.name}`}>{formatCents(unit*quantity)}</strong><Button {...{Shared,db}} icon="Boris / Icon / Trash action" label={`Удалить ${product.name}`} size="40" tone="Ghost" onClick={()=>onRemove(product.id)}/></div></div>
-   </article>)}</section>
+    <div className="cart-product-heading"><h2>{product.name}</h2><div className="cart-item-controls">{product.id!=='pulse-topup'&&<WishlistHeart {...{Shared,db,product}} variant="action" selected={!storeGuest&&wishes.ids.includes(product.id)} onClick={()=>saveWish(product)}/>}{!['pulse-topup','a-scan'].includes(product.id)&&<QuantityControl {...{Shared,db}} value={quantity} increaseDisabled={blocked} label={`Количество ${product.name}`} onChange={value=>onQuantity(product.id,value)}/>}</div></div>
+    <div className="cart-product-copy"><p>{product.description}</p><span className="cart-unit-price">{formatCents(unit)} за {product.items?'набор':'шт.'}</span>{points!=null&&<span className="cart-unit-price cart-item-points">{formatPoints(points)}</span>}</div>
+    <div className="cart-line-actions"><strong className="cart-line-total" aria-label={`Сумма за ${product.name}`}>{formatCents(unit*quantity)}</strong><Button {...{Shared,db}} icon="Boris / Icon / Trash action" label={`Удалить ${product.name}`} size="40" tone="Ghost" onClick={()=>onRemove(product.id)}/></div>
+    </article>;
+   })}</section>
    <aside className="cart-summary" aria-label="Итог корзины">
     <h2>Ваш заказ</h2>
     <dl><div><dt>Товары · {itemCount} шт.</dt><CartTotalAmount value={formatCents(totalCents)}/></div>
-     <div className="cart-total"><dt>Итого без доставки и налогов</dt><CartTotalAmount value={formatCents(totalCents)}/></div></dl>
+     <div className="cart-total"><dt>Итого без доставки и налогов</dt><CartTotalAmount value={formatCents(totalCents)}/></div>
+     {points!=null&&<div><dt>Баллы за товары</dt><dd>{formatPoints(points)}</dd></div>}</dl>
     {referringPartner&&<p className="cart-summary-details">Партнёр заказа · <strong>{referringPartner.name}</strong></p>}
     <p className="cart-summary-details">Доставка и налоги — на следующих шагах.</p>
     <Button {...{Shared,db}} label="Перейти к оформлению" tone="Primary" disabled={blocked} onClick={onCheckout}/>

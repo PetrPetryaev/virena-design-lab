@@ -3,7 +3,7 @@ import {activeIds,activeUrl,reviewChapters} from './activeReview.js';
 import ReviewNote,{ReviewInbox} from './ReviewNote.jsx';
 import ContinuousReview, {cabinetReviewUrl, marketplaceReviewUrl, continuousEntryUrl} from './ContinuousReview.jsx';
 import {todoStates,todoTitles} from './todo.js';
-import React, {useEffect, useMemo, useRef, useState} from 'react';
+import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import arrowRight from '../assets/navigation/alt-arrow-right-linear.svg';
 import logo from '../assets/virena-logo.svg';
 import '@fontsource/inter/400.css';
@@ -113,9 +113,17 @@ function ReviewControls({states,state,device,onState,onDevice}) {
 function ScreenPreview({url, title, device, selectedTab, onFrameLoad, fitHeight = false}) {
   const stage = useRef(null);
   const [size, setSize] = useState({width: 0, height: 0});
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const element = stage.current;
+    const bounds = element.getBoundingClientRect();
+    const css = getComputedStyle(element);
+    const inset = sides => sides.reduce((total, side) => total + parseFloat(css['padding' + side]) + parseFloat(css['border' + side + 'Width']), 0);
+    setSize({
+      width: bounds.width - inset(['Left', 'Right']),
+      height: bounds.height - inset(['Top', 'Bottom']),
+    });
     const observer = new ResizeObserver(([entry]) => setSize(entry.contentRect));
-    observer.observe(stage.current);
+    observer.observe(element);
     return () => observer.disconnect();
   }, []);
   const phone = device === 'mobile';

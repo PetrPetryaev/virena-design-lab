@@ -6,7 +6,20 @@ import {ProfileField as Field,ProfileSelect as Select} from './Profile.jsx';
 const places={'Россия':['Москва','Санкт-Петербург'],'Казахстан':['Астана','Алматы'],'Германия':['Берлин','Мюнхен'],'США':['Нью-Йорк','Чикаго']};
 
 export default function GuestCheckout({Shared,db,scenario,onSignIn,onVerified}){
- const [tab,setTab]=useState(()=>scenario.startsWith('guest-')&&new URLSearchParams(location.search).get('checkoutStage')==='register'?'register':'login'),[values,setValues]=useState({}),[errors,setErrors]=useState({}),[codeStep,setCodeStep]=useState(false),[profileStep,setProfileStep]=useState(false);
+ const entry=new URLSearchParams(location.search).get('checkoutStage');
+ const result=entry==='register-result';
+ const codeEntry=scenario==='guest-code'&&['code','code-error','profile'].includes(entry);
+ const registration=scenario.startsWith('guest-')&&['register','register-result'].includes(entry);
+ const [tab,setTab]=useState((registration||codeEntry)&&!(result&&scenario==='guest-email')?'register':'login');
+ const [values,setValues]=useState(codeEntry?{email:'buyer@example.com',phone:'+7 900 123-45-67',birthDate:'15.05.1990'}:{});
+ const [errors,setErrors]=useState(()=>{
+  if(result&&scenario==='guest-email')return {submit:'Этот email уже зарегистрирован.'};
+  if(result&&scenario==='guest-deleted')return {submit:'Аккаунт удалён. Зарегистрироваться заново можно только на новый email и новый телефон.'};
+  if(codeEntry&&entry==='code-error')return {code:'Проверьте код и попробуйте ещё раз.'};
+  return {};
+ });
+ const [codeStep,setCodeStep]=useState(codeEntry&&entry!=='profile');
+ const [profileStep,setProfileStep]=useState(codeEntry&&entry==='profile');
  const ui={Shared,db},body=useRef(null);
  const focusInvalid=()=>requestAnimationFrame(()=>body.current?.querySelector('[aria-invalid="true"]')?.focus());
  const field=(key,label,type='Text')=><Field {...ui} label={label} type={type} value={values[key]} error={errors[key]} onChange={value=>{setValues(v=>({...v,[key]:value}));setErrors(e=>({...e,[key]:''}));}}/>;

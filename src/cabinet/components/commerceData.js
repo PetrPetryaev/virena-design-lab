@@ -1,3 +1,4 @@
+import {linePoints} from '../../storePrices.js';
 import {validatePhoneNumber} from '../../phone-utils.js';
 import {profileAccountBalances} from './profileAccountBalances.js';
 import {profileInitialData} from './profileData.js';
@@ -92,6 +93,15 @@ export function unitPriceCents(line,product){
  return Math.round((product?.price||0)*100);
 }
 export const goodsTotal=(lines,products)=>lines.reduce((total,line)=>total+unitPriceCents(line,products.find(p=>p.id===line.productId))*line.quantity,0);
+export const checkoutLinePoints=line=>Object.hasOwn(line,'bv')?line.bv:linePoints(line);
+export function goodsPoints(lines){
+ let total=null;
+ for(const line of lines){
+  const points=checkoutLinePoints(line);
+  if(points!=null)total=(total??0)+points;
+ }
+ return total;
+}
 export const triangleCellLabels={main:'Основная ячейка',left:'Левая ячейка',right:'Правая ячейка'};
 const triangleAdditions=[
  {id:'activity',name:'Активность',category:'online',price:120},
@@ -141,10 +151,15 @@ export function checkoutErrors(draft,physical,stage='all',now=new Date()){
 }
 export function createDemoOrder(lines,products,draft,id,quote=checkoutQuote(lines,products,draft)){
  const receiving=quote.physical?(draft.committedFulfillment||fulfillmentDetails(draft)):null;
+ const items=lines.map(line=>{
+  const product=products.find(item=>item.id===line.productId);
+  const points=checkoutLinePoints(line);
+  return {id:line.productId,productId:line.productId,name:product.name,quantity:line.quantity,unitCents:unitPriceCents(line,product),discountCents:0,bv:points??0,description:product.description};
+ });
  return {id,date:new Date().toISOString(),status:'demo',demo:true,partnerLabel:'Без оплаты',receiptId:null,
- items:lines.map(line=>{const product=products.find(p=>p.id===line.productId);return {id:line.productId,productId:line.productId,name:product.name,quantity:line.quantity,unitCents:unitPriceCents(line,product),discountCents:0,bv:0,description:product.description};}),
+ items,
  quote,recipient:draft.committedRecipient??null,deliveryCents:quote.deliveryCents,taxCents:0,includedTaxCents:quote.taxCents,bonusCents:quote.bonusCents,delivery:receiving?{recipient:receiving.name,address:receiving.address,method:receiving.method,schedule:receiving.schedule,phone:receiving.phone,...(receiving.addressDetails?{addressDetails:receiving.addressDetails}:{})}:null,
- payments:[],paymentChoice:draft.payment!=='balance'&&quote.bonusCents>0?'external-bonus':draft.payment==='external-bonus'?'external':draft.payment,useBonus:quote.bonusCents>0,saveCard:draft.payment!=='balance'&&!!draft.saveCard,unknownBV:true};
+ payments:[],paymentChoice:draft.payment!=='balance'&&quote.bonusCents>0?'external-bonus':draft.payment==='external-bonus'?'external':draft.payment,useBonus:quote.bonusCents>0,saveCard:draft.payment!=='balance'&&!!draft.saveCard,unknownBV:goodsPoints(lines)==null};
 }
 
 

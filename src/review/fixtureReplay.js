@@ -155,7 +155,7 @@ export async function replayFixture(doc, route, {hasAction, stateAction} = {}) {
       if (reviews.getAttribute('aria-selected') !== 'true' && !reviews.closest('details[open]')) reviews.click();
       if (stateAction === 'review-form') {
         await click('Написать отзыв');
-        await wait(selector.input, 'Отзыв');
+        await wait('textarea', /^Отзыв(?: \*)?$/);
       } else await text('Не удалось загрузить отзывы');
       break;
     }

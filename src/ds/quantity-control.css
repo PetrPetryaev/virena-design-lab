@@ -2,7 +2,10 @@
 .quantity-control output{position:relative;display:grid;place-items:center;min-width:var(--profile-px-40);padding-inline:var(--profile-px-4);font-size:var(--type-heading);font-weight:500;line-height:1;font-variant-numeric:tabular-nums}
 .quantity-digits{display:inline-flex;height:1em;overflow:hidden}.quantity-digit{display:block;width:.65em;height:1em;overflow:hidden}.quantity-track{display:flex;flex-direction:column;will-change:transform}.quantity-track>span{display:block;height:1em;line-height:1;flex:none;text-align:center}
 .quantity-accessible{position:absolute;width:var(--profile-px-1);height:var(--profile-px-1);overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.quantity-control [data-ui=Button]>.motion-surface{min-width:var(--profile-px-40)!important;width:var(--profile-px-40)!important;padding:0!important}
+.quantity-control [data-ui=Button],.quantity-control [data-ui=Button]>.motion-surface{
+ box-sizing:border-box;flex:none;min-width:var(--quantity-step-size,40px)!important;width:var(--quantity-step-size,40px)!important;
+ min-height:var(--quantity-step-size,40px)!important;height:var(--quantity-step-size,40px)!important;padding:0!important
+}
 @media(prefers-reduced-motion:reduce){.quantity-track{will-change:auto}}
 
 /* Full-size arithmetic signs share the counter's visual weight. */

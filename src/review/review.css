@@ -317,3 +317,8 @@ html, body, #root {min-height: 100%; margin: 0}
 .review-note-earlier p {white-space: pre-wrap; overflow-wrap: anywhere}
 
 .review-continuous .review-meta a {color: var(--lab-link); text-decoration: underline}
+
+@media (max-width: 540px) {
+  .review-continuous[data-scope='marketplace'] .review-continuous-bar > :first-child {flex-basis: 100%; min-width: 0}
+  .review-continuous[data-scope='marketplace'] .review-continuous-nav select {height: 40px}
+}

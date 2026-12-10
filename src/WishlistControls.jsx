@@ -14,7 +14,7 @@ export function WishlistIcon({selected=false,outlined=false,iconRef}){
   dangerouslySetInnerHTML={{__html:outlined?source.replace('<path',photoBacking+'<path'):source}}/>;
 }
 
-export function WishlistHeart({Shared,db,product,selected,onClick}){
+export function WishlistHeart({Shared,db,product,selected,onClick,variant='photo'}){
  const icon=React.useRef(null);
  const previous=React.useRef(selected);
  React.useEffect(()=>{
@@ -28,7 +28,8 @@ export function WishlistHeart({Shared,db,product,selected,onClick}){
   return ()=>bounce.cancel();
  },[selected]);
  const label=(selected?'Убрать из списка желаний: ':'В список желаний: ')+product.name;
- return <span className="store-wish-heart"><CabinetButton {...{Shared,db}} label={label} size="40" tone="Ghost" pressed={selected} icon="heart" leadingIconContent={<WishlistIcon selected={selected} outlined iconRef={icon}/>} onClick={onClick}/></span>;
+ const photo=variant==='photo';
+ return <span className={photo?'store-wish-heart':'store-wish-action'}><CabinetButton {...{Shared,db}} label={label} size="40" tone={photo?'Ghost':'Soft'} pressed={selected} icon="heart" leadingIconContent={<WishlistIcon selected={selected} outlined={photo} iconRef={icon}/>} onClick={onClick}/></span>;
 }
 export function WishlistNotice({notice,inline=false}){
  if(!notice)return null;

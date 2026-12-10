@@ -1,6 +1,5 @@
-import MaterialCard from '../../ds/MaterialCard.jsx';
 import BackButton from '../../ds/BackButton.jsx';
-import {OfferCard, OfferCover, OfferChip} from './OfferPrimitives.jsx';
+import {OfferCard, OfferDetailCard, OfferChip, OfferRankChip} from './OfferPrimitives.jsx';
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import CatalogToolbar from '../../CatalogToolbar.jsx';
 import Button from './CabinetButton.jsx';
@@ -59,7 +58,7 @@ function OfferConditions({ offer, labels, locale }) {
   if (!offer.metTerms.length && !offer.reasons.length) return null;
   return <div className="offers-conditions">
     {(offer.metTerms.length > 0 || offer.reasonCountryIndex >= 0) && <div className="offers-labels">
-      {offer.metTerms.map((term, index) => index === offer.metRankIndex ? <span key={term}>{rankTerm(false)}</span> : <OfferChip key={term}>{term}</OfferChip>)}
+      {offer.metTerms.map((term, index) => index === offer.metRankIndex ? <OfferRankChip key={term} rank={offer.stars} locale={locale}/> : <OfferChip key={term}>{term}</OfferChip>)}
       {offer.reasonCountryIndex >= 0 && <OfferChip variant="restricted">{offer.reasons[offer.reasonCountryIndex]}</OfferChip>}
     </div>}
     {otherReasons.length > 0 && <p className="offers-reasons"><strong>{labels.restricted}</strong> · {otherReasons.map(({reason, index}, position) => <React.Fragment key={reason}>{position > 0 && ' · '}{index === offer.reasonRankIndex ? rankTerm(true) : reason}</React.Fragment>)}</p>}
@@ -72,13 +71,10 @@ function CabinetOfferCard({ offer, tab, unread, onOpen, button, labels, locale }
     event.preventDefault();
     onOpen();
   };
-  return <OfferCard cover={offer.cover} offerId={offer.id} archived={tab === 'archive'}>
-      <h3 className="offers-title"><a href={offerHref(offer.id)} onClick={openLink}>{offer.title}</a></h3>
-      <OfferMeta offer={offer} unread={unread} labels={labels} />
-      <p className="offers-description">{offer.description}</p>
-      <OfferConditions offer={offer} labels={labels} locale={locale} />
-      <div className="offers-card-action">{button(labels.details, onOpen, { size: '40' })}</div>
-  </OfferCard>;
+  return <OfferCard offer={offer} href={offerHref(offer.id)} onOpen={openLink} archived={tab === 'archive'}
+    meta={<OfferMeta offer={offer} unread={unread} labels={labels}/>}
+    conditions={<OfferConditions offer={offer} labels={labels} locale={locale}/>}
+    action={button(labels.details, onOpen, {size:'40'})}/>;
 }
 
 export default function Offers({
@@ -197,25 +193,22 @@ export default function Offers({
     }
   }
 
-  const gumloop = document.documentElement.hasAttribute('data-gumloop-trial');
   if (detailId) return <section className="offers offers-detail" ref={root} aria-label={labels.detail}>
     <div>{backButton}</div>
-    {loading ? loadingState : error ? errorState : detail ? <MaterialCard className="offers-detail-card" data-archived={detailTab === 'archive'}>
-      {!gumloop && <OfferCover cover={detail.cover}/>}
-      <h2 ref={detailTitle} tabIndex={-1}>{detail.title}</h2>
-      <OfferMeta offer={detail} labels={labels} />
-      <OfferConditions offer={detail} labels={labels} locale={locale} />
-      <p className="offers-detail-description">{detail.description}</p>
-      {gumloop && <OfferCover cover={detail.cover}/>}
+    {loading ? loadingState : error ? errorState : detail ? <OfferDetailCard offer={detail} archived={detailTab === 'archive'}
+      heading={<h2 ref={detailTitle} tabIndex={-1}>{detail.title}</h2>}
+      share={canShare&&button(labels.share,shareOffer,{icon:shareIcon,size:'40'})}
+      summary={<><OfferMeta offer={detail} labels={labels}/>
+        <OfferConditions offer={detail} labels={labels} locale={locale}/>
+        <p className="offers-detail-description">{detail.description}</p></>}>
       {detail.details?.filter(paragraph => paragraph !== detail.description).map(paragraph => (
         <p className="offers-detail-description" key={paragraph}>{paragraph}</p>
       ))}
       <div className="offers-detail-actions">
         {detailTab==='active'&&!detail.reasons.length&&detail.action&&button(detail.action.label,()=>window.location.assign(detail.action.href),{tone:'Primary'})}
-        {canShare&&button(labels.share,shareOffer,{icon:shareIcon,size:'40'})}
       </div>
       {shareStatus&&<p role="status">{shareStatus}</p>}
-    </MaterialCard> : feedback(labels.missing)}
+    </OfferDetailCard> : feedback(labels.missing)}
   </section>;
 
   const tabItems = tabs.map((value) => ({

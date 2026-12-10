@@ -25,6 +25,18 @@
 /* Size columns from the catalog's available width, including its gaps. */
 .marketplace .store-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,calc(var(--profile-px-320) + var(--profile-px-20))),1fr))}
 
+.marketplace .cab-header .market-progress>button{height:var(--profile-px-48,48px);box-sizing:border-box;background:var(--lab-soft)}
+.marketplace .cab-header .market-progress[data-compact=true]>button{width:var(--profile-px-48,48px)}
+
+@media(min-width:721px){
+ .marketplace .market-progress[data-compact=false]>button{
+  width:var(--profile-px-320,320px);
+  padding:var(--profile-px-4) var(--profile-px-20);
+  line-height:var(--profile-px-16);
+  font-variant-numeric:tabular-nums;
+ }
+}
+
 /* Marketplace controls stay in reading order at narrow widths. */
 .marketplace-mobile-home{display:none}
 .cab-wishlist-trigger{position:relative;display:inline-flex}
@@ -50,3 +62,5 @@
  .cabinet.marketplace .cab-header:has(.cab-account-cart){flex-wrap:wrap}
 }
 .marketplace .market-action-count>.cab-nav-count,.marketplace .cab-wishlist-trigger>.cab-nav-count,.marketplace .cab-cart-badge>.cab-nav-count{position:absolute;right:-4px;top:-4px;margin:0}
+
+.marketplace .cab-main :is(.cabinet-error-state,.market-offer-state){background:var(--lab-surface);border-radius:var(--cab-radius);padding:clamp(24px,4vw,48px)}

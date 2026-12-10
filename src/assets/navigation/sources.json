@@ -107,5 +107,14 @@
     "clock-circle-linear.svg": "https://api.iconify.design/solar/clock-circle-linear.svg",
     "copy-linear.svg": "https://api.iconify.design/solar/copy-linear.svg",
     "snowflake-linear.svg": "https://api.iconify.design/solar/snowflake-linear.svg"
+  },
+  "attributions": {
+    "forbidden-circle-linear.svg": {
+      "library": "Solar",
+      "author": "480 Design",
+      "figma": "https://www.figma.com/community/file/1166831539721848736",
+      "license": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://icon-sets.iconify.design/solar/forbidden-circle-linear/"
+    }
   }
 }
