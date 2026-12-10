@@ -31,6 +31,7 @@ export function StatusProgress({Shared,db,current,lines,forOther,member,navigate
 }
 export function MarketFooter({Shared,db}){
  const [info,setInfo]=useState(''),[cookie,setCookie]=useState(()=>{try{return !localStorage.getItem('virena-cookie-choice');}catch{return false;}});
+ React.useEffect(()=>{const open=()=>setInfo('Публичная оферта');window.addEventListener('virena:open-offer',open);return ()=>window.removeEventListener('virena:open-offer',open);},[]);
  return <div className="market-footer"><VirenaWordmark/><div><strong>Каталог</strong>{Object.entries(departments).map(([key,[name]])=><a key={key} href={hrefFor('',key,'')}>{name}</a>)}<a href="?tab=store&page=store-offers">Акции</a></div>{[['Покупателям','Доставка и оплата','Возврат товара','Поддержка'],['Документы','Политика конфиденциальности','Политика cookie','Пользовательское соглашение','Публичная оферта']].map(([group,...items])=><div key={group}><strong>{group}</strong>{items.map(label=><button key={label} onClick={()=>setInfo(label)}>{label}</button>)}</div>)}<small>© Virena, {new Date().getFullYear()}</small>{cookie&&createPortal(
   <div role="region" className="market-cookie" aria-label="Использование cookie">
    <span>Используем cookie для работы магазина.</span>

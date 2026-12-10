@@ -21,7 +21,7 @@
 .study-side .cart-item{grid-template-columns:var(--profile-px-56) minmax(0,1fr);gap:var(--profile-s12)}
 .study-side .cart-item .cart-art{grid-column:1;grid-row:1}
 .study-side .cart-item .cart-product-copy{grid-column:2;grid-row:1}
-.study-side .cart-item .cart-item-bottom{grid-column:1/-1;grid-row:2}
+.study-side .cart-item .cart-item-purchase{grid-column:1/-1;grid-row:2}
 .study-source-list{display:flex;flex-wrap:wrap;gap:var(--profile-s16);margin-top:var(--profile-s8)}
 .study-source-list a{color:var(--lab-text-link);font-size:var(--type-label);text-underline-offset:var(--profile-s4)}
 .study-choice,.study-source-note{margin:0;line-height:1.55}

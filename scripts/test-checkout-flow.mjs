@@ -44,7 +44,7 @@ try{
   await shot(`buyer-${width}`);
   if(width===390){
    assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),'dark');
-   await stage('buyer').getByRole('tab',{name:'На другой аккаунт'}).click();
+   await stage('buyer').getByRole('tab',{name:'Другой аккаунт'}).click();
    await apply().click();
    await stage('buyer').getByRole('alert').getByText('Найдите и подтвердите ячейку получателя',{exact:true}).waitFor();
    const recipient=stage('buyer').getByRole('textbox',{name:'ID ячейки получателя'});
@@ -78,7 +78,7 @@ try{
    await card.check();
    const payBox=await next().boundingBox();
    assert.ok(Math.abs(payBox.y+payBox.height-992)<2,JSON.stringify(payBox));
-   assert.equal(await summary.locator('.checkout-subtotal').evaluate(el=>getComputedStyle(el).fontSize),'18px');
+   assert.equal(await summary.locator('.checkout-subtotal').evaluate(el=>getComputedStyle(el).fontSize),'16px');
   }else{
    await next().click();
    await stage('payment').getByRole('alert').getByText('Выберите способ оплаты',{exact:true}).waitFor();
@@ -121,7 +121,7 @@ try{
   assert.match(await summary.getByRole('region',{name:'Получение'}).innerText(),width===1440?/Курьером/:/Садовая/);
   if(width===1440){
    await edit('Покупатель').click();
-   await stage('buyer').getByRole('tab',{name:'На другой аккаунт'}).click();
+   await stage('buyer').getByRole('tab',{name:'Другой аккаунт'}).click();
    await stage('buyer').getByRole('textbox',{name:'ID ячейки получателя'}).fill('VR-100081');
    await stage('buyer').getByRole('radio',{name:/anna\.volkova/}).click();
    await summary.getByText(/Заказ на Александра Соколова/).waitFor();

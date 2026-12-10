@@ -259,3 +259,5 @@
 }
 .profile-card-title-action:hover {color:var(--lab-text-link)}
 .profile-card-title-action:focus-visible {outline:var(--tree-focus) solid var(--lab-link);outline-offset:var(--tree-xs)}
+
+.profile-inline-note + .profile-personal-sections { margin-block-start:var(--profile-s24); }

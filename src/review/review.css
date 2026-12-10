@@ -309,8 +309,8 @@ html, body, #root {min-height: 100%; margin: 0}
   .review-public.review-continuous {min-height: 100dvh; height: auto}
   .review-continuous .review-top {flex-wrap: wrap}
   .review-continuous .review-stage {min-height: 300px}
-  .review-continuous[data-scope='marketplace'] {height: 100dvh; min-height: 0}
-  .review-continuous[data-scope='marketplace'] .review-stage {min-height: 0}
+  .review-continuous[data-scope^='marketplace'] {height: 100dvh; min-height: 0}
+  .review-continuous[data-scope^='marketplace'] .review-stage {min-height: 0}
   .review-continuous-nav select {flex-basis: 100%; max-width: 100%}
 }
 .review-note-earlier {padding: 10px; border-radius: 8px; background: var(--lab-soft)}
@@ -319,6 +319,6 @@ html, body, #root {min-height: 100%; margin: 0}
 .review-continuous .review-meta a {color: var(--lab-link); text-decoration: underline}
 
 @media (max-width: 540px) {
-  .review-continuous[data-scope='marketplace'] .review-continuous-bar > :first-child {flex-basis: 100%; min-width: 0}
-  .review-continuous[data-scope='marketplace'] .review-continuous-nav select {height: 40px}
+  .review-continuous[data-scope^='marketplace'] .review-continuous-bar > :first-child {flex-basis: 100%; min-width: 0}
+  .review-continuous[data-scope^='marketplace'] .review-continuous-nav select {height: 40px}
 }

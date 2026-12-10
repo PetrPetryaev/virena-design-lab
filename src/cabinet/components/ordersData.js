@@ -1,5 +1,5 @@
 import {addressLine} from './addressBook.js';
-import {exampleRecipient} from './commerceData.js';
+import {currentCellId,exampleRecipient,orderCell} from './commerceData.js';
 import {demoPrices} from '../../storePrices.js';
 import {formatUserTime} from '../../userTime.js';
 // Synthetic demonstration purchases. Prices, BV, payments and addresses are not production data.
@@ -48,9 +48,9 @@ const giftOrder=make('746001','2026-10-12T10:00:00+03:00','gift-address','',[
  item('1','bio-life','BioLife',1,0,0,{gift:true,description:'Подарок к акции'})
 ],{gift:true,payments:[]});
 const giftAddressKey='virena:VR-100024:gift-address:'+giftOrder.id;
-export function saveGiftDelivery(address){
+export function saveGiftDelivery(address,persist=true){
  const delivery={method:'Курьерская доставка',deliveredAt:'2026-11-09T15:00:00+03:00',recipient:address.recipient,address:addressLine(address),method:'Доставка'};
- sessionStorage.setItem(giftAddressKey,JSON.stringify(delivery));
+ if(persist)sessionStorage.setItem(giftAddressKey,JSON.stringify(delivery));
  return delivery;
 }
 function currentGift(){
@@ -63,7 +63,29 @@ const unpaid=[
  make('737002','2026-11-05T16:30:00+03:00','unavailable','',[item('1','beauty','Beauty',1,8500,0)],{payments:[],reason:'Цена товара изменилась.'})
 ];
 export const awaitsPayment=order=>order.status==='awaiting'||order.status==='unavailable';
-export const ordersForCell=(orders,cell)=>!cell||cell.isMain||cell.role==='main'?orders:orders.filter(order=>order.cellId===cell.id);
+export function ordersForCell(orders,cell){
+ const main=!cell||cell.isMain||cell.role==='main';
+ const viewer=cell?.id??orderCell().id;
+ return orders.filter(order=>{
+  if(order.cellId===viewer||order.payerCellId===viewer)return true;
+  // Older purchases are stored in the signed-in account’s own session.
+  return main&&!order.payerCellId;
+ });
+}
+
+// Three receipts from the first-purchase scenario reviewed in TES-258.
+export function partnerTriangleHistory(){
+ const paymentGroupId='100287',payerCellId='3000115',date='2026-12-09T12:00:00Z';
+ const activity=()=>item('activity',null,'Активность',1,12000,0,{noStatus:true,description:'Годовая активность'});
+ return [
+  ['100287','main','3000115',[activity(),item('bio-life','bio-life','BioLife',2,7000,21),item('pulse-topup',null,'Пополнение Virena Pulse',1,1000,1.5)]],
+  ['100288','left','3000123',[activity()]],
+  ['100289','right','3000124',[activity()]],
+ ].map(([id,cellRole,cellId,items])=>make(id,date,'paid','',items,{
+  cellId,cellRole,payerCellId,paymentGroupId,receiptId:null,recipient:{id:cellId},
+  ...(cellRole==='main'?{deliveryCents:2000,delivery:{method:'Доставка',address:'Болгария'}}:{}),
+ }));
+}
 // The local account keeps each removed order across visits within this browser tab.
 const removalKey=id=>'virena:VR-100024:removed-order:'+id;
 export function isOrderRemoved(id){
@@ -83,9 +105,13 @@ export function readSessionOrders(raw){
   Number.isSafeInteger(order.deliveryCents)&&Number.isSafeInteger(order.taxCents)&&
   typeof order.quote?.physical==='boolean'&&['goodsCents','deliveryCents','taxCents','bonusCents','payableCents'].every(key=>Number.isSafeInteger(order.quote[key]))&&
   Array.isArray(order.items)&&order.items.length>0&&order.items.every(item=>
-   typeof item?.name==='string'&&[item.quantity,item.unitCents,item.discountCents,item.bv].every(Number.isSafeInteger))):[];
+   typeof item?.name==='string'&&[item.quantity,item.unitCents,item.discountCents].every(Number.isSafeInteger)&&Number.isFinite(item.bv)&&item.bv>=0)).map(order=>({
+   ...order,
+   ...(order.cellId?{cellId:currentCellId(order.cellId)}:{}),
+   ...(order.recipient?.id?{recipient:{...order.recipient,id:currentCellId(order.recipient.id)}}:{}),
+  })):[];
 }
-export function ordersFor(scenario='ready',marketplace=false){
+export function ordersFor(scenario='ready',marketplace=false,review=false){
  if(scenario==='refund')return clone(base.filter(order=>order.status==='partial'||order.status==='returned'));
  if(scenario==='special')return [make('746010','2026-11-05T10:00:00+03:00','paid','',[
   item('1',null,'Активность',1,12000,0,{noStatus:true,description:'Годовая активность'}),
@@ -95,14 +121,14 @@ export function ordersFor(scenario='ready',marketplace=false){
  ])];
  if(scenario==='on-behalf')return [{...clone(base[0]),id:'746011',receiptId:'746011',recipient:exampleRecipient}];
 
- if(scenario==='gift')return clone([currentGift()]);
+ if(scenario==='gift')return clone([review?giftOrder:currentGift()]);
  if(scenario==='cancelled')return clone(base.filter(order=>order.status==='cancelled'));
  if(scenario==='unpaid')return clone(unpaid);
  if(scenario==='empty')return [];
  if(scenario==='single')return clone(base.slice(0,1));
  if(scenario==='many')return Array.from({length:25},(_,i)=>{const o=clone(base[i%base.length]);o.id=String(200025-i);o.receiptId=o.id;o.date=`2026-${i<6?'11':'10'}-${String(i<6?6-i:31-(i-6)).padStart(2,'0')}T10:00:00+03:00`;for(const line of o.items)if(line.returnedAt)line.returnedAt=o.date;return o;});
  if(scenario==='long'){const o=clone(base[0]);o.id='100246';o.receiptId=o.id;o.items[0].name='Virena Expert · профессиональный комплект для домашнего использования с расширенным набором аксессуаров';o.items[0].description='комплект устройства с дополнительными принадлежностями, инструкция и защитный футляр';o.delivery.recipient='Александра Константиновна Соколова';o.delivery.address='Свердловская область, Екатеринбург, улица Примерная с очень длинным названием, дом 123, корпус 4, квартира 567';return [o,...clone(base.slice(1))];}
- return clone([...(marketplace?unpaid:[]),...base,currentGift()]);
+ return clone([...(marketplace?unpaid:[]),...base,review?giftOrder:currentGift()]);
 }
 // Filters use the same business day as the order timestamp.
 const businessDay=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'});

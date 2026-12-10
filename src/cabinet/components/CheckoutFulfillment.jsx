@@ -1,13 +1,16 @@
-import React,{useEffect,useId,useRef,useState} from 'react';
+import {checkoutShowrooms} from '../showroomDirectory.js';
+import {LocationMap,hours} from '../LocationsPage.jsx';
+import React,{useEffect,useId,useMemo,useRef,useState} from 'react';
 import {SegmentedTabs} from '../../AuthPrimitives.jsx';
+import EmptyState from '../../ds/EmptyState.jsx';
 import DateCalendar from '../../DateCalendar.jsx';
 import Button from './CabinetButton.jsx';
 import GeographyPicker from './GeographyPicker.jsx';
 import {ProfileField as Field,ProfileSelect} from './Profile.jsx';
-import {addSavedAddress,addressLine,savedAddresses} from './addressBook.js';
-import {profileCountries,profileInitialData} from './profileData.js';
+import {addSavedAddress,addressLine,addressText,checkoutExampleAddresses,savedAddresses} from './addressBook.js';
+import {profileInitialData} from './profileData.js';
 import {useAddressSuggestions} from './checkoutAddress.js';
-import {deliveryAddress,deliveryDateLabel,deliveryDates,exampleDeliveryRates,deliverySlotsForDate,exampleShowrooms,fixtureCourierCents} from './commerceData.js';
+import {deliveryAddress,deliveryDateLabel,deliveryDates,exampleDeliveryRates,deliverySlotsForDate,fixtureCourierCents,pickupContact} from './commerceData.js';
 import {formatCents} from '../../numberFormat.js';
 import './checkout-fulfillment.css';
 
@@ -15,7 +18,6 @@ const tabs=[{value:'delivery',label:'Доставка на адрес'},{value:'
 const addressKeys=['country','city','address','postal'];
 const addressFields=address=>Object.fromEntries(addressKeys.map(key=>[key,address[key]]));
 const splitAddress=value=>(value||'').split(/,\s*кв(?:артира)?\.?\s*/i,2);
-const addressText=(street,apartment)=>apartment?`${street}, кв. ${apartment}`:street;
 const normalizeSearch=value=>value.trim().toLocaleLowerCase('ru-RU').replace(/[^а-яёa-z0-9]+/g,' ');
 
 function manualAddress(value,draft){
@@ -65,10 +67,11 @@ export function DeliverySchedule({draft,update,errors,slotRegion,pending,onDateC
   if(onDateChange)onDateChange(value,commit);
   else commit();
  };
- const options=quick.map(day=>{
-  const [weekday,label]=deliveryDateLabel(day.key).split(', ');
-  return {value:day.key,label:label||weekday,detail:label?weekday:undefined};
- });
+ const options=quick.map(day=>({
+  value:day.key,
+  label:day.date.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}),
+  detail:day.date.toLocaleDateString('ru-RU',{weekday:'short'}),
+ }));
  return <section className="checkout-schedule">
   <RadioOptions className="checkout-date-options" title="Дата доставки" name="checkout-date" value={selectedDate} items={options} onChange={chooseDay} error={errors.deliveryDate}>
    <div className="checkout-calendar-choice" data-selected={!!calendarChoice}>
@@ -171,35 +174,19 @@ function AddressEditor({ui,draft,onSave,onClose}){
  </section>;
 }
 
-const pickupFilters=[{value:'all',label:'Все'},{value:'today',label:'Сегодня'},{value:'tomorrow',label:'Завтра'}];
-const showroomMetadata={
- 'Москва · ул. Садовая, 5':{label:'Шоу-рум на Садовой',ready:'tomorrow'},
- 'Москва · просп. Мира, 48':{label:'Шоу-рум на проспекте Мира',ready:'today'},
-};
-const showroomFixtures=exampleShowrooms.map(value=>{
- const [city,address]=value.split(' · ');
- return {value,city,address,...showroomMetadata[value]};
-});
-const matchesShowroom=(item,filter)=>filter==='all'||filter===item.ready;
-const citiesByCountry={
- Россия:['Москва','Екатеринбург'],
- Казахстан:['Алматы','Астана'],
- Германия:['Берлин'],США:['Нью-Йорк'],Армения:['Ереван'],Грузия:['Тбилиси'],
-};
-
-const checkoutPlaces=profileCountries.flatMap(country=>citiesByCountry[country].map(city=>({country,city})));
-
 export function CheckoutRegion({Shared,db,draft,onApply,disabled=false}){
  const [regionOpen,setRegionOpen]=useState(false);
+ const checkoutPlaces=checkoutShowrooms;
  const places=draft.country&&draft.city&&!checkoutPlaces.some(place=>place.country===draft.country&&place.city===draft.city)
   ?[...checkoutPlaces,{country:draft.country,city:draft.city}]
   :checkoutPlaces;
  return <>
+  <div className="checkout-country"><span>Страна: <strong>{draft.country||'Не выбрана'}</strong></span>
   <Shared.Button group={db.components.find(component=>component.name==='Boris / Button')} choice={{Tone:'Soft',Size:'40'}}
    disabled={disabled} ariaExpanded={regionOpen}
-   label={draft.city||'Выбрать город'} ariaLabel={draft.city?'Изменить город получения: '+draft.city:'Выбрать город получения'}
-   onClick={event=>{event.currentTarget.focus({preventScroll:true});setRegionOpen(true);}}/>
-  {regionOpen&&<GeographyPicker {...{Shared,db,places}} title="Город получения" value={draft}
+   label={draft.country?'Другая страна':'Выбрать страну'}
+   onClick={event=>{event.currentTarget.focus({preventScroll:true});setRegionOpen(true);}}/></div>
+  {regionOpen&&<GeographyPicker {...{Shared,db,places}} title="Страна и город получения" value={draft}
    onSelect={onApply} onClose={()=>setRegionOpen(false)}/>}
  </>;
 }
@@ -210,25 +197,29 @@ export function changeCheckoutRegion(draft,country,city){
   addressDetails:null,showroom:'',deliveryDate:'',deliverySlot:'',regionEdited:true};
 }
 
-function ShowroomOptions({draft,update,error}) {
- const [filter,setFilter]=useState('all');
- useEffect(()=>setFilter('all'),[draft.country,draft.city]);
- const {country,city}=draft;
- const inCity=country==='Россия'?showroomFixtures.filter(item=>item.city===city):[];
- const options=inCity.filter(item=>matchesShowroom(item,filter));
- const selected=options.find(item=>item.value===draft.showroom);
- const choose=value=>update('showroom',value);
- const changeFilter=value=>{setFilter(value);if(selected&&!matchesShowroom(selected,value))choose('');};
- const readiness=item=>pickupFilters.find(option=>option.value===item.ready)?.label||(item.ready==='later'?'Позже':undefined);
+function ShowroomOptions({ui,draft,update,error}){
+ const [map,setMap]=useState(false);
+ const [now]=useState(Date.now);
+ const [cityQuery,setCityQuery]=useState('');
+ const camera=useRef(null);
+ const places=useMemo(()=>checkoutShowrooms.filter(place=>place.country===draft.country).sort((a,b)=>a.city.localeCompare(b.city,'ru')||a.name.localeCompare(b.name,'ru')),[draft.country]);
+ const options=useMemo(()=>places.filter(place=>place.city.toLocaleLowerCase('ru').includes(cityQuery.trim().toLocaleLowerCase('ru'))),[places,cityQuery]);
+ useEffect(()=>{setCityQuery('');setMap(false);},[draft.country]);
+ const selected=places.find(place=>place.value===draft.showroom);
+ if(!places.length)return <EmptyState className="checkout-showroom-empty" role="status" illustration="locations" titleAs="h3"
+  title={draft.country?'В этой стране пока нет шоу-румов':'Выберите страну получения'}
+  description={draft.country?'Выберите доставку на адрес или укажите другую страну.':'Укажите страну, чтобы увидеть доступные шоу-румы.'}/>;
  return <div className="checkout-showrooms">
-  {inCity.length?<>
-   <RadioOptions title="Когда забрать" name="checkout-pickup-filter" items={pickupFilters} value={filter}
-    className="checkout-pickup-filter" onChange={changeFilter}/>
-   {options.length?<RadioOptions className="checkout-showroom-options" title="Шоу-рум"
-    name="checkout-showroom" value={selected?.value} items={options.map(item=>({...item,detail:readiness(item)}))} onChange={choose} error={error}/>
-    :<p className="checkout-options-empty" role="status">Нет шоу-румов по этим условиям. Измените фильтр.</p>}
-  </>:<p className="checkout-options-empty" role="status">{draft.city?'В этом городе нет шоу-румов.':'Выберите город, чтобы увидеть шоу-румы.'}</p>}
-  {error&&!options.length&&<p className="profile-error" role="alert">{error}</p>}
+  <div className="checkout-showroom-heading"><h3>Шоу-румы</h3><Button {...ui} size="40" label={map?'Списком':'На карте'} onClick={()=>setMap(value=>!value)}/></div>
+  {places.length>5&&<Field {...ui} label="Поиск по городу" value={cityQuery} onChange={setCityQuery}/>}
+  {map&&options.length>0&&<div className="checkout-showroom-map"><LocationMap items={options} selected={selected?.id} camera={camera} now={now} onSelect={id=>{const place=options.find(item=>item.id===id);if(place)update('showroom',place.value);}}/></div>}
+  {options.length?<RadioOptions title="Выберите шоу-рум" className="checkout-showroom-options" name="checkout-showroom" value={draft.showroom} onChange={value=>update('showroom',value)} items={options.map(place=>({value:place.value,label:place.name,address:place.address,detail:hours(place,now).status}))} error={error}/>:<EmptyState className="checkout-showroom-empty" role="status" illustration="search" titleAs="h3" title="Шоу-румы не найдены" description="Попробуйте другой город."/>}
+  {selected&&<div className="checkout-showroom-details">
+   <span>Ежедневно · {selected.schedule[0][1]}:00–{selected.schedule[0][2]}:00</span>
+   {selected.contacts?.phone&&<a href={'tel:'+selected.contacts.phone.replace(/[^+0-9]/g,'')}>{selected.contacts.phone}</a>}
+   <a href={'https://www.google.com/maps/dir/?api=1&destination='+selected.point.join(',')} target="_blank" rel="noreferrer">Маршрут</a>
+   <p>{selected.storageDays>0?'Срок хранения после готовности — '+selected.storageDays+' дн.':'Срок хранения пока не указан.'}</p>
+  </div>}
  </div>;
 }
 
@@ -238,12 +229,12 @@ export function FulfillmentDetails({details}){
 
 export default function CheckoutFulfillment({Shared,db,draft,setDraft,update,errors,setErrors,available,hideRegion,showPrice,onLoadingChange}){
  const id=useId(),ui={Shared,db};
- const [addresses,setAddresses]=useState(savedAddresses);
+ const [addresses,setAddresses]=useState(()=>savedAddresses(draft.reviewAddressBook?checkoutExampleAddresses:undefined));
  const [adding,setAdding]=useState(false),[addressError,setAddressError]=useState('');
  const currentAddress=draft.address?deliveryAddress(draft):'';
  const sameAddress=address=>address.replace(/, д\. (?=\d)/g,', ');
  const selectedAddress=addresses.find(a=>sameAddress(addressLine(a))===sameAddress(currentAddress));
- const entries=addresses.map(a=>({label:[a.city,addressText(a.street,a.apartment)].join(', '),address:a}));
+ const entries=addresses.filter(a=>a.country===draft.country&&a.city===draft.city).map(a=>({label:[a.city,addressText(a.street,a.apartment)].join(', '),address:a}));
  if(currentAddress&&!selectedAddress)entries.unshift({label:[draft.city,draft.address].filter(Boolean).join(', '),address:null});
  const options=entries.map(({label,address})=>entries.filter(item=>item.label===label).length>1?(address?addressLine(address):currentAddress):label);
  const currentLabel=currentAddress?options[entries.findIndex(item=>item.address===(selectedAddress??null))]:'';
@@ -328,7 +319,7 @@ export default function CheckoutFulfillment({Shared,db,draft,setDraft,update,err
      }} onClose={()=>finishAddress(null,!adding&&!!currentAddress)}/>}
     {addressError&&<p className="profile-error" role="alert">{addressError}</p>}
    </section>
-   {available?(pickup?<ShowroomOptions draft={draft} update={update} error={errors.showroom}/>:draft.address&&draft.addressMode!=='edit'?<>
+   {available?(pickup?<ShowroomOptions ui={ui} draft={draft} update={update} error={errors.showroom}/>:draft.address&&draft.addressMode!=='edit'?<>
     <div className="checkout-courier">
      <div className="checkout-courier-info"><strong>Доставка курьером</strong><span>{estimate}</span></div>
      {errors.deliveryRate&&<p className="profile-error" role="alert">{errors.deliveryRate}</p>}
@@ -339,7 +330,7 @@ export default function CheckoutFulfillment({Shared,db,draft,setDraft,update,err
     <p className="checkout-caption" role={retried?'alert':'status'} key={retried?'retry':'initial'}>{pickup?'Не удалось загрузить шоу-румы.':'Не удалось загрузить варианты доставки.'}{retried&&' Попробуйте позже.'}</p>
     <Button {...ui} label="Повторить" size="40" onClick={()=>setRetried(true)}/>
    </div>}
-   {available&&<CheckoutPhysicalReceiver {...ui} {...{draft,update,errors}}/>}
+   {available&&(!pickup||draft.showroom)&&<CheckoutPhysicalReceiver {...ui} {...{draft,update,errors}}/>}
   </FulfillmentRegion>
  </div>;
 }
@@ -347,6 +338,21 @@ export default function CheckoutFulfillment({Shared,db,draft,setDraft,update,err
 export function CheckoutPhysicalReceiver({Shared,db,draft,update,errors}){
  const ui={Shared,db},prefix=draft.fulfillment==='showroom'?'pickup':'delivery';
  const other=!!draft[prefix+'Other'];
+ if(prefix==='pickup'){
+  const contact=pickupContact(draft);
+  const change=(key,value)=>{
+   if(!other&&!draft.forOther){
+    if(key==='pickupName')update('pickupPhone',contact.phone);
+    else update('pickupName',contact.name);
+    update('pickupOther',true);
+   }
+   update(key,value);
+  };
+  return <section className="checkout-physical-recipient" aria-label="Кто заберёт"><h3>Кто заберёт</h3><div className="checkout-fields">
+   <Field {...ui} label="Имя и фамилия получателя" value={contact.name} onChange={value=>change('pickupName',value)} error={errors.pickupName}/>
+   <Field {...ui} type="Phone" label="Телефон получателя" value={contact.phone} onChange={value=>change('pickupPhone',value)} error={errors.pickupPhone}/>
+  </div></section>;
+ }
  return <section className="checkout-physical-recipient" aria-label="Получатель заказа">
   {!draft.forOther&&<div className="checkout-check checkout-switch checkout-switch-panel" onClick={event=>{if(!event.target.closest('button'))update(prefix+'Other',!other);}}>
    <div className="checkout-switch-copy"><span>Получит другой человек</span></div>

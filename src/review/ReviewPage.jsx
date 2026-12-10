@@ -139,7 +139,7 @@ function ScreenPreview({url, title, device, selectedTab, onFrameLoad, fitHeight 
 
 export function PublicReviewPage(){
   const scope = new URLSearchParams(location.search).get('scope');
-  return selection().flow === 'continuous' ? <ContinuousReview ScreenPreview={ScreenPreview} scope={['cabinet','marketplace'].includes(scope) ? scope : undefined}/> : <TaskReviewPage/>;
+  return selection().flow === 'continuous' ? <ContinuousReview ScreenPreview={ScreenPreview} scope={['cabinet','marketplace','marketplace-irina'].includes(scope) ? scope : undefined}/> : <TaskReviewPage/>;
 }
 
 function TaskReviewPage(){

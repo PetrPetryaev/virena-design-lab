@@ -68,7 +68,7 @@ try{
  await right.getByRole('heading',{name:'Ваш заказ'}).waitFor();
 
  await tab('Аккаунт').click();
- await right.getByRole('tab',{name:'На другой аккаунт'}).click();
+ await right.getByRole('tab',{name:'Другой аккаунт'}).click();
  await right.getByRole('textbox',{name:'ID ячейки получателя'}).fill('VR-100081');
  await right.getByRole('radio',{name:/anna\.volkova/}).click();
  await button(right,'Подтвердить аккаунт').click();

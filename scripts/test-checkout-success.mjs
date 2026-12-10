@@ -34,7 +34,7 @@ try{
  await page.reload();
  await page.getByText('Заказ № '+first,{exact:true}).waitFor();
  await page.getByRole('heading',{name:'Оплата прошла'}).waitFor();
- await page.getByText('Онлайн-продукты · доставка не нужна',{exact:true}).waitFor();
+ await page.getByText('Программное обеспечение · доставка не нужна',{exact:true}).waitFor();
  await page.getByRole('heading',{name:'Аккаунт получателя'}).waitFor();
  const firstTotal=await page.locator('.checkout-subtotal dd').innerText();
  assert.ok(await page.locator('.checkout-success-products li img').count()>0);

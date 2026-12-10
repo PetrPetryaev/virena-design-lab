@@ -1,3 +1,4 @@
+import {checkoutShowrooms as offices} from './showroomDirectory.js';
 import CatalogSwitch from '../ds/CatalogSwitch.jsx';
 import {CopyButton} from '../ds/CopyAction.jsx';
 import {shareIcon, shareLink} from '../ds/linkActions.js';
@@ -81,25 +82,6 @@ const contactsById={
  'moscow-service':{email:'service@example.com'},
 };
 const asPlace=([id,name,country,city,address,point,timezone,opens,closes,photo,schedule=[[7,opens,closes]]])=>({id,name,country,city,address,point,timezone,photo,schedule,contacts:contactsById[id]});
-// These sample offices offer both sales and service at the same address.
-const europeanOffices=[
- ["austria", "Австрия", "Вена", "Kärntner Straße 12", [48.2058, 16.3716], "Europe/Vienna", "office-1"],
- ["czechia", "Чехия", "Прага", "Národní 18", [50.0814, 14.4174], "Europe/Prague", "office-2"],
- ["estonia", "Эстония", "Таллин", "Pärnu maantee 10", [59.4334, 24.7471], "Europe/Tallinn", "office-3"],
- ["latvia", "Латвия", "Рига", "Brīvības iela 42", [56.9542, 24.117], "Europe/Riga", "office-4"],
- ["finland", "Финляндия", "Хельсинки", "Aleksanterinkatu 21", [60.1685, 24.945], "Europe/Helsinki", "office-5"],
- ["germany-berlin", "Германия", "Берлин", "Friedrichstraße 68", [52.5129, 13.389], "Europe/Berlin", "office-6"],
- ["germany-hamburg", "Германия", "Гамбург", "Neuer Wall 18", [53.552, 9.991], "Europe/Berlin", "office-7"],
- ["france-paris", "Франция", "Париж", "Rue de Rivoli 92", [48.8592, 2.3475], "Europe/Paris", "office-8"],
- ["france-lyon", "Франция", "Лион", "Rue de la République 30", [45.7628, 4.8358], "Europe/Paris", "office-9"],
- ["france-lille", "Франция", "Лилль", "Rue Nationale 24", [50.636, 3.0605], "Europe/Paris", "office-1"],
- ["italy-rome", "Италия", "Рим", "Via del Corso 85", [41.9065, 12.479], "Europe/Rome", "office-2"],
- ["italy-milan", "Италия", "Милан", "Via Torino 20", [45.4626, 9.1858], "Europe/Rome", "office-3"],
- ["italy-turin", "Италия", "Турин", "Via Roma 34", [45.0686, 7.6825], "Europe/Rome", "office-4"],
-];
-const offices=europeanOffices.map(([id,country,city,address,point,timezone,photo])=>({
- ...asPlace(['showroom-'+id,'Шоу-рум · '+city,country,city,address,point,timezone,10,19,photo]),hasService:true
-}));
 const allPlaces=[...showrooms.map(asPlace),...offices,...serviceCenters.map(row=>({...asPlace(row),hasService:true,serviceOnly:true}))];
 const servicePlaces=allPlaces.filter(place=>place.hasService);
 const cityCountries=new Map(allPlaces.map(place=>[place.city,place.country]));
@@ -119,7 +101,7 @@ function PlacePhoto({place}){
 
 const dayNames=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
 const weekdays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
-function hours(place,now){
+export function hours(place,now){
  const parts=new Intl.DateTimeFormat('en-GB',{timeZone:place.timezone,weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now);
  const {weekday,hour,minute}=Object.fromEntries(parts.map(({type,value})=>[type,value]));
  const today=weekdays.indexOf(weekday);
@@ -192,7 +174,7 @@ function PlaceDetails({place,now,ui,notify}){
  </>;
 }
 
-function LocationMap({items,selected,onSelect,service,narrow,camera,focusRequest,now}){
+export function LocationMap({items,selected,onSelect,service,narrow,camera,focusRequest,now}){
  const surface=useRef(null),map=useRef(null),select=useRef(onSelect);
  const [tilesUnavailable,setTilesUnavailable]=useState(false);
  function setOverview(instance){

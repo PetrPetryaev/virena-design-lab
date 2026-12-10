@@ -10,7 +10,7 @@ try {
   try{
    await page.goto(base+fixture);
    const buyer=page.locator('.checkout-buyer-panel'),payer=buyer.locator('.checkout-payer-options');
-   const self=buyer.getByRole('tab',{name:'Себе',exact:true}),other=buyer.getByRole('tab',{name:'На другой аккаунт',exact:true});
+   const self=buyer.getByRole('tab',{name:'Себе',exact:true}),other=buyer.getByRole('tab',{name:'Другой аккаунт',exact:true});
    const input=buyer.getByRole('textbox',{name:'ID ячейки получателя'});
    const pending=buyer.getByRole('status',{name:'Ищем ячейку'});
    const field=buyer.locator('.checkout-recipient-lookup .real-field');

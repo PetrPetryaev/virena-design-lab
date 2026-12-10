@@ -1,5 +1,5 @@
 import {useSyncExternalStore} from 'react';
-import {ownedOrderCells} from './commerceData.js';
+import {currentCellId,ownedOrderCells} from './commerceData.js';
 
 export const trianglePositions = ['Основная', 'Слева', 'Справа'];
 export const triangleStates = {
@@ -104,17 +104,18 @@ export function configureTriangle(nextScenario='ready',nextRun=''){
  run=normalizedRun;
  slots=getTriangleSlots(normalized);
  const saved=readSelection();
+ if(saved?.placementById)saved.placementById=Object.fromEntries(Object.entries(saved.placementById).map(([id,side])=>[currentCellId(id),side]));
  placementById=Object.fromEntries(owned.filter(cell=>['L','R'].includes(saved?.placementById?.[cell.id])).map(cell=>[cell.id,saved.placementById[cell.id]]));
  if(Array.isArray(saved?.opened)){
   slots=slots.map((slot,index)=>{
    if(index===0||slot.id||slot.unavailable) return slot;
-   const cell=saved.opened.find(cell=>cell?.id===owned[index].id);
+   const cell=saved.opened.find(cell=>currentCellId(cell?.id)===owned[index].id);
    if(!cell||typeof cell.login!=='string'||triangleLoginError(cell.login,slots)||!['partner','registered','client'].includes(cell.state)) return slot;
    return newLowerCell(index,cell.login,cell.state);
   });
  }
  clearTimeout(noticeTimer);
- publish(slots.find(slot=>slot.id&&slot.id===saved?.activeId)||slots[0]);
+ publish(slots.find(slot=>slot.id&&slot.id===currentCellId(saved?.activeId))||slots[0]);
 }
 
 export function placementForCell(snapshot,cell){

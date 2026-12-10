@@ -51,8 +51,7 @@ export default function StoreAccountAddresses({Shared,db,scenario}){
  const [deleting,setDeleting]=useState(null);
  const [errors,setErrors]=useState({});
  const [notice,setNotice]=useState('');
- const timer=useRef(null),form=useRef(null);
- useEffect(()=>{if(editing)form.current?.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});},[!!editing]);
+ const timer=useRef(null);
  const notify=message=>{clearTimeout(timer.current);setNotice(message);timer.current=setTimeout(()=>setNotice(''),4000);};
  useEffect(()=>()=>clearTimeout(timer.current),[]);
  function commit(next){
@@ -67,16 +66,15 @@ export default function StoreAccountAddresses({Shared,db,scenario}){
  const open=value=>{setErrors({});setEditing(value);};
 
  return <section className="profile store-addresses">
-  <ProfileCard title="Адреса доставки" description="Сохраняйте адреса, чтобы быстрее оформлять заказы">
+  <ProfileCard title={editing?(editing.id?'Изменить адрес':'Добавить адрес'):'Адреса доставки'} description={editing?undefined:'Сохраняйте адреса, чтобы быстрее оформлять заказы'}>
   {notice&&createPortal(<div className="auth-toast" role="status">{notice}</div>,document.body)}
-  {addresses.length>=10&&<p className="store-addresses-limit" role="status">Можно сохранить до 10 адресов</p>}
-  {addresses.length?<div className="profile-requisite-list">{addresses.map(a=><article className="profile-successor-card store-address-card" key={a.id}>
+  {!editing&&addresses.length>=10&&<p className="store-addresses-limit" role="status">Можно сохранить до 10 адресов</p>}
+  {!editing&&(addresses.length?<div className="profile-requisite-list">{addresses.map(a=><article className="profile-successor-card store-address-card" key={a.id}>
    <div className="store-address-card-head"><div className="store-address-title"><h3>{a.recipient}</h3>{a.primary&&<Shared.Status tone="Info" label="По умолчанию"/>}</div><ActionDropdown {...ui} label={`Действия с адресом ${addressLine(a)}`} items={[
     {label:'Изменить',onClick:()=>open({...a})},!a.primary&&{label:'Сделать основным',onClick:()=>commit(addresses.map(item=>({...item,primary:item.id===a.id})))},{label:'Удалить',onClick:()=>setDeleting(a)},
    ]}/></div><p>{addressLine(a)}</p><p className="store-address-phone">{a.phone}</p>{a.comment&&<p className="store-address-comment">{a.comment}</p>}
-  </article>)}<div className="profile-card-actions"><CabinetButton {...ui} label="Добавить адрес" disabled={addresses.length>=10||!!editing} onClick={()=>open({...empty})}/></div></div>:<EmptyState className="profile-empty store-addresses-empty" illustration="locations" title="Адресов пока нет" titleAs="h3" description="Добавьте адрес, чтобы быстрее оформлять заказы"><CabinetButton {...ui} tone="Primary" label="Добавить адрес" disabled={!!editing} onClick={()=>open({...empty})}/></EmptyState>}
-  {editing&&<section ref={form} className="store-address-editor" aria-label={editing.id?'Изменить адрес':'Добавить адрес'}>
-   <h3>{editing.id?'Изменить адрес':'Добавить адрес'}</h3>
+  </article>)}<div className="profile-card-actions"><CabinetButton {...ui} label="Добавить адрес" disabled={addresses.length>=10} onClick={()=>open({...empty})}/></div></div>:<EmptyState className="profile-empty store-addresses-empty" illustration="locations" title="Адресов пока нет" titleAs="h3" description="Добавьте адрес, чтобы быстрее оформлять заказы"><CabinetButton {...ui} tone="Primary" label="Добавить адрес" onClick={()=>open({...empty})}/></EmptyState>)}
+  {editing&&<section className="store-address-editor" aria-label={editing.id?'Изменить адрес':'Добавить адрес'}>
    <AddressFields {...{Shared,db,editing,setEditing,errors,setErrors}}/>
    <div className="profile-card-actions profile-form-actions"><CabinetButton {...ui} label="Отмена" onClick={()=>setEditing(null)}/><CabinetButton {...ui} tone="Primary" label="Сохранить" onClick={save}/></div>
   </section>}

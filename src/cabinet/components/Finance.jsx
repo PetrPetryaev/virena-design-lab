@@ -56,7 +56,7 @@ export default function Finance({Shared,db,placementSide,onPlacementChange,scena
  const deletionPending=profile.deletionPending??(profileScenario==='deletion-pending');
  const held=financialHoldUntil>Date.now();
  const page=view,setPage=onViewChange;
- const [funding,setFunding]=useState(null),[transfer,setTransfer]=useState(null),[unlink,setUnlink]=useState(false);
+ const [funding,setFunding]=useState(()=>intent==='top-up'?'':null),[transfer,setTransfer]=useState(null),[unlink,setUnlink]=useState(false);
  const fundingCents=parseAmount(funding??'');
  const card=scenario==='account-history'&&!session.cardUnlinked?'•••• 1234':'';
  const transferLock=useRef(false);
@@ -223,7 +223,7 @@ export default function Finance({Shared,db,placementSide,onPlacementChange,scena
  };
  return <section className="profile genealogy finances" data-account-state={member} aria-label="Финансы">
  {blocked||inactive?<Card title="Счета" className="fd-card">{accounts}</Card>:<>
- {banner&&<div className="overview overview-comparison inv-shared-banner" data-layout="literal"><BannerCard member={member} title={banner.title} description={banner.description} surface="white" attention icon={banner.statusIcon??(inactive?<Shared.Icon name="user-cross-linear"/>:icon(banner.icon||'wallet'))} action={<div className="finance-actions">{banner.label&&<Button Shared={Shared} db={db} label={banner.label} tone="White" onClick={banner.action}/>} {banner.dismiss&&<Button Shared={Shared} db={db} label="Скрыть напоминание на 7 дней" icon="Cross" tone="Ghost" size="40" onClick={hideReminder}/>}</div>}/></div>}
+ {banner&&<div className="overview overview-comparison inv-shared-banner" data-layout="literal"><BannerCard member={member} title={banner.title} description={banner.description} surface="white" attention icon={banner.statusIcon??(inactive?<Shared.Icon name={ownerActivity.deactivated.icon}/>:icon(banner.icon||'wallet'))} action={<div className="finance-actions">{banner.label&&<Button Shared={Shared} db={db} label={banner.label} tone="White" onClick={banner.action}/>} {banner.dismiss&&<Button Shared={Shared} db={db} label="Скрыть напоминание на 7 дней" icon="Cross" tone="Ghost" size="40" onClick={hideReminder}/>}</div>}/></div>}
 
  <div id="finance-page-content">
  <div className="finance-page-panel" data-finance-type="unified" hidden={page!=='overview'}>

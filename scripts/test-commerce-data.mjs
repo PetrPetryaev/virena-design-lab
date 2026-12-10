@@ -1,3 +1,5 @@
+import {profileInitialData} from '../src/cabinet/components/profileData.js';
+import {demoPrices,linePoints,formatPoints} from '../src/storePrices.js';
 import assert from 'node:assert/strict';
 import {changeQuantity,goodsTotal,checkoutErrors,checkoutPayerCell,checkoutQuote,createDemoOrder,deliveryDates,deliveryMapAddress,emptyCheckout,exampleDeliverySlots,exampleShowrooms,fulfillmentDetails} from '../src/cabinet/components/commerceData.js';
 
@@ -26,28 +28,33 @@ assert.equal(legacyDisabled.useBonus,false);
 assert.equal(emptyCheckout().saveCard,false);
 assert.equal(emptyCheckout().payment,'');
 assert.equal(checkoutErrors(emptyCheckout(),false,'payment').payment,'Выберите способ оплаты');
-assert.equal(emptyCheckout().payerCell,'VR-100024');
-assert.equal(checkoutPayerCell({payerCell:''}).id,'VR-100024');
-assert.equal(checkoutPayerCell({payerCell:'VR-100081'}),undefined);
+assert.equal(emptyCheckout().payerCell,'');
+assert.equal(emptyCheckout().recipientChosen,false);
+assert.equal(checkoutPayerCell(emptyCheckout(),'cells-three'),undefined);
+assert.equal(checkoutPayerCell({payerCell:''}).id,'3000115');
+assert.equal(checkoutPayerCell({payerCell:''},'cells-two'),undefined);
+assert.equal(checkoutPayerCell({payerCell:'3000115'}).id,'3000115');
+assert.equal(checkoutPayerCell({payerCell:'3000098'}).id,'3000115');
+assert.equal(checkoutPayerCell({payerCell:'3000098'},'cells-two'),undefined);
 assert.deepEqual(checkoutQuote(lines,products,{...draft,useBonus:true,bonusAmount:undefined}),{
- goodsCents:2900,physical:false,deliveryCents:0,taxCents:483,bonusCapCents:1208,bonusCents:1208,payableCents:1692,
+ goodsCents:2900,physical:false,deliveryCents:0,taxCents:0,bonusCapCents:1450,bonusCents:1450,payableCents:1450,
 });
-for(const [bonusAmount,expected] of [['',0],['0',0],['10,25',1025],['100',1208],['-2',0],['1.234',0]]){
+for(const [bonusAmount,expected] of [['',0],['0',0],['10,25',1025],['100',1450],['-2',0],['1.234',0]]){
  assert.equal(checkoutQuote(lines,products,{...draft,useBonus:true,bonusAmount}).bonusCents,expected);
 }
 assert.equal(createDemoOrder(lines,products,{...draft,useBonus:true,bonusAmount:''},'ZERO').paymentChoice,'external');
-const physicalProducts=[{id:'expert',price:690,category:'device'}];
+const physicalProducts=[{id:'expert',price:demoPrices.expert,category:'device'}];
 const physicalLines=[{productId:'expert',quantity:1}];
 const courierQuote=checkoutQuote(physicalLines,physicalProducts,{...draft,useBonus:true,bonusAmount:undefined});
 assert.equal(courierQuote.deliveryCents,990);
-assert.equal(courierQuote.taxCents,11500);
+assert.equal(courierQuote.taxCents,0);
 assert.equal(courierQuote.bonusCents,2500);
-assert.equal(courierQuote.payableCents,67490);
-assert.equal(checkoutQuote(physicalLines,physicalProducts,{...draft,fulfillment:'showroom'}).payableCents,69000);
+assert.equal(courierQuote.payableCents,178490);
+assert.equal(checkoutQuote(physicalLines,physicalProducts,{...draft,fulfillment:'showroom'}).payableCents,180000);
 const courierOrder=createDemoOrder(physicalLines,physicalProducts,{...draft,useBonus:true,bonusAmount:undefined},'COURIER');
 assert.deepEqual(courierOrder.quote,courierQuote);
 assert.equal(courierOrder.taxCents,0);
-assert.equal(courierOrder.includedTaxCents,11500);
+assert.equal(courierOrder.includedTaxCents,0);
 const addressDetails={entrance:'2',floor:'4',comment:'Уточнить при звонке'};
 assert.deepEqual(createDemoOrder(physicalLines,physicalProducts,{...draft,addressDetails},'ADDRESS').delivery.addressDetails,addressDetails);
 assert.equal(createDemoOrder(physicalLines,physicalProducts,{...draft,addressDetails,fulfillment:'showroom'},'PICKUP').delivery.addressDetails,undefined);
@@ -61,7 +68,7 @@ assert.ok(checkoutErrors({...selected,deliverySlot:'00:00'},true,'delivery',frid
 assert.ok(checkoutErrors({...selected,deliveryOther:true},true,'delivery',friday).deliveryName);
 const pickup={...selected,fulfillment:'showroom',showroom:exampleShowrooms[0],deliveryOther:true,deliveryName:'Другой адресат',deliveryPhone:'+7 999 555 22 33'};
 assert.deepEqual(checkoutErrors(pickup,true,'all',friday),{});
-assert.deepEqual(fulfillmentDetails(pickup),{pickup:true,method:'Самовывоз',address:exampleShowrooms[0],schedule:'',name:draft.recipient,phone:''});
+assert.deepEqual(fulfillmentDetails(pickup),{pickup:true,method:'Самовывоз',address:exampleShowrooms[0],schedule:'',name:draft.recipient,phone:profileInitialData.contacts.phone});
 assert.ok(checkoutErrors({...pickup,pickupOther:true,pickupName:'Анна'},true,'all',friday).pickupPhone);
 assert.ok(checkoutErrors({...selected,deliveryOther:true,deliveryName:'Анна',deliveryPhone:'+7999999999999999999'},true,'all',friday).deliveryPhone);
 assert.equal(deliveryMapAddress({country:'Россия',city:'Москва',address:'Тестовая улица, 5 кв. 8',postal:'123456'}),'Россия, Москва, Тестовая улица, 5');
@@ -75,3 +82,9 @@ assert.equal(checkoutQuote([topUp],topUpCatalog,draft).physical,false);
 assert.equal(createDemoOrder([topUp],topUpCatalog,draft,'order').items[0].unitCents,5240);
 assert.deepEqual(changeQuantity([topUp],'pulse-topup',2),[topUp]);
 assert.equal(changeQuantity([],'a-scan',3)[0].quantity,1);
+
+assert.equal(linePoints({productId:'a-scan'}),55);
+assert.equal(linePoints({productId:'activity'}),null);
+assert.equal(formatPoints(linePoints({productId:'water'})),'82,5 балла');
+assert.equal(linePoints({productId:'bio-life',quantity:2})+linePoints({productId:'pulse-topup',unitCents:1000}),22.5);
+assert.equal(linePoints({productId:'nutrition-duo'}),linePoints({productId:'bio-life'})+linePoints({productId:'more-life'}));

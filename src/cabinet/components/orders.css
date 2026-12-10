@@ -52,7 +52,17 @@
 
 .order-drawer .order-detail-bottom { gap: var(--tree-xl); }
 
-.order-drawer .order-fulfillment dt { color: var(--lab-ink); font-weight: 600; }
+/* Use the same reading order and amount hierarchy in every order drawer. */
+.order-drawer .order-detail { font-size:var(--type-body); line-height:var(--profile-px-20); }
+.order-drawer .order-detail h3 { font-size:var(--type-heading); line-height:var(--profile-px-24); margin:0; }
+.order-drawer .order-detail dl { margin-block-start:var(--tree-sm); }
+.order-drawer .order-fulfillment h3 + p { margin-block-start:var(--tree-sm); }
+.order-drawer .order-detail :is(.order-product-copy p,.order-product-copy>small,.order-line-price>span) {
+ font-size:var(--type-body);
+ line-height:var(--profile-px-20);
+}
+.order-drawer .order-tags:empty { display:none; }
+.order-drawer .order-detail .order-total { font-size:var(--type-title); line-height:var(--profile-px-28); }
 .order-drawer .order-fulfillment dd { white-space: nowrap; }
 .order-drawer .order-actions > * { flex: 0 1 auto; max-width: 100%; }
 .order-drawer .order-modal-meta { gap: 8px; margin: 4px 0 0; }

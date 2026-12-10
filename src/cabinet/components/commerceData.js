@@ -1,3 +1,4 @@
+import {checkoutShowrooms} from '../showroomDirectory.js';
 import {linePoints} from '../../storePrices.js';
 import {validatePhoneNumber} from '../../phone-utils.js';
 import {profileAccountBalances} from './profileAccountBalances.js';
@@ -8,20 +9,23 @@ export const profileDelivery=(location=profileInitialData.personal)=>{
  return {recipient:location?firstName+' '+lastName:'',country:location?.country||'',city:location?.city||'',
   address:location?.address||'',postal:location?.postalCode||''};
 };
-export const emptyCheckout=location=>({forOther:false,account:'',payerCell:orderCell().id,recipientCell:null,fulfillment:'delivery',showroom:'',deliveryRate:exampleDeliveryRates[0],deliveryDate:'',deliverySlot:'',deliveryOther:false,deliveryName:'',deliveryPhone:'',pickupOther:false,pickupName:'',pickupPhone:'',...profileDelivery(location),addressMode:'profile',payment:'',bonusAmount:'',useBonus:false,saveCard:false});
-export const orderCell=()=>{const p=profileInitialData.personal;return {id:p.partnerId,name:p.firstName+' '+p.lastName,login:p.login};};
+export const emptyCheckout=location=>({recipientChosen:false,forOther:false,account:'',payerCell:'',recipientCell:null,fulfillment:'delivery',showroom:'',deliveryRate:exampleDeliveryRates[0],deliveryDate:'',deliverySlot:'',deliveryOther:false,deliveryName:'',deliveryPhone:'',pickupOther:false,pickupName:'',pickupPhone:'',...profileDelivery(location),addressMode:'profile',payment:'',bonusAmount:'',useBonus:false,saveCard:false});
+const previousCellIds={'VR-100024':'3000115','VR-100025':'3000123','VR-100026':'3000124','VR-100081':'3000098'};
+export const currentCellId=id=>previousCellIds[id]??id;
+export const orderCell=()=>{const p=profileInitialData.personal;return {id:'3000115',name:p.firstName+' '+p.lastName,login:p.login};};
 export function ownedOrderCells(scenario,guestAccount){
  if(guestAccount)return [{...guestAccount,position:'Основная'}];
  const main={...orderCell(),position:'Основная'};
- const left={...main,id:'VR-100025',login:main.login+'l',position:'Слева'};
- const right={...main,id:'VR-100026',login:main.login+'r',position:'Справа'};
+ const left={...main,id:'3000123',login:main.login+'l',position:'Слева'};
+ const right={...main,id:'3000124',login:main.login+'r',position:'Справа'};
  return scenario==='cells-three'?[main,left,right]:scenario==='cells-two'?[main,right]:[main];
 }
 export function checkoutPayerCell(draft,scenario){
  const cells=ownedOrderCells(scenario,draft.guestAccount);
- return draft.payerCell?cells.find(cell=>cell.id===draft.payerCell):cells.length===1?cells[0]:undefined;
+ if(cells.length===1)return cells[0];
+ return cells.find(cell=>cell.id===currentCellId(draft.payerCell));
 }
-export const exampleRecipient={id:'VR-100081',login:'anna.volkova'};
+export const exampleRecipient={id:'3000098',login:'anna.volkova',name:'Анна Волкова'};
 export const exampleShowrooms=['Москва · ул. Садовая, 5','Москва · просп. Мира, 48'];
 export const exampleDeliveryRates=['Курьером · 2–4 рабочих дня'];
 export const exampleDeliverySlots=['10:00–14:00','14:00–18:00','18:00–22:00'];
@@ -49,6 +53,13 @@ export function deliveryMapAddress({country,city,address}){
  const buildingOnly=part=>part?.replace(/(?:^|\s+)(?:кв(?:артира)?|оф(?:ис)?|подъезд|этаж|apartment|apt|unit)\.?(?=\s|\d|$).*$/i,'');
  return [country,city,buildingOnly(street),buildingOnly(building),/^(?:стр(?:оение)?|корп(?:ус)?)\.?\s*\d+[а-яa-z]?$/i.test(extra||'')?extra:''].filter(Boolean).join(', ');
 }
+export function pickupContact(draft){
+ const guest=draft.guestAccount;
+ return {
+  name:draft.pickupOther||draft.forOther?draft.pickupName||'':guest?draft.recipient||'':draft.recipient||orderCell().name,
+  phone:draft.pickupOther||draft.forOther?draft.pickupPhone||'':guest?guest.phone||'':draft.pickupPhone||profileInitialData.contacts.phone,
+ };
+}
 export function fulfillmentDetails(draft){
  const pickup=draft.fulfillment==='showroom';
  const prefix=pickup?'pickup':'delivery';
@@ -58,8 +69,8 @@ export function fulfillmentDetails(draft){
   method:pickup?'Самовывоз':'Курьером',
   address:pickup?draft.showroom:deliveryAddress(draft),
   schedule:!pickup&&draft.deliveryDate&&draft.deliverySlot?`${deliveryDateLabel(draft.deliveryDate)}, ${draft.deliverySlot}`:'',
-  name:explicitReceiver?draft[prefix+'Name']?.trim():draft.guestAccount?.name||orderCell().name,
-  phone:explicitReceiver?draft[prefix+'Phone']?.trim():'',
+  name:pickup?pickupContact(draft).name:explicitReceiver?draft[prefix+'Name']?.trim():draft.guestAccount?.name||orderCell().name,
+  phone:pickup?pickupContact(draft).phone:explicitReceiver?draft[prefix+'Phone']?.trim():'',
   ...(!pickup&&draft.addressDetails?{addressDetails:draft.addressDetails}:{}),
  };
 }
@@ -72,7 +83,7 @@ export function addressErrors(draft){
 }
 export function recipientError(value,scenario){
  const id=value.trim();
- if(!/^VR-\d{6}$/.test(id))return 'Введите полный ID ячейки';
+ if(!/^\d{7}$/.test(id))return 'Введите полный ID ячейки';
  if(ownedOrderCells(scenario).some(cell=>cell.id===id)||scenario==='recipient-own')return 'Это ваша ячейка. Выберите её в заказе на себя.';
  if(id!==exampleRecipient.id)return 'Ячейка с таким ID не найдена. Проверьте ID.';
  return ({
@@ -122,9 +133,9 @@ export function checkoutQuote(lines,products,draft){
  const goodsCents=goodsTotal(lines,products);
  const physical=needsDelivery(lines,products);
  const deliveryCents=physical&&draft.fulfillment!=='showroom'?fixtureCourierCents:0;
- const taxCents=Math.round(goodsCents/6);
+ const taxCents=0;
  const bonusGoods=goodsTotal(lines.filter(line=>line.productId!=='pulse-topup'),products);
- const bonusCapCents=Math.max(0,Math.min(profileAccountBalances.bonus,Math.floor((bonusGoods-Math.round(bonusGoods/6))/2)));
+ const bonusCapCents=Math.max(0,Math.min(profileAccountBalances.bonus,Math.floor(bonusGoods/2)));
  const requested=draft.bonusAmount==null?bonusCapCents:parseBonusAmount(draft.bonusAmount);
  const bonusCents=(draft.useBonus??draft.payment==='external-bonus')?Math.min(requested,bonusCapCents):0;
  return {goodsCents,physical,deliveryCents,taxCents,bonusCapCents,bonusCents,payableCents:goodsCents+deliveryCents-bonusCents};
@@ -135,7 +146,7 @@ export function checkoutErrors(draft,physical,stage='all',now=new Date()){
  if(!physical||stage==='payment')return errors;
  const pickup=draft.fulfillment==='showroom';
  if(pickup){
-  if(!exampleShowrooms.includes(draft.showroom))errors.showroom='Выберите шоу-рум';
+  if(!checkoutShowrooms.some(place=>place.value===draft.showroom&&place.country===draft.country)&&!(exampleShowrooms.includes(draft.showroom)&&draft.country==='Россия'&&draft.city==='Москва'))errors.showroom='Выберите шоу-рум';
  }else{
   Object.assign(errors,addressErrors(draft));
   if(!exampleDeliveryRates.includes(draft.deliveryRate))errors.deliveryRate='Выберите вариант доставки';
@@ -143,9 +154,10 @@ export function checkoutErrors(draft,physical,stage='all',now=new Date()){
   if(!deliverySlotsForDate(draft.deliveryDate,now).includes(draft.deliverySlot))errors.deliverySlot='Выберите время доставки';
  }
  const prefix=pickup?'pickup':'delivery';
- if(draft.forOther||draft[prefix+'Other']){
-  if(!draft[prefix+'Name']?.trim())errors[prefix+'Name']='Укажите имя и фамилию';
-  if(!validatePhoneNumber(draft[prefix+'Phone']))errors[prefix+'Phone']='Укажите телефон получателя';
+ if(pickup||draft.forOther||draft[prefix+'Other']){
+  const contact=pickup?pickupContact(draft):{name:draft.deliveryName,phone:draft.deliveryPhone};
+  if(!contact.name?.trim())errors[prefix+'Name']='Укажите имя и фамилию';
+  if(!validatePhoneNumber(contact.phone))errors[prefix+'Phone']='Укажите телефон получателя';
  }
  return errors;
 }
@@ -159,7 +171,7 @@ export function createDemoOrder(lines,products,draft,id,quote=checkoutQuote(line
  return {id,date:new Date().toISOString(),status:'demo',demo:true,partnerLabel:'Без оплаты',receiptId:null,
  items,
  quote,recipient:draft.committedRecipient??null,deliveryCents:quote.deliveryCents,taxCents:0,includedTaxCents:quote.taxCents,bonusCents:quote.bonusCents,delivery:receiving?{recipient:receiving.name,address:receiving.address,method:receiving.method,schedule:receiving.schedule,phone:receiving.phone,...(receiving.addressDetails?{addressDetails:receiving.addressDetails}:{})}:null,
- payments:[],paymentChoice:draft.payment!=='balance'&&quote.bonusCents>0?'external-bonus':draft.payment==='external-bonus'?'external':draft.payment,useBonus:quote.bonusCents>0,saveCard:draft.payment!=='balance'&&!!draft.saveCard,unknownBV:goodsPoints(lines)==null};
+ payments:[],paymentChoice:draft.payment!=='balance'&&quote.bonusCents>0?'external-bonus':draft.payment==='external-bonus'?'external':draft.payment,useBonus:quote.bonusCents>0,saveCard:['external','external-bonus'].includes(draft.payment)&&!!draft.saveCard,unknownBV:goodsPoints(lines)==null};
 }
 
 

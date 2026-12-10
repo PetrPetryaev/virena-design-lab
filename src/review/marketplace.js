@@ -38,7 +38,13 @@ const stages=checkoutByPage('checkout').filter(state=>!payment.includes(state));
 const guest=stages.filter(state=>paramsFor(state).get('visitor')==='guest');
 const invitedShop=byPage(invitation,'shop');
 const invitedCart=byPage(invitation,'cart');
+const invitedCheckout=byPage(invitation,'checkout');
 const primaryProduct=todoStates[762];
+const orders='account-orders';
+const detail=(label,id,accountScenario)=>route(label,orders,{
+ ...(accountScenario?{accountScenario}:{}),intent:'order:'+id,
+});
+
 export const marketplaceRows=[
  ...withTask(760,'Витрина',titled(todoStates[760],['Главная для покупателя','Главная для партнёра']),[255]),
  ...withTask(736,'Витрина',invitedShop.slice(0,1)),
@@ -88,5 +94,51 @@ export const marketplaceRows=[
  ...withTask(755,'Корзина',[openAt(route('Первая покупка при построении треугольника','cart',{
   member:'partner',triangleScenario:'no-triangle-free',
  }),'cartStage','triangle')],[765]),
- ...withTask(765,'Вход и регистрация при заказе',guest.slice(0,1),[255,258]),
+ ...withTask(765,'Вход и регистрация при заказе',[
+  ...guest.slice(0,2),
+  route('Подтверждение номера по SMS','checkout',{visitor:'guest',commerceScenario:'guest-code',checkoutStage:'code'}),
+  route('Неверный код из SMS','checkout',{visitor:'guest',commerceScenario:'guest-code',checkoutStage:'code-error'}),
+  route('Телефон подтверждён · продолжение оформления','checkout',{visitor:'guest',commerceScenario:'guest-code',checkoutStage:'profile'}),
+  ...guest.slice(2).map(state=>openAt(state,'checkoutStage','register-result')),
+ ],[255,258]),
+ ...withTask(736,'Вход и регистрация при заказе',invitedCheckout,[258]),
+ ...withTask(765,'Оформление',[
+  ...stages.filter(state=>!guest.includes(state)&&!['payment','card'].includes(paramsFor(state).get('checkoutStage')))
+   .map(state=>paramsFor(state).get('commerceScenario')==='digital'
+    ?route('Покупатель цифрового товара','checkout',{commerceScenario:'payment-ready'}):state),
+ ],[255,258]),
+ ...withTask(765,'Оплата',[
+  ...stages.filter(state=>paramsFor(state).get('checkoutStage')==='payment')
+   .map(state=>paramsFor(state).get('commerceScenario')==='submit-error'?openAt(state,'checkoutStage','submit-error'):state),
+  route('Оплата с бонусного счёта','checkout',{commerceScenario:'digital',checkoutStage:'bonus'}),
+  route('Оплата банковской картой','checkout',{commerceScenario:'payment-ready',checkoutStage:'card'}),
+  ...stages.filter(state=>paramsFor(state).get('checkoutStage')==='card').map(state=>{
+   const label={
+    'payment-paid':'Оплата прошла · заказ оформлен',
+    'payment-failed':'Платёж отклонён · повтор оплаты',
+    'payment-pending':'Ожидание подтверждения оплаты',
+   }[paramsFor(state).get('commerceScenario')];
+   return label?withTitle(openAt(state,'checkoutStage','result'),label):state;
+  }),
+ ],[255,258]),
+ ...withTask(737,'Профиль и адреса',[
+  ...byPage(account,'account-data'),...byPage(account,'account-contacts'),
+  ...byPage(account,'account-security'),...byPage(account,'account-addresses'),
+ ]),
+ ...withTask(737,'Мои покупки',[
+  ...byPage(account,orders).map(state=>state.id==='gift'?withTitle(state,'Список подарочных заказов'):state),
+  route('Загрузка истории покупок',orders,{accountScenario:'loading'}),
+  detail('Частичный возврат товаров',100231),
+  detail('Отменённый заказ · подробности',100198,'cancelled'),
+  detail('Полный возврат товаров',98007),
+  detail('Неоплаченный заказ · подробности',737001,'unpaid'),
+  detail('Неоплаченный заказ больше недоступен',737002,'unpaid'),
+  route('Подтверждение удаления неоплаченного заказа',orders,{accountScenario:'unpaid',orderStage:'delete'}),
+ ]),
+ ...withTask(765,'Мои покупки',payment,[255,258,737]),
+ ...withTask(737,'Мои покупки',[
+  detail('Подарочный заказ · подробности',746001,'gift'),
+  route('Выбор адреса для подарка',orders,{accountScenario:'gift',orderStage:'address'}),
+  detail('Оплаченный заказ · подробности',100245),
+ ]),
 ];
