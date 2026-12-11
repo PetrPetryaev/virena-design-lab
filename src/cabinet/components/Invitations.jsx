@@ -200,7 +200,7 @@ export default function Invitations({photo,Shared,db,scenario='ready',member='pa
  </div>}</div>
  </>}
  {person&&<ParticipantDetails cell={{...person,name:person.displayName||person.name}} cells={treeCells} origin="invitations" photo={person.photo} notification={toast} Shared={Shared} db={db} onClose={()=>setSelected(null)} onSwipe={nextPerson} scrollResetKey={person.id} navigation={{label:'Навигация по приглашённым',previous:{label:'Предыдущий приглашённый',disabled:selectedIndex<=0,onClick:()=>nextPerson(-1)},next:{label:'Следующий приглашённый',disabled:selectedIndex<0||selectedIndex>=results.length-1,onClick:()=>nextPerson(1)}}} footer={canCopyContacts(person)&&<Button Shared={Shared} db={db} label="Скопировать контакты" onClick={()=>copy(contacts(person),'Контакты скопированы')}/>}>
- {hideDetails(person)?<>{badges(person)}<section className="drawer-section inv-detail-section"><h3>Этап</h3>{person.state==='filling'?<Facts rows={[[ 'Email',person.email ]]}/>:<p>{invitationStates[person.state]}</p>}</section></>:person.stage?<>{badges(person)}
+ {hideDetails(person)?<>{badges(person)}<section className="drawer-section inv-detail-section"><h3>Этап</h3>{person.state==='filling'?<Facts rows={[[ 'Email',person.email ]]}/>:<p>{invitationStates[person.state]}</p>}</section></>:person.stage?<>{badges(person)}{person.state==='invited'&&<p>Аккаунта ещё нет. Участник сможет зарегистрироваться по ссылке из приглашения.</p>}
  <section className="drawer-section inv-detail-section"><h3>Приглашение</h3><Facts rows={[
   ['Email',person.email],['Язык приглашения',person.language],['Спонсор',person.sponsor?.name||person.sponsor?.login||'—'],
   ['Приглашение создано',formatUserTime(person.createdAt,{dateStyle:'short'})],

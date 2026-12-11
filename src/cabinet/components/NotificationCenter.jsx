@@ -5,7 +5,7 @@ import ToolbarFilters from '../../ToolbarFilters.jsx';
 import wordmark from '../../assets/virena-logo.svg';
 import Button from './CabinetButton.jsx';
 import {ProfileCard} from '../../ds/ProfileCard.jsx';
-import NotificationChannels from './NotificationChannels.jsx';
+import NotificationChannels,{mandatoryNotificationLabels} from './NotificationChannels.jsx';
 import {ProfileSelect} from './Profile.jsx';
 import {overviewTime} from './overviewData.js';
 import {useLocale} from '../../i18n.js';
@@ -27,7 +27,6 @@ const events=[
 ];
 const types={ru:{money:'Деньги',team:'Команда',career:'Карьера',system:'Система'},en:{money:'Money',team:'Team',career:'Career',system:'System'}};
 const noticeStatuses={'Любой статус':'all','Непрочитанные':'new','Прочитанные':'read'};
-const mandatory=['Финансовые операции','Безопасность аккаунта','Окончание активности через 7 и 3 дня','Напоминания на 5-й и 7-й день после регистрации'];
 
 function readIds(){
  const fallback=[4,5,6,7,8,9,10,11];
@@ -52,7 +51,7 @@ function Channels({Shared,db,navigate}){
    <NotificationChannels {...{Shared,db}}/>
   </ProfileCard>
   <ProfileCard title="Обязательные письма" description="Эти сообщения всегда приходят на почту.">
-   <ul>{mandatory.map(label=><li key={label}>{label}</li>)}</ul>
+   <ul>{mandatoryNotificationLabels.map(label=><li key={label}>{label}</li>)}</ul>
   </ProfileCard>
   <ProfileCard title="Telegram" description="Подключите бота в настройках профиля, чтобы получать уведомления в Telegram.">
    <div className="profile-card-actions"><Button {...{Shared,db}} size="40" label="Настройки Telegram-бота" onClick={()=>navigate('settings')}/></div>

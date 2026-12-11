@@ -18,7 +18,7 @@ assert.deepEqual(projectTriangleTree(make(seeded),directory,seeded).map(cell=>[c
  ['', 'alexandra92'], ['L','alexandra92l'], ['LL','leftchild'], ['R','alexandra92r'], ['RR','rightchild'],
 ]);
 const left=projectTriangleTree(make(seeded,seeded[1]),directory,seeded);
-assert.deepEqual(left.map(cell=>[cell.path,cell.id]),[['','VR-100025'],['L',undefined]]);
+assert.deepEqual(left.map(cell=>[cell.path,cell.id]),[['',seeded[1].id],['L',undefined]]);
 assert.equal(left[1].personal,false);
 const free=getTriangleSlots('no-triangle-free');
 assert.deepEqual(projectTriangleTree(make(free),directory,free).map(cell=>cell.path),['']);
@@ -28,7 +28,7 @@ assert.deepEqual(projectTriangleTree(make(freshSlots,freshSlots[1]),directory,fr
 const pending=[...freshSlots];
 pending[1]={...pending[1],state:'registered'};
 assert.deepEqual(projectTriangleTree(make(pending),directory,free).map(cell=>cell.path),['']);
-assert.equal(projectTriangleTree(make(pending,pending[1]),directory,free)[0].id,'VR-100025');
+assert.equal(projectTriangleTree(make(pending,pending[1]),directory,free)[0].id,seeded[1].id);
 const occupied=getTriangleSlots('no-triangle-occupied');
 assert.deepEqual(projectTriangleTree(make(occupied),directory,occupied).map(cell=>cell.login),['alexandra92','annavolkova','mikhail77']);
 console.log('PASS scoped triangle tree projections');

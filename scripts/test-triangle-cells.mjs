@@ -4,8 +4,8 @@ import {configureTriangle,completeTrianglePurchase,getTriangleCells} from '../sr
 const storage=new Map();
 globalThis.sessionStorage={getItem:key=>storage.get(key)??null,setItem:(key,value)=>storage.set(key,value)};
 const purchase=[
- {role:'left',id:'VR-100025',login:'alexandra92l'},
- {role:'right',id:'VR-100026',login:'alexandra92r',status:'client'},
+ {role:'left',id:'3000123',login:'alexandra92l'},
+ {role:'right',id:'3000124',login:'alexandra92r',status:'client'},
 ];
 configureTriangle('no-triangle-free');
 assert.deepEqual(getTriangleCells().slots.map(slot=>slot.role),['main','left','right']);

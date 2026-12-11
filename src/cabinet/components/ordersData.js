@@ -49,14 +49,14 @@ const giftOrder=make('746001','2026-10-12T10:00:00+03:00','gift-address','',[
 ],{gift:true,payments:[]});
 const giftAddressKey='virena:VR-100024:gift-address:'+giftOrder.id;
 export function saveGiftDelivery(address,persist=true){
- const delivery={method:'Курьерская доставка',deliveredAt:'2026-11-09T15:00:00+03:00',recipient:address.recipient,address:addressLine(address),method:'Доставка'};
+ const delivery={method:'Курьерская доставка',recipient:address.recipient,address:addressLine(address),status:'Ожидает отправки'};
  if(persist)sessionStorage.setItem(giftAddressKey,JSON.stringify(delivery));
  return delivery;
 }
 function currentGift(){
  let delivery;
  try{delivery=JSON.parse(sessionStorage.getItem(giftAddressKey));}catch{}
- return delivery?.recipient&&delivery?.address?{...giftOrder,status:'gift-placed',delivery}:giftOrder;
+ return delivery?.recipient&&delivery?.address?{...giftOrder,status:'gift-placed',delivery:{method:'Курьерская доставка',recipient:delivery.recipient,address:delivery.address,status:'Ожидает отправки'}}:giftOrder;
 }
 const unpaid=[
  make('737001','2026-11-06T12:15:00+03:00','awaiting','',[item('1','a-scan','A-Scan',1,demoPrices['a-scan']*100,0,{description:'Онлайн-сервис A-Scan'})],{payments:[]}),
@@ -113,13 +113,15 @@ export function readSessionOrders(raw){
 }
 export function ordersFor(scenario='ready',marketplace=false,review=false){
  if(scenario==='refund')return clone(base.filter(order=>order.status==='partial'||order.status==='returned'));
+ if(scenario==='triangle')return partnerTriangleHistory();
+ if(scenario==='on-behalf-recipient')return [{...clone(base[0]),id:'746011',receiptId:null,recipient:orderCell()}];
  if(scenario==='special')return [make('746010','2026-11-05T10:00:00+03:00','paid','',[
   item('1',null,'Активность',1,12000,0,{noStatus:true,description:'Годовая активность'}),
   item('2',null,'Пополнение балансового счёта',1,5000,0,{description:'Операция по счёту'}),
   item('3',null,'Пополнение счёта Virena Pulse',1,2000,0,{description:'Операция по счёту'}),
   item('4','pulse','Подписка Virena Pulse',1,4000,0,{noStatus:true,description:'Подписка на месяц'})
  ])];
- if(scenario==='on-behalf')return [{...clone(base[0]),id:'746011',receiptId:'746011',recipient:exampleRecipient}];
+ if(scenario==='on-behalf')return [{...clone(base[0]),id:'746011',receiptId:null,recipient:exampleRecipient}];
 
  if(scenario==='gift')return clone([review?giftOrder:currentGift()]);
  if(scenario==='cancelled')return clone(base.filter(order=>order.status==='cancelled'));

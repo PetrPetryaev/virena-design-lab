@@ -29,7 +29,7 @@ try {
   }
   console.log('Products selected');
   await button(page,'Перейти к оформлению').click();
-  await button(page,'Применить').click();
+  await page.getByRole('radio',{name:/Банковская карта/}).waitFor();
   await page.getByRole('radio',{name:/Банковская карта/}).check();
   await button(page,'Перейти к оплате').click();
   const groups=page.locator('.checkout-triangle-items details');
@@ -46,7 +46,7 @@ try {
   await button(page,'Заполнить тестовой картой').click();
   await page.getByRole('checkbox',{name:'Я принимаю условия продажи'}).check();
   await page.getByRole('button',{name:/^Оплатить /}).click();
-  await page.getByRole('heading',{name:'Оплата прошла'}).waitFor();
+  await page.getByRole('heading',{name:/оплачен|оплата прошла/i}).first().waitFor();
   console.log('Paid');
   const saved=await page.evaluate(()=>JSON.parse(sessionStorage.getItem('virena-checkout-orders:triangle:no-triangle-free')));
   assert.equal(saved.length,3);
@@ -57,7 +57,7 @@ try {
   assert.equal(saved.reduce((sum,order)=>sum+order.quote.goodsCents,0),(3*demoPrices['a-scan']+240)*100);
   await page.reload({waitUntil:"domcontentloaded",timeout:15000});
   console.log("Reloaded",page.url());
-  await page.getByRole('heading',{name:'Оплата прошла'}).waitFor();
+  await page.getByRole('heading',{name:/оплачен|оплата прошла/i}).first().waitFor();
   assert.equal(await page.locator('.checkout-receipt').count(),3);
   console.log('Receipts verified');
   await button(page,'Мои покупки').click();

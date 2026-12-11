@@ -422,3 +422,6 @@
  [data-gumloop-trial] .overview-page-skeleton {grid-template-columns:minmax(0,1fr)}
 }
 .pd-member-extra .overview-sponsor-error {display:flex;align-items:center;gap:var(--ov-sm);flex-wrap:wrap}
+
+.email-reminder .email-reminder-actions{display:flex;flex:0 1 auto;flex-wrap:wrap;gap:var(--ov-sm);min-width:0}
+@media(max-width:720px){.email-reminder .email-reminder-actions{flex-basis:100%}}

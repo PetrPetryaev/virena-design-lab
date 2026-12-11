@@ -151,12 +151,16 @@ issueLinks[261] = [...new Map([...Object.values(issueLinks).flat(),...support].m
 
 export default function cabinet(issue) {
  if(issue.id==='TES-745')return [
-  {...deleteAccount,id:'delete-account'},
+  {...deleteAccount,id:'delete-account'},menu('Меню аватарки','profile'),
   {...profile('Заявка на удаление · отзыв','settings',{profileScenario:'deletion-pending'}),id:'deletion-pending'},
   {...profile('Подтверждение телефона','contacts',{intent:'verify-phone'}),id:'verify-phone'},...profileLinks,
  ];
  if(issue.id==='TES-746')return [
-  {...purchases,id:'orders'},{...link('orders','Подарочный заказ · выбор адреса',{ordersScenario:'gift'}),id:'gift'},...orderLinks,
+  {...purchases,id:'orders'},{...link('orders','Подарочный заказ · выбор адреса',{ordersScenario:'gift'}),id:'gift'},
+  intent('orders','Особые позиции · состав заказа','order:746010',{ordersScenario:'special'}),
+  intent('orders','Заказ на другой аккаунт · у плательщика','order:746011',{ordersScenario:'on-behalf'}),
+  intent('orders','Заказ на другой аккаунт · у получателя','order:746011',{ordersScenario:'on-behalf-recipient'}),
+  ...['newcomer','client','deactivated'].map(member=>link('orders','Покупки без баллов · '+memberStates[member].label,{member})),...orderLinks,
  ];
  return issueLinks[Number(issue.id?.replace(/^TES-/,''))] || [];
 }

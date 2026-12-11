@@ -28,3 +28,5 @@
 .admin-tree .ds-data-table [data-ui=Status]{white-space:normal;height:auto!important;max-width:100%}
 
 .admin-tree .genealogy-viewport{min-height:min(64dvh,680px)}
+
+.admin-tree .is-drilldown .genealogy-tools{grid-template-columns:minmax(0,1fr)}

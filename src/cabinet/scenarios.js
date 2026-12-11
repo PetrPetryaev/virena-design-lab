@@ -11,7 +11,7 @@ export const newsScenarios = {
  'no-cover':'Без обложки', 'all-read':'Всё прочитано', 'russian-only':'Только на русском'
 };
 
-export const ordersScenarios = {special:'Особые позиции',refund:'Частичный возврат','on-behalf':'Заказ за другого',ready:'Готово',cancelled:'Отменённый заказ',gift:'Подарочный заказ', empty:'Пусто', single:'Один заказ', many:'Много заказов', long:'Длинные данные', loading:'Загрузка', error:'Ошибка загрузки', 'action-error':'Ошибка действия'};
+export const ordersScenarios = {special:'Особые позиции',refund:'Частичный возврат','on-behalf':'Заказ за другого','on-behalf-recipient':'Заказ у получателя',triangle:'Три заказа одной оплатой',ready:'Готово',cancelled:'Отменённый заказ',gift:'Подарочный заказ', empty:'Пусто', single:'Один заказ', many:'Много заказов', long:'Длинные данные', loading:'Загрузка', error:'Ошибка загрузки', 'action-error':'Ошибка действия'};
 export const invitationsScenarios = {ready:'Готово', outside:'Вне вашей структуры', empty:'Пусто', single:'Один', many:'Много', long:'Длинные данные', loading:'Загрузка', error:'Ошибка', calculating:'Идёт расчёт', deleted:'Регистрация удалена', 'action-error':'Ошибка действия'};
 export const participantsScenarios = {ready:'Готово', empty:'Пусто', single:'Один участник', long:'Длинные данные', loading:'Загрузка', error:'Ошибка'};
 export const treeScenarios = {

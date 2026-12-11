@@ -25,7 +25,6 @@ import {financeSnapshot,sources,operationTypes,accountTypes,euro,bv,displayDate,
 import {walletSummary} from './walletData.js';
 import {profileAccountBalances} from './profileAccountBalances.js';
 import {withdrawalAvailability} from './overviewData.js';
-import {matchesLocalFinancialPassword} from './profileSession.js';
 import './finance.css';
 import './finance-dashboard.css';
 
@@ -59,7 +58,6 @@ export default function Finance({Shared,db,placementSide,onPlacementChange,scena
  const [funding,setFunding]=useState(()=>intent==='top-up'?'':null),[transfer,setTransfer]=useState(null),[unlink,setUnlink]=useState(false);
  const fundingCents=parseAmount(funding??'');
  const card=scenario==='account-history'&&!session.cardUnlinked?'•••• 1234':'';
- const transferLock=useRef(false);
  const [kind,setKind]=useState('month'),[offset,setOffset]=useState(scenario===octoberClose?-1:0),[tab,setTab]=useState(()=>{const value=new URLSearchParams(location.search).get('financeTab');return tabs.some(tab=>tab.value===value)?value:'operations';});
  const [filters,setFilters]=useState(emptyFilter),[limit,setLimit]=useState(20),[pointFilter,setPointFilter]=useState({leg:'Все',soon:false,sort:'date',direction:'desc'});
  const [modal,setModal]=useState(null),[amount,setAmount]=useState(''),[error,setError]=useState(''),[toast,setToast]=useState('');
@@ -203,23 +201,24 @@ export default function Finance({Shared,db,placementSide,onPlacementChange,scena
   </div>)}
   {!blocked&&!inactive&&card&&<div><span>Карта для автосписаний</span><strong>{card}</strong><Button Shared={Shared} db={db} size="40" label="Отвязать" onClick={()=>setUnlink(true)}/></div>}
  </div>;
- const openTransfer=()=>setTransfer({login:'',amount:'',password:'',error:''});
+ const openTransfer=()=>setTransfer({login:'',amount:'',error:''});
  const changeTransfer=(key,value)=>setTransfer(draft=>({...draft,[key]:value,error:''}));
- const sendTransfer=async()=>{
-  if(scenario!=='review-transfer'||!transfer||!allowTransfer||transferLock.current)return;
+ const validateTransfer=()=>{
   const cents=parseAmount(transfer.amount);
   const recipient=invitationFixtures.find(person=>person.login===transfer.login.trim().toLowerCase()&&!person.own);
-  const message=!recipient?'Проверьте логин получателя':!cents||cents<5000?'Минимальная сумма перевода — 50 €':cents>available?'Сумма превышает доступный остаток':'';
-  if(message){setTransfer(draft=>({...draft,error:message}));return;}
-  transferLock.current=true;
-  try{
-   if(!await matchesLocalFinancialPassword(transfer.password)){
-    setTransfer(draft=>draft&&({...draft,error:'Неверный финансовый пароль'}));return;
-   }
-   const row={id:crypto.randomUUID(),date:snapshotDay,time:'09:40 GMT+3',account:accountTypes[0],amount:-cents,source:'Перевод',kind:'Перевод',basis:recipient.login,detail:`Перевод участнику ${recipient.name}`,state:'Доступно к выводу'};
-   setSession(s=>({...s,transfers:[row,...(s.transfers||[])]}));
-   setTransfer(null);goHistory({types:['Перевод']});
-  }finally{transferLock.current=false;}
+  return {cents,recipient,error:!recipient?'Проверьте логин получателя':!cents||cents<5000?'Минимальная сумма перевода — 50 €':cents>available?'Сумма превышает доступный остаток':''};
+ };
+ const reviewTransfer=()=>{
+  const {error}=validateTransfer();
+  setTransfer(draft=>({...draft,error,confirm:!error}));
+ };
+ const sendTransfer=()=>{
+  if(scenario!=='review-transfer'||!allowTransfer)return;
+  const {cents,recipient,error}=validateTransfer();
+  if(error){setTransfer(draft=>({...draft,error,confirm:false}));return;}
+  const row={id:crypto.randomUUID(),date:snapshotDay,time:'09:40 GMT+3',account:accountTypes[0],amount:-cents,source:'Перевод',kind:'Перевод',basis:recipient.login,detail:`Перевод участнику ${recipient.name}`,state:'Доступно к выводу'};
+  setSession(s=>({...s,transfers:[row,...(s.transfers||[])]}));
+  setTransfer(null);goHistory({types:['Перевод']});
  };
  return <section className="profile genealogy finances" data-account-state={member} aria-label="Финансы">
  {blocked||inactive?<Card title="Счета" className="fd-card">{accounts}</Card>:<>
@@ -241,7 +240,7 @@ export default function Finance({Shared,db,placementSide,onPlacementChange,scena
  {modal&&modal.kind!=='identity'&&<Dialog className="finance-withdraw-dialog" title={{withdraw:'Заявка на вывод',confirm:'Подтвердите заявку',success:'Просмотр заявки',cancel:'Отозвать заявку?'}[modal.kind]} Shared={Shared} db={db} onClose={()=>{setModal(null);setError('');}} notification={toast} footer={dismiss=><>{modal.kind==='withdraw'?<><Button Shared={Shared} db={db} label="Отмена" onClick={dismiss}/><Button Shared={Shared} db={db} label="Продолжить" tone="Primary" onClick={()=>{const e=validateAmount(amount,available);setError(e);if(!e&&scenario!=='no-requisites')setModal({kind:'confirm'});else if(!e)setError('Добавьте реквизиты в профиле');}}/></>:modal.kind==='success'?<Button Shared={Shared} db={db} label="К заявкам" tone="Primary" onClick={()=>{setModal(null);showRequests();}}/>:modal.kind==='cancel'?<><Button Shared={Shared} db={db} label="Оставить заявку" onClick={dismiss}/><Button Shared={Shared} db={db} label="Отозвать заявку" tone="DangerSoft" onClick={()=>cancelRequest(modal.request)}/></>:null}</>}>
  <div className="finance-dialog-content">
  {modal.kind==='withdraw'&&<><p>Доступно: <strong>{euro(available)}</strong></p><Field Shared={Shared} db={db} label="Сумма, €" value={amount} onChange={v=>{setAmount(v);setError('');}} error={error} placeholder="От 50 €"/>{scenario==='no-requisites'?<div><p>Сохранённых реквизитов пока нет.</p><Button Shared={Shared} db={db} label="Добавить реквизиты" onClick={()=>navigate('details')}/></div>:<Select Shared={Shared} db={db} label="Реквизиты" value="Банковский счёт ••4821" items={['Банковский счёт ••4821']} onChange={()=>{}}/>}<dl className="finance-withdraw-quote"><div><dt>Комиссия</dt><dd>Пока не рассчитана</dd></div><div><dt>Сумма к получению</dt><dd>После расчёта комиссии</dd></div><div><dt>Срок</dt><dd>До 5 рабочих дней</dd></div><div><dt>Заявок в этом месяце после подачи</dt><dd>{Math.max(0,remaining-1)}</dd></div></dl></>}
- {modal.kind==='confirm'&&<><div className="finance-confirm-amount">{euro(parseAmount(amount)||0)}</div><p>Банковский счёт ••4821</p><p>После создания заявки эта сумма будет зарезервирована.</p><DialogContents {...{Shared,db}} dialog={{kind:'financial-confirm',action:'Подтверждение вывода'}} setDialog={next=>{if(next?.kind==='restore-financial')navigate('security','restore-financial');else{setError('');setModal({kind:'withdraw'});}}} financialAction={submit} financialDisabled={!testRequest||held}/>{error&&<p role="alert">{error}</p>}{!testRequest&&<p className="finance-muted">Отправка заявки сейчас недоступна.</p>}</>}
+ {modal.kind==='confirm'&&<><div className="finance-confirm-amount">{euro(parseAmount(amount)||0)}</div><p>Банковский счёт ••4821</p><p>После создания заявки эта сумма будет зарезервирована.</p><DialogContents {...{Shared,db}} dialog={{kind:'financial-confirm',externalTitle:true}} setDialog={next=>{if(next?.kind==='restore-financial')navigate('security','restore-financial');else{setError('');setModal({kind:'withdraw'});}}} financialAction={submit} financialDisabled={!testRequest||held}/>{error&&<p role="alert">{error}</p>}{!testRequest&&<p className="finance-muted">Отправка заявки сейчас недоступна.</p>}</>}
  {modal.kind==='success'&&<><div className="finance-confirm-amount">{euro(modal.amount)}</div><p>Сумма зарезервирована в тестовом сценарии.</p><p className="finance-muted">Заявка не отправлена и хранится до перезагрузки.</p></>}
  {modal.kind==='cancel'&&<p>{euro(modal.request.amount)} снова станут доступны к выводу.</p>}
  </div></Dialog>}
@@ -255,14 +254,18 @@ export default function Finance({Shared,db,placementSide,onPlacementChange,scena
   </div>
  </Dialog>}
  {unlink&&<Dialog Shared={Shared} db={db} title="Отвязать карту?" onClose={()=>setUnlink(false)} footer={<Button Shared={Shared} db={db} label="Отвязать" tone="DangerSoft" onClick={()=>{setSession(s=>({...s,cardUnlinked:true}));setUnlink(false);}}/>}><p>Автосписания по этой карте прекратятся.</p></Dialog>}
- {transfer&&<Dialog Shared={Shared} db={db} title="Перевод" onClose={()=>{if(!transferLock.current)setTransfer(null);}} footer={<Button Shared={Shared} db={db} label="Перевести" tone="Primary" disabled={scenario!=='review-transfer'||!profile.financialPasswordSet||!transfer.login||!transfer.amount||!transfer.password} onClick={sendTransfer}/>}>
+ {transfer&&<Dialog {...{Shared,db}} title={transfer.confirm?"Подтвердите перевод":"Перевод"} onClose={()=>setTransfer(null)}
+  footer={!transfer.confirm&&<Button {...{Shared,db}} label="Продолжить" tone="Primary" disabled={scenario!=='review-transfer'||!allowTransfer||!transfer.login||!transfer.amount} onClick={reviewTransfer}/>}>
   <div className="finance-dialog-content">
-  <Field Shared={Shared} db={db} label="Логин получателя" value={transfer.login} onChange={value=>changeTransfer('login',value)}/>
-  <Field Shared={Shared} db={db} label="Сумма, €" placeholder="От 50 €" value={transfer.amount} onChange={value=>changeTransfer('amount',value)}/>
-  <Field Shared={Shared} db={db} label="Финансовый пароль" type="Password" value={transfer.password} onChange={value=>changeTransfer('password',value)}/>
-  {scenario==='review-transfer'&&!profile.financialPasswordSet&&<Button Shared={Shared} db={db} label="Создать финансовый пароль" onClick={()=>navigate('security')}/>}
-  {transfer.error&&<p role="alert">{transfer.error}</p>}
-  {scenario!=='review-transfer'&&<p>Отправка перевода сейчас недоступна.</p>}
+  {transfer.confirm?<><p><strong>{euro(parseAmount(transfer.amount))}</strong> · {transfer.login}</p>
+   <DialogContents {...{Shared,db}} dialog={{kind:'financial-confirm',externalTitle:true}} financialAction={sendTransfer} financialDisabled={!allowTransfer}
+    setDialog={next=>{if(next?.kind==='restore-financial'){setTransfer(null);navigate('security','restore-financial');}else setTransfer(draft=>({...draft,confirm:false}));}}/>
+  </>:<>
+   <Field {...{Shared,db}} label="Логин получателя" value={transfer.login} onChange={value=>changeTransfer('login',value)}/>
+   <Field {...{Shared,db}} label="Сумма, €" placeholder="От 50 €" value={transfer.amount} onChange={value=>changeTransfer('amount',value)}/>
+   {transfer.error&&<p role="alert">{transfer.error}</p>}
+   {scenario!=='review-transfer'&&<p>Отправка перевода сейчас недоступна.</p>}
+  </>}
   </div>
  </Dialog>}
  {toast&&!modal&&createPortal(<div className="auth-toast" role="status">{toast}</div>,document.body)}

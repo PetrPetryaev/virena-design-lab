@@ -1,5 +1,4 @@
-import {useProfileSession} from './profileSession.js';
-import {getProfileSession,matchesLocalFinancialPassword} from './profileSession.js';
+import {getProfileSession,useProfileSession} from './profileSession.js';
 import CheckoutProgress from './CheckoutProgress.jsx';
 import StatusChip from '../../ds/StatusChip.jsx';
 import BackButton from '../../ds/BackButton.jsx';
@@ -8,7 +7,8 @@ import Disclosure from '../../ds/Disclosure.jsx';
 import React,{useId,useLayoutEffect,useRef,useState} from 'react';
 import Button from './CabinetButton.jsx';
 import {ProfileCard as Card} from '../../ds/ProfileCard.jsx';
-import {ProfileField as Field} from './Profile.jsx';
+import Dialog from './CabinetDialog.jsx';
+import {DialogContents,ProfileField as Field} from './Profile.jsx';
 import CheckoutRecipient from './CheckoutRecipient.jsx';
 import CheckoutFulfillment,{FulfillmentDetails,CheckoutRegion,changeCheckoutRegion} from './CheckoutFulfillment.jsx';
 import GuestCheckout from './GuestCheckout.jsx';
@@ -216,23 +216,20 @@ export function CheckoutPaymentPage({ui,lines,draft,scenario,quote,navigate,back
  const [card,setCard]=useState(emptyCard),[visited,setVisited]=useState({}),[result,setResult]=useState(()=>scenario==='payment-failed'&&new URLSearchParams(location.search).get('checkoutStage')==='result'?'failed':'');
  const [acceptedTerms,setAcceptedTerms]=useState(false);
  const requirePassword=balance&&lines.some(line=>line.productId==='pulse-topup');
- const [password,setPassword]=useState(''),[passwordError,setPasswordError]=useState('');
- const checkingPassword=useRef(false);
+ const [confirmingPayment,setConfirmingPayment]=useState(false);
+ const {financialHoldUntil,deletionPending}=useProfileSession();
+ const paymentRestricted=requirePassword&&(financialHoldUntil>Date.now()||deletionPending);
  const [pending,setPending]=useState(false),[showSecurityHelp,setShowSecurityHelp]=useState(false);
  const timer=useRef(null),form=useRef(null),retrying=useRef(false),errorHeading=useRef(null);
  useLayoutEffect(()=>{if(result)errorHeading.current?.focus();},[result]);
  const errors=cardErrors(card);
  useLayoutEffect(()=>()=>clearTimeout(timer.current),[]);
 
- const pay=async()=>{
-  if(!acceptedTerms||timer.current!==null||checkingPassword.current)return;
+ const completePayment=()=>{
+  if(!acceptedTerms||timer.current!==null||!form.current)return;
   if(requirePassword){
-   checkingPassword.current=true;
-   try{
-    if(!await matchesLocalFinancialPassword(password)){setPasswordError('Неверный финансовый пароль');return;}
-   }finally{checkingPassword.current=false;}
-   if(!form.current)return;
-   setPassword('');
+   const profile=getProfileSession();
+   if(profile.financialHoldUntil>Date.now()||profile.deletionPending)return;
   }
   setVisited({number:true,expiry:true,security:true});
   if(!balance&&!savedCard&&Object.keys(errors).length){
@@ -252,6 +249,12 @@ export function CheckoutPaymentPage({ui,lines,draft,scenario,quote,navigate,back
    }
    onFixturePaid(scenario==='payment-pending'?'pending':'paid');
   },600);
+ };
+
+ const pay=()=>{
+  if(!acceptedTerms||timer.current!==null||paymentRestricted)return;
+  if(requirePassword){setConfirmingPayment(true);return;}
+  completePayment();
  };
 
  const field=(name,label,placeholder,format,extras={})=><div className="profile-field" onBlur={()=>setVisited(state=>({...state,[name]:true}))}>
@@ -294,7 +297,7 @@ export function CheckoutPaymentPage({ui,lines,draft,scenario,quote,navigate,back
    </div>:<form className="checkout-card-form" ref={form} autoComplete="off" aria-busy={pending}
     onSubmit={event=>{event.preventDefault();pay();}}
     onKeyDown={event=>{if(event.key==='Enter'&&event.target.tagName==='INPUT'){event.preventDefault();pay();}}}>
-    {requirePassword&&<Field {...ui} label="Финансовый пароль" type="password" value={password} onChange={value=>{setPassword(value);setPasswordError('');}} error={passwordError} hint={getProfileSession().financialPasswordSet?'':'Установите финансовый пароль в настройках безопасности.'}/>}
+    {paymentRestricted&&<p role="status">{deletionPending?'Заявка на удаление аккаунта в работе':'Финансовые операции станут доступны '+new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',dateStyle:'short',timeStyle:'short'}).format(financialHoldUntil)+' GMT+3'}</p>}
     {balance?null:savedCard?<p className="checkout-caption">Сохранённая карта {savedCardFixture.description}</p>:<>
      <div className="checkout-card-hint">
       <p>Для проверки формы используйте тестовую карту. Не вводите реальные реквизиты. Деньги не списываются.</p>
@@ -314,9 +317,15 @@ export function CheckoutPaymentPage({ui,lines,draft,scenario,quote,navigate,back
     <CheckoutTotals quote={quote} pickup={draft.fulfillment==='showroom'} points={showPoints?goodsPoints(quote.groups?quote.groups.flatMap(group=>group.items):lines):null}/>
     <label className="checkout-sale-consent"><Checkbox checked={acceptedTerms} disabled={pending} onChange={event=>setAcceptedTerms(event.target.checked)}/><span>Я принимаю <a href="#public-offer" onClick={event=>{event.preventDefault();window.dispatchEvent(new Event('virena:open-offer'));}}>условия продажи</a></span></label>
     <ui.Shared.Button group={ui.db.components.find(c=>c.name==='Boris / Button')} choice={{Tone:'Primary',Size:'48'}}
-     label={`Оплатить ${euro(quote.payableCents)}`} disabled={!acceptedTerms||requirePassword&&(!password||!getProfileSession().financialPasswordSet)} loading={pending} onClick={pay}/>
+     label={`Оплатить ${euro(quote.payableCents)}`} disabled={!acceptedTerms||paymentRestricted} loading={pending} onClick={pay}/>
    </form>}
   </section>
+  {confirmingPayment&&<Dialog {...ui} title="Подтвердите оплату" onClose={()=>setConfirmingPayment(false)}>
+   <p>С балансового счёта будет списано {euro(quote.payableCents)}.</p>
+   <DialogContents {...ui} dialog={{kind:'financial-confirm',externalTitle:true}} financialDisabled={paymentRestricted}
+    financialAction={()=>{setConfirmingPayment(false);completePayment();}}
+    setDialog={next=>{setConfirmingPayment(false);if(next?.kind==='restore-financial')navigate('security','restore-financial');}}/>
+  </Dialog>}
  </div>;
 }
 

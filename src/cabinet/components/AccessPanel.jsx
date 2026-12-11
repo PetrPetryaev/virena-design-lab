@@ -17,18 +17,28 @@ const activityAccess={
 };
 
 function accessDetails(intent){
+ if(intent==='restore')return activityAccess.expired;
  const renewing=intent?.endsWith('-renewal');
  const id=renewing?intent.slice(0,-8):intent;
- const product=products.find(item=>item.id===id);
+ const product=products.find(item=>item.id===id&&item.category==='online'&&item.id!=='pulse-topup');
  if(!product)return activityAccess[intent]||activityAccess.expired;
- const price=id==='a-scan'&&renewing?null:product.price;
+ if(id==='pulse')return {
+  service:product.name,
+  title:renewing?'Подписка закончилась':'Нужна подписка',
+  description:renewing?'Продлите подписку в приложении Virena Pulse.':'Оформите подписку в приложении Virena Pulse.',
+  period:'Стоимость зависит от тарифа в приложении. Оплата списывается со счёта Pulse.',
+  action:'Пополнить счёт Pulse',
+  next:'product:pulse',
+ };
+ const price=renewing?null:product.price;
  return {
   service:product.name,
   title:renewing?'Подписка закончилась':'Продукт не куплен',
   description:renewing?`Продлите подписку, чтобы снова пользоваться ${product.name}.`:`Купите ${product.name}, чтобы открыть доступ.`,
   price,
-  period:id==='a-scan'&&!renewing?'за первый год':renewing&&id==='a-scan'?'Стоимость продления пока недоступна':'',
-  action:price===null?undefined:'Открыть продукт',
+  period:renewing?'Стоимость продления пока недоступна.':id==='a-scan'?'за первый год':'',
+  action:renewing?'Продлить подписку':price!=null?'Открыть продукт':undefined,
+  disabled:renewing,
   next:'product:'+id,
  };
 }
@@ -45,7 +55,7 @@ export default function AccessPanel({Shared,db,navigate,intent='expired',standal
    {view.price!=null&&<p className="access-price"><strong>{formatPrice(view.price)}</strong>{view.period&&<span>{view.period}</span>}</p>}
    {view.price==null&&view.period&&<p>{view.period}</p>}
    <div className="access-actions">
-    {view.action&&<Button Shared={Shared} db={db} tone="Primary" label={view.action} onClick={()=>navigate('shop',view.next)}/>}
+    {view.action&&<Button Shared={Shared} db={db} tone="Primary" disabled={view.disabled} label={view.action} onClick={()=>navigate('shop',view.next)}/>}
     {onExit&&<Button Shared={Shared} db={db} tone="Soft" label="Выйти" onClick={onExit}/>}
    </div>
   </div>}

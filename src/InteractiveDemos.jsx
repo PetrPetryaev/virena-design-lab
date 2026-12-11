@@ -89,7 +89,7 @@ export function createDemos({db,Node,css,text,ink}){
   </button>;
  }
  function Frame({children,controls,status}){return <div className="playground"><div className="preview"><div className="real-stage">{children}</div><div className="preview-status" role="status">{status||'Интерактивный пример · тестовые данные'}</div></div><div className="controls">{controls||<small>Попробуй мышь, Tab, Enter и Escape.</small>}</div></div>;}
- function FieldDemo({group,inputId,required=false,embedded=false,value:controlledValue,onChange,source,label:fieldLabel,placeholder:fieldPlaceholder,type:providedType,codeLength=6,error:externalError,showErrorMessage=false,validateOnBlur=true,showPasswordRules=!embedded,emailSuggestions=false,suggestions, countryCode,onCountryChange,readOnly=false,readOnlyHint='',clearable,leadingIcon,trailingContent,inputMode,autoComplete,masked=false,searchSuggestions=true}){useLocale();
+ function FieldDemo({group,inputId,required=false,embedded=false,value:controlledValue,onChange,source,label:fieldLabel,placeholder:fieldPlaceholder,type:providedType,codeLength=6,error:externalError,showErrorMessage=false,validateOnBlur=true,showPasswordRules=!embedded,emailSuggestions=false,suggestions, countryCode,onCountryChange,readOnly=false,readOnlyHint='',clearable,leadingIcon,trailingContent,inputMode,autoComplete,masked=false,searchSuggestions=true,latestDate}){useLocale();
 
   const search=group.name==='Boris / Search',phone=group.name==='Auth / Phone';
   const canClear=clearable??true;
@@ -126,7 +126,7 @@ export function createDemos({db,Node,css,text,ink}){
   const n=variant(group.name,state,group.name==='Auth / Input'?{Type:date||code?'Text':type}:{});
   const candidates=['Анна Петрова','Антон Иванов','Мария Соколова'].filter(v=>v.toLowerCase().includes(value.toLowerCase()));
   function clear(){setValue('');setPicked('');setTouched(false);input.current?.focus();}
-  if(date)return <DemoShell embedded={embedded} status="DateField · React Aria" controls={<small>День, месяц и год редактируются отдельно. Стрелки переключают сегменты и значения.</small>}><BirthDateField showErrorMessage={showErrorMessage} value={value} onChange={setValue} label={fieldLabel} error={externalError} disabled={disabled}/></DemoShell>;
+  if(date)return <DemoShell embedded={embedded} status="DateField · React Aria" controls={<small>День, месяц и год редактируются отдельно. Стрелки переключают сегменты и значения.</small>}><BirthDateField showErrorMessage={showErrorMessage} value={value} onChange={setValue} label={fieldLabel} error={externalError} disabled={disabled||readOnly} latestDate={latestDate}/></DemoShell>;
   return <DemoShell embedded={embedded} status={disabled?'Disabled':invalid?'Ошибка':loading?'Поиск…':picked?'Выбрано: '+picked:state} controls={<>
    {group.name==='Auth / Input'&&<label>Тип<select aria-label="Тип поля" value={type} onChange={e=>{setType(e.target.value);setReveal(false);setTouched(false);}}><option>Text</option><option>Password</option><option>Date</option><option>Code</option></select></label>}
    <label className="toggle"><Checkbox checked={disabled} onChange={e=>{setDisabled(e.target.checked);setCountryOpen(false);}}/>Disabled</label>

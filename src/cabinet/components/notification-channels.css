@@ -16,3 +16,17 @@
 @media(max-width:600px){
  .notification-channels thead th:not(:first-child) { width:21%;font-size:var(--type-caption) }
 }
+.profile-notification-list {
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:var(--profile-s16);
+}
+.profile-notification-list p {
+ display:grid;
+ gap:var(--profile-s4);
+ margin:0;
+}
+.profile-notification-list small { color:var(--lab-muted); }
+@media(max-width:600px){
+ .profile-notification-list { grid-template-columns:1fr; }
+}
