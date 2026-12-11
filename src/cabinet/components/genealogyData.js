@@ -10,7 +10,7 @@ const cell = (path, login, name, state, pack, rank, steps, points, counts, perso
 export const genealogyCells = [
  cell('', profileInitialData.personal.login, profileName, 'partner', memberStates.partner.package, 3, financeSnapshot.steps, remainingLegPoints(), [6, 5], true),
  cell('L', 'anna_m', 'Анна Морозова', 'partner', 'Профи', 2, 6, [2400, 1200], [3, 2], true),
- cell('R', 'mikhail_k', 'Михаил Ковалёв', 'partner', 'Стандарт', 1, 3, [980, 860], [2, 2], true),
+ cell('R', 'mikhail_k', 'Михаил Ковалёв', 'partner', 'Мастер', 1, 3, [980, 860], [2, 2], true),
  cell('LL', 'team_north', 'Дмитрий Северный', 'grace', 'ВИП', 2, 5, [600, 400], [2, 0]),
  cell('LR', 'elena_s', 'Елена Соколова', 'partner', null, 0, 0, [null, null], [1, 0], true),
  cell('RL', 'team_east', '', 'frozen', 'Начальный', 0, 1, [0, 0], [1, 0]),

@@ -50,7 +50,7 @@ function PayerCells({draft,setDraft,scenario,error,other,activeCell,requireCellS
  </fieldset>;
 }
 
-export default function CheckoutRecipient({ownOnly=false,Shared,db,draft,setDraft,scenario,validationError,payerError,onLoadingChange,buyer,deliveryProfile,activeCell,requireCellSelection=false}){
+export default function CheckoutRecipient({Shared,db,draft,setDraft,scenario,validationError,payerError,onLoadingChange,buyer,deliveryProfile,activeCell,requireCellSelection=false}){
  const id=useId(),recipientMode=draft.forOther?'other':'self';
  const [requestedId,setRequestedId]=useState(draft.recipientLookupRequested?draft.account:''),[result,setResult]=useState(null),[editing,setEditing]=useState(null);
  const inputArea=useRef(null),lastFeedback=useRef(null);
@@ -113,8 +113,8 @@ export default function CheckoutRecipient({ownOnly=false,Shared,db,draft,setDraf
  </fieldset>:lookupMessage?<p className="profile-error" role="alert">{lookupMessage}</p>:null;
  useLayoutEffect(()=>{if(feedback)lastFeedback.current=feedback;},[feedback]);
  return <div className="checkout-recipient">
-  {ownOnly?<p>Пополнение зачислится на ваш счёт Virena Pulse.</p>:<SegmentedTabs className="checkout-choice-tabs" items={recipientTabs} value={recipientMode} onChange={selectRecipient}
-   label="На кого оформить заказ" idPrefix={id} panelId={id+'panel'}/>}
+  <SegmentedTabs className="checkout-choice-tabs" items={recipientTabs} value={recipientMode} onChange={selectRecipient}
+   label="На кого оформить заказ" idPrefix={id} panelId={id+'panel'}/>
   <div className="checkout-account-fields" role="tabpanel" id={id+'panel'} aria-labelledby={recipientMode?id+recipientMode:undefined}>
    {recipientMode==='self'&&buyer}
    {draft.forOther&&<div className="checkout-recipient-lookup" aria-busy={pending} ref={inputArea}>

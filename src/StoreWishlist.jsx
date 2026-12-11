@@ -23,7 +23,7 @@ export default function StoreWishlist({Shared,db,scenario='ready',cartLines=[],o
   const quantity=cartLines.find(line=>line.productId===id)?.quantity??0;
   return {id,quantity,product:product??{...archived,name:'Архивный товар № '+id.replace('archive-','')},withdrawn,unavailable};
  });
- const available=entries.filter(item=>!item.unavailable&&!item.withdrawn&&item.id!=='pulse');
+ const available=entries.filter(item=>!item.unavailable&&!item.withdrawn);
  const addAll=()=>{
   if(blocked)return;
   for(const item of available)onAdd(item.id,1);
@@ -38,9 +38,9 @@ export default function StoreWishlist({Shared,db,scenario='ready',cartLines=[],o
   {key:'kind',label:'Товар',width:'minmax(0, 2fr)',render:row=><div className="wish-row-product">
    <AssetImage asset={row.product.image} alt=""/><div className="ds-table-stack">{row.withdrawn?<strong>{row.product.name}</strong>:<strong><a href={hrefFor(row.id)}>{row.product.name}</a></strong>}
    <small>{row.withdrawn?availability(row):row.product.description}</small></div></div>},
-  {key:'price',label:'Цена',render:row=><div className="ds-table-stack">{row.withdrawn?'—':row.id==='pulse'?'Пополнение':formatPrice(row.product.price)}{points(row)&&<small>{points(row)}</small>}{row.unavailable&&<small>{availability(row)}</small>}</div>},
+  {key:'price',label:'Цена',render:row=><div className="ds-table-stack">{row.withdrawn?'—':formatPrice(row.product.price)}{points(row)&&<small>{points(row)}</small>}{row.unavailable&&<small>{availability(row)}</small>}</div>},
   {key:'actions',label:'Действия',width:'minmax(210px,auto)',render:row=><div className="wish-row-actions">
-   {!row.withdrawn&&(row.id==='pulse'?<CabinetButton {...{Shared,db}} size="40" href={hrefFor('pulse')} label="Пополнить счёт"/>:quantityControl(row)||<CabinetButton {...{Shared,db}} size="40" label={row.quantity?'В корзине':'В корзину'} disabled={blocked||row.unavailable} onClick={()=>row.quantity?navigate('cart'):onAdd(row.id,1)}/>)}
+   {!row.withdrawn&&(quantityControl(row)||<CabinetButton {...{Shared,db}} size="40" label={row.quantity?'В корзине':'В корзину'} disabled={blocked||row.unavailable} onClick={()=>row.quantity?navigate('cart'):onAdd(row.id,1)}/>)}
    <CabinetButton {...{Shared,db}} size="40" tone="Ghost" icon="Boris / Icon / Trash action" label="Убрать" ariaLabel={'Убрать из списка желаний: '+row.product.name} onClick={()=>wishes.remove(row.id)}/></div>},
  ];
  return <section className="store store-embedded store-wishlist">

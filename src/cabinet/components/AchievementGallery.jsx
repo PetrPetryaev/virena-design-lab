@@ -2,7 +2,8 @@ import React from 'react';
 import CabinetDialog from './CabinetDialog.jsx';
 import AchievementBadge from './AchievementBadge.jsx';
 import MemberRank from './MemberRank.jsx';
-const packages=['Начальный','Стандарт','Профи','ВИП','Супер ВИП'];
+import {partnerPackages} from './packageData.js';
+const packages=partnerPackages.map(({name})=>name);
 // Rank and package images are separate asset families; earned ranks do not depend on package purchase.
 export default function AchievementGallery({Shared,db,onClose,rank=0,packageName,member,packageImages=[],stateImages={}}) {
  return <CabinetDialog title="Все награды" drawer Shared={Shared} db={db} onClose={onClose} className="pd-awards-dialog">

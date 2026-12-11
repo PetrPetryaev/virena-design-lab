@@ -57,7 +57,6 @@ export function StatusCard({status,ledger,scenario,frozen,button,navigate,onPurc
    <p>С 1-го по 90-й день статус повышается по сумме покупок.</p>
    <p>На 91–180-й день для повышения нужна обязательная продукция на 1 000 €. С 181-го дня — на 2 000 €.</p>
    {finance&&current&&next&&<p>Статус действует с момента оплаты. Прошлые покупки не пересчитываются.</p>}
-   {finance&&<p>Подписка Virena Pulse не учитывается в сумме покупок для статуса.</p>}
   </Disclosure>}
   {next&&(frozen?<p>Продлите активность, чтобы повысить статус.</p>:button('Повысить статус',()=>navigate('shop')))}
  </ProfileCard>;

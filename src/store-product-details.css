@@ -140,7 +140,7 @@
 .store-detail-sections{padding:0!important;max-width:none!important;margin:var(--profile-px-32) 0 0!important}
 .store-detail-sections [role=tabpanel]{padding:var(--profile-px-24) 0 0;scroll-margin-top:88px}
 .store-detail-sections>details{scroll-margin-top:56px}
-.store-pulse,.store-pulse-plans,.store-product-form,.store-reviews{display:grid;gap:var(--profile-px-12)}
+.store-product-form,.store-reviews{display:grid;gap:var(--profile-px-12)}
 .store-product-form>label{display:grid;gap:var(--profile-px-8)}
 .store-product-form>label.store-product-check{display:flex;align-items:center}
 .store-product-form :is(input:not([type=checkbox]),select,textarea){font:inherit;min-height:var(--profile-px-48);padding:var(--profile-px-12);min-width:0;background:var(--lab-soft);border:1px solid var(--lab-line);border-radius:var(--profile-px-12);color:var(--lab-ink)}
@@ -266,10 +266,16 @@
 .store-description-benefits{display:grid;gap:4px;padding-inline-start:1.3em;margin:12px 0 0}
 .store-product-feedback[data-error]{background:var(--lab-danger-soft,#ffdee6);color:var(--lab-danger-ink,#76162e);border:1px solid color-mix(in srgb,currentColor 28%,transparent)}
 .store-gallery-full .store-viewer-controls .preview-control svg{width:20px;height:20px}
-.store-pulse-form{display:grid;gap:var(--profile-px-16)}
-.store-pulse-form p{margin:0}
-.store-primary-purchase .store-pulse{width:100%;gap:24px}
-.store-pulse-plans p{margin:0;line-height:1.5;color:var(--lab-muted)}
+.store-subscription-period{border:0;padding:0;margin:0;min-inline-size:0}
+.store-subscription-period+.store-product-price-block{padding-top:0}
+.store-embedded .store-detail[data-no-gallery]{grid-template-columns:minmax(0,1fr)}
+.store-subscription-period legend{padding:0;margin-bottom:var(--profile-px-8);font-size:var(--type-label);color:var(--lab-muted)}
+.store-subscription-period>div{display:flex;flex-wrap:wrap;gap:var(--profile-px-8)}
+.store-subscription-period label{position:relative;cursor:pointer}
+.store-subscription-period input{position:absolute;opacity:0;margin:0}
+.store-subscription-period label span{display:grid;place-items:center;min-height:var(--profile-px-40);padding-inline:var(--profile-px-16);border:1px solid var(--lab-line);border-radius:var(--profile-px-24);font-size:var(--type-label)}
+.store-subscription-period input:checked+span{color:var(--lab-link);border-color:currentColor;background:var(--lab-soft)}
+.store-subscription-period input:focus-visible+span{outline:2px solid var(--lab-link);outline-offset:2px}
 .store-purchase-links>[data-ui=Button]{margin-inline-start:auto}
 
 .store-viewer-previews{display:flex;gap:4px}

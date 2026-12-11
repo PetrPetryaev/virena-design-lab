@@ -4,6 +4,7 @@ import {partnerPackages} from './cabinet/components/packageData.js';
 import Dialog from './cabinet/components/CabinetDialog.jsx';
 import ProgressMeter from './ds/ProgressMeter.jsx';
 import Button from './cabinet/components/CabinetButton.jsx';
+import {isSubscription} from './storePrices.js';
 import {products,hrefFor} from './Storefront.jsx';
 import {departments} from './storeDiscovery.js';
 import {useWishlist} from './useWishlist.js';
@@ -13,7 +14,7 @@ export function WishCount(){const {ids}=useWishlist();return ids.length>0&&<smal
 export function statusAfterCart(current,lines,forOther=false,scenario){
  const credited=partnerPackages.find(p=>p.name===current)?.threshold||0;
  const next=partnerPackages.find(p=>p.threshold>credited);
- const eligible=products.filter(p=>p.category!=='online');
+ const eligible=products.filter(p=>p.category!=='online'||isSubscription(p.id));
  const total=credited+(forOther?0:lines.reduce((n,l)=>n+(eligible.find(p=>p.id===l.productId)?.price||0)*l.quantity,0));
  const extra=scenario==='upgrade-150'?1000:scenario==='upgrade-300'?2000:0;
  const threshold=next?next.threshold+(next===partnerPackages[0]?0:extra):0;
@@ -30,7 +31,7 @@ export function StatusProgress({Shared,db,current,lines,forOther,member,navigate
  return <div className="market-progress" data-compact={compact} data-header-tooltip={caption}><button type="button" aria-label={caption} aria-haspopup="dialog" aria-expanded={open} onClick={()=>setOpen(true)}><span>{caption}</span>
   {compact
    ? <span className="market-status-ring" aria-hidden="true" style={{'--progress':Math.min(100,total/threshold*100)+'%'}}/>
-   : <ProgressMeter value={total} max={threshold} label="Прогресс до статуса" compact/>}</button>{open&&<Dialog {...{Shared,db}} title="Ваш статус" onClose={()=>setOpen(false)} footer={<Button {...{Shared,db}} label="В корзину" tone="Primary" onClick={()=>{setOpen(false);navigate('cart');}}/>}><h3>{caption}</h3><button className="batch-select" onClick={()=>{toggleSize();setOpen(false);}}>{compact?'Развернуть индикатор':'Свернуть индикатор'}</button>{extra>0&&<p>Дополнительное условие для повышения · продукция на {extra} €.</p>}<p>Засчитываются покупки продукции. Пополнение счёта и покупки онлайн-сервисов в сумму не входят.</p>{member==='frozen'&&<p>Новый статус начнёт действовать после продления активности.</p>}<dl>{partnerPackages.map(p=><div className="market-stat-row" key={p.name}><dt>{p.name}{p.name===current?' · Текущий':''}</dt><dd>{p.threshold} €</dd></div>)}</dl>{remains>0&&<><h3>Добрать до статуса</h3>{suggestions.map(p=><a className="market-stat-row" href={hrefFor(p.id)} key={p.id}><span>{p.name} · {p.price} €</span><small>{p.price>=remains?'Закроет порог':'Останется '+(remains-p.price)+' €'}</small></a>)}</>}</Dialog>}</div>;
+   : <ProgressMeter value={total} max={threshold} label="Прогресс до статуса" compact/>}</button>{open&&<Dialog {...{Shared,db}} title="Ваш статус" onClose={()=>setOpen(false)} footer={<Button {...{Shared,db}} label="В корзину" tone="Primary" onClick={()=>{setOpen(false);navigate('cart');}}/>}><h3>{caption}</h3><button className="batch-select" onClick={()=>{toggleSize();setOpen(false);}}>{compact?'Развернуть индикатор':'Свернуть индикатор'}</button>{extra>0&&<p>Дополнительное условие для повышения · продукция на {extra} €.</p>}<p>В сумму для статуса входят покупки товаров и подписок за 90 дней.</p>{member==='frozen'&&<p>Новый статус начнёт действовать после продления активности.</p>}<dl>{partnerPackages.map(p=><div className="market-stat-row" key={p.name}><dt>{p.name}{p.name===current?' · Текущий':''}</dt><dd>{p.threshold} €</dd></div>)}</dl>{remains>0&&<><h3>Добрать до статуса</h3>{suggestions.map(p=><a className="market-stat-row" href={hrefFor(p.id)} key={p.id}><span>{p.name} · {p.price} €</span><small>{p.price>=remains?'Закроет порог':'Останется '+(remains-p.price)+' €'}</small></a>)}</>}</Dialog>}</div>;
 }
 export function MarketFooter({Shared,db}){
  const [info,setInfo]=useState(''),[cookie,setCookie]=useState(()=>{try{return !localStorage.getItem('virena-cookie-choice');}catch{return false;}});

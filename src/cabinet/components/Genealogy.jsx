@@ -1,3 +1,4 @@
+import CabinetButton from './CabinetButton.jsx';
 import BackButton from '../../ds/BackButton.jsx';
 import ExpandingSearch from '../../ExpandingSearch.jsx';
 import TreeLegMetrics from '../../ds/TreeLegMetrics.jsx';
@@ -77,7 +78,7 @@ export default function Genealogy({Shared, db, photo, cells=defaultCells, initia
   return cells.find(cell=>intent==='member:'+cell.path)||null;
  });
  const showDetails=onCellDetails||setSelected;
- const vacantAction=path=>onVacantSelect&&isVacantAvailable?.(path)&&<button type="button" className="tree-vacant-action admin-tree-target" onClick={()=>onVacantSelect(path)}>Выбрать позицию</button>;
+ const vacantAction=path=>onVacantSelect&&isVacantAvailable?.(path)&&<CabinetButton {...{Shared,db}} size="40" tone="Primary" label="Выбрать" ariaLabel="Выбрать позицию" onClick={()=>onVacantSelect(path)}/>;
  const [busy,setBusy]=useState(false);
  const [compactView,setCompactView]=useState(()=>window.innerHeight<1000);
  const scene=useRef(null),locked=useRef(false),alive=useRef(true),animations=useRef([]);
@@ -172,7 +173,7 @@ export default function Genealogy({Shared, db, photo, cells=defaultCells, initia
   </div>
   <div className="genealogy-viewport" onPointerDown={panStart} onPointerMove={panMove} onPointerUp={panEnd} onPointerCancel={panEnd} ref={canvas} tabIndex={drilldown?undefined:0} role="region" aria-label={drilldown?"Бинарное дерево":"Бинарное дерево, прокручиваемая область"}>
    <div className="genealogy-board-space"><div ref={scene} className="genealogy-canvas" aria-busy={busy} inert={busy||undefined}>
-    <svg className="genealogy-links" aria-hidden="true">{links.map(link=><path key={link.path} d={link.d} data-branch={link.path} className={!placementDisabled&&rootPath===''&&link.path===placementSide?'is-placement-selected':undefined}/>)}</svg>
+    {!drilldown&&<svg className="genealogy-links" aria-hidden="true">{links.map(link=><path key={link.path} d={link.d} data-branch={link.path} className={!placementDisabled&&rootPath===''&&link.path===placementSide?'is-placement-selected':undefined}/>)}</svg>}
 
     <div className="genealogy-ancestry">
      {rootPath.length>1&&<button type="button" className="genealogy-ancestor-more" onClick={()=>open('')}><TreeArrow Shared={Shared} direction="up"/>Ещё {rootPath.length-1} {rootPath.length===2?'уровень':'уровня'} выше · {hideSearch?'к вершине ветки':'к вашей ячейке'}</button>}

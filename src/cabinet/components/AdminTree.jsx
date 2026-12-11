@@ -1,3 +1,7 @@
+import AdminTreeDialogs from './AdminTreeDialogs.jsx';
+import ActionDropdown from '../../ds/ActionDropdown.jsx';
+import EmptyState from '../../ds/EmptyState.jsx';
+import CatalogToolbar from '../../CatalogToolbar.jsx';
 import BackButton from '../../ds/BackButton.jsx';
 import {CopyButton} from '../../ds/CopyAction.jsx';
 import React,{useState} from 'react';
@@ -6,14 +10,9 @@ import DataTable from '../../ds/DataTable.jsx';
 import {localDayKey} from '../../userTime.js';
 import {partnerInviteUrl} from '../../storeReferral.js';
 import Button from './CabinetButton.jsx';
-import Dialog from './CabinetDialog.jsx';
-import Facts from './Facts.jsx';
 import Genealogy from './Genealogy.jsx';
-import MemberAvatar from './MemberAvatar.jsx';
-import MemberRank from './MemberRank.jsx';
-import MemberStatus from './MemberStatus.jsx';
 import {formatPoints,genealogyCells} from './genealogyData.js';
-import {date,money} from './invitationsData.js';
+import {date} from './invitationsData.js';
 import './admin-tree.css';
 
 const branchName=branch=>'Ветка '+branch.id;
@@ -40,14 +39,44 @@ const employeeRoles={
 const leg=side=>side==='L'?'Левая':'Правая';
 const position=path=>path?Array.from(path,leg).join(' → '):'Вершина ветки';
 const getUrl=branch=>{const url=new URL(partnerInviteUrl('ru'));url.searchParams.set('branch',branch.id);return url.href;};
-const metric=(cell,index)=>cell?[formatPoints(cell.points?.[index]??0),cell.counts?.[index]??0].join(' BV · '):'—';
-function AdminField({label,children}){return <label className="admin-tree-field">{label}{children}</label>;}
+function metric(cell,index){
+ if(!cell)return '—';
+ const count=cell.counts?.[index]??0;
+ const noun={one:'участник',few:'участника',many:'участников'}[new Intl.PluralRules('ru').select(count)];
+ return <div className="ds-table-stack"><strong>{formatPoints(cell.points?.[index]??0)} BV</strong><small>{count} {noun}</small></div>;
+}
+const saveError='Не удалось выполнить действие. Изменения не сохранены.';
+const commandFor=(kind,branchId,cell)=>({kind,branchId,login:cell.login,reason:'',amount:'',account:'Балансовый счёт'});
+
+function readAdminTreeEntry(){
+ const params=new URLSearchParams(location.search);
+ const branch=initialBranches.find(row=>row.id===params.get('branch'));
+ const role=Object.hasOwn(employeeRoles,params.get('adminRole'))?params.get('adminRole'):'admin';
+ const kind=params.get('adminAction');
+ const cell=branch?.cells.find(row=>row.login===params.get('adminCell'));
+ const target=branch?.cells.find(row=>row.login===params.get('adminFocus'));
+ const error=params.get('adminError')==='1';
+ const selected=cell?{branchId:branch.id,login:cell.login}:null;
+ const allowed=cell&&employeeRoles[role].actions.includes(kind)
+  &&(kind!=='rank'||cell.rank>0)&&(kind!=='block'||cell.state!=='blocked');
+ const command=allowed?commandFor(kind,branch.id,cell):null;
+ const hasSaveError=error&&command?.kind==='balance';
+ return {
+  branchId:branch?.id||'',role,error,
+  path:target?.path??cell?.path??'',
+  selected:kind==='card'||(command&&kind!=='move')?selected:null,
+  moving:command?.kind==='move'?command:null,
+  operation:kind==='move'?null:hasSaveError?{...command,amount:'25,00',reason:'Возврат ошибочного списания'}:command,
+  fieldError:hasSaveError?saveError:'',
+ };
+}
+
 
 export default function AdminTree({Shared,db}){
- const params=new URLSearchParams(location.search);
- const [branches,setBranches]=useState(initialBranches),[branchId,setBranchId]=useState(params.get('branch')||''),[focus,setFocus]=useState({path:'',key:0});
- const [role,setRole]=useState(Object.hasOwn(employeeRoles,params.get('adminRole'))?params.get('adminRole'):'admin'),[query,setQuery]=useState(''),[queryOpen,setQueryOpen]=useState(false);
- const [selected,setSelected]=useState(null),[operation,setOperation]=useState(null),[moving,setMoving]=useState(null),[fieldError,setFieldError]=useState('');
+ const [entry]=useState(readAdminTreeEntry);
+ const [branches,setBranches]=useState(initialBranches),[branchId,setBranchId]=useState(entry.branchId),[focus,setFocus]=useState({path:entry.path,key:0});
+ const [role,setRole]=useState(entry.role),[query,setQuery]=useState(''),[queryOpen,setQueryOpen]=useState(false);
+ const [selected,setSelected]=useState(entry.selected),[operation,setOperation]=useState(entry.operation),[moving,setMoving]=useState(entry.moving),[fieldError,setFieldError]=useState(entry.fieldError);
  const [notification,setNotification]=useState(''),[branchSide,setBranchSide]=useState('L');
  const permissions=employeeRoles[role];
  const canManageBranches=!!permissions.branches;
@@ -73,7 +102,7 @@ export default function AdminTree({Shared,db}){
   if(!canPerform(kind))return;
   setFieldError('');
   setNotification('');
-  const payload={kind,branchId,login:cell.login,reason:'',amount:'',account:'Балансовый счёт'};
+  const payload=commandFor(kind,branchId,cell);
   if(kind==='move'){setSelected(null);setMoving(payload);return;}
   setOperation(payload);
  };
@@ -88,9 +117,10 @@ export default function AdminTree({Shared,db}){
  const apply=()=>{
   if(!canPerform(operation.kind)||!source)return;
   if(!operation.reason.trim()){setFieldError('Укажите причину');return;}
-  if(params.get('adminError')==='1'){setFieldError('Не удалось выполнить действие. Изменения не сохранены.');return;}
+
   if(operation.kind==='move'){
    if(!validTarget(operation.targetBranch,operation.targetPath)){setFieldError('Эта позиция сейчас недоступна. Выберите другое место.');return;}
+   if(entry.error){setFieldError(saveError);return;}
    const moved=origin.cells.filter(c=>c.path.startsWith(source.path));
    const relocated=moved.map(c=>({...c,path:operation.targetPath+c.path.slice(source.path.length)}));
    setBranches(rows=>rows.map(row=>{
@@ -108,65 +138,65 @@ export default function AdminTree({Shared,db}){
    }
    if(operation.kind==='block')fields={state:'blocked',deadline:null,days:null,deadlineOrder:null};
    if(operation.kind==='rank')fields={rank:0};
+   if(entry.error){setFieldError(saveError);return;}
    setBranches(rows=>rows.map(row=>row.id===origin.id?{...row,cells:row.cells.map(c=>c.login===source.login?{...c,...fields}:c)}:row));
   }
   setNotification(commands[operation.kind].success);
   setOperation(null);
  };
  const columns=[
-  {key:'branch',label:'Ветка и вершина',width:'minmax(190px,1.2fr)',render:row=>{const root=row.cells.find(c=>c.path==='');return <div className="ds-table-stack">
+  {key:'branch',label:'Ветка и вершина',width:'minmax(246px,1.65fr)',render:row=>{const root=row.cells.find(c=>c.path==='');return <div className="ds-table-stack">
    <button className="admin-tree-link" type="button" onClick={e=>{e.stopPropagation();openBranch(row.id);}}>{branchName(row)} {root?'· '+root.name:''}</button>
-   <small>{root?root.id+' · '+root.login:'Вершины нет'}</small>{row.noLink&&<Shared.Status label="Принимает пришедших без ссылки" tone="Info"/>}
+   <small>{root?root.id+' · '+root.login:'Вершины нет'}</small>{row.noLink&&<small>Принимает пришедших без ссылки</small>}
   </div>;}},
-  {key:'ref',label:'Реферальная ссылка',width:'minmax(150px,1fr)',render:row=><div className="admin-tree-inline" onClick={e=>e.stopPropagation()}>
+  {key:'ref',label:'Реферальная ссылка',width:'minmax(150px,1.15fr)',render:row=><div className="admin-tree-inline" onClick={e=>e.stopPropagation()}>
    <span className="ds-table-line" title={getUrl(row)}>{getUrl(row).replace(/^https?:\/\//,'')}</span><CopyButton Shared={Shared} db={db} tone="Ghost" label={'Копировать ссылку ветки '+row.id} onClick={()=>copy(getUrl(row))}/>
   </div>},
-  {key:'side',label:'Нога для новых',width:'minmax(105px,.75fr)',render:row=><select aria-label={'Нога ветки '+row.id} disabled={!canManageBranches} value={row.side} onClick={e=>e.stopPropagation()} onChange={e=>setSide(row.id,e.target.value)}><option value="L">Левая</option><option value="R">Правая</option></select>},
+  {key:'side',label:'Нога для новых',width:'minmax(148px,1fr)',render:row=>canManageBranches?
+   <ActionDropdown {...{Shared,db}} triggerSize="40" label={'Нога ветки '+row.id} triggerLabel={leg(row.side)}
+    items={['L','R'].map(side=>({label:leg(side),onClick:()=>setSide(row.id,side)}))}/>:leg(row.side)},
+
+  {key:'date',label:'Дата создания',render:row=>date(row.created)},
   {key:'left',label:'Левая нога',render:row=>metric(row.cells.find(c=>c.path===''),0)},
   {key:'right',label:'Правая нога',render:row=>metric(row.cells.find(c=>c.path===''),1)},
-  {key:'date',label:'Дата создания',render:row=>date(row.created)},
  ];
- return <section className="admin-tree genealogy">
-  <header className="admin-tree-title"><div><h1>Дерево компании</h1><p>Ветки и ячейки сети Virena</p></div><AdminField label="Права сотрудника"><select value={role} onChange={e=>{setRole(e.target.value);setOperation(null);setMoving(null);setSelected(null);}}>{Object.entries(employeeRoles).map(([value,{label}])=><option value={value} key={value}>{label}</option>)}</select></AdminField></header>
+ const search=(
   <div className="admin-tree-search" onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))setQueryOpen(false);}} onFocus={()=>setQueryOpen(true)} onKeyDown={event=>{
    if(event.key==='Escape')setQueryOpen(false);
    if(event.key==='ArrowDown'&&event.target.tagName==='INPUT'){
     event.preventDefault();
     event.currentTarget.querySelector('.admin-tree-results button')?.focus();
    }
-  }}><ExpandingSearch Shared={Shared} db={db} label="Найти по ID или логину во всей сети" value={query} onChange={value=>{setQuery(value);setQueryOpen(true);}}/>
+  }}><ExpandingSearch size="48" placeholder="ID или логин" Shared={Shared} db={db} label="Найти по ID или логину во всей сети" value={query} onChange={value=>{setQuery(value);setQueryOpen(true);}}/>
    {queryOpen&&query.trim()&&<div className="admin-tree-results" aria-label="Результаты поиска">{query.trim().length<2?<p>Введите ещё один символ</p>:matches.length?matches.map(({row,cell})=><button type="button" key={cell.id} onClick={()=>openBranch(row.id,cell.path)}><strong>{cell.name||cell.login}</strong><span>{cell.id} · {cell.login} · {branchName(row)}</span></button>):<p role="status">Ничего не найдено</p>}</div>}
   </div>
-  {moving&&<aside className="admin-tree-notice"><div><strong>Выберите свободную позицию</strong><p>Исходная ячейка {moving.login}. Можно выбрать другую ветку.</p></div><Button Shared={Shared} db={db} size="40" label="Отменить перенос" onClick={()=>{setMoving(null);setOperation(null);}}/></aside>}
-  {notification&&<p className="admin-tree-notice" role="status">{notification}</p>}
-  {!branch?<div className="admin-tree-panel"><header><h2>Ветки ячейки компании</h2>{canManageBranches&&<Button Shared={Shared} db={db} size="40" tone="Primary" label="Новая ветка" leadingIcon="Plus" onClick={()=>{setBranchSide('L');setOperation({kind:'create'});}}/>}</header>
-   <DataTable Shared={Shared} label="Ветки ячейки компании" layout="records" columns={columns} rows={branches} onRowClick={row=>openBranch(row.id)}/>
-  </div>:<>
-   <div className="admin-tree-panel"><header><div><h2>{branchName(branch)}</h2><p>{branch.noLink?'Принимает пришедших без ссылки':date(branch.created)}</p></div><div className="admin-tree-inline">
-    <label>Перейти в ветку <select aria-label="Перейти в ветку" value={branch.id} onChange={e=>openBranch(e.target.value)}>{branches.map(row=><option key={row.id} value={row.id} disabled={!!moving&&!row.cells.length}>{branchName(row)}</option>)}</select></label>
-    <BackButton Shared={Shared} db={db} label="Все ветки" onClick={()=>setBranchId('')}/>
-   </div></header></div>
-   {branch.cells.length?<Genealogy key={branchId+':'+focus.key} Shared={Shared} db={db} cells={branch.cells} initialPath={focus.path} placementDisabled hideSearch
-    boundaryLabel="Вершина ветки" onCellDetails={openCard} onVacantSelect={moving?chooseTarget:undefined} isVacantAvailable={path=>validTarget(branchId,path)}/>:<div className="admin-tree-panel"><h2>Вершины нет</h2><p>Вершина появится после первой покупки участника этой ветки.</p><Button Shared={Shared} db={db} label="Скопировать ссылку ветки" onClick={()=>copy(getUrl(branch))}/></div>}
-  </>}
-  {selectedCell&&!operation&&<Dialog Shared={Shared} db={db} drawer title={selectedCell.name||selectedCell.login} subtitle={<span>{selectedCell.id} · {selectedCell.login}</span>} onClose={()=>setSelected(null)}>
-   <div className="admin-tree-identity"><MemberAvatar Shared={Shared} cell={selectedCell} size={56}/><MemberStatus Shared={Shared} state={selectedCell.state}/></div>
-   <Facts rows={[[ 'Ветка',branchName(branch) ],['Позиция',position(selectedCell.path)],['Ранг',<MemberRank rank={selectedCell.rank}/>],...(canPerform('balance')?[['Балансовый счёт',money((selectedCell.balance||0)/100)],['Бонусный счёт',money((selectedCell.bonus||0)/100)]]:[])]}/>
-   {permissions.actions.length>0&&<section className="drawer-section admin-tree-commands"><h3>Действия с ячейкой</h3>{Object.entries(commands).filter(([key])=>canPerform(key)&&(key!=='block'||selectedCell.state!=='blocked')).map(([key,command])=><Button key={key} Shared={Shared} db={db} label={command.title} disabled={key==='rank'&&!selectedCell.rank} onClick={()=>start(key,selectedCell)}/>)}</section>}
-  </Dialog>}
-  {operation?.kind==='create'&&<Dialog Shared={Shared} db={db} title="Новая ветка" onClose={()=>setOperation(null)} footer={dismiss=><><Button Shared={Shared} db={db} label="Отмена" onClick={dismiss}/><Button Shared={Shared} db={db} label="Создать ветку" tone="Primary" onClick={addBranch}/></>}>
-   <AdminField label="Нога"><select value={branchSide} onChange={e=>setBranchSide(e.target.value)}><option value="L">Левая</option><option value="R">Правая</option></select></AdminField>
-  </Dialog>}
-  {operation&&operation.kind!=='create'&&source&&<Dialog Shared={Shared} db={db} title={commands[operation.kind].title} onClose={()=>setOperation(null)} footer={dismiss=><><Button Shared={Shared} db={db} label="Отмена" onClick={dismiss}/><Button Shared={Shared} db={db} label={commands[operation.kind].action} tone="Danger" disabled={!operation.reason.trim()||operation.kind==='balance'&&!operation.amount.trim()} onClick={apply}/></>}>
-   <div className="admin-tree-operation">
-    <p>{source.name||source.login} · {source.id}</p>
-    {operation.kind==='move'&&<Facts rows={[[ 'Откуда',branchName(origin)+' · '+position(source.path) ],['Куда',branchName(targetBranch)+' · '+position(operation.targetPath)],['Перенесётся вместе с ячейкой',origin.cells.filter(c=>c.path.startsWith(source.path)).length-1+' ячеек ниже']]}/>}
-    {operation.kind==='balance'&&<><AdminField label="Счёт"><select value={operation.account} onChange={e=>patch({account:e.target.value})}><option>Балансовый счёт</option><option>Бонусный счёт</option></select></AdminField><AdminField label="Сумма, €"><input inputMode="decimal" value={operation.amount} onChange={e=>patch({amount:e.target.value})}/></AdminField></>}
-    {operation.kind==='block'&&<p>Ячейка получит состояние «Заблокирован».</p>}
-    {operation.kind==='rank'&&<p>Будет снят ранг {source.rank}.</p>}
-    <AdminField label="Причина"><textarea rows={3} required maxLength={500} value={operation.reason} onChange={e=>patch({reason:e.target.value})}/></AdminField>
-    {fieldError&&<p role="alert" className="admin-tree-error">{fieldError}</p>}
+ );
+ const toolbarTitle=branch?<div className="admin-branch-title">
+  <BackButton Shared={Shared} db={db} label="Все ветки" onClick={()=>setBranchId('')}/>
+  <h2><ActionDropdown {...{Shared,db}} label="Перейти в ветку" triggerLabel={branchName(branch)} triggerSize="40"
+    items={branches.filter(row=>!moving||row.cells.length).map(row=>({label:branchName(row),onClick:()=>openBranch(row.id)}))}/></h2>
+  <span className="admin-branch-caption">{branch.noLink?'Принимает пришедших без ссылки':'Создана '+date(branch.created)}</span>
+ </div>:<h2>Ветки ячейки компании</h2>;
+ return <section className="admin-tree profile genealogy" data-design-revision="after">
+  <div className="admin-tree-title"><h1>Дерево компании</h1>
+   <div className="admin-tree-role"><span>Права сотрудника</span>
+    <ActionDropdown {...{Shared,db}} label="Права сотрудника" triggerLabel={permissions.label} triggerSize="40"
+     items={Object.entries(employeeRoles).map(([value,{label}])=>({label,onClick:()=>{
+      setRole(value);setOperation(null);setMoving(null);setSelected(null);setNotification('');
+     }}))}/>
    </div>
-  </Dialog>}
+  </div>
+  <CatalogToolbar {...{Shared,db}} leading={toolbarTitle} sort={search}
+   trailing={!branch&&canManageBranches&&<Button Shared={Shared} db={db} size="40" tone="Primary" label="Новая ветка" leadingIcon="Plus" onClick={()=>{setBranchSide('L');setOperation({kind:'create'});}}/>}/>
+  {moving&&<div className="admin-tree-notice"><div><strong>Выберите свободную позицию</strong><p>Исходная ячейка {moving.login}. Можно выбрать другую ветку.</p></div><Button Shared={Shared} db={db} size="40" label="Отменить перенос" onClick={()=>{setMoving(null);setOperation(null);}}/></div>}
+  {notification&&<p className="profile-inline-note" role="status">{notification}</p>}
+  {!branch?<DataTable Shared={Shared} label="Ветки ячейки компании" layout="records" columns={columns} rows={branches} onRowClick={row=>openBranch(row.id)}/>:<>
+   {branch.cells.length?<Genealogy key={branchId+':'+focus.key} Shared={Shared} db={db} cells={branch.cells} initialPath={focus.path} placementDisabled hideSearch
+    boundaryLabel="Вершина ветки" onCellDetails={openCard} onVacantSelect={moving?chooseTarget:undefined} isVacantAvailable={path=>validTarget(branchId,path)}/>:<EmptyState as="section" className="profile-card profile-empty" illustration="participants" title="Вершины нет" description="Вершина появится после первой покупки участника этой ветки.">
+     <Button {...{Shared,db}} label="Скопировать ссылку ветки" onClick={()=>copy(getUrl(branch))}/>
+    </EmptyState>}
+  </>}
+  <AdminTreeDialogs {...{Shared,db,selectedCell,setSelected,branch,branchName,position,commands,canPerform,start,
+   operation,setOperation,branchSide,setBranchSide,addBranch,source,origin,targetBranch,patch,apply,fieldError}}/>
  </section>;
 }

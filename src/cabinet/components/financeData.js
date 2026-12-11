@@ -5,10 +5,10 @@ import {formatCents,formatValue} from '../../numberFormat.js';
 export const AS_OF='2026-11-05';
 export const financeSnapshot={available:128460,lowBalance:3240,longBalance:123456789012,debt:5400,repaidDebt:1800,steps:33,cycles:1,cycleNeeded:140,expiryBV:210,expiryDate:'2026-12-01',upgradeDaysLeft:41,demoPassword:'Virena123'};
 export const sources=['Бинарный бонус','ВЗР','Наставнический','Премия за скорость','ВЗР с подписок'];
-export const accountTypes=['Бонусный счёт','Балансовый счёт','Virena Pulse'];
-const accountOperationTypes=['Перевод','Пополнение балансового счёта','Оплата заказа счётом','Возврат заказа','Пополнение Virena Pulse','Погашение минуса','Возврат остатка балансового','Срез потолком выплат'];
+export const accountTypes=['Бонусный счёт','Балансовый счёт'];
+const accountOperationTypes=['Перевод','Пополнение балансового счёта','Оплата заказа счётом','Возврат заказа','Погашение минуса','Возврат остатка балансового','Срез потолком выплат'];
 export const operationTypes=[...sources,'Годовой бонус','Сторно','Корректировка','Вывод',...accountOperationTypes];
-export const financeScenarios={ready:'Готово','review-withdraw':'Проверка заявки','review-transfer':'Проверка перевода','account-history':'Операции по счетам','status-return':'Статус пересчитан возвратом','password-locked':'Блокировка финансового пароля','binary-negative':'Отрицательный остаток баллов',empty:'Пусто',single:'Одна операция',many:'Много операций',long:'Длинные данные',loading:'Загрузка блоков',error:'Ошибка истории','action-error':'Ошибка отправки','low-balance':'Меньше 50 €',window:'Ограничение подачи',verification:'Нужна проверка','verification-pending':'Данные на проверке','verification-approved':'Личность подтверждена','verification-rejected':'Проверка отклонена',processing:'Заявка в работе','request-accepted':'Заявка принята','no-requisites':'Нет реквизитов',debt:'Задолженность',expiring:'Скоро продление',...packageScenarios,'upgrade-150':'Апгрейд: 91–180 дней','upgrade-300':'Апгрейд: после 180 дней'};
+export const financeScenarios={ready:'Готово',subscriptions:'Подписки', 'subscriptions-renewed':'Подписка продлена', 'subscriptions-not-renewed':'Подписка не продлена','review-withdraw':'Проверка заявки','review-transfer':'Проверка перевода','account-history':'Операции по счетам','status-return':'Статус пересчитан возвратом','password-locked':'Блокировка финансового пароля','binary-negative':'Отрицательный остаток баллов',empty:'Пусто',single:'Одна операция',many:'Много операций',long:'Длинные данные',loading:'Загрузка блоков',error:'Ошибка истории','action-error':'Ошибка отправки','low-balance':'Меньше 50 €',window:'Ограничение подачи',verification:'Нужна проверка','verification-pending':'Данные на проверке','verification-approved':'Личность подтверждена','verification-rejected':'Проверка отклонена',processing:'Заявка в работе','request-accepted':'Заявка принята','no-requisites':'Нет реквизитов',debt:'Задолженность',expiring:'Скоро продление',...packageScenarios,'upgrade-150':'Апгрейд: 91–180 дней','upgrade-300':'Апгрейд: после 180 дней'};
 export const euro=formatCents;
 export const bv=formatValue;
 export {displayDay as displayDate};
@@ -25,7 +25,7 @@ const base=[
  op('F-mentor','2026-11-05','Наставнический',2600,'Неделя 02.11–08.11','anna_m: ВЗР 260 € × 10% = 26 € · первая ступень.',{login:'anna_m',state:'Начислено',unlock:'2026-11-09'}),
  op('F-1105','2026-10-28','ВЗР',12474,'anna_m · Expert · №100245','Покупка 1 800 € → засчитано 693 € (статус Стандарт) × 18% = 124,74 €. Недополучено 199,26 €.',{login:'anna_m',capped:true,lost:19926,lostPoints:166.05,order:'100245',purchaseAmount:1800,creditedPurchase:693,purchaseStatus:'Стандарт',rate:0.18}),
  op('F-1104','2026-11-05','Бинарный бонус',10000,'За 04.11 · 1 цикл','1 × 600/300: списано 600 BV из левой ноги и 300 BV из правой.',{state:'Начислено',unlock:'2026-12-01',cycles:1}),
- op('F-1103','2026-11-04','ВЗР с подписок',720,'anna_m · Virena Pulse · №100244','Платёж 40 € × 18% = 7,20 €.',{login:'anna_m',order:'100244'}),
+ op('F-1103','2026-11-04','ВЗР с подписок',900,'anna_m · Virena Pulse · №100244','Подписка на месяц: 50 € × 18% = 9 €.',{login:'anna_m',order:'100244'}),
  op('F-1102','2026-11-03','ВЗР',-5400,'Возврат · №100231','Сторно операции F-1028: возврат 300 €. Отменены ВЗР 54 € и 45 BV покупки.',{kind:'Сторно',state:'Сторно',order:'100231',login:'denis_demo',original:'F-1028'}),
  op('F-1101','2026-11-02','Наставнический',1860,'Неделя 26.10–01.11','anna_m: ВЗР 186 € × 10% = 18,60 € · первая ступень.',{login:'anna_m'}),
  op('F-1100','2026-11-02','Премия за скорость',5000,'Virena 1 звезда · 01.10–02.11','Бинарный чек 1 000 € × 5% = 50 €.',{state:'Начислено',unlock:'2026-12-01',rankLabel:'Virena 1 звезда'}),
@@ -41,7 +41,6 @@ const accountExamples=[
  [5000,1,'Карта ••1234','Пополнение балансового счёта банковской картой.'],
  [-10000,1,'Заказ №100247','Часть стоимости заказа оплачена с балансового счёта.',{order:'100247'}],
  [2000,1,'Заказ №100247','Часть оплаты заказа возвращена на балансовый счёт.',{order:'100247'}],
- [4000,2,'Карта ••1234','Пополнение счёта Virena Pulse банковской картой.'],
  [1800,0,'Удержание из начисления','18 € из начисления пошли в счёт погашения минуса.'],
  [-1000,1,'Карта ••1234','Остаток балансового счёта возвращён на банковскую карту.'],
  [-1500,0,'Бинарный бонус','Из начисления срезано 15 € из-за потолка выплат.'],

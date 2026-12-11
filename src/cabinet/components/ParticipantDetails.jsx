@@ -15,7 +15,7 @@ export default function ParticipantDetails({cell,Shared,db,onClose,onNavigate,ph
  const sponsor=person.sponsor||{};
  const tree=origin==='tree';
  const treeCell=typeof cell.path==='string'&&cells.find(c=>c.path===cell.path&&c.login===cell.login);
- const identity=origin==='invitations'?cell:person;
+ const identity=origin==='invitations'||origin==='admin'?cell:person;
 // Active account is path "". Browsing a subtree never changes that boundary.
  const accessibleSponsor=!sponsor?.isCompany && typeof sponsor?.path==='string' && cells.some(c=>c.path===sponsor.path && c.login===sponsor.login);
  const Button=({label,onClick,tone='Soft',disabled=false,icon})=><Shared.Button group={db.components.find(c=>c.name==='Boris / Button')} choice={{Tone:tone,Size:'48'}} label={label} onClick={onClick} disabled={disabled} iconContent={icon?<Shared.Icon name={icon}/>:undefined}/>;

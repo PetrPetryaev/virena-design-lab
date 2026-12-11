@@ -1,0 +1,12 @@
+.admin-operation-fields,.admin-cell-actions{display:grid;gap:var(--tree-lg);grid-template-columns:minmax(0,1fr)}
+.admin-operation-fields .participant-identity{padding:var(--tree-lg);background:var(--lab-soft);border-radius:var(--profile-radius);overflow-wrap:anywhere}
+.admin-operation-fields .participant-identity strong{display:block}
+.admin-operation-fields .profile-request-comment textarea{min-height:calc(2 * var(--profile-s48))}
+.admin-operation-modal .participant-heading{align-items:center;padding-bottom:var(--tree-sm)}
+.admin-tree .participant-identity h2{margin:0}
+.admin-operation-modal .participant-identity>div{display:grid;gap:var(--tree-xs)}
+.admin-operation-modal .participant-heading h2,.admin-operation-fields p,.admin-cell-actions h3{margin:0}
+.admin-operation-modal .participant-actions{gap:var(--tree-sm)}
+@media(max-width:720px){
+ .admin-operation-modal .participant-actions{flex-direction:column-reverse}
+}

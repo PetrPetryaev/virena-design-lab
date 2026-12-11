@@ -6,7 +6,7 @@ import {OfferCard, OfferDetailCard, OfferChip, OfferRankChip} from './cabinet/co
 import {formatPrice} from './numberFormat.js';
 import React,{useEffect,useRef,useState} from 'react';
 import {departments,lookup} from './storeDiscovery.js';
-import {products,AssetImage,hrefFor} from './Storefront.jsx';
+import {storefrontProducts,AssetImage,hrefFor} from './Storefront.jsx';
 import {getOffers} from './cabinet/components/offersData.js';
 import {Terms} from './cabinet/components/PublicOffer.jsx';
 import ProductArt from './cabinet/components/ProductArt.jsx';
@@ -24,7 +24,7 @@ export function CategoryBanners({current,onSelect,loading=false}){
    return <a key={key} data-category={key} aria-current={selected?'page':undefined}
     aria-label={selected?name+' — снять фильтр':name} href={hrefFor('',destination,'')}
     onClick={e=>{if(onSelect&&e.button===0&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();onSelect(destination);}}}>
-    {!loading&&<AssetImage asset={products.find(p=>p.id===id).gallery[0]} alt=""/>}<strong>{name}</strong>
+    {!loading&&<AssetImage asset={storefrontProducts.find(p=>p.id===id).gallery[0]} alt=""/>}<strong>{name}</strong>
    </a>;
   })}
  </nav>;
@@ -40,12 +40,12 @@ export function StoreSearch({Shared,db,onOpen}){
  function close(){setOpen(false);requestAnimationFrame(()=>trigger.current?.querySelector('button')?.focus());}
  function results(value){if(value.trim()){if(value.trim().length>=2)save([value.trim(),...recent.filter(r=>r!==value.trim())].slice(0,5));location.assign(hrefFor('',category,value.trim()).replace(/[?&]search=open/,'') );}}
  useEffect(()=>{if(!open)return;input.current?.focus();const outside=e=>{if(!root.current?.contains(e.target))setOpen(false);};document.addEventListener('pointerdown',outside);return()=>document.removeEventListener('pointerdown',outside);},[open]);
- const matches=lookup(products.filter(p=>!['training','pulse-topup'].includes(p.id)&&(category==='all'||p.category===category)),q).items;
+ const matches=lookup(storefrontProducts.filter(p=>category==='all'||p.category===category),q).items;
  function keys(e){if(!open||!panel.current)return;if(e.target.closest('.ds-action-dropdown'))return;const options=Array.from(panel.current.querySelectorAll('[data-suggestion]'));if(e.key==='Escape'){e.preventDefault();close();}if(['ArrowDown','ArrowUp'].includes(e.key)&&options.length){e.preventDefault();const next=(index+(e.key==='ArrowDown'?1:-1)+options.length)%options.length;setIndex(next);options[next].focus();}if(e.key==='Enter'&&e.target===input.current){e.preventDefault();results(q);}}
  return <div className="market-search" ref={root} onKeyDown={keys}><span ref={trigger}><HeaderIconButton Shared={Shared} group={db.components.find(c=>c.name==='Boris / Icon button')} tone="Soft" label="Поиск по товарам" expanded={open} controls="market-search-panel" tooltip icon={<Shared.Icon name="Serach"/>} onClick={()=>{const current=new URLSearchParams(location.search);setCategory('all');setQ(current.get('q')||'');if(!open)onOpen?.();setOpen(!open);}}/></span>{open&&<><div className="expanding-search market-search-field" style={fieldBounds?{left:fieldBounds.left,right:fieldBounds.right,top:fieldBounds.top}:undefined}><span className="expanding-search-leading"><Shared.Icon name="Serach"/></span><input ref={input} type="search" aria-label="Найти продукт" placeholder="Поиск" value={q} onChange={e=>{setQ(e.target.value);setIndex(-1);}}/><span className="market-search-category"><ActionDropdown {...{Shared,db}} label="Категория поиска" triggerSize="32" triggerLabel={category==='all'?'Все категории':departments[category][0]} items={Object.entries({all:['Все категории'],...departments}).map(([key,[label]])=>({label,onClick:()=>{setCategory(key);input.current?.focus();}}))}/></span><HeaderIconButton Shared={Shared} group={db.components.find(c=>c.name==='Boris / Icon button')} tone="Ghost" label="Закрыть поиск" icon={<Shared.Icon name="Cross"/>} onClick={close}/><section ref={panel} id="market-search-panel" className="market-search-panel" aria-label="Поиск">
  {!q.trim()&&recent.length>0&&<strong>Недавние запросы</strong>}
  {!q.trim()&&recent.map(r=><div key={r}><button data-suggestion onClick={()=>results(r)}>{r}</button><button aria-label={'Удалить запрос '+r} onClick={()=>save(recent.filter(s=>s!==r))}>×</button></div>)}
- {q.trim().length>=2&&<>{Object.entries(departments).filter(([,v])=>v[0].toLowerCase().includes(q.toLowerCase())).map(([key,[name]])=><a data-suggestion key={key} href={hrefFor('',key,'')}>{name}</a>)}{matches.slice(0,5).map(p=><a data-suggestion key={p.id} href={hrefFor(p.id,category,'')}><ProductArt productId={p.id}/><strong>{p.name}</strong><span>{p.id==='pulse'?'Пополнение':formatPrice(p.price)}</span></a>)}{matches.length?<button data-suggestion onClick={()=>results(q)}>Все результаты ({matches.length})</button>:<><p>Ничего не нашлось</p>{Object.entries(departments).map(([key,[name]])=><a key={key} data-suggestion href={hrefFor('',key,'')}>{name}</a>)}</>}</>}</section></div></>}</div>;
+ {q.trim().length>=2&&<>{Object.entries(departments).filter(([,v])=>v[0].toLowerCase().includes(q.toLowerCase())).map(([key,[name]])=><a data-suggestion key={key} href={hrefFor('',key,'')}>{name}</a>)}{matches.slice(0,5).map(p=><a data-suggestion key={p.id} href={hrefFor(p.id,category,'')}><ProductArt productId={p.id}/><strong>{p.name}</strong><span>{formatPrice(p.price)}</span></a>)}{matches.length?<button data-suggestion onClick={()=>results(q)}>Все результаты ({matches.length})</button>:<><p>Ничего не нашлось</p>{Object.entries(departments).map(([key,[name]])=><a key={key} data-suggestion href={hrefFor('',key,'')}>{name}</a>)}</>}</>}</section></div></>}</div>;
 }
 const marketCopy={
  ru:{title:'Акции',active:'Действующие',upcoming:'Скоро',empty:'Сейчас нет действующих акций',coming:'Новые акции скоро появятся',unavailable:'Недоступна вам',restricted:'Недоступные вам',show:'Показывать недоступные акции',new:'Новая',details:'Подробнее',back:'Все акции',ended:'Акция завершена',seeActive:'Смотрите действующие акции',start:'Акция начнётся',missing:'Акция не найдена',private:'Акция не найдена или недоступна',signIn:'Войти',loading:'Загрузка акций',loadingDetail:'Загрузка акции',loadFailed:'Не удалось загрузить акции',detailFailed:'Не удалось загрузить акцию',offline:'Нет интернета',retry:'Обновить',share:'Поделиться',copied:'Ссылка скопирована',link:'Ссылка на акцию',termsFile:'Условия акции',russian:'Описание доступно на русском языке'},
@@ -212,7 +212,7 @@ const promoGroups={devices:['deep-sleep','balance'],nutrition:['bio-life','neuro
 export function CategoryPromo({category='all',loading=false}){
  const ids=promoGroups[category]||['deep-sleep','bio-life','a-scan'];
  const [index,setIndex]=useState(0),[cycle,setCycle]=useState(0),start=useRef(null);
- const slides=ids.map(id=>products.find(p=>p.id===id));
+ const slides=ids.map(id=>storefrontProducts.find(p=>p.id===id));
  const active=index%ids.length,product=slides[active];
  function select(i){setIndex(i);setCycle(v=>v+1);}
  function move(diff){select((active+diff+ids.length)%ids.length);}
@@ -222,12 +222,12 @@ export function CategoryPromo({category='all',loading=false}){
   {slides.map((item,i)=><article key={item.id} aria-hidden={active!==i} className={'market-slide store-category-'+item.category}>
    <div className="market-promo-copy">
     <small>Virena · {departments[item.category][0]}</small>
-    <h2>{item.name}</h2>
+    <h2>{item.familyName??item.name}</h2>
     <p>{item.description}</p>
    </div>
    <div className="market-promo-image">{!loading&&<AssetImage className="market-promo-visual" asset={item.gallery[2]||item.image} alt=""/>}</div>
   </article>)}
-  <a className="store-feature-link" href={hrefFor(product.id,category,'')} aria-label={'Подробнее: '+product.name}>Подробнее</a>
+  <a className="store-feature-link" href={hrefFor(product.id,category,'')} aria-label={'Подробнее: '+(product.familyName??product.name)}>Подробнее</a>
   <nav className="market-promo-nav" style={{'--slides':ids.length}} aria-label="Баннеры">
    {ids.map((id,i)=><button type="button" key={id} aria-pressed={i===active} aria-label={'Баннер '+(i+1)} onClick={()=>select(i)}><span>{!loading&&i===active&&<i key={cycle} onAnimationEnd={()=>move(1)}/>}</span></button>)}
   </nav>

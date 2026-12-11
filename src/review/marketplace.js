@@ -14,8 +14,8 @@ function relatedIssues(state){
  const params=paramsFor(state);
  const scenario=params.get('commerceScenario');
  const related=[];
+ if(['pulse','pulse-day','pulse-year','a-scan','biocard','biocard-year'].includes(params.get('product')))related.push(882);
  if(params.has('ref')&&params.get('visitor')==='guest')related.push(259);
- if(params.get('product')==='pulse')related.push(849);
  if(scenario==='cells-three')related.push(822);
  if(['payment-balance','payment-balance-insufficient'].includes(scenario))related.push(806);
  if(scenario==='physical'&&params.get('checkoutStage')==='fulfillment')related.push(816);
@@ -65,7 +65,7 @@ export const marketplaceRows=[
   'Ошибка загрузки списка акций','Ошибка загрузки страницы акции','Загрузка акций','Акций пока нет','Данные аккаунта недоступны','Список акций без интернета',
  ])),
  ...withTask(762,'Товар',[
-  ...titled(primaryProduct.slice(0,5),['Карточка прибора Expert','Карточка BioLife','Первый год A-Scan','Пополнение Virena Pulse','Товар не найден']),
+  ...titled(primaryProduct.slice(0,5),['Карточка прибора Expert','Карточка BioLife','Годовая подписка A-Scan','Подписка Virena Pulse','Товар не найден']),
   route('Карточка прибора Balance','shop',{product:'balance'}),
  ],[255]),
  ...withTask(736,'Товар',invitedShop.slice(2)),
@@ -82,7 +82,10 @@ export const marketplaceRows=[
   route('Галерея Expert на весь экран','shop',{product:'expert',productStage:'gallery'}),
   route('Характеристики Expert','shop',{product:'expert',productStage:'specs'}),
   route('Доставка и оплата товара','shop',{product:'expert',productStage:'delivery'}),
-  route('Форма пополнения Virena Pulse','shop',{product:'pulse',productStage:'top-up'}),
+  route('Подписка Virena Pulse на день','shop',{product:'pulse',productStage:'top-up'}),
+  route('Подписка Virena Pulse на год','shop',{product:'pulse-year'}),
+  route('Подписка BioCard на месяц','shop',{product:'biocard'}),
+  route('Подписка BioCard на год','shop',{product:'biocard-year'}),
   ...byPage(catalog,'shop').filter(state=>paramsFor(state).get('product')==='expert'&&paramsFor(state).has('commerceScenario')),
  ],[255]),
  ...withTask(737,'Список желаний',byPage(account,'account-wishlist'),[765]),

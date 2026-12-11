@@ -39,7 +39,7 @@ const base=[
  item('5',null,'Подарок: дорожная косметичка',1,0,0,{gift:true,description:'Подарок к заказу'})
  ],{deliveryCents:1200,taxCents:0,delivery,splitPayments:[{label:'Банковская карта •• 5555',amountCents:50000}]}),
  make('100244','2026-11-04T09:10:00+03:00','paid','',[
- item('1','pulse','Virena Pulse',1,4000,0,{noStatus:true,description:'Подписка · 04.11–03.12.2026'})
+ catalogItem('1','pulse','Virena Pulse · месяц',1,{description:'Подписка · 04.11–03.12.2026'})
  ]),
  make('100231','2026-10-28T16:45:00+03:00','partial','',[
  catalogItem('1','bio-life','BioLife',2,{returnedAt:'2026-11-03T14:00:00+03:00',returnedQuantity:1,description:'Питание · 30 саше'}),
@@ -72,7 +72,7 @@ function currentGift(){
  return delivery?.recipient&&delivery?.address?{...giftOrder,status:'gift-placed',delivery:{method:'Курьерская доставка',recipient:delivery.recipient,address:delivery.address,status:'Ожидает отправки'}}:giftOrder;
 }
 const unpaid=[
- make('737001','2026-11-06T12:15:00+03:00','awaiting','',[item('1','a-scan','A-Scan',1,demoPrices['a-scan']*100,0,{description:'Онлайн-сервис A-Scan'})],{payments:[]}),
+ make('737001','2026-11-06T12:15:00+03:00','awaiting','',[catalogItem('1','a-scan','A-Scan · год',1,{description:'Онлайн-сервис A-Scan'})],{payments:[]}),
  make('737002','2026-11-05T16:30:00+03:00','unavailable','',[catalogItem('1','beauty','Beauty',1,{bv:0})],{payments:[],reason:'Цена товара изменилась.'})
 ];
 export const awaitsPayment=order=>order.status==='awaiting'||order.status==='unavailable';
@@ -91,7 +91,7 @@ export function partnerTriangleHistory(){
  const paymentGroupId='100287',payerCellId='3000115',date='2026-12-09T12:00:00Z';
  const activity=()=>item('activity',null,'Активность',1,12000,0,{noStatus:true,description:'Годовая активность'});
  return [
-  ['100287','main','3000115',[activity(),catalogItem('bio-life','bio-life','BioLife',2),item('pulse-topup',null,'Пополнение Virena Pulse',1,1000,1.5)]],
+  ['100287','main','3000115',[activity(),catalogItem('bio-life','bio-life','BioLife',2),catalogItem('biocard','biocard','BioCard · месяц',1)]],
   ['100288','left','3000123',[activity()]],
   ['100289','right','3000124',[activity()]],
  ].map(([id,cellRole,cellId,items])=>make(id,date,'paid','',items,{
@@ -120,6 +120,7 @@ export function readSessionOrders(raw){
   Array.isArray(order.items)&&order.items.length>0&&order.items.every(item=>
    typeof item?.name==='string'&&[item.quantity,item.unitCents,item.discountCents].every(Number.isSafeInteger)&&Number.isFinite(item.bv)&&item.bv>=0)).map(order=>({
    ...order,
+   items:order.items.map(item=>item.productId==='pulse-topup'?{...item,productId:null,name:'Архивная операция',description:'',bv:0,noStatus:true}:item),
    ...(order.cellId?{cellId:currentCellId(order.cellId)}:{}),
    ...(order.recipient?.id?{recipient:{...order.recipient,id:currentCellId(order.recipient.id)}}:{}),
   })):[];
@@ -131,8 +132,8 @@ export function ordersFor(scenario='ready',marketplace=false,review=false){
  if(scenario==='special')return [make('746010','2026-11-05T10:00:00+03:00','paid','',[
   item('1',null,'Активность',1,12000,0,{noStatus:true,description:'Годовая активность'}),
   item('2',null,'Пополнение балансового счёта',1,5000,0,{description:'Операция по счёту'}),
-  item('3',null,'Пополнение счёта Virena Pulse',1,2000,0,{description:'Операция по счёту'}),
-  item('4','pulse','Подписка Virena Pulse',1,4000,0,{noStatus:true,description:'Подписка на месяц'})
+  catalogItem('3','biocard','BioCard · месяц',2,{description:'Подписка на два месяца'}),
+  catalogItem('4','pulse','Virena Pulse · месяц',1,{description:'Подписка на месяц'})
  ])];
  if(scenario==='on-behalf')return [{...clone(base[0]),id:'746011',receiptId:null,recipient:exampleRecipient}];
 

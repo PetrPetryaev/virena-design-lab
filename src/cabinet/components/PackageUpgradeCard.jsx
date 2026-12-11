@@ -18,7 +18,7 @@ export default function PackageUpgradeCard({Shared,db,pack,frozen,inactive,loadi
  const purchase=hasExample?(examplePackage?.scenario==='supervip'?examplePackage.threshold:example.purchaseAmount):null;
  const current=hasExample&&currentPackage?(actualExample?example.amount:packageReward(currentPackage,purchase,example.rate)):null;
  const future=hasExample&&nextPackage?packageReward(nextPackage,purchase,example.rate):null;
- const identity=(pack,label)=><div className="puc-identity"><img src={packageBadges[pack.scenario].image} alt=""/><div><span className="puc-identity-label">{label}</span><h2>{pack.name}</h2></div></div>;
+ const identity=(pack,label)=><div className="puc-identity">{packageBadges[pack.scenario].image?<img src={packageBadges[pack.scenario].image} alt=""/>:<Shared.Icon name="medal-ribbon-star-linear"/>}<div><span className="puc-identity-label">{label}</span><h2>{pack.name}</h2></div></div>;
  const headingActions=onConditions&&nextPackage?<Button Shared={Shared} db={db} icon="info-circle-linear" label="Условия повышения пакета" tone="Ghost" size="40" onClick={onConditions}/>:null;
  return <section aria-label="Партнёрский пакет" className={'profile-card puc-card'+(maxPackage?' puc-card-max':'')}>
  {loading?(skeleton?skeleton('пакет'):<p>Загрузка…</p>):!currentPackage?<div className="puc-empty">

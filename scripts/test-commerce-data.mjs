@@ -1,5 +1,7 @@
+import {subscriptionsForCell,renewalRestriction} from '../src/cabinet/components/subscriptionRenewal.js';
+import {partnerPackages,packageReward} from '../src/cabinet/components/packageData.js';
 import {profileInitialData} from '../src/cabinet/components/profileData.js';
-import {demoPrices,linePoints,formatPoints} from '../src/storePrices.js';
+import {subscriptionOffers,demoPrices,linePoints,formatPoints} from '../src/storePrices.js';
 import assert from 'node:assert/strict';
 import {changeQuantity,goodsTotal,checkoutErrors,checkoutPayerCell,checkoutQuote,createDemoOrder,deliveryDates,deliveryMapAddress,emptyCheckout,exampleDeliverySlots,exampleShowrooms,fulfillmentDetails} from '../src/cabinet/components/commerceData.js';
 
@@ -75,16 +77,32 @@ assert.equal(deliveryMapAddress({country:'Россия',city:'Москва',addr
 assert.equal(deliveryMapAddress({country:'Россия',city:'Москва',address:'Тестовая улица, 5, стр. 8, кв. 2',postal:'123456'}),'Россия, Москва, Тестовая улица, 5, стр. 8');
 console.log('PASS checkout choices, fulfillment dates and branches, and legacy payment draft');
 
-const topUp={productId:'pulse-topup',quantity:1,unitCents:5240};
-const topUpCatalog=[{id:'pulse-topup',name:'Virena Pulse',category:'online',price:0}];
-assert.equal(goodsTotal([topUp],topUpCatalog),5240);
-assert.equal(checkoutQuote([topUp],topUpCatalog,draft).physical,false);
-assert.equal(createDemoOrder([topUp],topUpCatalog,draft,'order').items[0].unitCents,5240);
-assert.deepEqual(changeQuantity([topUp],'pulse-topup',2),[topUp]);
-assert.equal(changeQuantity([],'a-scan',3)[0].quantity,1);
-
-assert.equal(linePoints({productId:'a-scan'}),55);
+const subscriptions=Object.entries(subscriptionOffers).map(([id,{price}])=>({id,name:id,category:'online',price}));
+for(const {id,price} of subscriptions){
+ const lines=changeQuantity([],id,3);
+ assert.equal(lines[0].quantity,3);
+ assert.equal(goodsTotal(lines,subscriptions),price*300);
+ assert.equal(checkoutQuote(lines,subscriptions,draft).physical,false);
+ assert.equal(createDemoOrder(lines,subscriptions,draft,'order').items[0].unitCents,price*100);
+ assert.equal(linePoints(lines[0]),price*45/100);
+}
+assert.equal(linePoints({productId:'a-scan'}),55.35);
 assert.equal(linePoints({productId:'activity'}),null);
 assert.equal(formatPoints(linePoints({productId:'water'})),'82,5 балла');
-assert.equal(linePoints({productId:'bio-life',quantity:2})+linePoints({productId:'pulse-topup',unitCents:1000}),22.5);
+assert.equal(linePoints({productId:'bio-life',quantity:2})+linePoints({productId:'pulse-day',quantity:2}),22.5);
 assert.equal(linePoints({productId:'nutrition-duo'}),linePoints({productId:'bio-life'})+linePoints({productId:'more-life'}));
+
+const cell={id:'3000115',isMain:true};
+const paid={date:'2026-01-31T00:00:00Z',cellId:cell.id,status:'paid',items:[{productId:'pulse',quantity:1}]};
+const renewals=subscriptionsForCell([
+ paid,{...paid,status:'pending'},{...paid,recipient:{id:'3000123'}},
+ {...paid,items:[{productId:'pulse-day',quantity:2}]},
+],cell,'ready');
+assert.equal(renewals.length,1);
+assert.equal(renewals[0].end,Date.parse('2026-03-02T00:00:00Z'));
+assert.ok(renewalRestriction({blocked:true}));
+assert.ok(renewalRestriction({inheritance:true}));
+const master=partnerPackages.find(p=>p.code==='master');
+assert.equal(master.threshold,909);
+assert.equal(packageReward(master,1200,.15),13635);
+console.log('PASS subscription periods, recipient, renewal restrictions and Master cap');

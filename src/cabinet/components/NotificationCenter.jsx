@@ -7,6 +7,7 @@ import Button from './CabinetButton.jsx';
 import {ProfileCard} from '../../ds/ProfileCard.jsx';
 import NotificationChannels,{mandatoryNotificationLabels} from './NotificationChannels.jsx';
 import {ProfileSelect} from './Profile.jsx';
+import {subscriptionRenewalEvent} from './subscriptionRenewal.js';
 import {overviewTime} from './overviewData.js';
 import {useLocale} from '../../i18n.js';
 import './notification-center.css';
@@ -35,14 +36,16 @@ function readIds(){
   return Array.isArray(saved)?saved:fallback;
  }catch{return fallback;}
 }
-export function useInbox(restricted=false){
+export function useInbox(restricted=false,financeScenario){
  const [read,setRead]=useState(readIds);
  const mark=id=>setRead(old=>{
   const next=[...new Set([...old,...(Array.isArray(id)?id:[id])])];
   try{localStorage.setItem('virena-inbox-read',JSON.stringify(next));}catch{}
   return next;
  });
- return {readIds:read,mark,count:events.filter(([kind],id)=>(!restricted||kind==='system')&&!read.includes(id)).length};
+ const renewal=subscriptionRenewalEvent(financeScenario);
+ const unread=events.filter(([kind],id)=>(!restricted||kind==='system')&&!read.includes(id)).length;
+ return {readIds:read,mark,renewal,count:unread+(renewal&&!read.includes(renewal.id)?1:0)};
 }
 
 function Channels({Shared,db,navigate}){
@@ -89,8 +92,10 @@ export default function NotificationCenter({Shared,db,intent,navigate,inbox,comp
  const [type,setType]=useState('all'),[status,setStatus]=useState('all');
  if(intent==='settings'&&!compact)return <Channels {...{Shared,db,navigate}}/>;
  if(['email','telegram'].includes(intent)&&!compact)return <ChannelMessage {...{Shared,db,intent,navigate}}/>;
+ const renewal=inbox.renewal;
  const allRows=events.map(([key,ruTitle,ruDescription,enTitle,enDescription,target,instant],id)=>({key,title:locale==='en'?enTitle:ruTitle,description:locale==='en'?enDescription:ruDescription,target,instant,id}))
   .filter(({key})=>!restricted||key==='system');
+ if(renewal)allRows.unshift({...renewal,title:locale==='en'?renewal.enTitle:renewal.title,description:locale==='en'?renewal.enDescription:renewal.description});
  const rows=compact?allRows.slice(0,10):allRows.filter(({key,id})=>(type==='all'||type===key)&&(status==='all'||(status==='read')===inbox.readIds.includes(id)));
  const settings=<Button {...{Shared,db}} size="40" tone="Ghost" icon="settings-linear" label="Настроить уведомления" onClick={()=>navigate('notifications','settings')}/>;
  return <section className={'notice-center'+(compact?' compact':'')} aria-label="Уведомления">

@@ -1,3 +1,4 @@
+import {updatesScope, workScope, updates, work} from './dec11.js';
 import React, {useEffect, useState} from 'react';
 import logo from '../assets/virena-logo.svg';
 import ReviewNote from './ReviewNote.jsx';
@@ -15,11 +16,12 @@ const marketplaceIndexes = marketplaceStates.map((_, index) => index);
 const reviewMarketStates = [...marketplaceStates,
   {id:'TES-765:physical-payment', issue:'TES-765', issues:['TES-255'], section:'Оформление', name:'Оплата заказа с доставкой', route:import.meta.env.BASE_URL+'?tab=store&page=checkout&commerceScenario=physical&checkoutStage=payment'},
   {id:'TES-737:order-97001', issue:'TES-737', issues:[], section:'Мои покупки', name:'Заказ BioLife · самовывоз', route:import.meta.env.BASE_URL+'?tab=store&page=account-orders&intent=order%3A97001'},
+  ...updates, ...work,
 ];
 const marketplaceById = new Map(reviewMarketStates.map(({id}, index) => [id, index]));
 const irinaScope = 'marketplace-irina';
 export const irinaDecScope = 'marketplace-irina-dec11';
-const isMarketplace = scope => scope === 'marketplace' || scope === irinaScope || scope === irinaDecScope;
+const isMarketplace = scope => scope === 'marketplace' || scope === irinaScope || scope === irinaDecScope || scope === updatesScope || scope === workScope;
 const irinaDecIndexes = [
   '214:486',
   '385:498',
@@ -85,7 +87,7 @@ const irinaStateIds = [
   'TES-737:member=partner&page=account-orders&tab=store',
   'TES-765:intent=pay-order%3A737001&page=checkout&tab=store',
 ];
-const marketIndexesFor = scope => scope === irinaDecScope ? irinaDecIndexes : scope === irinaScope ? irinaIndexes : marketplaceIndexes;
+const marketIndexesFor = scope => scope === updatesScope ? updates.map(s=>marketplaceById.get(s.id)) : scope === workScope ? work.map(s=>marketplaceById.get(s.id)) : scope === irinaDecScope ? irinaDecIndexes : scope === irinaScope ? irinaIndexes : marketplaceIndexes;
 const irinaIndexes = irinaStateIds.map(id => marketplaceById.get(id)).filter(index => index !== undefined);
 const passes = [[1, 'Первый проход'], [2, 'Второй проход']];
 
@@ -209,7 +211,7 @@ export default function ContinuousReview({ScreenPreview, scope}) {
   const order = indexes.indexOf(index);
   const nextIndex = order < 0 ? indexes.find(item => item > index) : indexes[order + 1];
   const previousIndex = order < 0 ? indexes.findLast(item => item < index) : indexes[order - 1];
-  const passLabel = scope === irinaDecScope ? 'Правки по замечаниям Ирины · 11 декабря' : scope === irinaScope ? 'Правки по замечаниям Ирины' : marketplace ? 'Ревью Маркетплейса' : cabinetReview ? 'Ревью Бизнес-центра' : passes[pass - 1][1];
+  const passLabel = scope === updatesScope ? 'Подписки и статус «Мастер»' : scope === workScope ? 'Задачи в работе · 11 декабря' : scope === irinaDecScope ? 'Правки по замечаниям Ирины · 11 декабря' : scope === irinaScope ? 'Правки по замечаниям Ирины' : marketplace ? 'Ревью Маркетплейса' : cabinetReview ? 'Ревью Бизнес-центра' : passes[pass - 1][1];
   const version = marketplace ? 'marketplace' : cabinetReview ? 'cabinet-gumloop' : pass === 1 ? state?.beforeId : state?.afterId;
   const context = state && noteContext(state.id, pass, version);
   const previousContexts = state && pass === 2 ? [
@@ -254,7 +256,7 @@ export default function ContinuousReview({ScreenPreview, scope}) {
   const [replayFailure, setReplayFailure] = useState(null);
 
   const liveUrl = state && cabinetReviewStyle(new URL(state.route, location.href), cabinetReview && before);
-  if (marketplace && liveUrl) liveUrl.searchParams.set('marketReview', '1');
+  if (marketplace && liveUrl && liveUrl.searchParams.get('tab') === 'store') liveUrl.searchParams.set('marketReview', '1');
   const frameRoute = liveUrl && (localFixtures ? prepareFixtureRoute(liveUrl).href : liveUrl.href);
   async function loadPreview(frame) {
     const doc = frame.contentDocument;

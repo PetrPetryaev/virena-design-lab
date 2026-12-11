@@ -194,7 +194,7 @@ export default function Triangle({Shared,db,photo,navigate,placementSides,onPlac
       <FactRow label="Начислено" value={euros(selected.accrued)}/>
      </dl>
      <Facts className="triangle-metrics" rows={[
-     ['Балансовый счёт',euros(selected.balance)],['Счёт Virena Pulse',euros(selected.pulse)],
+     ['Балансовый счёт',euros(selected.balance)],
      ...(!selected.isMain?[['ВЗР основной с этой ячейки за 12 мес.',euros(selected.vzr?.[1])]]:[]),
     ]}/>
      <dl className="pd-metric-summary"><FactRow label="Начислено за месяц" value={euros(selected.month)}/></dl>

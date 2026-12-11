@@ -65,8 +65,9 @@ try {
    assert.equal(new URL(page.url()).searchParams.has('category'),false);
    assert.equal(await page.locator('.store-departments [aria-current]').count(),0);
   }
-  const topup=page.locator('.store-grid .store-topup');
-  assert.equal((await box(topup))[2],(await box(topup.locator('a')))[2]);
+  const pulse=page.locator('.store-grid .store-catalog-card').filter({has:page.getByRole('link',{name:'Подробнее: Virena Pulse',exact:true})});
+  assert.match(await pulse.getByRole('button',{name:/В корзину: Virena Pulse/}).innerText(),/50/);
+  assert.equal(await page.locator('.store-grid a[href*="product=pulse-"]').count(),0);
   for(const category of ['all','devices','nutrition','online']){
    if(category!=='all')await page.goto(new URL('?tab=store&page=shop&marketReview=1&category='+category,base).href);
    const hero=page.locator('.store-feature'),dots=hero.locator('nav button');

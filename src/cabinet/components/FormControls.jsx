@@ -2,8 +2,8 @@ import React,{useRef,useState} from 'react';
 import CabinetButton from './CabinetButton.jsx';
 import './profile.css';
 
-export function MultilineField({label,value,onChange,placeholder,rows=4,required=false}){
- return <label className="profile-request-comment"><span>{label}{required&&<span aria-hidden="true"> *</span>}</span><textarea {...{value,placeholder,rows,required}} onChange={event=>onChange(event.target.value)}/></label>;
+export function MultilineField({label,value,onChange,placeholder,rows=4,required=false,maxLength}){
+ return <label className="profile-request-comment"><span>{label}{required&&<span aria-hidden="true"> *</span>}</span><textarea {...{value,placeholder,rows,required,maxLength}} onChange={event=>onChange(event.target.value)}/></label>;
 }
 
 export function FileUpload({Shared,db,files,onAdd,onRemove,accept,description,groupLabel,buttonLabel,inputLabel,dropLabel,describeRemove=false,multiple=true,inputId,errorId,filePreview,attachmentRow,removeLabel}){

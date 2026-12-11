@@ -12,7 +12,7 @@ const menuIcons=import.meta.glob('../../assets/navigation/*.svg',{eager:true,que
 function MenuIcon({name,Shared}){const svg=menuIcons['../../assets/navigation/'+name+'.svg'];return svg?<span className="demo-icon" aria-hidden="true" dangerouslySetInnerHTML={{__html:svg.replaceAll('"black"','"currentColor"')}}/>:<Shared.Icon name={name}/>;}
 const cellLabels={main:'Основная ячейка',left:'Левая ячейка',right:'Правая ячейка'};
 const items=[['profile','Мой профиль','user-circle-linear'],['security','Безопасность','shield-linear'],['details','Реквизиты','wallet-linear'],['settings','Настройки','settings-linear']];
-export default function ProfileMenu({open,Shared,photo,page,marketplace=false,member='partner',rank=0,treeScenario,activeCell,triangleCells,onOwnCells,onThemeMenu,themeOpen=false,onCabinetCart,navigate,onClose,onLogout,dark,onTheme,onServices}){
+export default function ProfileMenu({pack,open,Shared,photo,page,marketplace=false,member='partner',rank=0,treeScenario,activeCell,triangleCells,onOwnCells,onThemeMenu,themeOpen=false,onCabinetCart,navigate,onClose,onLogout,dark,onTheme,onServices}){
  const ref=useRef(null);
  const session=useProfileSession();
  const personal={...profileInitialData.personal,...session.personal};
@@ -27,7 +27,7 @@ export default function ProfileMenu({open,Shared,photo,page,marketplace=false,me
  if(!open)return null;
  return <div className="cab-popover cab-profile-menu" data-theme-open={themeOpen||undefined} data-header-popover ref={ref} id="cab-account-actions" role="menu" aria-label="Меню аккаунта" onKeyDown={keyDown}>
    <div className="profile-menu-person">{photo?<img src={photo} alt=""/>:<Shared.Avatar initials={fullName.split(' ').map(word=>word[0]).join('')} size={40}/>}<div><b>{fullName}</b><InlineCopyButton Shared={Shared} role="menuitem" label="Скопировать ID" onClick={()=>copy(personal.partnerId,'ID скопирован','Не удалось скопировать ID')}>{personal.partnerId}</InlineCopyButton><CopyToast message={message}/></div></div>
-  <div className="profile-menu-state">{rank>0&&<MemberRank rank={rank}/>}<Shared.Status label={memberStates[member]?.status} tone={memberStates[member]?.status==='Партнёр'?'Success':'Neutral'}/></div>
+  <div className="profile-menu-state">{rank>0&&<MemberRank rank={rank}/>}<Shared.Status label={memberStates[member]?.partner&&pack?pack:memberStates[member]?.status} tone={memberStates[member]?.status==='Партнёр'?'Success':'Neutral'}/></div>
   {memberStates[member]?.partner&&<div className="profile-menu-cells" role="group" aria-label="Мои ячейки"><strong>Мои ячейки</strong>{cells.map(cell=>{
    const path=triangleTreePath(cell), selected=path===(activeCell||'');
    return <button key={cell.id} type="button" role="menuitemradio" aria-checked={selected} onClick={()=>openCell(path)}>

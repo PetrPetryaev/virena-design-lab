@@ -224,3 +224,11 @@ html:not([data-gumloop-trial]) .cabinet:has(.finance-page-panel:not([hidden]) .f
 .finance-operation-calculation {display:flex;flex-wrap:wrap;gap:var(--tree-md) var(--tree-xl);margin:0;padding:var(--tree-sm) 0 var(--tree-sm) var(--tree-md);border-inline-start:2px solid var(--lab-line)}
 .finance-operation-calculation dt {color:var(--lab-muted);font-size:var(--table-caption)}
 .finance-operation-calculation dd {font-weight:600;margin:var(--tree-xs) 0 0}
+
+.finance-subscriptions{margin-top:var(--tree-lg)}
+.finance-subscription-list{list-style:none;margin:0;padding:0}
+.finance-subscription-list li,.finance-subscription-empty{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--tree-md)}
+.finance-subscription-list li+li{margin-top:var(--tree-md);padding-top:var(--tree-md);border-top:1px solid var(--content-card-line)}
+.finance-subscription-copy{display:grid;gap:var(--tree-xs);min-width:0}
+.finance-subscription-copy span{color:var(--lab-muted);font-size:var(--tree-caption)}
+.finance-subscription-empty p{margin:0}

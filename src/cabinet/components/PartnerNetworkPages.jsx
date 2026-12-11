@@ -181,7 +181,7 @@ export function ReferralBuilder({Shared,db,member='partner',navigate,intent='',i
  const persist=next=>{try{localStorage.setItem(linksStorage,JSON.stringify(next));setSaved(next);return true;}catch{setMessage('Не удалось сохранить ссылку');return false;}};
  const update=(id,patch)=>persist(saved.map(l=>l.id===id?{...l,...patch}:l));
  const fresh=base=>setEditor({direction:base?.direction||'Бизнес',product:base?.product||'',destination:base?.destination&&!destinationUnavailable[base.destination]?base.destination:linkTargets(base?.direction||'Бизнес')[0],language:base?.language||'ru',note:base?.note||'',step:1});
- const catalog=editor?.direction==='Акции'?getOffers({tab:'active'}).filter(offer=>offer.public&&!offer.stars).map(offer=>({id:offer.id,title:offer.title})):products.filter(p=>!['training','pulse-topup'].includes(p.id)&&(editor?.direction==='Онлайн-продукт'?p.category==='online':p.category!=='online')).map(p=>({id:p.id,title:p.title||p.name}));
+ const catalog=editor?.direction==='Акции'?getOffers({tab:'active'}).filter(offer=>offer.public&&!offer.stars).map(offer=>({id:offer.id,title:offer.title})):products.filter(p=>p.id!=='training'&&(editor?.direction==='Онлайн-продукт'?p.category==='online':p.category!=='online')).map(p=>({id:p.id,title:p.title||p.name}));
  const patch=value=>setEditor(old=>({...old,...value}));
  const save=()=>{
   if(frozen||blocked||destinationUnavailable[editor.destination])return;

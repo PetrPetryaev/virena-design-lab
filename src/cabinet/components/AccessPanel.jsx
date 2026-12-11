@@ -3,11 +3,12 @@ import Button from './CabinetButton.jsx';
 import CabinetErrorState from './CabinetErrorState.jsx';
 import {products} from '../../Storefront.jsx';
 import {partnerPackages} from './packageData.js';
+import {isSubscription,subscriptionOffers} from '../../storePrices.js';
 import {formatPrice} from '../../numberFormat.js';
 import VirenaWordmark from '../../ds/VirenaWordmark.jsx';
 import './access-panel.css';
 
-const standard=partnerPackages[1],pro=partnerPackages[2];
+const standard=partnerPackages.find(pack=>pack.scenario==='package-standard'),pro=partnerPackages.find(pack=>pack.scenario==='package-pro');
 const activityAccess={
  activity:{title:'Нужна активность',description:'Оплатите активность, чтобы открыть партнёрские разделы Бизнес-центра.',price:120,period:'за год',action:'Оплатить активность',next:'activity'},
  expired:{title:'Активность закончилась',description:'Продлите активность, чтобы восстановить доступ к партнёрским разделам.',price:240,period:'за год',action:'Восстановить активность',next:'restore'},
@@ -20,25 +21,26 @@ function accessDetails(intent){
  if(intent==='restore')return activityAccess.expired;
  const renewing=intent?.endsWith('-renewal');
  const id=renewing?intent.slice(0,-8):intent;
- const product=products.find(item=>item.id===id&&item.category==='online'&&item.id!=='pulse-topup');
+ const product=products.find(item=>item.id===id&&item.category==='online');
  if(!product)return activityAccess[intent]||activityAccess.expired;
- if(id==='pulse')return {
-  service:product.name,
-  title:renewing?'Подписка закончилась':'Нужна подписка',
-  description:renewing?'Продлите подписку в приложении Virena Pulse.':'Оформите подписку в приложении Virena Pulse.',
-  period:'Стоимость зависит от тарифа в приложении. Оплата списывается со счёта Pulse.',
-  action:'Пополнить счёт Pulse',
-  next:'product:pulse',
- };
- const price=renewing?null:product.price;
+ if(isSubscription(id)){
+  const offer=subscriptionOffers[id];
+  return {
+   service:product.name,
+   title:renewing?'Подписка закончилась':'Нужна подписка',
+   description:'Подписку можно оформить в каталоге Бизнес-центра.',
+   price:offer.price,
+   period:{day:'за день',month:'за месяц',year:'за год'}[offer.period],
+   action:'Открыть в каталоге',
+   next:'product:'+id,
+  };
+ }
  return {
   service:product.name,
-  title:renewing?'Подписка закончилась':'Продукт не куплен',
-  description:renewing?`Продлите подписку, чтобы снова пользоваться ${product.name}.`:`Купите ${product.name}, чтобы открыть доступ.`,
-  price,
-  period:renewing?'Стоимость продления пока недоступна.':id==='a-scan'?'за первый год':'',
-  action:renewing?'Продлить подписку':price!=null?'Открыть продукт':undefined,
-  disabled:renewing,
+  title:'Продукт не куплен',
+  description:`Купите ${product.name}, чтобы открыть доступ.`,
+  price:product.price,
+  action:product.price!=null?'Открыть продукт':undefined,
   next:'product:'+id,
  };
 }

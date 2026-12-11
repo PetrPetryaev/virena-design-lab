@@ -213,10 +213,27 @@
 #store-account-panel .profile-card > .profile-save-actions { margin-top:var(--profile-px-24); }
 #store-account-panel .profile-contact-card > .profile-card-actions { justify-content:flex-end; }
 
-.profile-deletion-balances { display:grid; gap:0; margin:0 0 var(--profile-s16); }
-.profile-deletion-balances > div { padding-block:var(--fact-row-padding-block); display:grid; grid-template-columns:1fr auto; column-gap:var(--profile-s8); }
-.profile-deletion-balances dd { margin:0; }
-.profile-deletion-balances dd:last-child { grid-column:1/-1; color:var(--lab-muted); font-size:var(--type-label); }
+.profile-deletion-cells {
+ margin-block:var(--profile-s24);
+ padding-inline:var(--profile-s16);
+ border:var(--profile-px-1) solid var(--lab-line);
+ border-radius:var(--profile-radius);
+ font-size:var(--type-label);
+ line-height:var(--profile-px-20);
+}
+.profile-deletion-cells section { padding-block:var(--profile-s16); }
+.profile-deletion-cells section+section { border-top:var(--profile-px-1) solid var(--lab-line); }
+.profile-deletion-cells h3 { margin:0 0 var(--profile-s8); font:inherit; font-weight:600; }
+.profile-deletion-cells h3 span { color:var(--lab-muted); font-weight:400; white-space:nowrap; }
+.profile-deletion-cells .profile-deletion-balances { margin:0; display:grid; gap:var(--profile-s4); font:inherit; }
+.profile-deletion-cells .profile-deletion-balances>div { grid-template-columns:minmax(0,1fr) auto; gap:var(--profile-s8); padding:0; }
+.profile-deletion-balances dt { color:var(--lab-muted); }
+.profile-deletion-balances dd { margin:0; font-weight:500; font-variant-numeric:tabular-nums; text-align:right; }
+.profile-dialog .profile-deletion-cells~[role=alert] { color:var(--lab-error); }
+@media(max-width:480px){
+ .profile-deletion-cells { margin-block:var(--profile-s16); }
+ .profile-dialog .profile-deletion-cells~.profile-dialog-actions { flex-direction:column-reverse; }
+}
 
 .profile-code-resend{display:block;width:fit-content;margin-top:var(--profile-px-8);padding:0;border:0;background:transparent;color:var(--lab-link);font:inherit;font-size:var(--type-label);line-height:var(--profile-px-24);cursor:pointer}
 .profile-code-resend:disabled{color:var(--lab-muted);cursor:default}

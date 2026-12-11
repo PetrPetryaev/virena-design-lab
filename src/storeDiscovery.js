@@ -1,5 +1,5 @@
 export const departments={devices:['Техника','Инновационные приборы','expert'],nutrition:['Внутриклеточное питание','Внутриклеточное питание','bio-life'],online:['Онлайн-продукты','Уникальное программное обеспечение','a-scan']};
-const synonyms={'bio-life':'биолайф иммунитет','more-life':'морлайф','neuro-life':'нейролайф','deep-sleep':'сон дипслип','expert':'эксперт','balance':'баланс','a-scan':'аскан эйскан','pulse':'пульс','water':'вода','beauty':'бьюти красота'};
+const synonyms={'bio-life':'биолайф иммунитет','more-life':'морлайф','neuro-life':'нейролайф','deep-sleep':'сон дипслип','expert':'эксперт','balance':'баланс','a-scan':'аскан эйскан','pulse':'пульс','biocard':'биокард био кард','water':'вода','beauty':'бьюти красота'};
 const normalize=s=>s.toLocaleLowerCase().replace(/[\s-]/g,'');
 function closeWord(a,b){
  if(a.length<4||Math.abs(a.length-b.length)>1)return false;

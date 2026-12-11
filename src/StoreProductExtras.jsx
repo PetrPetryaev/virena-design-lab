@@ -5,12 +5,10 @@ import EmptyState from './ds/EmptyState.jsx';
 import CabinetErrorState from './cabinet/components/CabinetErrorState.jsx';
 import React,{useId,useState} from 'react';
 import {SegmentedTabs} from './AuthPrimitives.jsx';
-import {linePoints,formatPoints} from './storePrices.js';
 import Button from './cabinet/components/CabinetButton.jsx';
 import {FileUpload,MultilineField} from './cabinet/components/FormControls.jsx';
 
 const allStars=[5,4,3,2,1];
-const day=86400000;
 const date=value=>new Intl.DateTimeFormat('ru-RU',{dateStyle:'long'}).format(value);
 const reviewsExample=[
  {id:'example-1',name:'Ирина В.',day:'2026-11-18',rating:5,text:'Подготовка к первому запуску заняла несколько минут. Инструкция понятная.',helpful:4,reply:'Спасибо, что поделились опытом.'},
@@ -19,59 +17,6 @@ const reviewsExample=[
 export const reviewsFor=scenario=>scenario==='reviews-populated'?reviewsExample:[];
 export const averageRating=reviews=>reviews.length?reviews.reduce((sum,r)=>sum+r.rating,0)/reviews.length:0;
 const numberText=number=>number.toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1});
-const moneyInput=value=>{
- const cleaned=value.trim().replace(',','.');
- if(!/^\d{1,7}(?:\.\d{1,2})?$/.test(cleaned))return 0;
- return Math.round(Number(cleaned)*100);
-};
-export function PulsePurchase({Shared,db,blocked,partner,onPulseTopUp,amountRef}){
- const [amount,setAmount]=useState(''),[error,setError]=useState('');
- const id=useId();
- const submit=event=>{
-  event.preventDefault();
-  if(blocked)return;
-  const cents=moneyInput(amount);
-  if(cents<=0){setError('Введите сумму больше 0 € с точностью до цента.');return;}
-  if(!onPulseTopUp){setError('Пополнение сейчас недоступно. Попробуйте позже.');return;}
-  const ok=onPulseTopUp(cents);
-  if(ok===false){setError('Не удалось добавить пополнение. Проверьте сумму и повторите.');return;}
-  setAmount('');
- };
- return <section className="store-pulse">
-  <div className="store-pulse-plans"><strong>Пополнение счёта Virena Pulse</strong>
-   <p>Укажите сумму пополнения. Подписку на день, месяц или год можно оформить в приложении Virena Pulse со счёта Pulse.</p>
-  </div>
-  <form ref={amountRef} id={id} className="store-pulse-form" noValidate onSubmit={submit}>
-   <div className="profile-field">
-    <label className="profile-field-label" htmlFor={id+'-amount'}>Сумма пополнения, €</label>
-    <Shared.Field group={db.components.find(component=>component.name==='Auth / Input')} embedded
-     source={{w:'100%',props:{State:{value:blocked?'Disabled':'Default'}}}} label="Сумма пополнения, €" placeholder="0,00"
-     inputId={id+'-amount'} required inputMode="decimal" clearable={false} validateOnBlur={false} showErrorMessage error={error}
-     value={amount} onChange={value=>{setAmount(value);setError('');}}/>
-   </div>
-   {partner&&<p>{moneyInput(amount)>0?'+'+formatPoints(linePoints({productId:'pulse-topup',unitCents:moneyInput(amount)})):'Баллы: 15% суммы пополнения'}</p>}
-   <Button {...{Shared,db}} disabled={blocked} label="Добавить в корзину" tone="Primary" onClick={()=>document.getElementById(id)?.requestSubmit()}/>
-  </form>
- </section>;
-}
-
-export function ascanTerms({guest,scenario,orders=[]}){
- if(guest)return {};
- const demo={'ascan-early':95,'ascan-renewal':35,'ascan-paid':35}[scenario];
- const current=orders.filter(order=>['paid','delivered','completed'].includes(order.status)&&order.items?.some(item=>item.productId==='a-scan'))
-  .map(order=>new Date(order.createdAt||order.date)).filter(value=>Number.isFinite(+value)).sort((a,b)=>b-a)[0];
- const expiry=demo?new Date(Date.now()+demo*day):current?new Date(current.setFullYear(current.getFullYear()+1)):null;
- if(!expiry||+expiry<Date.now())return {};
- const next=new Date(+expiry+day),early=expiry.getTime()-Date.now()>60*day,renew=new Date(+expiry-60*day);
- const paid=scenario==='ascan-paid',future=new Date(new Date(expiry).setFullYear(expiry.getFullYear()+1));
- return {
-  disabled:true,
-  renewal:true,
-  text:'Подписка действует до '+date(expiry)+' включительно. Новая начнётся '+date(next),
-  reason:paid?'Следующий срок уже оплачен до '+date(future):early?'Продлить можно с '+date(renew):'Стоимость продления пока недоступна.',
- };
-}
-
 function initialReview(product){
  try{return JSON.parse(localStorage.getItem('virena-review-'+product)||'null');}catch{return null;}
 }

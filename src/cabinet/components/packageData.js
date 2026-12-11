@@ -1,6 +1,7 @@
 export const partnerPackages = [
  {scenario:'package-start',name:'Начальный',threshold:369},
  {scenario:'package-standard',name:'Стандарт',threshold:693},
+ {scenario:'package-master',code:'master',name:'Мастер',threshold:909},
  {scenario:'package-pro',name:'Профи',threshold:1100},
  {scenario:'package-vip',name:'ВИП',threshold:3000},
  {scenario:'supervip',name:'Супер ВИП',threshold:6000},

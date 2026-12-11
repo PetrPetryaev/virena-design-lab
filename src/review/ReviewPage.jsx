@@ -1,3 +1,4 @@
+import {updatesScope, workScope} from './dec11.js';
 import {cabinetReviewStyle} from './fixtureReplay.js';
 import {activeIds,activeUrl,reviewChapters} from './activeReview.js';
 import ReviewNote,{ReviewInbox} from './ReviewNote.jsx';
@@ -139,7 +140,7 @@ function ScreenPreview({url, title, device, selectedTab, onFrameLoad, fitHeight 
 
 export function PublicReviewPage(){
   const scope = new URLSearchParams(location.search).get('scope');
-  return selection().flow === 'continuous' ? <ContinuousReview ScreenPreview={ScreenPreview} scope={['cabinet','marketplace','marketplace-irina',irinaDecScope].includes(scope) ? scope : undefined}/> : <TaskReviewPage/>;
+  return selection().flow === 'continuous' ? <ContinuousReview ScreenPreview={ScreenPreview} scope={['cabinet','marketplace','marketplace-irina',irinaDecScope,updatesScope,workScope].includes(scope) ? scope : undefined}/> : <TaskReviewPage/>;
 }
 
 function TaskReviewPage(){

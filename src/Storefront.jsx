@@ -3,15 +3,15 @@ import {shareIcon,shareLink} from './ds/linkActions.js';
 import {BannerCard} from './ds/Cards.jsx';
 import {CategoryBanners,CategoryPromo} from './StoreDiscovery.jsx';
 import {departments,lookup} from './storeDiscovery.js';
-import {PulsePurchase,ProductReviews,ascanTerms,averageRating,reviewsFor} from './StoreProductExtras.jsx';
+import {ProductReviews,averageRating,reviewsFor} from './StoreProductExtras.jsx';
 import ProductDialog from './cabinet/components/CabinetDialog.jsx';
 import {SegmentedTabs} from './AuthPrimitives.jsx';
 import {profileInitialData} from './cabinet/components/profileData.js';
-import {demoPrices,cardPoints} from './storePrices.js';
+import {demoPrices,cardPoints,subscriptionOffers,subscriptionRewardRate} from './storePrices.js';
 import bundleImage from './assets/marketplace-products/nutrition-duo.webp';
 import bundleCover from './assets/marketplace-products/nutrition-duo-cover.webp';
 import usePageSkeleton from './usePageSkeleton.js';
-import {formatPrice} from './numberFormat.js';
+import {formatPrice,formatValue} from './numberFormat.js';
 import {useWishlist,requestWishlistSignIn,takePendingWish} from './useWishlist.js';
 import {WishlistHeart,WishlistNotice} from './WishlistControls.jsx';
 import {productDescriptions} from './storeProductDescriptions.js';
@@ -52,7 +52,7 @@ const demoGallery={};
  demoGallery[id]=[0,1].map(col=>({src,fullBleed:sheet>0,x:col*512+32,y:row*cellHeight+(sheet===1?26:8),w:448,h:cellHeight-(sheet===1?48:sheet===2&&row===2?56:16)}));
 }));
 export function AssetImage({asset,...props}){const clipId=useId().replaceAll(':','');
- return typeof asset==='string'?<img src={asset} {...props}/>:<svg {...props} data-asset-image="true" role="img" viewBox={`${asset.x} ${asset.y} ${asset.w} ${asset.h}`} preserveAspectRatio={asset.fullBleed?"xMidYMid slice":"xMidYMid meet"} aria-label={props.alt}><defs><clipPath id={clipId}><rect x={asset.x} y={asset.y} width={asset.w} height={asset.h}/></clipPath></defs><image href={asset.src} width="1024" height="1024" clipPath={`url(#${clipId})`} onLoad={props.onLoad}/></svg>;}
+ return !asset?null:typeof asset==='string'?<img src={asset} {...props}/>:<svg {...props} data-asset-image="true" role="img" viewBox={`${asset.x} ${asset.y} ${asset.w} ${asset.h}`} preserveAspectRatio={asset.fullBleed?"xMidYMid slice":"xMidYMid meet"} aria-label={props.alt}><defs><clipPath id={clipId}><rect x={asset.x} y={asset.y} width={asset.w} height={asset.h}/></clipPath></defs><image href={asset.src} width="1024" height="1024" clipPath={`url(#${clipId})`} onLoad={props.onLoad}/></svg>;}
 
 const categories=[['all','Все продукты'],...Object.entries(departments).map(([key,[label]])=>[key,label]),['bundles','Наборы']];
 function CategoryLabel({category}){
@@ -64,8 +64,9 @@ const singleProducts=[
  ['expert','Expert','devices','Стационарный прибор для подбора программы'],
  ['balance','Balance','devices','Приборы Virena'],['beauty','Beauty','devices','Приборы Virena'],['water','Water','devices','Приборы Virena'],['mini-balance','Mini Balance','devices','Приборы Virena'],['deep-sleep','Deep Sleep','devices','Приборы Virena'],
  ['bio-life','BioLife','nutrition','Питание в саше'],['more-life','MoreLife','nutrition','Питание в саше'],['neuro-life','NeuroLife','nutrition','Питание в саше'],
- ['pulse','Virena Pulse','online','Программное обеспечение Virena'],['training','Обучающий бот','online','Обучение'],['a-scan','A-Scan','online','Отдельный сервис']
-].map(([id,name,category,description])=>{const media=marketplaceManifest[id];return {id,name,category,description:productDescriptions[id]?.lead ?? description,price:demoPrices[id],image:media?marketplaceUrl(media.image):(id==='expert'?expertImage:demoGallery[id][0]),gallery:media?media.gallery.map(marketplaceUrl):(id==='expert'?expertAngles:demoGallery[id]),galleryLabels:media?.labels};});
+ ['pulse','Virena Pulse','online','Программное обеспечение Virena'],['training','Обучающий бот','online','Обучение'],['a-scan','A-Scan','online','Отдельный сервис'],
+ ['biocard','BioCard','online','Подписка на измерения BioCard']
+].map(([id,name,category,description])=>{const media=marketplaceManifest[id];return {id,name,category,description:productDescriptions[id]?.lead ?? description,price:demoPrices[id],image:media?marketplaceUrl(media.image):(id==='expert'?expertImage:demoGallery[id]?.[0]),gallery:media?media.gallery.map(marketplaceUrl):(id==='expert'?expertAngles:demoGallery[id]??[]),galleryLabels:media?.labels};});
 // TES-118 leaves configurations open. This review-only SKU uses existing catalog prices.
 const bundleItems=['bio-life','more-life'].map(id=>({product:singleProducts.find(item=>item.id===id),quantity:1}));
 const nutritionDuo={
@@ -74,13 +75,16 @@ const nutritionDuo={
  price:bundleItems.reduce((sum,{product,quantity})=>sum+product.price*quantity,0),
  image:bundleImage,gallery:[bundleImage],galleryLabels:['Состав набора'],items:bundleItems,
 };
-const pulseTopUp={...singleProducts.find(product=>product.id==='pulse'),id:'pulse-topup',name:'Пополнение счёта Virena Pulse',price:0};
-export const products=[...singleProducts,nutritionDuo,pulseTopUp];
-// Training remains in the internal demo catalogue, outside the public marketplace.
-const storefrontProducts=products.filter(product=>!['training','pulse-topup'].includes(product.id));
+const subscriptionProducts=Object.entries(subscriptionOffers).map(([id,offer])=>{
+ const product=singleProducts.find(item=>item.id===offer.family);
+ return {...product,id,familyName:product.name,name:product.name+' · '+offer.periodLabel.toLowerCase(),price:offer.price};
+});
+export const products=[...singleProducts.filter(product=>!subscriptionOffers[product.id]),nutritionDuo,...subscriptionProducts];
+// Alternate periods are selected on the product page.
+export const storefrontProducts=products.filter(product=>product.id!=='training'&&(!subscriptionOffers[product.id]||subscriptionOffers[product.id].family===product.id));
 const readRoute=()=>{const q=new URLSearchParams(location.search);return {product:q.get('product')||'',category:q.get('category')||'all',query:q.get('q')||''};};
 export const hrefFor=(product='',category='all',query='')=>{const u=new URL(location.href);u.searchParams.set('tab','store');u.searchParams.set('page','shop');for(const key of ['intent','screen','product','category','q','accountScenario','search','marketState','campaign','productStage'])u.searchParams.delete(key);if(product)u.searchParams.set('product',product);if(category!=='all')u.searchParams.set('category',category);if(query)u.searchParams.set('q',query);return u.pathname+u.search;};
-function Artwork({product}){return product.image?<AssetImage asset={product.image} alt={product.name} />:<div className="store-art-pending"><span aria-hidden="true">{product.name}</span><small>Изображение скоро появится</small></div>;}
+
 function flyToCart(source){
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const target=[...document.querySelectorAll('.cab-cart-trigger,.store-mobile-nav [aria-label^="Открыть корзину"]')].find(el=>el.getClientRects().length&&el.getBoundingClientRect().top>=0)
@@ -145,7 +149,7 @@ function ProductPurchase({Shared,db,product,quantity=0,onAdd,onQuantity,onRemove
  const previousInCart=useRef(inCart);
  const cartTransition=useRef(null);
  const lastDetailCounterWidth=useRef(0);
- const adjustable=inCart&&product.id!=='a-scan'&&onQuantity;
+ const adjustable=inCart&&onQuantity;
  useLayoutEffect(()=>{
   if(!cardPrice&&!compactAction){
    const el=root.current;
@@ -261,25 +265,29 @@ const productBenefits={
  expert:['Стационарный прибор','Подбор программы','Запись программы на Balance'],
  'bio-life':['Формат саше','Аминокислотный комплекс','Линейка питания Virena'],
  'a-scan':['Сканирование лица','Подбор звуковой дорожки','Годовая подписка'],
- pulse:['Персональные программы','Запись программы на Balance','Пополнение счёта в магазине'],
+ pulse:['Персональные программы','Запись программы на Balance','Подписка на день, месяц или год'],
 };
 const pairings={expert:['balance','mini-balance','beauty'],'bio-life':['more-life','neuro-life','deep-sleep'],balance:['expert','mini-balance'],'a-scan':['deep-sleep','bio-life'],pulse:['expert','balance']};
-function ProductPage({Shared,db,product,heading,follow,categoryLabel,guest,blocked,orders,isPartner,scenario,onAdd,onQuantity,onRemove,onOpenCart,onPulseTopUp,signIn,quantity,saved,onWish,related}){
+function ProductPage({Shared,db,product,heading,follow,categoryLabel,guest,blocked,orders,isPartner,scenario,onAdd,onQuantity,onRemove,onOpenCart,signIn,cartQuantity,initialOfferId,saved,onWish,related}){
  const productStage=new URLSearchParams(location.search).get('productStage');
  const [sticky,setSticky]=useState(false),[reviewRequest,setReviewRequest]=useState(0);
- const pulseAmount=useRef(null);
- const focusPulse=()=>{pulseAmount.current?.scrollIntoView({block:'center'});pulseAmount.current?.querySelector('input')?.focus({preventScroll:true});};
- useEffect(()=>{if(productStage==='top-up')focusPulse();},[productStage]);
+ const periodControl=useId();
+ // Keep the original Pulse review link on its daily plan.
+ const [offerId,setOfferId]=useState(initialOfferId==='pulse'&&productStage==='top-up'?'pulse-day':initialOfferId);
+ const offer=subscriptionOffers[offerId];
+ const offers=Object.entries(subscriptionOffers).filter(([,item])=>item.family===product.id);
+ const purchaseProduct=offer?products.find(item=>item.id===offerId):product;
+ const quantity=cartQuantity(purchaseProduct.id);
+ const displayName=product.familyName??product.name;
  const [message,setMessage]=useState(productStage==='add-error'&&scenario==='add-error'?addProductError:'');
  const [delivery,setDelivery]=useState(productStage==='delivery');
  const purchase=useRef(null),gallery=useRef(null);
- const digital=product.category==='online',pulse=product.id==='pulse',ascan=product.id==='a-scan';
+ const digital=product.category==='online';
  const unavailable=(!digital&&scenario==='unavailable'),withdrawn=scenario==='withdrawn',loading=scenario==='loading';
  const reviews=reviewsFor(scenario);
- const terms=ascan?ascanTerms({guest,scenario,orders}):{};
- const eligible=!guest&&(scenario==='reviews-eligible'||orders.some(order=>(digital?['paid','delivered','completed'].includes(order.status):['delivered','completed'].includes(order.status)||(order.status==='paid'&&order.delivery?.deliveredAt))&&order.items?.some(item=>item.productId===product.id)));
- const disabled=blocked||unavailable||terms.disabled;
- const price=pulse||terms.renewal?'':priceLabel(product);
+ const eligible=!guest&&(scenario==='reviews-eligible'||orders.some(order=>(digital?['paid','delivered','completed'].includes(order.status):['delivered','completed'].includes(order.status)||(order.status==='paid'&&order.delivery?.deliveredAt))&&order.items?.some(item=>(subscriptionOffers[item.productId]?.family??item.productId)===product.id)));
+ const disabled=blocked||unavailable;
+ const price=priceLabel(purchaseProduct);
  useEffect(()=>{
   const node=purchase.current;if(!node||withdrawn||loading)return;
   const parent=node.closest('.cab-main');
@@ -288,27 +296,29 @@ function ProductPage({Shared,db,product,heading,follow,categoryLabel,guest,block
  },[withdrawn,loading]);
  const share=async()=>{
   try{
-   const url=new URL(hrefFor(product.id,product.category,''),location.href);
+   const url=new URL(hrefFor(purchaseProduct.id,product.category,''),location.href);
    url.searchParams.delete('visitor');url.searchParams.delete('ref');
    if(isPartner)url.searchParams.set('ref',profileInitialData.personal.partnerId);
    const result=await shareLink({title:product.name,url:url.href});if(result==='copied')setMessage('Ссылка скопирована');
   }catch{setMessage('Не удалось скопировать ссылку');}
  };
- const buy=compactAction=><ProductPurchase compactAction={compactAction} {...{Shared,db,product,quantity,onAdd,onQuantity,onRemove,onOpenCart}} blocked={disabled} labelOverride={unavailable?'Нет в наличии':terms.renewal?'Продлить подписку':undefined} source={gallery} fail={scenario==='add-error'} onFeedback={setMessage}/>;
- const controls=pulse?<PulsePurchase {...{Shared,db,blocked,onPulseTopUp}} partner={isPartner} amountRef={pulseAmount}/>:buy(false);
+ const buy=compactAction=><ProductPurchase key={purchaseProduct.id} compactAction={compactAction} {...{Shared,db,quantity,onAdd,onQuantity,onRemove,onOpenCart}} product={purchaseProduct} blocked={disabled} labelOverride={unavailable?'Нет в наличии':undefined} source={gallery} fail={scenario==='add-error'} onFeedback={setMessage}/>;
  return <div className="store-product-page">
-  <nav className="store-breadcrumb" aria-label="Хлебные крошки"><a href={hrefFor('','all','')} onClick={event=>follow(event,'','all')}>Главная</a><Arrow/><a href={hrefFor('',product.category,'')} onClick={event=>follow(event,'',product.category)}>{categoryLabel}</a><Arrow/><span aria-current="page">{product.name}</span></nav>
+  <nav className="store-breadcrumb" aria-label="Хлебные крошки"><a href={hrefFor('','all','')} onClick={event=>follow(event,'','all')}>Главная</a><Arrow/><a href={hrefFor('',product.category,'')} onClick={event=>follow(event,'',product.category)}>{categoryLabel}</a><Arrow/><span aria-current="page">{displayName}</span></nav>
   {loading?<div className="store-detail store-detail-loading" role="status" aria-busy="true"><span>Загружается товар</span><div/><div/></div>:<>
-  {sticky&&!withdrawn&&<div className="store-product-sticky" aria-label="Покупка при прокрутке"><div className="store-sticky-identity"><AssetImage asset={product.image} alt=""/><strong>{product.name}</strong></div>{price&&<span>{price}</span>}{pulse?<CabinetButton Shared={Shared} db={db} label="Пополнить счёт" tone="Primary" disabled={blocked} onClick={focusPulse}/>:buy(true)}</div>}
-  <div className="store-detail">
-   <div ref={gallery}><ProductGallery key={product.id} {...{product,Shared,db,scenario,productStage}}/></div>
-   <section className="store-detail-copy"><div className="store-detail-heading-actions"><span className="store-eyebrow">{categoryLabel}</span><div className="store-detail-actions"><WishlistHeart {...{Shared,db,product}} selected={saved} onClick={onWish} variant="action"/><CabinetButton {...{Shared,db}} size="40" icon={shareIcon} label="Поделиться" onClick={share}/></div></div><h1 ref={heading} tabIndex={-1}>{product.name}</h1>
+  {sticky&&!withdrawn&&<div className="store-product-sticky" aria-label="Покупка при прокрутке"><div className="store-sticky-identity"><AssetImage asset={product.image} alt=""/><strong>{displayName}</strong></div><span>{price}{offer&&' · '+offer.periodLabel.toLowerCase()}</span>{buy(true)}</div>}
+  <div className="store-detail" data-no-gallery={!product.gallery.length||undefined}>
+   {product.gallery.length>0&&<div ref={gallery}><ProductGallery key={product.id} {...{product,Shared,db,scenario,productStage}}/></div>}
+   <section className="store-detail-copy"><div className="store-detail-heading-actions"><span className="store-eyebrow">{categoryLabel}</span><div className="store-detail-actions"><WishlistHeart {...{Shared,db,product}} selected={saved} onClick={onWish} variant="action"/><CabinetButton {...{Shared,db}} size="40" icon={shareIcon} label="Поделиться" onClick={share}/></div></div><h1 ref={heading} tabIndex={-1}>{displayName}</h1>
     {withdrawn?<p className="store-lead">Товар больше не продаётся</p>:<>
      <button type="button" className="store-rating-link" onClick={()=>setReviewRequest(n=>n+1)}>{reviews.length>0?<><RatingStars rating={averageRating(reviews)}/> {averageRating(reviews).toLocaleString('ru-RU',{minimumFractionDigits:1,maximumFractionDigits:1})} · {reviews.length} {reviews.length===1?'отзыв':'отзыва'}</>:(scenario==='reviews-error'?'Отзывы':'Отзывов пока нет')}</button>
      <p className="store-lead">{product.description}</p>
-     {price&&<div className="store-product-price-block"><strong>{price}</strong>{ascan&&!terms.text&&<small>за первый год</small>}{isPartner&&cardPoints(product)&&<small className="store-detail-points">{cardPoints(product)}</small>}</div>}
-     {terms.text&&<p>{terms.text}</p>}{terms.reason&&<p>{terms.reason}</p>}
-     <div className="store-primary-purchase" ref={purchase}>{controls}</div>
+     {offers.length>1&&<fieldset className="store-subscription-period profile"><legend>Срок подписки</legend><div>{offers.map(([id,item])=><label key={id}>
+      <input type="radio" name={periodControl} value={id} checked={id===offerId} onChange={()=>setOfferId(id)}/>
+      <span>{item.periodLabel}</span>
+     </label>)}</div></fieldset>}
+     <div className="store-product-price-block" aria-live={offer?'polite':undefined}><strong>{price}</strong>{offer&&<small>за {offer.periodLabel.toLowerCase()}</small>}{isPartner&&cardPoints(purchaseProduct)&&<small className="store-detail-points">{cardPoints(purchaseProduct)}</small>}{isPartner&&offer&&<small className="store-detail-points">ВЗР {formatValue(subscriptionRewardRate*100)}%</small>}</div>
+     <div className="store-primary-purchase" ref={purchase}>{buy(false)}</div>
      {!digital&&<div className="store-purchase-links">{!unavailable&&<span>В наличии</span>}<CabinetButton {...{Shared,db}} size="40" leadingIcon="box-linear" leadingIconContent={<Shared.Icon name="box-linear"/>} label="Доставка и оплата" onClick={()=>setDelivery(true)}/></div>}
     </>}
    </section>
@@ -322,7 +332,7 @@ function ProductPage({Shared,db,product,heading,follow,categoryLabel,guest,block
  </div>;
 }
 
-export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onRemove,cartLines=[],referralWelcome,navigate:goToPage,storeGuest=false,onWishlistSignIn,blocked=false,memberState,isPartner=false,orders=[],onPulseTopUp,intent}){
+export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onRemove,cartLines=[],referralWelcome,navigate:goToPage,storeGuest=false,onWishlistSignIn,blocked=false,memberState,isPartner=false,orders=[],intent}){
  const wishes=useWishlist();
  useEffect(()=>{const id=takePendingWish();if(!storeGuest&&id&&wishes.add(id))wishes.notify('Добавлено в список желаний');},[storeGuest]);
  function toggleWish(product){
@@ -368,7 +378,7 @@ export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onR
   setTabChange(change=>change+1);
  }
  const selectedCategory=route.category==='all'?filter:route.category;
- const selected=storefrontProducts.find(p=>p.id===route.product);
+ const selected=storefrontProducts.find(p=>p.id===(subscriptionOffers[route.product]?.family??route.product));
  const searchResult=lookup(storefrontProducts,query), visible=searchResult.items.filter(p=>selectedCategory==='all'||selectedCategory===p.category);
  const department=departments[route.category],scenario=new URLSearchParams(location.search).get('marketState');
  const [retry,setRetry]=useState(false);
@@ -390,7 +400,6 @@ export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onR
  },[route.product,showDiscovery,department]);
  useEffect(()=>{onCountChange?.(route.product||!ready?null:visible.length);},[route.product,ready,visible.length,onCountChange]);
  const cartQuantity=id=>cartLines.find(line=>line.productId===id)?.quantity??0;
- const selectedQuantity=selected?cartQuantity(selected.id):0;
  const openCart=()=>goToPage?.('cart');
  const cartCount=cartLines.reduce((sum,line)=>sum+line.quantity,0);
  const tabItems=categories.map(([value,label])=>({value,label,count:!ready?undefined:searchResult.items.filter(p=>value==='all'||p.category===value).length}));
@@ -430,8 +439,8 @@ export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onR
  const showToolbar=(!department||!!query)&&catalogState!=='missing';
  const toolbarItems=query&&ready?tabItems.filter(t=>t.count||t.value==='all'||t.value===selectedCategory):tabItems;
  return <div data-department={!query?route.category:undefined} ref={skeletonRoot} className="store store-embedded"><div className="store-main" key={route.product||'catalog'}>
- {route.product?selected?<ProductPage {...{Shared,db,heading,follow,blocked,orders,isPartner,onAdd,onQuantity,onRemove,onPulseTopUp}}
-   key={selected.id} product={selected} categoryLabel={categories.find(([id])=>id===selected.category)?.[1]} guest={storeGuest} signIn={onWishlistSignIn} scenario={scenario} quantity={selectedQuantity}
+ {route.product?selected?<ProductPage {...{Shared,db,heading,follow,blocked,orders,isPartner,onAdd,onQuantity,onRemove,cartQuantity}}
+   key={route.product} product={selected} initialOfferId={route.product} categoryLabel={categories.find(([id])=>id===selected.category)?.[1]} guest={storeGuest} signIn={onWishlistSignIn} scenario={scenario}
    saved={!storeGuest&&wishes.ids.includes(selected.id)} onWish={()=>toggleWish(selected)} onOpenCart={openCart}
    related={(pairings[selected.id]||scenario==='withdrawn')&&<section className="store-related profile"><h2>{scenario==='withdrawn'?'Товары категории':'С этим чаще всего покупают'}</h2><div className="store-related-grid">{(pairings[selected.id]||storefrontProducts.filter(p=>p.category===selected.category&&p.id!==selected.id).map(p=>p.id)).map(id=>storefrontProducts.find(p=>p.id===id)).filter(Boolean).sort((a,b)=>Number(!!cartQuantity(a.id))-Number(!!cartQuantity(b.id))).slice(0,8).map(p=>card(p,true))}</div></section>}/>:<EmptyState as="section" className="store-empty" illustration="shop" title="Продукт не найден" titleAs="h1" headingProps={{ref:heading,tabIndex:-1}} description="Возможно, ссылка устарела. Выберите продукт в каталоге."><Button tone="Primary" label="В каталог" onClick={()=>navigate('','all','')}/></EmptyState>:<>
  {referralWelcome}
@@ -486,8 +495,9 @@ export function ProductCard({product,href,onClick,onAdd,onOpenCart,quantity,Shar
  const photo=product.gallery[2];
  const bundle=product.id==='nutrition-duo';
  const cover=bundle?bundleCover:photo||product.image;
- const artwork=<AssetImage className={`store-gallery-layer ${bundle?'store-bundle-art':''} ${photo?'is-lifestyle':'is-studio'}`} asset={cover} alt="" data-visible="true"/>;
- const heading=<div className="store-product-heading"><CategoryLabel category={product.category}/><h2>{href?<a className="store-product-link" href={href} onClick={onClick} aria-label={`Подробнее: ${product.name}`}>{product.name}</a>:product.name}</h2>{availability?<span className="store-wish-availability">{availability}</span>:product.description!=='Приборы Virena'&&<p>{product.description}</p>}</div>;
+ const displayName=product.familyName??product.name;
+ const artwork=cover?<AssetImage className={`store-gallery-layer ${bundle?'store-bundle-art':''} ${photo?'is-lifestyle':'is-studio'}`} asset={cover} alt="" data-visible="true"/>:<div className="store-art-pending"><span>{displayName}</span></div>;
+ const heading=<div className="store-product-heading"><CategoryLabel category={product.category}/><h2>{href?<a className="store-product-link" href={href} onClick={onClick} aria-label={`Подробнее: ${displayName}`}>{displayName}</a>:displayName}</h2>{availability?<span className="store-wish-availability">{availability}</span>:product.description!=='Приборы Virena'&&<p>{product.description}{subscriptionOffers[product.id]&&<> · {subscriptionOffers[product.id].periodLabel.toLowerCase()}</>}</p>}</div>;
  if(loading)return <article className="store-product store-catalog-card store-catalog-placeholder store-featured-placeholder" aria-hidden="true">
   <div className="store-card-media"/>
   <div className="store-product-bottom">{heading}<div className="store-product-purchase"><span/></div></div>
@@ -500,7 +510,7 @@ export function ProductCard({product,href,onClick,onAdd,onOpenCart,quantity,Shar
   </a>
   {onWish&&<WishlistHeart {...{Shared,db,product}} selected={saved} onClick={onWish}/>}
  </div>
- <div className="store-product-bottom">{heading}<div className="store-product-purchase">{onUnlist?<span className="store-card-action store-card-remove"><CabinetButton {...{Shared,db}} label={'Убрать из списка желаний: '+product.name} icon="Boris / Icon / Trash action" tone="Soft" size="40" onClick={onUnlist}/></span>:product.id!=='pulse'&&(!onAdd||quantityControl)&&<span className="store-product-price">{priceLabel(product)}</span>}{product.id==='pulse'&&href?<div className="store-card-action store-topup"><CabinetButton {...{Shared,db}} tone="Primary" href={href} onClick={onClick} label="Пополнить счёт"/></div>:quantityControl?<span className="store-card-action">{quantityControl}</span>:onAdd&&<div className="store-card-action" data-cart-action="true" style={{'--card-feedback-time':cardFeedbackMs+'ms'}}><ProductPurchase {...{Shared,db,product,onAdd,onOpenCart,onQuantity,onRemove,quantity,textAction}} cardPrice={priceLabel(product)} blocked={blocked||!!availability}/></div>}</div></div></article>;
+ <div className="store-product-bottom">{heading}<div className="store-product-purchase">{onUnlist?<span className="store-card-action store-card-remove"><CabinetButton {...{Shared,db}} label={'Убрать из списка желаний: '+product.name} icon="Boris / Icon / Trash action" tone="Soft" size="40" onClick={onUnlist}/></span>:(!onAdd||quantityControl)&&<span className="store-product-price">{priceLabel(product)}</span>}{quantityControl?<span className="store-card-action">{quantityControl}</span>:onAdd&&<div className="store-card-action" data-cart-action="true" style={{'--card-feedback-time':cardFeedbackMs+'ms'}}><ProductPurchase {...{Shared,db,product,onAdd,onOpenCart,onQuantity,onRemove,quantity,textAction}} cardPrice={priceLabel(product)} blocked={blocked||!!availability}/></div>}</div></div></article>;
 }
 function ProductGallery({product,Shared,db,scenario,productStage}){
  const [{requested,view},setSelection]=useState({requested:0,view:0});

@@ -31,7 +31,7 @@ const fixtures = owned.map((cell,index)=>({
  rank:[2,1,1][index], steps:[8,3,5][index], untilRank:[2,7,5][index],
  legs:[[1420,1870],[380,620],[890,1120]][index], team:[[48,19,12],[13,5,4],[21,8,7]][index],
  available:[25,80,40][index], accrued:[440,120,165][index], balance:[1000,130,220][index],
- pulse:[null,40,25][index], month:[120,48,75][index], monthChange:[12,-6,8][index],
+ month:[120,48,75][index], monthChange:[12,-6,8][index],
  vzr:[null,[27,210],[35,285]][index],
  structure:index===0?[true,false]:null,
 }));
@@ -88,7 +88,7 @@ function persistSelection(){
 
 function newLowerCell(index,login,state){
  return {...owned[index],login,state,days:state==='registered'?7:state==='partner'?365:undefined,rank:0,steps:0,untilRank:10,legs:[0,0],team:[0,0,0],
-  available:0,accrued:0,balance:0,pulse:null,month:0,monthChange:0,vzr:[0,0]};
+  available:0,accrued:0,balance:0,month:0,monthChange:0,vzr:[0,0]};
 }
 
 function publish(active,notice=''){

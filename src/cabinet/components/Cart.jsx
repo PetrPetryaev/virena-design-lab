@@ -7,14 +7,14 @@ import FinanceInfo from './FinanceInfo.jsx';
 import ProgressMeter from '../../ds/ProgressMeter.jsx';
 import React,{useId,useLayoutEffect,useRef,useState} from 'react';
 import {requestWishlistSignIn,useWishlist} from '../../useWishlist.js';
-import {WishlistNotice} from '../../WishlistControls.jsx';
+import {WishlistHeart,WishlistNotice} from '../../WishlistControls.jsx';
 import {SegmentedTabs} from '../../AuthPrimitives.jsx';
 import {products,AssetImage,ProductCard} from '../../Storefront.jsx';
 import {formatStoreCents as formatCents,formatPoints,linePoints} from '../../storePrices.js';
 import Button from './CabinetButton.jsx';
 import EmptyState from '../../ds/EmptyState.jsx';
 import CabinetDialog from './CabinetDialog.jsx';
-import {changeQuantity,goodsTotal,goodsPoints,unitPriceCents,parseBonusAmount,startTriangle,triangleCellLabels,triangleGroups,triangleProducts} from './commerceData.js';
+import {changeQuantity,goodsTotal,goodsPoints,unitPriceCents,startTriangle,triangleCellLabels,triangleGroups,triangleProducts} from './commerceData.js';
 import './profile.css';
 import './cart.css';
 
@@ -57,12 +57,11 @@ function CartLoading(){
 const catalog=triangleProducts(products);
 const categories=[['','Все продукты'],...Object.entries(departments).map(([key,[label]])=>[key,label]),['bundles','Наборы']];
 const cellTarget={main:'основную',left:'левую',right:'правую'};
-const onePerCell=id=>['a-scan','activity','pulse-topup'].includes(id);
+const onePerCell=id=>id==='activity';
 
 function TrianglePicker({ui,role,lines,update,onClose}){
- const [query,setQuery]=useState(''),[category,setCategory]=useState(''),[amount,setAmount]=useState('');
- const visible=catalog.filter(product=>!['pulse','training'].includes(product.id)&&(!category||product.category===category)&&product.name.toLowerCase().includes(query.trim().toLowerCase()));
- const amountCents=parseBonusAmount(amount);
+ const [query,setQuery]=useState(''),[category,setCategory]=useState('');
+ const visible=catalog.filter(product=>product.id!=='training'&&(!category||product.category===category)&&product.name.toLowerCase().includes(query.trim().toLowerCase()));
  return <CabinetDialog {...ui} title={`Добавить в ${cellTarget[role]} ячейку`} onClose={onClose} className="triangle-picker-dialog" footer={dismiss=><Button {...ui} label="Готово" tone="Primary" onClick={dismiss}/>}>
   <div className="triangle-picker-controls">
    <label>Поиск по названию<input type="search" value={query} onChange={event=>setQuery(event.target.value)}/></label>
@@ -70,11 +69,6 @@ function TrianglePicker({ui,role,lines,update,onClose}){
   </div>
   {visible.length?<div className="triangle-picker-grid">{visible.map(product=>{
    const line=lines.find(item=>item.productId===product.id);
-   if(product.id==='pulse-topup')return <section className="triangle-picker-special" key={product.id}>
-    <h3>{product.name}</h3>
-    <label>Сумма в евро<input type="text" inputMode="decimal" placeholder={line?formatCents(line.unitCents):'0,00'} value={amount} onChange={event=>setAmount(event.target.value)}/></label>
-    <Button {...ui} label={line?'Изменить сумму':'Добавить'} disabled={!amountCents} onClick={()=>{update(product.id,1,amountCents);setAmount('');}}/>
-   </section>;
    const control=line?<QuantityControl {...ui} label={product.name} value={line.quantity} increaseDisabled={onePerCell(product.id)} onChange={value=>update(product.id,value)} onRemove={()=>update(product.id,0)}/>:<Button {...ui} label="+" ariaLabel={`Добавить: ${product.name}`} size="40" onClick={()=>update(product.id,1)}/>;
    if(product.id==='activity')return <section className="triangle-picker-special" key={product.id}><h3>{product.name}</h3><span>{formatCents(product.price*100)}</span>{control}</section>;
    return <ProductCard {...ui} key={product.id} product={product} compact quantityControl={control}/>;
@@ -88,14 +82,13 @@ function TriangleCart({ui,lines,triangle,setTriangle,updateMain,onCheckout,block
  const groups=triangleGroups(lines,triangle);
  const missing=groups.find(([,items])=>!items.length);
  const missingActivity=!triangleActivityPaid&&!lines.some(line=>line.productId==='activity');
- const statusCents=items=>goodsTotal(items.filter(line=>!['activity','pulse-topup'].includes(line.productId)),catalog);
+ const statusCents=items=>goodsTotal(items.filter(line=>line.productId!=='activity'),catalog);
  const lackingStatus=Number.isSafeInteger(triangleStatusThreshold)&&statusCents(lines)<triangleStatusThreshold;
  const total=groups.reduce((sum,[,items])=>sum+goodsTotal(items,catalog),0);
  const points=showPoints?goodsPoints(groups.flatMap(([,items])=>items)):null;
- const update=(role,productId,quantity,unitCents)=>{
+ const update=(role,productId,quantity)=>{
   const change=items=>{
    if(!quantity)return items.filter(item=>item.productId!==productId);
-   if(unitCents)return [...items.filter(item=>item.productId!==productId),{productId,quantity:1,unitCents}];
    return changeQuantity(items,productId,onePerCell(productId)?1:quantity);
   };
   if(role==='main'){updateMain(change);return;}
@@ -150,7 +143,7 @@ function CartStatus({ui,progress,forOther}){
  return <section className="cart-status" aria-label="До статуса">
   <div className="cart-status-title">
    <h3>До статуса «{next.name}»</h3>
-   <FinanceInfo {...ui} label="Какие покупки учитываются" text="Засчитываются покупки продукции. Пополнение счёта и онлайн-сервисы в сумму для статуса не входят."/>
+   <FinanceInfo {...ui} label="Какие покупки учитываются" text="В сумму для статуса входят покупки товаров и подписок за 90 дней."/>
   </div>
   <p>{remains>0?formatCents(remains*100):'После оплаты — статус «'+earned.name+'»'}</p>
   <ProgressMeter compact value={total} max={threshold} label="Прогресс до статуса"/>
@@ -172,14 +165,14 @@ export default function Cart({draft,setDraft,deliveryProfile,activeCell,referrin
  const empty=scenario==='empty'||!resolved.length;
  const canBuild=!storeGuest&&setTriangle&&setLines&&(triangle||triangleEligible||triangleOccupied);
  const ui={Shared,db};
- const ownOnly=resolved.some(line=>line.productId==='pulse-topup');
  const showRecipient=!!setDraft&&!storeGuest&&!triangle&&!empty&&!['loading','error'].includes(scenario);
  const payerCells=showRecipient?(activeCell?[activeCell]:ownedOrderCells(scenario,draft.guestAccount)):[];
  const selected=payerCells.some(cell=>cell.id===currentCellId(draft?.payerCell));
  const ready=!showRecipient||(draft.forOther?!!draft.recipientCell&&(payerCells.length===1||selected):selected);
- const addToWishlist=product=>{
+ const toggleWishlist=product=>{
   if(storeGuest){requestWishlistSignIn(product.id,onWishlistSignIn);return;}
-  if(wishes.add(product.id))wishes.notify('Добавлено в список желаний');
+  if(wishes.ids.includes(product.id))wishes.remove(product.id);
+  else if(wishes.add(product.id))wishes.notify('Добавлено в список желаний');
  };
  return <div className={'profile cart'+(modal?' cart-in-modal':'')}>
   <WishlistNotice notice={wishes.notice} inline={modal}/>
@@ -201,15 +194,14 @@ export default function Cart({draft,setDraft,deliveryProfile,activeCell,referrin
     const points=showPoints?linePoints(line):null;
     return <article className="cart-item" key={product.id}>
     <div className="cart-art">{product.image&&<AssetImage asset={product.image} alt={product.name}/>}</div>
-    <div className="cart-product-copy"><h2>{product.name}</h2><p>{product.description}</p><span className="cart-unit-price">{formatCents(unit)} за {product.items?'набор':'шт.'}</span>{points!=null&&<span className="cart-unit-price cart-item-points">{formatPoints(points)}</span>}
-     {product.id!=='pulse-topup'&&product.id!=='activity'&&<div className="cart-wishlist-action">
-      <Button {...ui} label={!storeGuest&&wishes.ids.includes(product.id)?'В списке желаний':'В список желаний'} tone="Ghost" size="40" disabled={!storeGuest&&wishes.ids.includes(product.id)} onClick={()=>addToWishlist(product)}/>
-     </div>}
+    <div className="cart-product-copy"><h2>{product.name}</h2><p>{product.description}</p>
+     <strong className="cart-line-total" aria-label={`Сумма за ${product.name}`}>{formatCents(unit*quantity)}</strong>
+     {points!=null&&<span className="cart-item-points">{formatPoints(points)}</span>}
     </div>
     <div className="cart-item-purchase">
-     <strong className="cart-line-total" aria-label={`Сумма за ${product.name}`}>{formatCents(unit*quantity)}</strong>
      <div className="cart-line-actions">
-      {!['pulse-topup','a-scan'].includes(product.id)&&<QuantityControl {...{Shared,db}} value={quantity} increaseDisabled={blocked} label={`Количество ${product.name}`} onChange={value=>onQuantity(product.id,value)}/>}
+      {!onePerCell(product.id)&&<QuantityControl {...{Shared,db}} value={quantity} increaseDisabled={blocked} label={`Количество ${product.name}`} onChange={value=>onQuantity(product.id,value)}/>}
+      {product.id!=='activity'&&<WishlistHeart {...{Shared,db,product}} variant="action" selected={!storeGuest&&wishes.ids.includes(product.id)} onClick={()=>toggleWishlist(product)}/>}
       <Button {...{Shared,db}} icon="Boris / Icon / Trash action" label={`Удалить ${product.name}`} size="40" tone="Ghost" onClick={()=>onRemove(product.id)}/>
      </div>
     </div>
@@ -217,7 +209,7 @@ export default function Cart({draft,setDraft,deliveryProfile,activeCell,referrin
    })}</section>
    <aside className="cart-summary" aria-label="Итог корзины">
     {showRecipient&&<section className="cart-recipient"><h2>На кого</h2>
-     <CheckoutRecipient {...ui} {...{draft,setDraft,scenario,activeCell,ownOnly,deliveryProfile}} requireCellSelection/>
+     <CheckoutRecipient {...ui} {...{draft,setDraft,scenario,activeCell,deliveryProfile}} requireCellSelection/>
     </section>}
     <h2>Ваш заказ</h2>
     <dl><div><dt>Товары · {itemCount} шт.</dt><CartTotalAmount value={formatCents(totalCents)}/></div>

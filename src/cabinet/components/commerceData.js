@@ -95,12 +95,10 @@ export function recipientError(value,scenario){
 }
 export function changeQuantity(lines,productId,quantity){
  if(!Number.isSafeInteger(quantity)||quantity<1)return lines;
- if(productId==='pulse-topup'||productId==='pulse')return lines;
- if(productId==='a-scan')quantity=1;
+ if(productId==='pulse-topup')return lines;
  return lines.some(l=>l.productId===productId)?lines.map(l=>l.productId===productId?{...l,quantity}:l):[...lines,{productId,quantity}];
 }
 export function unitPriceCents(line,product){
- if(line.productId==='pulse-topup')return Number.isSafeInteger(line.unitCents)&&line.unitCents>0?line.unitCents:0;
  return Math.round((product?.price||0)*100);
 }
 export const goodsTotal=(lines,products)=>lines.reduce((total,line)=>total+unitPriceCents(line,products.find(p=>p.id===line.productId))*line.quantity,0);
@@ -134,8 +132,7 @@ export function checkoutQuote(lines,products,draft){
  const physical=needsDelivery(lines,products);
  const deliveryCents=physical&&draft.fulfillment!=='showroom'?fixtureCourierCents:0;
  const taxCents=0;
- const bonusGoods=goodsTotal(lines.filter(line=>line.productId!=='pulse-topup'),products);
- const bonusCapCents=Math.max(0,Math.min(profileAccountBalances.bonus,Math.floor(bonusGoods/2)));
+ const bonusCapCents=Math.max(0,Math.min(profileAccountBalances.bonus,Math.floor(goodsCents/2)));
  const requested=draft.bonusAmount==null?bonusCapCents:parseBonusAmount(draft.bonusAmount);
  const bonusCents=(draft.useBonus??draft.payment==='external-bonus')?Math.min(requested,bonusCapCents):0;
  return {goodsCents,physical,deliveryCents,taxCents,bonusCapCents,bonusCents,payableCents:goodsCents+deliveryCents-bonusCents};

@@ -1,3 +1,5 @@
+import Facts from './Facts.jsx';
+import MemberPackage from './MemberPackage.jsx';
 import {dateInputError,parseDate} from '../../DateCalendar.jsx';
 import {CopyButton} from '../../ds/CopyAction.jsx';
 import {ProfileSelect} from '../../ds/ProfileSelect.jsx';
@@ -71,7 +73,7 @@ function ProfileOverlay({open,onClose,children}){
  return <div ref={overlay} className="profile-overlay" data-closing={!open||undefined} inert={!open?true:undefined} aria-hidden={!open||undefined} onMouseDown={e=>{if(e.target===e.currentTarget)onClose();}}>{open?children:last.current}</div>;
 }
 
-export default function Profile({intent='',Shared,db,navigate,initialTab='personal',dark,onTheme,registerGuard,onTabChange,scenario='ready',photo='',setPhoto:savePhoto,deliveryProfile,onSaveDeliveryProfile,marketplace=false,accountRole='partner',navigation,children}){
+export default function Profile({pack,intent='',Shared,db,navigate,initialTab='personal',dark,onTheme,registerGuard,onTabChange,scenario='ready',photo='',setPhoto:savePhoto,deliveryProfile,onSaveDeliveryProfile,marketplace=false,accountRole='partner',navigation,children}){
  const locale=useLocale();
  const sharedProfile=useProfileSession();
  const {cells:triangleCells}=useTriangleCells();
@@ -175,7 +177,7 @@ export default function Profile({intent='',Shared,db,navigate,initialTab='person
   return <>
   <ProfileCard header={<ProfileCardHeader title="Личные данные" description={!marketplace&&document.documentElement.hasAttribute('data-gumloop-trial')?undefined:marketplace?"Ваши личные данные.":"Ваши основные данные партнёра."}/>}
    footer={marketplace?<ProfileCardFooter className="profile-save-actions">{saveButtons}</ProfileCardFooter>:null}>
-   <div className="profile-photo-row"><div className="profile-avatar-edit" ref={avatarMenu}>{shownPhoto?<img src={shownPhoto} alt="Фото профиля"/>:<span>АС</span>}{shownPhoto?<ProfileIconButton Shared={Shared} db={db} label="Изменить фото" icon={<Shared.Icon name="Pencil"/>} onClick={()=>setPhotoMenu(v=>!v)}/>:<ProfileIconButton Shared={Shared} db={db} label="Загрузить фото" icon={<Shared.Icon name="Plus"/>} onClick={()=>avatarInput.current?.click()}/>}{photoMenu&&shownPhoto&&<div className="profile-photo-menu" role="menu"><ProfileButton Shared={Shared} db={db} size="48" tone="Soft" label="Загрузить фото" iconContent={<Shared.Icon name="Boris / Icon / Image"/>} onClick={()=>{setPhotoMenu(false);avatarInput.current?.click();}}/><ProfileButton Shared={Shared} db={db} size="48" tone="Soft" label="Удалить фото" iconContent={<Shared.Icon name="Boris / Icon / Trash action"/>} onClick={()=>{setPhoto('');setPhotoMenu(false);notify('Фото удалено');}}/></div>}<input ref={avatarInput} className="profile-hidden-file" type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{uploadPhoto(e.target.files?.[0]);e.currentTarget.value='';}}/></div><div className="profile-top-identity"><div className="profile-partner-id"><span>{marketplace?"ID ячейки":"ID партнёра"}</span><strong>{displayId}</strong><CopyButton Shared={Shared} db={db} tone="Ghost" label="Скопировать ID" onClick={async()=>{try{await navigator.clipboard.writeText(displayId);notify('ID скопирован');}catch{notify('Не удалось скопировать ID');}}}/></div>{!shownPhoto&&<p className="profile-help">{photoRequirements}</p>}</div>{(!requestSent||marketplace)&&<div className="profile-photo-request"><ProfileButton Shared={Shared} db={db} size="48" label="Запросить изменение данных" disabled={requestSent} onClick={()=>setRequestOpen(true)}/></div>}</div>
+   <div className="profile-photo-row"><div className="profile-avatar-edit" ref={avatarMenu}>{shownPhoto?<img src={shownPhoto} alt="Фото профиля"/>:<span>АС</span>}{shownPhoto?<ProfileIconButton Shared={Shared} db={db} label="Изменить фото" icon={<Shared.Icon name="Pencil"/>} onClick={()=>setPhotoMenu(v=>!v)}/>:<ProfileIconButton Shared={Shared} db={db} label="Загрузить фото" icon={<Shared.Icon name="Plus"/>} onClick={()=>avatarInput.current?.click()}/>}{photoMenu&&shownPhoto&&<div className="profile-photo-menu" role="menu"><ProfileButton Shared={Shared} db={db} size="48" tone="Soft" label="Загрузить фото" iconContent={<Shared.Icon name="Boris / Icon / Image"/>} onClick={()=>{setPhotoMenu(false);avatarInput.current?.click();}}/><ProfileButton Shared={Shared} db={db} size="48" tone="Soft" label="Удалить фото" iconContent={<Shared.Icon name="Boris / Icon / Trash action"/>} onClick={()=>{setPhoto('');setPhotoMenu(false);notify('Фото удалено');}}/></div>}<input ref={avatarInput} className="profile-hidden-file" type="file" accept="image/jpeg,image/png,image/webp" onChange={e=>{uploadPhoto(e.target.files?.[0]);e.currentTarget.value='';}}/></div><div className="profile-top-identity"><div className="profile-partner-id"><span>{marketplace?"ID ячейки":"ID партнёра"}</span><strong>{displayId}</strong><CopyButton Shared={Shared} db={db} tone="Ghost" label="Скопировать ID" onClick={async()=>{try{await navigator.clipboard.writeText(displayId);notify('ID скопирован');}catch{notify('Не удалось скопировать ID');}}}/></div>{pack&&accountRole==='partner'&&<div><MemberPackage pack={pack}/></div>}{!shownPhoto&&<p className="profile-help">{photoRequirements}</p>}</div>{(!requestSent||marketplace)&&<div className="profile-photo-request"><ProfileButton Shared={Shared} db={db} size="48" label="Запросить изменение данных" disabled={requestSent} onClick={()=>setRequestOpen(true)}/></div>}</div>
    {requestSent&&<div className="profile-inline-note" role="status">{sharedProfile.requestPending?'Заявка подготовлена. Отправка в поддержку недоступна.':'Заявка на изменение данных на рассмотрении'}</div>}{incomplete&&<div className="profile-inline-note">Заполните данные: имя, фамилию, страну и город.</div>}
    <div className="profile-personal-sections">
     <section><h3>Основные данные</h3><div className="profile-grid profile-fields-grid">
@@ -338,7 +340,7 @@ export function DialogContents({financialAction,financialDisabled=false,dialog,s
     updateProfileSession({[phone?'phoneVerified':'emailVerified']:true});setDialog(null);notify(phone?'Телефон подтверждён':'Email подтверждён');
    }}/></div></>;
  }
- if((dialog.kind==='delete-account'||dialog.kind==='financial-confirm')&&!sharedProfile.financialPasswordSet)return <>
+ if(((dialog.kind==='delete-account'&&dialog.createPassword)||dialog.kind==='financial-confirm')&&!sharedProfile.financialPasswordSet)return <>
   <h2 id="profile-dialog-title">Создайте финансовый пароль</h2><p>Он понадобится для подтверждения операции.</p>
   <ProfileField {...{Shared,db}} type="Password" label="Новый финансовый пароль" value={value} onChange={v=>{setValue(v);setError('');}} showPasswordRules/>
   <ProfileField {...{Shared,db}} type="Password" label="Повторите пароль" value={code} onChange={v=>{setCode(v);setError('');}} error={error}/>
@@ -369,27 +371,26 @@ export function DialogContents({financialAction,financialDisabled=false,dialog,s
   <div className="profile-dialog-actions">{button('Отмена',()=>setDialog(null))}{button('Начать',()=>{updateProfileSession({companyTelegram:profileInitialData.contacts.messengerContact.slice(1)});setDialog(null);},'Primary')}</div></>;
  if(dialog.kind==='disconnect-bot')return <><h2 id="profile-dialog-title">Отключить Telegram-бот?</h2><p>Уведомления в Telegram перестанут приходить.</p><div className="profile-dialog-actions">{button('Отмена',()=>setDialog(null))}{button('Отключить',()=>{updateProfileSession({companyTelegram:''});setDialog(null);},'DangerSoft')}</div></>;
  if(dialog.kind==='delete-account')return <><h2 id="profile-dialog-title">Заявка на удаление аккаунта</h2>
-  <p>{accountRole==='partner'?'Остатки по ячейкам':'Остатки на счетах'}</p>
-  <div className="profile-deletion-cells">{(deletionCells.length?deletionCells:[null]).map(cell=>{
-   const balanceRows=cell?[
-    ['Бонусный счёт',cell.available==null?null:Math.round(cell.available*100),'Выведите средства до удаления.'],
-    ['Балансовый счёт',cell.balance==null?null:Math.round(cell.balance*100),'Средства вернутся вам.'],
-    ['Virena Pulse',cell.pulse==null?null:Math.round(cell.pulse*100),'Остаток перейдёт компании.'],
-   ]:[
-    ['Балансовый счёт',profileAccountBalances.balance,'Средства вернутся вам.'],
-    ['Virena Pulse',profileAccountBalances.pulse,'Остаток перейдёт компании.'],
-   ];
-   return <section key={cell?.id||'account'}>{cell&&<h3>{triangleCellLabels[cell.role]} · {cell.id}</h3>}
-    <dl className="profile-deletion-balances">{balanceRows.filter(([,amount])=>cell||amount!=null).map(([label,amount,hint])=>
-     <div key={label}><dt>{label}</dt><dd>{amount==null?'Нет данных':formatCents(amount)}</dd><dd>{hint}</dd></div>
-    )}</dl>
-   </section>;
-  })}</div>
+  <p>{deletionCells.length>0&&'До удаления выведите деньги с бонусного счёта каждой ячейки. '}Остаток на балансовом счёте вернётся вам.</p>
+  <div className="profile-deletion-cells" role="group" aria-label={deletionCells.length?'Остатки по ячейкам':'Остатки на счетах'}>
+   {(deletionCells.length?deletionCells:[null]).map(cell=>{
+    const balanceRows=cell?[
+     ['Бонусный счёт',cell.available==null?null:Math.round(cell.available*100)],
+     ['Балансовый счёт',cell.balance==null?null:Math.round(cell.balance*100)],
+    ]:[['Балансовый счёт',profileAccountBalances.balance]];
+    return <section key={cell?.id||'account'}>
+     {cell&&<h3>{triangleCellLabels[cell.role]} <span>· {cell.id}</span></h3>}
+     <Facts className="profile-deletion-balances" rows={balanceRows.map(([label,amount])=>[label,amount==null?'Нет данных':formatCents(amount)])}/>
+    </section>;
+   })}
+  </div>
   {hasNegativeBonus&&<p role="alert">Погасите задолженность по бонусному счёту до отправки заявки.</p>}
+  {!sharedProfile.financialPasswordSet?<><p>Чтобы подтвердить заявку, создайте финансовый пароль.</p>
+   <div className="profile-dialog-actions">{button('Отмена',()=>setDialog(null))}<ProfileButton {...{Shared,db}} label="Создать финансовый пароль" disabled={hasNegativeBonus} tone="Primary" onClick={()=>setDialog({...dialog,createPassword:true})}/></div></>:<>
   <ProfileField {...{Shared,db}} label="Введите слово УДАЛИТЬ" value={code} onChange={setCode} disabled={checkingFinancial}/>
   {financialConfirmation({label:'Отправить заявку',disabled:code!=='УДАЛИТЬ'||hasNegativeBonus,onConfirm:()=>{
    updateProfileSession({deletionPending:true});setDialog(null);
-  }})}</>;
+  }})}</>}</>;
 
 
  return <><h2 id="profile-dialog-title">Действие</h2><div className="profile-dialog-actions">{button('Закрыть',()=>setDialog(null))}</div></>;

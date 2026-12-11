@@ -1,32 +1,42 @@
-.admin-tree.genealogy{display:grid;padding:var(--tree-xl);overflow-x:clip;gap:var(--tree-lg);min-width:0;color:var(--lab-ink)}
-.admin-tree-title,.admin-tree-panel>header,.admin-tree-notice{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:var(--tree-md)}
-.admin-tree h1,.admin-tree h2,.admin-tree p,.admin-tree-commands h3,.admin-tree-operation p{margin:0}
-.admin-tree h1{font-size:var(--tree-title)}
-.admin-tree h2{font-size:var(--tree-body)}
-.admin-tree :is(header,aside) p{color:var(--lab-muted);margin-top:var(--tree-xs)}
-.admin-tree-panel{display:grid;gap:var(--tree-lg);padding:var(--tree-lg);border:1px solid var(--content-card-line);border-radius:var(--tree-lg);background:var(--lab-surface)}
-.admin-tree-field{display:grid;gap:var(--tree-sm);align-items:start;min-width:0}
-.admin-tree :is(select,input),.admin-tree-field :is(select,textarea,input){color:var(--lab-ink);background:var(--lab-surface);border:1px solid var(--lab-line);border-radius:var(--tree-md);padding:var(--tree-sm) var(--tree-md);font:inherit;min-height:var(--tree-control);max-width:100%}
+.admin-tree.profile.genealogy{padding:var(--tree-xl);gap:var(--tree-lg);min-width:0;color:var(--lab-ink);font-size:var(--tree-body)}
+.admin-tree-title,.admin-tree-notice,.admin-branch-title,.admin-tree-role,.admin-tree-inline{display:flex;align-items:center;gap:var(--tree-md);min-width:0}
+.admin-tree-title,.admin-tree-notice{justify-content:space-between;flex-wrap:wrap}
+.admin-tree-title h1,.admin-tree .catalog-toolbar-block h2{margin:0;line-height:1.4}
+.admin-tree-title h1{font-size:var(--type-title);letter-spacing:-.03em}
+.admin-tree .catalog-toolbar-block h2{font-size:var(--tree-title)}
+.admin-tree-role,.admin-branch-title{flex-wrap:wrap;gap:var(--tree-sm)}
+.admin-tree-role>span:first-child,.admin-branch-caption,.admin-tree-notice p{color:var(--lab-muted)}
+.admin-tree-notice{background:var(--lab-surface);border-radius:var(--tree-lg);padding:var(--tree-lg) var(--tree-xl)}
+.admin-tree-notice p{margin-top:var(--tree-xs)}
+.admin-tree .catalog-toolbar-block{position:relative;z-index:8}
+.admin-tree .ds-data-table{background:var(--lab-surface);border-radius:var(--profile-large-radius)}
+.admin-tree .admin-tree-link:hover{text-decoration:underline}
+@media(max-width:767px){
+ .admin-tree.profile.genealogy{padding:var(--tree-lg)}
+ .admin-tree-role{width:100%}
+ .admin-tree .shared-catalog-toolbar:has(.admin-branch-title) .catalog-toolbar-actions{width:auto}
+ .admin-tree .admin-branch-title{flex:1}
+ .admin-tree .shared-catalog-toolbar:has(.admin-branch-title) .catalog-toolbar-actions{align-self:flex-start}
+ .admin-tree .admin-tree-notice>button{width:100%}
+ .admin-tree .shared-catalog-toolbar:has(.expanding-search-frame[data-open=true]) .catalog-toolbar-actions{width:100%}
+ .admin-tree .catalog-toolbar-actions:has(.expanding-search-frame[data-open=true])>button{display:none}
+ .admin-tree-search:has(.expanding-search-frame[data-open=true]){width:100%}
+ .admin-tree-search .expanding-search{width:100%}
+ .admin-tree-role>span:first-child,.admin-branch-caption{flex-basis:100%}
+ .admin-tree-notice{padding:var(--tree-lg)}
+}
 .admin-tree-search{position:relative;justify-self:end;max-width:100%;z-index:3}
-.admin-tree-results{position:absolute;top:100%;right:0;width:min(420px,80vw);display:grid;gap:var(--tree-xs);padding:var(--tree-sm);border:1px solid var(--lab-line);border-radius:var(--tree-md);background:var(--lab-surface);box-shadow:var(--lab-card-shadow,0 12px 24px #0002)}
+.admin-tree-results{position:absolute;top:calc(100% + var(--tree-sm));right:0;width:min(var(--profile-px-360),calc(100vw - var(--tree-gap)));max-height:40dvh;overflow:auto;display:grid;gap:var(--tree-xs);padding:var(--tree-sm);border:1px solid var(--lab-line);border-radius:var(--tree-md);background:var(--lab-surface);box-shadow:var(--lab-card-shadow,0 12px 24px #0002)}
 .admin-tree-results button{display:grid;gap:var(--tree-xs);text-align:left;padding:var(--tree-md);background:var(--lab-soft);color:var(--lab-ink);border:0;border-radius:var(--tree-md);font:inherit}
 .admin-tree-results span{color:var(--lab-muted)}
 .admin-tree-results p{padding:var(--tree-md)}
-.admin-tree-link{background:none;border:0;color:var(--lab-text-link);padding:0;text-align:left;font:inherit;font-weight:600}
-.admin-tree-inline,.admin-tree-identity,.admin-tree-commands{display:flex;align-items:center;gap:var(--tree-sm);min-width:0;flex-wrap:wrap}
+.admin-tree-link{background:none;border:0;color:var(--lab-ink);cursor:pointer;padding:0;text-align:left;font:inherit;font-weight:600}
 .admin-tree-inline>.ds-table-line{flex:1;min-width:0;white-space:nowrap}
 @container(max-width:600px){
  .admin-tree .ds-table-row>[role=cell]:is([data-column=branch],[data-column=ref]){grid-column:1/-1}
 }
-.admin-tree-operation{display:grid;gap:var(--tree-lg)}
-.admin-tree-commands>h3{flex-basis:100%}
-.admin-tree-notice{padding:var(--tree-md);background:var(--lab-accent-soft);border-radius:var(--tree-md)}
-.admin-tree-error{color:var(--lab-error)}
 .admin-tree .genealogy-member.state-blocked{filter:grayscale(.85);outline:2px solid var(--lab-muted)}
-.admin-tree-target.tree-vacant-action{background:var(--lab-accent-soft);color:var(--lab-text-link);border:1px solid var(--lab-link)}
 .admin-tree .ds-table-records .ds-table-header>[role=columnheader]{white-space:normal}
-.admin-tree .ds-data-table [data-ui=Status]{white-space:normal;height:auto!important;max-width:100%}
-
 .admin-tree .genealogy-viewport{min-height:min(64dvh,680px)}
 
 .admin-tree .is-drilldown .genealogy-tools{grid-template-columns:minmax(0,1fr)}

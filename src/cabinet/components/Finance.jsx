@@ -5,6 +5,7 @@ import {octoberClose,pointBatches,pointsFor,remainingLegPoints,financeSnapshotDa
 import FilterChoiceGroup from '../../ds/FilterChoiceGroup.jsx';
 import IdentityVerification, {identityStates, identityCopy, IdentityStatusIcon} from './IdentityVerification.jsx';
 import FinanceInfo from './FinanceInfo.jsx';
+import FinanceSubscriptions from './FinanceSubscriptions.jsx';
 import FinanceDashboard from './FinanceDashboard.jsx';
 import {currentPackage} from './memberStates.js';
 import React,{useEffect,useMemo,useRef,useState} from 'react';
@@ -48,7 +49,7 @@ function OperationCalculation({row}){
   {facts.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
  </dl>;
 }
-export default function Finance({Shared,db,placementSide,onPlacementChange,scenario='ready',profileScenario='ready',member='partner',session,setSession,navigate,icon,intent='',view='overview',onViewChange,onHistoryCountChange}){
+export default function Finance({Shared,db,placementSide,onPlacementChange,scenario='ready',activeCell,recentOrders=[],overviewScenario,profileScenario='ready',member='partner',session,setSession,navigate,icon,intent='',view='overview',onViewChange,onHistoryCountChange}){
  const profile=useProfileSession();
  const [holdExample]=useState(()=>Date.now()+86400000);
  const financialHoldUntil=profile.financialHoldUntil||(profileScenario==='financial-hold'?holdExample:0);
@@ -196,9 +197,9 @@ export default function Finance({Shared,db,placementSide,onPlacementChange,scena
  const requestNotice=requestControl.type==='p'?requestControl.props.children:undefined;
  const pendingDates=[...new Set(pending.map(r=>r.date))].sort().map(date=>({id:date,date,items:pending.filter(r=>r.date===date),amount:pending.filter(r=>r.date===date).reduce((sum,r)=>sum+r.amount,0)}));
  const accounts=<div className="finance-account-list">
-  {[['Балансовый счёт',profileAccountBalances.balance],['Счёт Virena Pulse',profileAccountBalances.pulse]].map(([title,balance])=><div key={title}><span>{title}</span>
-   <strong>{balance==null?'—':euro(balance)}</strong><Button Shared={Shared} db={db} size="40" label="Пополнить" ariaLabel={'Пополнить. '+title} onClick={()=>title==='Счёт Virena Pulse'?navigate('shop','product:pulse'):setFunding('')}/>
-  </div>)}
+  <div><span>Балансовый счёт</span><strong>{euro(profileAccountBalances.balance)}</strong>
+   {!blocked&&!inactive&&<Button Shared={Shared} db={db} size="40" label="Пополнить" ariaLabel="Пополнить. Балансовый счёт" onClick={()=>setFunding('')}/>}
+  </div>
   {!blocked&&!inactive&&card&&<div><span>Карта для автосписаний</span><strong>{card}</strong><Button Shared={Shared} db={db} size="40" label="Отвязать" onClick={()=>setUnlink(true)}/></div>}
  </div>;
  const openTransfer=()=>setTransfer({login:'',amount:'',error:''});
@@ -227,6 +228,9 @@ export default function Finance({Shared,db,placementSide,onPlacementChange,scena
  <div id="finance-page-content">
  <div className="finance-page-panel" data-finance-type="unified" hidden={page!=='overview'}>
  <FinanceDashboard placementSide={placementSide} onPlacementChange={onPlacementChange} {...{Shared,db,loading,skeleton,balanceRef,available,paid,scenario,noPackage,frozen,inactive,isEmpty,pack,pendingDates,pendingTotal,ledger,legs,navigate,goPoints,accounts,remaining,lastPaid}} requestControl={requestNotice?undefined:requestControl} requestNotice={requestNotice} debtBalance={!blocked&&!inactive&&hasDebt?-financeSnapshot.debt:null} requestRef={allowRequest?requestRef:undefined} onTransfer={allowTransfer?openTransfer:undefined} nextPayment={next} reserved={session.reserved} goHistory={next=>goHistory(next.cap?next:{period:periodBounds('month'),...next})} incomeProps={{income,total,comparison,kind,period,offset,periods,loading,active:page==='overview',onKind:v=>{setKind(v);setOffset(0);},onOffset:setOffset,onSource:source=>goHistory({source,period})}}/>
+
+ {!loading&&<FinanceSubscriptions {...{Shared,db,navigate,activeCell,recentOrders,scenario}} inheritance={overviewScenario==='inheritance'} blocked={frozen||deletionPending}
+  passwordLocked={passwordLocked||held}/>}
  </div>
  <div className="finance-page-panel" hidden={page!=='history'}>
  <section ref={historyRef} className="finance-history finance-history-current" aria-label="История операций">
