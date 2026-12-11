@@ -26,7 +26,7 @@ export function checkoutPayerCell(draft,scenario){
  return cells.find(cell=>cell.id===currentCellId(draft.payerCell));
 }
 export const exampleRecipient={id:'3000098',login:'anna.volkova',name:'Анна Волкова'};
-export const exampleShowrooms=['Москва · ул. Садовая, 5','Москва · просп. Мира, 48'];
+export const exampleShowrooms=checkoutShowrooms.filter(place=>place.country===profileInitialData.personal.country).map(place=>place.value);
 export const exampleDeliveryRates=['Курьером · 2–4 рабочих дня'];
 export const exampleDeliverySlots=['10:00–14:00','14:00–18:00','18:00–22:00'];
 // The fixture rate uses the second through fourth working days.
@@ -146,7 +146,7 @@ export function checkoutErrors(draft,physical,stage='all',now=new Date()){
  if(!physical||stage==='payment')return errors;
  const pickup=draft.fulfillment==='showroom';
  if(pickup){
-  if(!checkoutShowrooms.some(place=>place.value===draft.showroom&&place.country===draft.country)&&!(exampleShowrooms.includes(draft.showroom)&&draft.country==='Россия'&&draft.city==='Москва'))errors.showroom='Выберите шоу-рум';
+  if(!checkoutShowrooms.some(place=>place.value===draft.showroom&&place.country===draft.country))errors.showroom='Выберите шоу-рум';
  }else{
   Object.assign(errors,addressErrors(draft));
   if(!exampleDeliveryRates.includes(draft.deliveryRate))errors.deliveryRate='Выберите вариант доставки';

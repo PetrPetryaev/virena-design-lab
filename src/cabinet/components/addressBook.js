@@ -1,11 +1,13 @@
-import {phoneExample} from '../../phone-utils.js';
+import {profileInitialData,profileName} from './profileData.js';
 import {parsePhoneNumberFromString} from 'libphonenumber-js';
 // shortcut: the showcase has one fixed account; scope storage by authenticated ID when accounts are connected.
 export const addressStorageKey='virena-store-addresses-v1:VR-100024';
-export const sampleAddress={id:'sample',recipient:'Александра Соколова',phone:'+7 999 123 45 67',country:'Россия',city:'Москва',street:'ул. Тверская, д. 12',apartment:'8',postal:'125009',comment:'',primary:true};
+const {country,city,address,postalCode:postal}=profileInitialData.personal;
+const [street,apartment]=address.split(', кв. ');
+export const sampleAddress={id:'sample',recipient:profileName,phone:profileInitialData.contacts.phone,country,city,street,apartment,postal,comment:'',primary:true};
 export const addressLine=a=>[a.country,a.city,a.street,a.apartment&&`кв. ${a.apartment}`,a.postal].filter(Boolean).join(', ');
 // Fictional customer destinations for the saved-address review, separate from pickup locations.
-export const checkoutExampleAddresses=['8','12'].map((apartment,index)=>({...sampleAddress,id:'checkout-address-'+index,country:'Германия',city:'Берлин',street:'Musterstraße 1',postal:'10115',apartment,phone:'+49 '+phoneExample('Германия'),primary:index===0}));
+export const checkoutExampleAddresses=[sampleAddress,{...sampleAddress,id:'checkout-address-1',apartment:'12',primary:false}];
 export const addressText=(street,apartment)=>apartment?`${street}, кв. ${apartment}`:street;
 export function savedAddresses(fallback=[sampleAddress]){
  try{const saved=localStorage.getItem(addressStorageKey);if(saved!==null){const result=JSON.parse(saved);if(Array.isArray(result))return result;}}catch{}

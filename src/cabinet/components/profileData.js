@@ -8,8 +8,8 @@ export const profileTabs=[
 ];
 
 export const profileInitialData={
- personal:{partnerId:'VR-100024',firstName:'Александра',lastName:'Соколова',birthDate:'14.05.1992',latinName:'',onlineSpeaker:false,offlineSpeaker:false,login:'alexandra92',country:'Россия',city:'Москва',region:'Московская область',address:'ул. Тверская, 12, кв. 8',postalCode:'125009'},
- contacts:{email:'alexandra@example.com',emailVerified:true,phone:'+7 999 123-45-67',phoneVerified:false,messenger:'Telegram',messengerContact:'@alexandra_demo',samePhone:false,companyTelegram:'',website:'',telegramChannel:'',instagram:'',facebook:'',youtube:'',tiktok:'',vkontakte:''},
+ personal:{partnerId:'VR-100024',firstName:'Александра',lastName:'Соколова',birthDate:'14.05.1992',latinName:'',onlineSpeaker:false,offlineSpeaker:false,login:'alexandra92',country:'Германия',city:'Берлин',region:'Берлин',address:'Musterstraße 1, кв. 8',postalCode:'10115'},
+ contacts:{email:'alexandra@example.com',emailVerified:true,phone:'+49 1512 3456789',phoneVerified:false,messenger:'Telegram',messengerContact:'@alexandra_demo',samePhone:false,companyTelegram:'',website:'',telegramChannel:'',instagram:'',facebook:'',youtube:'',tiktok:'',vkontakte:''},
  security:{financialPasswordSet:false},
  requisites:{items:[]},
  successor:{person:null},

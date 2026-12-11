@@ -12,9 +12,43 @@ const cabinetIndexes = cabinetStates.map(state => stateIndexes.get(state.id));
 export const cabinetReviewUrl = '?flow=continuous&scope=cabinet';
 export const marketplaceReviewUrl = '?flow=continuous&scope=marketplace';
 const marketplaceIndexes = marketplaceStates.map((_, index) => index);
-const marketplaceById = new Map(marketplaceStates.map(({id}, index) => [id, index]));
+const reviewMarketStates = [...marketplaceStates,
+  {id:'TES-765:physical-payment', issue:'TES-765', issues:['TES-255'], section:'Оформление', name:'Оплата заказа с доставкой', route:import.meta.env.BASE_URL+'?tab=store&page=checkout&commerceScenario=physical&checkoutStage=payment'},
+  {id:'TES-737:order-97001', issue:'TES-737', issues:[], section:'Мои покупки', name:'Заказ BioLife · самовывоз', route:import.meta.env.BASE_URL+'?tab=store&page=account-orders&intent=order%3A97001'},
+];
+const marketplaceById = new Map(reviewMarketStates.map(({id}, index) => [id, index]));
 const irinaScope = 'marketplace-irina';
-const isMarketplace = scope => scope === 'marketplace' || scope === irinaScope;
+export const irinaDecScope = 'marketplace-irina-dec11';
+const isMarketplace = scope => scope === 'marketplace' || scope === irinaScope || scope === irinaDecScope;
+const irinaDecIndexes = [
+  '214:486',
+  '385:498',
+  '390:498',
+  '35:2',
+  '394:498',
+  '403:498',
+  '33:2',
+  '49:2',
+  '157:486',
+  'TES-765:commerceScenario=single&page=cart&tab=store&visitor=guest',
+  'TES-765:commerceScenario=many&page=cart&tab=store',
+  'TES-765:checkoutStage=other&commerceScenario=recipient-ready&page=checkout&tab=store',
+  'TES-765:commerceScenario=cells-two&page=checkout&tab=store',
+  'TES-765:commerceScenario=cells-three&page=checkout&tab=store',
+  'TES-765:commerceScenario=physical&page=checkout&tab=store',
+  'TES-765:checkoutStage=fulfillment&commerceScenario=physical&page=checkout&tab=store',
+  'TES-765:checkoutStage=pickup&commerceScenario=physical&page=checkout&tab=store',
+  'TES-765:physical-payment',
+  '39:2',
+  '79:486',
+  '60:486',
+  '40:2',
+  'TES-737:intent=order%3A100231&page=account-orders&tab=store',
+  'TES-737:accountScenario=cancelled&intent=order%3A100198&page=account-orders&tab=store',
+  'TES-737:accountScenario=unpaid&intent=order%3A737002&page=account-orders&tab=store',
+  'TES-737:intent=order%3A100245&page=account-orders&tab=store',
+  'TES-737:order-97001',
+].map(id => marketplaceById.get(id));
 const irinaStateIds = [
   '42:2',
   'TES-765:checkoutStage=code&commerceScenario=guest-code&page=checkout&tab=store&visitor=guest',
@@ -51,6 +85,7 @@ const irinaStateIds = [
   'TES-737:member=partner&page=account-orders&tab=store',
   'TES-765:intent=pay-order%3A737001&page=checkout&tab=store',
 ];
+const marketIndexesFor = scope => scope === irinaDecScope ? irinaDecIndexes : scope === irinaScope ? irinaIndexes : marketplaceIndexes;
 const irinaIndexes = irinaStateIds.map(id => marketplaceById.get(id)).filter(index => index !== undefined);
 const passes = [[1, 'Первый проход'], [2, 'Второй проход']];
 
@@ -72,7 +107,7 @@ function readPosition(scope) {
   const indexes = cabinetReview ? cabinetIndexes : currentIndexes;
   const progress = readProgress(scope ? progressKey + '-' + scope : progressKey);
   if (isMarketplace(scope)) {
-    const available = scope === irinaScope ? irinaIndexes : marketplaceIndexes;
+    const available = marketIndexesFor(scope);
     const indexFor = id => marketplaceById.get(marketplaceAliases.get(id) ?? id);
     const index = [indexFor(params.get('state')), indexFor(progress[1])].find(item => available.includes(item)) ?? available[0];
     return {pass: 1, index, view: 'after'};
@@ -92,7 +127,7 @@ function positionUrl({pass, index, view}, scope) {
   const params = new URLSearchParams({flow: 'continuous'});
   if (scope) params.set('scope', scope);
   else params.set('pass', pass);
-  params.set('state', (isMarketplace(scope) ? marketplaceStates : allStates)[index].id);
+  params.set('state', (isMarketplace(scope) ? reviewMarketStates : allStates)[index].id);
   if (pass === 2 && view === 'before') params.set('view', view);
   return '?' + params;
 }
@@ -157,7 +192,7 @@ function Snapshot({src, title, missing, scrollTop}) {
 export default function ContinuousReview({ScreenPreview, scope}) {
   const cabinetReview = scope === 'cabinet';
   const marketplace = isMarketplace(scope);
-  const registry = marketplace ? marketplaceStates : allStates;
+  const registry = marketplace ? reviewMarketStates : allStates;
   const [mobile, setMobile] = useState(() => matchMedia('(max-width:760px)').matches);
   useEffect(() => {
     const media = matchMedia('(max-width:760px)');
@@ -166,7 +201,7 @@ export default function ContinuousReview({ScreenPreview, scope}) {
     return () => media.removeEventListener('change', update);
   }, []);
   const device = marketplace && mobile ? 'mobile' : 'desktop';
-  const indexes = scope === irinaScope ? irinaIndexes : marketplace ? marketplaceIndexes : cabinetReview ? cabinetIndexes : currentIndexes;
+  const indexes = marketplace ? marketIndexesFor(scope) : cabinetReview ? cabinetIndexes : currentIndexes;
   const storageKey = scope ? progressKey + '-' + scope : progressKey;
   const [position, setPosition] = useState(() => readPosition(scope));
   const {pass, index, view} = position;
@@ -174,7 +209,7 @@ export default function ContinuousReview({ScreenPreview, scope}) {
   const order = indexes.indexOf(index);
   const nextIndex = order < 0 ? indexes.find(item => item > index) : indexes[order + 1];
   const previousIndex = order < 0 ? indexes.findLast(item => item < index) : indexes[order - 1];
-  const passLabel = scope === irinaScope ? 'Правки по замечаниям Ирины' : marketplace ? 'Ревью Маркетплейса' : cabinetReview ? 'Ревью Бизнес-центра' : passes[pass - 1][1];
+  const passLabel = scope === irinaDecScope ? 'Правки по замечаниям Ирины · 11 декабря' : scope === irinaScope ? 'Правки по замечаниям Ирины' : marketplace ? 'Ревью Маркетплейса' : cabinetReview ? 'Ревью Бизнес-центра' : passes[pass - 1][1];
   const version = marketplace ? 'marketplace' : cabinetReview ? 'cabinet-gumloop' : pass === 1 ? state?.beforeId : state?.afterId;
   const context = state && noteContext(state.id, pass, version);
   const previousContexts = state && pass === 2 ? [

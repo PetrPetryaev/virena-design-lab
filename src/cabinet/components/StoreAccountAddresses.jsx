@@ -21,7 +21,7 @@ export function AddressFields({Shared,db,editing,setEditing,errors,setErrors}){
  return <div className="store-address-form">
   <div className="store-address-contact" role="group" aria-label="Контакты получателя">
     <ProfileField {...ui} label="Получатель *" value={editing.recipient} onChange={v=>set('recipient',v)} error={errors.recipient}/>
-    <ProfileField {...ui} label="Телефон *" type="Phone" value={editing.phone} onChange={v=>set('phone',v)} error={errors.phone}/>
+    <ProfileField {...ui} label="Телефон *" type="Phone" defaultCountry={editing.country||sample.country} value={editing.phone} onChange={v=>set('phone',v)} error={errors.phone}/>
   </div>
   <div className="store-address-location" role="group" aria-label="Адрес доставки">
     <div className="store-address-locality">
@@ -41,7 +41,7 @@ export function AddressFields({Shared,db,editing,setEditing,errors,setErrors}){
 }
 function initial(scenario){
  if(scenario==='empty'||scenario==='add')return [];
- if(scenario==='limit')return Array.from({length:10},(_,i)=>({...sample,id:`sample-${i}`,street:`ул. Тверская, д. ${i+1}`,primary:i===0}));
+ if(scenario==='limit')return Array.from({length:10},(_,i)=>({...sample,id:`sample-${i}`,apartment:String(i+1),primary:i===0}));
  return savedAddresses();
 }
 export default function StoreAccountAddresses({Shared,db,scenario}){

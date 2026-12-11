@@ -1,4 +1,4 @@
-export const departments={devices:['Приборы','Инновационные приборы','expert'],nutrition:['Питание','Внутриклеточное питание','bio-life'],online:['Программное обеспечение','Уникальное программное обеспечение','a-scan']};
+export const departments={devices:['Техника','Инновационные приборы','expert'],nutrition:['Внутриклеточное питание','Внутриклеточное питание','bio-life'],online:['Онлайн-продукты','Уникальное программное обеспечение','a-scan']};
 const synonyms={'bio-life':'биолайф иммунитет','more-life':'морлайф','neuro-life':'нейролайф','deep-sleep':'сон дипслип','expert':'эксперт','balance':'баланс','a-scan':'аскан эйскан','pulse':'пульс','water':'вода','beauty':'бьюти красота'};
 const normalize=s=>s.toLocaleLowerCase().replace(/[\s-]/g,'');
 function closeWord(a,b){

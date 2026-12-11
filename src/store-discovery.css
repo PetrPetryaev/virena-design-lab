@@ -107,10 +107,24 @@
 .market-offer-share input{width:100%}
 @media(max-width:720px){.market-offer-share label{flex-basis:100%}}
 .market-progress[data-compact=true]>button{display:grid;place-items:center;padding-inline:var(--profile-px-8);width:var(--profile-px-40,40px);height:var(--profile-px-40,40px)}
-.market-progress[data-compact=true]>button>span{display:none}
+.market-progress[data-compact=true]>button>span:first-child{display:none}
+.market-status-ring{
+ display:block;width:26px;aspect-ratio:1;border-radius:50%;
+ background:conic-gradient(var(--chart-green) var(--progress),var(--lab-line) 0);
+ mask:radial-gradient(circle closest-side,transparent 67%,black 72%);
+}
 @media(max-width:720px){
- .market-progress>button{display:grid;place-items:center;padding-inline:var(--profile-px-8)}
- .market-progress>button>span{display:none}
+ body:has(.market-progress){--status-bottom:calc(12px + env(safe-area-inset-bottom))}
+ body:has(.store-mobile-nav){--status-bottom:calc(66px + env(safe-area-inset-bottom))}
+ body:has(.store-detail-copy>.store-purchase-area){--status-bottom:calc(138px + env(safe-area-inset-bottom))}
+ .marketplace .cab-header .market-progress{
+  position:fixed;inset:auto 16px var(--status-bottom) 16px;z-index:5;
+  border-radius:12px;box-shadow:var(--cab-card-outline),0 4px 16px #0002;
+ }
+ .marketplace .cab-header .market-progress[data-compact=true]{left:auto}
+ .marketplace .cab-header .market-progress>button{width:100%;background:var(--lab-surface);color:var(--lab-ink)}
+ body:has(.market-progress) .market-cookie{bottom:calc(var(--status-bottom) + 60px)}
+ .marketplace:has(.market-progress) .market-footer{padding-bottom:calc(var(--status-bottom) + 60px)}
 }
 
 .market-search:has(.market-search-field)>span:first-child{visibility:hidden}
@@ -161,3 +175,7 @@
 
 @media(min-width:701px){.store-departments[data-loading] a::before{width:40%}}
 @media(max-width:700px){.store-departments[data-loading] strong::before{max-width:85%}}
+
+.marketplace .store-departments:not([data-loading]) a strong{color:#222}
+.store-departments:has([aria-current=page]) a:not([aria-current]):not(:hover,:focus-visible){filter:grayscale(1)}
+[data-theme=dark] .cabinet.marketplace:has(.store[data-department=devices]){background-color:#29231f}

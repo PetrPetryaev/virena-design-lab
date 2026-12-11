@@ -1,5 +1,5 @@
-import {defineConfig,loadEnv} from 'vite';
-import {existsSync} from 'node:fs';
+import {defineConfig,loadEnv,searchForWorkspaceRoot} from 'vite';
+import {existsSync,realpathSync} from 'node:fs';
 import {join} from 'node:path';
 import {localReviewNotes} from './scripts/local-review-notes.mjs';
 
@@ -83,6 +83,11 @@ const initialTheme={
 };
 
 export default defineConfig(({mode,command})=>({
+ // Linked node_modules can place Inter outside the checkout.
+ server:{fs:{allow:[
+  searchForWorkspaceRoot(process.cwd()),
+  realpathSync('node_modules/@fontsource/inter/files'),
+ ]}},
  base:process.env.DEPLOY_BASE||'/',
  build:{target:'esnext',rollupOptions:{input:{app:'index.html',tasks:'tasks/index.html'}}},
  plugins:[initialTheme,...(command==='serve'?[localAuthRoutes,localReviewNotes(),localAddressSuggestions(loadEnv(mode,process.cwd(),'DADATA_API_TOKEN').DADATA_API_TOKEN?.trim())]:[])],

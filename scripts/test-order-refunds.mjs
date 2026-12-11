@@ -3,8 +3,8 @@ import {ordersFor, ordersForCell, partnerTriangleHistory, orderTotals, returnedQ
 
 const [partial, full] = ordersFor('refund');
 assert.equal(returnedQuantity(partial.items[0]), 1);
-assert.equal(orderTotals(partial).netGoodsCents, 65000);
-assert.equal(orderTotals(partial).netBV, 97.5);
+assert.equal(orderTotals(partial).netGoodsCents, 123000);
+assert.equal(orderTotals(partial).netBV, 184.5);
 assert.equal(summarizeOrders([partial, full]).count, 1);
 for (const order of [partial, full]) {
   const credited = order.refunds.reduce((sum, refund) => sum + refund.amountCents, 0);

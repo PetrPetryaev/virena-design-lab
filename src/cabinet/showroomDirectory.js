@@ -16,5 +16,8 @@ const europeanOffices=[
 ];
 export const checkoutShowrooms=europeanOffices.map(([id,country,city,address,point,timezone,photo])=>({
  id:'showroom-'+id,name:'Шоу-рум · '+city,country,city,address,point,timezone,photo,schedule:[[7,10,19]],hasService:true,
+ // Reserved German numbers for the sample showroom directory.
+ storageDays:id==='germany-berlin'?7:undefined,
+ contacts:id==='germany-berlin'?{phone:'+49 30 23125 000'}:id==='germany-hamburg'?{phone:'+49 40 66969 000'}:undefined,
  value:city+' · '+address
 }));

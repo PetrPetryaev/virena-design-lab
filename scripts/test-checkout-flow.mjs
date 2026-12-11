@@ -169,7 +169,8 @@ try{
  await page.getByLabel('Состояние корзины').selectOption('payment-balance-insufficient');
  await page.keyboard.press('Escape');
  await page.getByRole('button',{name:/^(Корзина|Открыть корзину)/}).first().click();
- await button('Перейти к оформлению',page.getByRole('dialog',{name:'Корзина'})).click();
+ await page.getByRole('dialog',{name:'Корзина'}).getByRole('radio').check();
+ await button('Оформить заказ',page.getByRole('dialog',{name:'Корзина'})).click();
  await apply().click();
  if(await stage('fulfillment').count()){
   await chooseShowroom();
@@ -182,7 +183,8 @@ try{
  await page.getByLabel('Состояние корзины').selectOption('submit-error');
  await page.keyboard.press('Escape');
  await page.getByRole('button',{name:/^(Корзина|Открыть корзину)/}).first().click();
- await button('Перейти к оформлению',page.getByRole('dialog',{name:'Корзина'})).click();
+ await page.getByRole('dialog',{name:'Корзина'}).getByRole('radio').check();
+ await button('Оформить заказ',page.getByRole('dialog',{name:'Корзина'})).click();
  await apply().click();
  if(await stage('fulfillment').count()){
   await chooseShowroom();

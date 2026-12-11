@@ -1,7 +1,7 @@
 import {cabinetReviewStyle} from './fixtureReplay.js';
 import {activeIds,activeUrl,reviewChapters} from './activeReview.js';
 import ReviewNote,{ReviewInbox} from './ReviewNote.jsx';
-import ContinuousReview, {cabinetReviewUrl, marketplaceReviewUrl, continuousEntryUrl} from './ContinuousReview.jsx';
+import ContinuousReview, {cabinetReviewUrl, marketplaceReviewUrl, continuousEntryUrl, irinaDecScope} from './ContinuousReview.jsx';
 import {todoStates,todoTitles} from './todo.js';
 import React, {useEffect, useLayoutEffect, useMemo, useRef, useState} from 'react';
 import arrowRight from '../assets/navigation/alt-arrow-right-linear.svg';
@@ -139,7 +139,7 @@ function ScreenPreview({url, title, device, selectedTab, onFrameLoad, fitHeight 
 
 export function PublicReviewPage(){
   const scope = new URLSearchParams(location.search).get('scope');
-  return selection().flow === 'continuous' ? <ContinuousReview ScreenPreview={ScreenPreview} scope={['cabinet','marketplace','marketplace-irina'].includes(scope) ? scope : undefined}/> : <TaskReviewPage/>;
+  return selection().flow === 'continuous' ? <ContinuousReview ScreenPreview={ScreenPreview} scope={['cabinet','marketplace','marketplace-irina',irinaDecScope].includes(scope) ? scope : undefined}/> : <TaskReviewPage/>;
 }
 
 function TaskReviewPage(){

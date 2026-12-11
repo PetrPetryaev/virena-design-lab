@@ -14,6 +14,7 @@ import {deliveryAddress,deliveryDateLabel,deliveryDates,exampleDeliveryRates,del
 import {formatCents} from '../../numberFormat.js';
 import './checkout-fulfillment.css';
 
+const storageDuration=new Intl.NumberFormat('ru',{style:'unit',unit:'day',unitDisplay:'long'});
 const tabs=[{value:'delivery',label:'Доставка на адрес'},{value:'showroom',label:'Забрать в шоу-руме'}];
 const addressKeys=['country','city','address','postal'];
 const addressFields=address=>Object.fromEntries(addressKeys.map(key=>[key,address[key]]));
@@ -31,10 +32,16 @@ function RadioOptions({title,name,items,value,onChange,error,empty,children,clas
  return <fieldset className={'checkout-options '+className} aria-describedby={error?errorId:empty?errorId+'empty':undefined}>
   <legend>{title}</legend>
   {(items.length>0||children)&&<div className="checkout-option-list">
-   {items.map(item=><label className="checkout-option checkout-choice" key={item.value}>
+   {items.map(item=>{
+    const choice=<label className="checkout-option checkout-choice" key={item.value}>
     <input type="radio" name={name+'-'+errorId} value={item.value} checked={value===item.value} aria-invalid={error?true:undefined} onChange={()=>onChange(item.value)}/>
     <span>{item.label}{item.address&&<small className="checkout-showroom-address">{item.address}</small>}</span>{item.detail&&<small>{item.detail}</small>}
-   </label>)}
+   </label>;
+    return item.route?<div className="checkout-showroom-choice" key={item.value}>{choice}<div className="checkout-showroom-details">
+     {item.phone&&<a href={'tel:'+item.phone.replace(/[^+0-9]/g,'')}>{item.phone}</a>}
+     <a href={item.route} aria-label={'Маршрут: '+item.address} target="_blank" rel="noreferrer">Маршрут</a>
+    </div></div>:choice;
+   })}
    {children}
   </div>}
   {empty&&!error&&<p className="checkout-options-empty" id={errorId+'empty'} role="status">{empty}</p>}
@@ -213,13 +220,8 @@ function ShowroomOptions({ui,draft,update,error}){
   <div className="checkout-showroom-heading"><h3>Шоу-румы</h3><Button {...ui} size="40" label={map?'Списком':'На карте'} onClick={()=>setMap(value=>!value)}/></div>
   {places.length>5&&<Field {...ui} label="Поиск по городу" value={cityQuery} onChange={setCityQuery}/>}
   {map&&options.length>0&&<div className="checkout-showroom-map"><LocationMap items={options} selected={selected?.id} camera={camera} now={now} onSelect={id=>{const place=options.find(item=>item.id===id);if(place)update('showroom',place.value);}}/></div>}
-  {options.length?<RadioOptions title="Выберите шоу-рум" className="checkout-showroom-options" name="checkout-showroom" value={draft.showroom} onChange={value=>update('showroom',value)} items={options.map(place=>({value:place.value,label:place.name,address:place.address,detail:hours(place,now).status}))} error={error}/>:<EmptyState className="checkout-showroom-empty" role="status" illustration="search" titleAs="h3" title="Шоу-румы не найдены" description="Попробуйте другой город."/>}
-  {selected&&<div className="checkout-showroom-details">
-   <span>Ежедневно · {selected.schedule[0][1]}:00–{selected.schedule[0][2]}:00</span>
-   {selected.contacts?.phone&&<a href={'tel:'+selected.contacts.phone.replace(/[^+0-9]/g,'')}>{selected.contacts.phone}</a>}
-   <a href={'https://www.google.com/maps/dir/?api=1&destination='+selected.point.join(',')} target="_blank" rel="noreferrer">Маршрут</a>
-   <p>{selected.storageDays>0?'Срок хранения после готовности — '+selected.storageDays+' дн.':'Срок хранения пока не указан.'}</p>
-  </div>}
+  {options.length?<RadioOptions title="Выберите шоу-рум" className="checkout-showroom-options" name="checkout-showroom" value={draft.showroom} onChange={value=>update('showroom',value)} items={options.map(place=>({value:place.value,label:place.name,address:place.address,detail:`Ежедневно ${place.schedule[0][1]}:00–${place.schedule[0][2]}:00 · ${hours(place,now).status}`,phone:place.contacts?.phone,route:'https://www.google.com/maps/dir/?api=1&destination='+place.point.join(',')}))} error={error}/>:<EmptyState className="checkout-showroom-empty" role="status" illustration="search" titleAs="h3" title="Шоу-румы не найдены" description="Попробуйте другой город."/>}
+  {selected&&<p className="checkout-showroom-storage" role="status">{selected.storageDays>0?`Заказ хранится ${storageDuration.format(selected.storageDays)}`:'Срок хранения пока не указан.'}</p>}
  </div>;
 }
 
@@ -350,7 +352,7 @@ export function CheckoutPhysicalReceiver({Shared,db,draft,update,errors}){
   };
   return <section className="checkout-physical-recipient" aria-label="Кто заберёт"><h3>Кто заберёт</h3><div className="checkout-fields">
    <Field {...ui} label="Имя и фамилия получателя" value={contact.name} onChange={value=>change('pickupName',value)} error={errors.pickupName}/>
-   <Field {...ui} type="Phone" label="Телефон получателя" value={contact.phone} onChange={value=>change('pickupPhone',value)} error={errors.pickupPhone}/>
+   <Field {...ui} type="Phone" defaultCountry={draft.country||profileInitialData.personal.country} label="Телефон получателя" value={contact.phone} onChange={value=>change('pickupPhone',value)} error={errors.pickupPhone}/>
   </div></section>;
  }
  return <section className="checkout-physical-recipient" aria-label="Получатель заказа">
@@ -360,7 +362,7 @@ export function CheckoutPhysicalReceiver({Shared,db,draft,update,errors}){
   </div>}
   {(draft.forOther||other)&&<div className="checkout-fields">
    <Field {...ui} label="Имя и фамилия получателя" value={draft[prefix+'Name']} onChange={value=>update(prefix+'Name',value)} error={errors[prefix+'Name']}/>
-   <Field {...ui} type="Phone" label="Телефон получателя" value={draft[prefix+'Phone']} onChange={value=>update(prefix+'Phone',value)} error={errors[prefix+'Phone']}/>
+   <Field {...ui} type="Phone" defaultCountry={draft.country||profileInitialData.personal.country} label="Телефон получателя" value={draft[prefix+'Phone']} onChange={value=>update(prefix+'Phone',value)} error={errors[prefix+'Phone']}/>
   </div>}
  </section>;
 }

@@ -236,6 +236,7 @@ function CabinetContent({Shared,db,dark,onTheme,onLogout,design,settingsTarget,m
  const checkoutEntry=page==='checkout'&&marketplace&&['recipient-ready','cells-two','cells-three','payment-paid'].includes(requestedCheckout)?requestedCheckout:null;
  const [ordersScenario,setOrdersScenario]=useState(()=>readCabinetScenario('ordersScenario',ordersScenarios));
  const [dismissClearedCart,setDismissClearedCart]=useState(false);
+ const [wishSignInOpen,setWishSignInOpen]=useState(false);
  const [clearCartOpen,setClearCartOpen]=useState(()=>cartStage==='clear'),[cartOpen,setCartOpen]=useState(()=>marketplace&&(commerceParams.get('page')==='cart'||commerceParams.get('intent')==='open-cart'||isRecipientCartReview(commerceParams)));
  const [deliveryProfile,setDeliveryProfile]=useState(undefined);
  const freshCheckout=()=>{
@@ -301,18 +302,19 @@ function CabinetContent({Shared,db,dark,onTheme,onLogout,design,settingsTarget,m
   try{return readSessionOrders(sessionStorage.getItem(sessionOrdersKey));}catch{return [];}
  });
  const [commerceToast,setCommerceToast]=useState('');const commerceTimer=useRef(null),placingOrder=useRef(false);
- const notifyCommerce=message=>{clearTimeout(commerceTimer.current);setCommerceToast(message);commerceTimer.current=setTimeout(()=>setCommerceToast(''),3000);};
+ const notifyCommerce=(message,duration=3000)=>{clearTimeout(commerceTimer.current);setCommerceToast(message);commerceTimer.current=setTimeout(()=>setCommerceToast(''),duration);};
  useEffect(()=>()=>clearTimeout(commerceTimer.current),[]);
  const [cartAnimation,setCartAnimation]=useState(0);
  const cartCount=cartLines.reduce((n,l)=>n+l.quantity,0);
  const [badgeCount,setBadgeCount]=useState(cartCount),[badgeClosing,setBadgeClosing]=useState(false);
  useLayoutEffect(()=>{if(cartCount){setBadgeCount(cartCount);setBadgeClosing(false);return;}if(!badgeCount)return;setBadgeClosing(true);const timer=setTimeout(()=>{setBadgeCount(0);setBadgeClosing(false);},180);return()=>clearTimeout(timer);},[cartCount]);
+ const preserveCartScenario=value=>paymentOutcomes.includes(value)||['cells-two','cells-three'].includes(value)?value:'ready';
  const addProduct=(id,quantity=1)=>{
   if(id==='pulse'){nav('shop','product:pulse');return;}
   const product=products.find(p=>p.id===id);
   if(!product||id==='pulse-topup'||blocked||!Number.isSafeInteger(quantity)||quantity<1)return;
   const add=lines=>changeQuantity(lines,id,(lines.find(l=>l.productId===id)?.quantity||0)+quantity);
-  setCartLines(add);setCartAnimation(n=>n+1);setCommerceScenario(value=>paymentOutcomes.includes(value)?value:'ready');
+  setCartLines(add);setCartAnimation(n=>n+1);setCommerceScenario(preserveCartScenario);
   const progress=statusAfterCart(currentPackage(member,financeScenario),add(cartLines),checkoutDraft.forOther,financeScenario);
   let message=product.name+' в корзине';
   if(!storeGuest&&accountRole==='partner'&&progress.next){
@@ -325,11 +327,13 @@ function CabinetContent({Shared,db,dark,onTheme,onLogout,design,settingsTarget,m
   setCartLines(lines=>[...lines.filter(l=>l.productId!=='pulse-topup'),{productId:'pulse-topup',quantity:1,unitCents}]);
   setCheckoutDraft(freshCheckout());setCartAnimation(n=>n+1);setCommerceScenario('ready');notifyCommerce('Пополнение добавлено в корзину');
  }
- const onSetQuantity=(id,quantity)=>{setCartLines(lines=>changeQuantity(lines,id,quantity));setCommerceScenario(value=>paymentOutcomes.includes(value)?value:'ready');};
+ const onSetQuantity=(id,quantity)=>{setCartLines(lines=>changeQuantity(lines,id,quantity));setCommerceScenario(preserveCartScenario);};
  const removeProduct=id=>{
-  const removed=cartLines.find(line=>line.productId===id);if(!removed)return;
-  setCartLines(lines=>lines.filter(line=>line.productId!==id));setCommerceScenario(value=>paymentOutcomes.includes(value)?value:'ready');
-  notifyCommerce(<>{'Товар удалён из корзины · '}<button type="button" className="auth-link" onClick={()=>{setCartLines(lines=>lines.some(l=>l.productId===id)?lines:[...lines,removed]);notifyCommerce('Товар возвращён в корзину');}}>Вернуть</button></>);
+  const index=cartLines.findIndex(line=>line.productId===id);
+  if(index<0)return;
+  const removed=cartLines[index];
+  setCartLines(lines=>lines.filter(line=>line.productId!==id));setCommerceScenario(preserveCartScenario);
+  notifyCommerce(<>{'Товар удалён из корзины · '}<button type="button" className="auth-link" onClick={()=>{setCartLines(lines=>lines.some(line=>line.productId===id)?lines:[...lines.slice(0,index),removed,...lines.slice(index)]);notifyCommerce('Товар возвращён в корзину');}}>Вернуть</button></>,7000);
  };
  const payingOrderId=page==='checkout'?/^pay-order:(\d+)$/.exec(commerceParams.get('intent'))?.[1]:null;
  const existingPayment=payingOrderId&&sessionOrders.find(order=>order.id===payingOrderId);
@@ -760,8 +764,8 @@ function CabinetContent({Shared,db,dark,onTheme,onLogout,design,settingsTarget,m
  {!marketplace&&headerAction(cartLabel,icon('cart'),openCart,{
   className:'cab-bc-cart cab-desktop',badge:cartCount>0&&<small className="cab-nav-count" aria-hidden="true">{badgeText(cartCount)}</small>,
  })}
- {marketplace&&!storeGuest&&headerAction('Список желаний',<WishlistIcon/>,()=>nav('account-wishlist'),{
-  className:'cab-wishlist-trigger',badge:<WishCount/>,
+ {marketplace&&headerAction('Список желаний',<WishlistIcon/>,()=>storeGuest?setWishSignInOpen(true):nav('account-wishlist'),{
+  className:'cab-wishlist-trigger',badge:!storeGuest&&<WishCount/>,
  })}
  {marketplace&&headerAction(cartLabel,icon('cart'),()=>nav('cart'),{
   className:isStoreAccountPage(page)?'cab-cart-trigger cab-account-cart':'cab-cart-trigger',
@@ -836,13 +840,14 @@ function CabinetContent({Shared,db,dark,onTheme,onLogout,design,settingsTarget,m
  </nav>}
  </div>
 
+ {wishSignInOpen&&<div className="profile genealogy" style={{display:'contents'}}><CabinetDialog Shared={Shared} db={db} title="Войдите" onClose={()=>setWishSignInOpen(false)} footer={<CabinetButton Shared={Shared} db={db} label="Войти" tone="Primary" onClick={()=>{setWishSignInOpen(false);onAuth?.('store');}}/>}><p>Войдите, чтобы пользоваться списком желаний.</p></CabinetDialog></div>}
  {cartOpen&&<div className="profile genealogy" style={{display:'contents'}}><CabinetDialog Shared={Shared} db={db} title="Корзина" className="cart-modal-dialog" notification={commerceToast} dismissRequested={dismissClearedCart} onClose={()=>{
     setCartOpen(false);setDismissClearedCart(false);
     if(new URLSearchParams(location.search).get('page')==='cart'){
      if(history.state?.cartReturn)history.back();
      else{const url=new URL(location.href);url.searchParams.set('page','shop');url.searchParams.delete('cartStage');history.replaceState({},'',url);acceptedUrl.current=url.href;}
     }
-   }} headerActions={cartLines.length>0&&<CabinetButton Shared={Shared} db={db} label="Очистить" tone="Soft" size="40" leadingIcon="Boris / Icon / Trash action" leadingIconContent={<Shared.Icon name="Boris / Icon / Trash action"/>} onClick={()=>setClearCartOpen(true)}/>}><Cart draft={checkoutDraft} setDraft={setCheckoutDraft} deliveryProfile={deliveryProfile} activeCell={triangleHistory||!tri.active.isMain?tri.active:undefined} showPoints={marketEligiblePartner} {...{triangle,setTriangle,triangleEligible,triangleOccupied}} setLines={setCartLines} triangleActivityPaid={['partner','partner-no-package','grace'].includes(tri.active.state)} triangleStatusThreshold={partnerPackages[0].threshold*100} onWishlistSignIn={()=>onAuth?.('store')} onAdd={addProduct} {...{storeGuest,blocked}} referringPartner={referringPartner} Shared={Shared} db={db} modal lines={cartLines} scenario={commerceScenario} onRetry={()=>setCommerceScenario('ready')} onQuantity={onSetQuantity} onRemove={removeProduct} onCheckout={()=>{
+   }} headerActions={cartLines.length>0&&<CabinetButton Shared={Shared} db={db} label="Очистить" tone="Soft" size="40" leadingIcon="Boris / Icon / Trash action" leadingIconContent={<Shared.Icon name="Boris / Icon / Trash action"/>} onClick={()=>setClearCartOpen(true)}/>}><Cart draft={checkoutDraft} setDraft={setCheckoutDraft} deliveryProfile={deliveryProfile} activeCell={triangleHistory||!tri.active.isMain?tri.active:undefined} showPoints={marketEligiblePartner} statusProgress={!storeGuest&&!blocked&&member!=='deactivated'?statusAfterCart(accountRole==='partner'?currentPackage(member,financeScenario):null,cartLines,checkoutDraft.forOther,financeScenario):null} {...{triangle,setTriangle,triangleEligible,triangleOccupied}} setLines={setCartLines} triangleActivityPaid={['partner','partner-no-package','grace'].includes(tri.active.state)} triangleStatusThreshold={partnerPackages[0].threshold*100} onWishlistSignIn={()=>onAuth?.('store')} onAdd={addProduct} {...{storeGuest,blocked}} referringPartner={referringPartner} Shared={Shared} db={db} modal lines={cartLines} scenario={commerceScenario} onRetry={()=>setCommerceScenario('ready')} onQuantity={onSetQuantity} onRemove={removeProduct} onCheckout={()=>{
     const draft={...checkoutDraft,step:'recipient'};
     setCheckoutDraft(draft);
     if(storeGuest){nav('checkout');return;}

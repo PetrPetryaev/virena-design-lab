@@ -377,8 +377,8 @@
 .checkout-pay-items{margin-block:var(--profile-s16)}
 .checkout-sale-consent{display:flex;align-items:center;gap:var(--profile-s8);margin-block:var(--profile-s16);cursor:pointer}
 .checkout-sale-consent input{inline-size:1.25rem;block-size:1.25rem;accent-color:var(--lab-accent)}
-.checkout-sale-consent a{color:var(--lab-text-link);text-decoration:underline;text-underline-offset:.18em}
-.checkout-sale-consent a:is(:hover,:focus-visible){text-decoration-thickness:2px}
+:is(.checkout-sale-consent a,.checkout-showroom-details a,.checkout-edit-account){color:var(--lab-text-link);text-decoration:underline;text-underline-offset:.18em}
+:is(.checkout-sale-consent a,.checkout-showroom-details a,.checkout-edit-account):is(:hover,:focus-visible){text-decoration-thickness:2px}
 .checkout-bonus-amount{display:grid;gap:var(--profile-s8);margin-top:var(--profile-s12)}
 
 .checkout-triangle-items{display:grid;gap:var(--profile-px-8)}
@@ -426,8 +426,8 @@
 }
 .checkout-progress{display:flex;gap:var(--profile-s8);list-style:none;padding:0;margin:0;min-width:0}
 .checkout-progress li{flex:1;min-width:0;font-size:var(--type-label);line-height:1.35;color:var(--lab-muted)}
-.checkout-progress li span{display:block;height:var(--profile-px-6,6px);border-radius:var(--profile-radius);background:var(--lab-line);margin-bottom:var(--profile-s8)}
-.checkout-progress li:is([aria-current=step],[data-complete=true]) span{background:var(--lab-ink)}
+.checkout-progress li>span:first-child{display:block;height:var(--profile-px-6,6px);border-radius:var(--profile-radius);background:var(--lab-line);margin-bottom:var(--profile-s8)}
+.checkout-progress li:is([aria-current=step],[data-complete=true])>span:first-child{background:var(--lab-ink)}
 .checkout-progress li[aria-current=step]{color:var(--lab-ink);font-weight:600}
 .checkout-save-card{display:flex;align-items:center;gap:var(--profile-s8);cursor:pointer}
 .checkout-payment-accounts{display:grid;gap:var(--profile-s16);margin-top:var(--profile-s16)}
@@ -441,8 +441,9 @@
 .checkout-bonus-amount .real-field{display:flex;align-items:center;gap:var(--profile-s8);padding-inline-end:var(--profile-s8)!important}
 .checkout-bonus-amount .real-field>input{flex:1 1 0%;min-width:0;width:0}
 .checkout-bonus-amount .real-field>[data-ui=Button]{flex:none;align-self:center}
-.checkout-edit-account{background:transparent;border:0;padding:0;color:var(--lab-link);text-align:start;align-self:start;cursor:pointer}
-@media(max-width:600px){.checkout-progress li{font-size:var(--type-caption);overflow-wrap:anywhere}.checkout-progress{gap:var(--profile-s4)}}
+.checkout-edit-account{background:transparent;border:0;padding:0;text-align:start;align-self:start;cursor:pointer}
+.checkout-step-short{display:none}
+@media(max-width:600px){.checkout-step-full{display:none}.checkout-step-short{display:inline}.checkout-progress li:nth-child(2){flex:1.35}.checkout-progress li:last-child{flex:.75}.checkout-progress li{font-size:var(--type-caption);overflow-wrap:anywhere}.checkout-progress{gap:var(--profile-s4)}}
 
 .checkout-payment-choice-label{display:flex;align-items:center;gap:var(--profile-s12);flex:1;min-width:0;cursor:inherit}
 .checkout-payment-option>[data-ui=Button]{position:relative;flex:none;margin-inline-start:auto}

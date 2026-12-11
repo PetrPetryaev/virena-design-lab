@@ -27,7 +27,10 @@ try {
  const cart=page.getByRole('dialog',{name:'Корзина'});
  await cart.waitFor();
  assert.ok(await cart.getByText('Expert',{exact:true}).count());
- await cart.getByRole('button',{name:'Перейти к оформлению'}).click();
+ const checkout=cart.getByRole('button',{name:'Оформить заказ',exact:true});
+ assert.ok(await checkout.isDisabled());
+ await cart.getByRole('radio').check();
+ await checkout.click();
  await page.waitForURL(url=>url.searchParams.get('page')==='checkout');
  assert.deepEqual(errors,[]);
  console.log('PASS cabinet, assets, dark theme, auth, date segments, cart and checkout');

@@ -2,8 +2,8 @@ import {formatValue,formatPrice} from './numberFormat.js';
 
 // Guest prices from market-dev.virena369.com. Points are separate catalog fields
 // (TES-461, TES-804, TES-685), not a percentage of every displayed price.
-// Estimated at 15% pending catalog confirmation: Balance, Beauty, Mini Balance,
-// Deep Sleep, MoreLife and NeuroLife. A-Scan has a fixed value of 55.
+// TES-255 (11 Dec): catalog points confirmed for Beauty, Water, Mini Balance,
+// Deep Sleep, MoreLife and NeuroLife. Balance remains estimated. A-Scan has a fixed value of 55.
 const catalog={
  expert:[1800,270],balance:[1200,180],beauty:[600,90],water:[550,82.5],
  'mini-balance':[330,49.5],'deep-sleep':[330,49.5],

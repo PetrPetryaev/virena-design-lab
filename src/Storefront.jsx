@@ -398,7 +398,7 @@ export default function Storefront({Shared,db,onCountChange,onAdd,onQuantity,onR
  const memberIcon=ownerActivity[memberState]?.icon;
  const noticeIcon=memberState==='deactivated'?ownerActivity.deactivated.icon:blocked?'user-cross-linear':memberIcon?(memberIcon.endsWith('-linear')?memberIcon:memberIcon+'-linear'):
   memberState==='newcomer'||scenario==='expiring'?'clock-circle-linear':'info-circle-linear';
- const notice=storeGuest?null:blocked?['Покупки недоступны','Свяжитесь с поддержкой, чтобы узнать причину.','Поддержка','support']:
+ const notice=storeGuest||memberState==='deactivated'?null:blocked?['Покупки недоступны','Свяжитесь с поддержкой, чтобы узнать причину.','Поддержка','support']:
   ({
    frozen:['Ячейка заморожена','Проверьте статус ячейки в Бизнес-центре.'],
    deactivated:['Ячейка деактивирована','Условия восстановления доступны в Бизнес-центре.'],

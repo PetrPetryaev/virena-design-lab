@@ -28,7 +28,7 @@ try {
    await picker.getByRole('button',{name:'Готово'}).click();
   }
   console.log('Products selected');
-  await button(page,'Перейти к оформлению').click();
+  await button(page,'Оформить заказ').click();
   await page.getByRole('radio',{name:/Банковская карта/}).waitFor();
   await page.getByRole('radio',{name:/Банковская карта/}).check();
   await button(page,'Перейти к оплате').click();

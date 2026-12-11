@@ -1,12 +1,13 @@
 import CheckoutProgress from './CheckoutProgress.jsx';
 import {departments} from '../../storeDiscovery.js';
 import CheckoutRecipient from './CheckoutRecipient.jsx';
-import {checkoutPayerCell} from './commerceData.js';
+import {currentCellId,ownedOrderCells} from './commerceData.js';
 import BackButton from '../../ds/BackButton.jsx';
 import FinanceInfo from './FinanceInfo.jsx';
 import ProgressMeter from '../../ds/ProgressMeter.jsx';
 import React,{useId,useLayoutEffect,useRef,useState} from 'react';
-import {useWishlist} from '../../useWishlist.js';
+import {requestWishlistSignIn,useWishlist} from '../../useWishlist.js';
+import {WishlistNotice} from '../../WishlistControls.jsx';
 import {SegmentedTabs} from '../../AuthPrimitives.jsx';
 import {products,AssetImage,ProductCard} from '../../Storefront.jsx';
 import {formatStoreCents as formatCents,formatPoints,linePoints} from '../../storePrices.js';
@@ -18,6 +19,7 @@ import './profile.css';
 import './cart.css';
 
 const quantityOf=value=>Number.isSafeInteger(value)&&value>0?value:1;
+const recipientHint='Выберите ячейку, на которую оформляется заказ';
 
 import QuantityControl from '../../ds/QuantityControl.jsx';
 export {default as QuantityControl} from '../../ds/QuantityControl.jsx';
@@ -136,13 +138,28 @@ function TriangleCart({ui,lines,triangle,setTriangle,updateMain,onCheckout,block
     {missingActivity&&<Button {...ui} label="Добавить активность" size="40" disabled={blocked} onClick={()=>update('main','activity',1)}/>}
    </div>}
    {missing&&<p className="profile-error" role="alert">Добавьте хотя бы один товар в {cellTarget[missing[0]]} ячейку.</p>}
-   <Button {...ui} label="Перейти к оформлению" tone="Primary" disabled={blocked||!!missing} onClick={onCheckout}/>
+   <Button {...ui} label="Оформить заказ" tone="Primary" disabled={blocked||!!missing} onClick={onCheckout}/>
   </aside>
   {picker&&<TrianglePicker {...{ui}} role={picker} lines={groups.find(([role])=>role===picker)[1]} update={(...args)=>update(picker,...args)} onClose={()=>setPicker('')}/>}
  </>;
 }
 
-export default function Cart({draft,setDraft,deliveryProfile,activeCell,referringPartner,Shared,db,lines=[],onQuantity,onRemove,onCheckout,navigate,scenario='ready',onRetry,modal=false,onAdd,storeGuest=false,blocked=false,showPoints=false,triangle,setTriangle,setLines,triangleEligible=false,triangleOccupied=false,triangleActivityPaid=false,triangleStatusThreshold}){
+function CartStatus({ui,progress,forOther}){
+ const {next,total,threshold,remains,earned,extra}=progress;
+ if(!next)return null;
+ return <section className="cart-status" aria-label="До статуса">
+  <div className="cart-status-title">
+   <h3>До статуса «{next.name}»</h3>
+   <FinanceInfo {...ui} label="Какие покупки учитываются" text="Засчитываются покупки продукции. Пополнение счёта и онлайн-сервисы в сумму для статуса не входят."/>
+  </div>
+  <p>{remains>0?formatCents(remains*100):'После оплаты — статус «'+earned.name+'»'}</p>
+  <ProgressMeter compact value={total} max={threshold} label="Прогресс до статуса"/>
+  {forOther&&<p className="cart-status-note">Этот заказ оформляется на другую ячейку. Сумма покупки не увеличит ваш прогресс.</p>}
+  {extra>0&&next.threshold<threshold&&<p className="cart-status-note">Для повышения нужна дополнительная покупка продукции на {formatCents(extra*100)}.</p>}
+ </section>;
+}
+
+export default function Cart({draft,setDraft,deliveryProfile,activeCell,referringPartner,Shared,db,lines=[],onQuantity,onRemove,onCheckout,navigate,scenario='ready',onRetry,modal=false,onAdd,onWishlistSignIn,storeGuest=false,blocked=false,showPoints=false,statusProgress,triangle,setTriangle,setLines,triangleEligible=false,triangleOccupied=false,triangleActivityPaid=false,triangleStatusThreshold}){
  const wishes=useWishlist(),[removeTriangle,setRemoveTriangle]=useState(false);
  const recommendations=storeGuest?[]:wishes.ids.map(id=>products.find(p=>p.id===id&&p.id!=='training')).filter(Boolean);
  const resolved=lines.map(line=>{
@@ -157,8 +174,15 @@ export default function Cart({draft,setDraft,deliveryProfile,activeCell,referrin
  const ui={Shared,db};
  const ownOnly=resolved.some(line=>line.productId==='pulse-topup');
  const showRecipient=!!setDraft&&!storeGuest&&!triangle&&!empty&&!['loading','error'].includes(scenario);
- const ready=!showRecipient||((!draft.forOther||draft.recipientCell)&&(activeCell||checkoutPayerCell(draft,scenario)));
+ const payerCells=showRecipient?(activeCell?[activeCell]:ownedOrderCells(scenario,draft.guestAccount)):[];
+ const selected=payerCells.some(cell=>cell.id===currentCellId(draft?.payerCell));
+ const ready=!showRecipient||(draft.forOther?!!draft.recipientCell&&(payerCells.length===1||selected):selected);
+ const addToWishlist=product=>{
+  if(storeGuest){requestWishlistSignIn(product.id,onWishlistSignIn);return;}
+  if(wishes.add(product.id))wishes.notify('Добавлено в список желаний');
+ };
  return <div className={'profile cart'+(modal?' cart-in-modal':'')}>
+  <WishlistNotice notice={wishes.notice} inline={modal}/>
   <CheckoutProgress step={0}/>
   {!modal&&<div className="cart-back"><BackButton {...{Shared,db}} label="Вернуться к магазину" onClick={()=>navigate('shop')}/></div>}
   {canBuild&&(triangle||(!draft?.forOther&&!empty))&&scenario!=='loading'&&scenario!=='error'&&<section className="triangle-cart-recipient">
@@ -177,7 +201,11 @@ export default function Cart({draft,setDraft,deliveryProfile,activeCell,referrin
     const points=showPoints?linePoints(line):null;
     return <article className="cart-item" key={product.id}>
     <div className="cart-art">{product.image&&<AssetImage asset={product.image} alt={product.name}/>}</div>
-    <div className="cart-product-copy"><h2>{product.name}</h2><p>{product.description}</p><span className="cart-unit-price">{formatCents(unit)} за {product.items?'набор':'шт.'}</span>{points!=null&&<span className="cart-unit-price cart-item-points">{formatPoints(points)}</span>}</div>
+    <div className="cart-product-copy"><h2>{product.name}</h2><p>{product.description}</p><span className="cart-unit-price">{formatCents(unit)} за {product.items?'набор':'шт.'}</span>{points!=null&&<span className="cart-unit-price cart-item-points">{formatPoints(points)}</span>}
+     {product.id!=='pulse-topup'&&product.id!=='activity'&&<div className="cart-wishlist-action">
+      <Button {...ui} label={!storeGuest&&wishes.ids.includes(product.id)?'В списке желаний':'В список желаний'} tone="Ghost" size="40" disabled={!storeGuest&&wishes.ids.includes(product.id)} onClick={()=>addToWishlist(product)}/>
+     </div>}
+    </div>
     <div className="cart-item-purchase">
      <strong className="cart-line-total" aria-label={`Сумма за ${product.name}`}>{formatCents(unit*quantity)}</strong>
      <div className="cart-line-actions">
@@ -188,16 +216,18 @@ export default function Cart({draft,setDraft,deliveryProfile,activeCell,referrin
     </article>;
    })}</section>
    <aside className="cart-summary" aria-label="Итог корзины">
-    {showRecipient&&<section className="cart-recipient"><h2>На кого оформить заказ</h2>
-     <CheckoutRecipient {...ui} {...{draft,setDraft,scenario,activeCell,ownOnly,deliveryProfile}}/>
+    {showRecipient&&<section className="cart-recipient"><h2>На кого</h2>
+     <CheckoutRecipient {...ui} {...{draft,setDraft,scenario,activeCell,ownOnly,deliveryProfile}} requireCellSelection/>
     </section>}
     <h2>Ваш заказ</h2>
     <dl><div><dt>Товары · {itemCount} шт.</dt><CartTotalAmount value={formatCents(totalCents)}/></div>
      <div className="cart-total"><dt>Итого без доставки и налогов</dt><CartTotalAmount value={formatCents(totalCents)}/></div>
      {points!=null&&<div><dt>Баллы за товары</dt><dd>{formatPoints(points)}</dd></div>}</dl>
+    {statusProgress&&<CartStatus ui={ui} progress={statusProgress} forOther={draft?.forOther}/>}
     {referringPartner&&<p className="cart-summary-details">Партнёр заказа · <strong>{referringPartner.name}</strong></p>}
     <p className="cart-summary-details">Доставка и налоги — на следующих шагах.</p>
-    <Button {...{Shared,db}} label="Перейти к оформлению" tone="Primary" disabled={blocked||!ready} onClick={onCheckout}/>
+    {!ready&&<p className="cart-recipient-hint">{recipientHint}</p>}
+    <Button {...{Shared,db}} label="Оформить заказ" tone="Primary" disabled={blocked||!ready} onClick={onCheckout}/>
    </aside>
   </div>}
  </div>;

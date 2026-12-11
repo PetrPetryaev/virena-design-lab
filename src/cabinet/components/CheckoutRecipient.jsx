@@ -4,7 +4,7 @@ import Button from './CabinetButton.jsx';
 import {CabinetControlSize} from '../../ds/CabinetControlSize.js';
 import MemberAvatar from './MemberAvatar.jsx';
 import portraits from '../../assets/networking-avatars.png';
-import {checkoutPayerCell,emptyCheckout,exampleRecipient,ownedOrderCells,recipientError} from './commerceData.js';
+import {checkoutPayerCell,currentCellId,emptyCheckout,exampleRecipient,ownedOrderCells,recipientError} from './commerceData.js';
 
 const recipientTabs=[{value:'self',label:'Себе'},{value:'other',label:'Другой аккаунт'}];
 const recipientFields=['recipient','country','city','address','postal','addressMode','addressSnapshot','addressDetails','regionEdited','fulfillment','showroom','deliveryRate','deliveryDate','deliverySlot','deliveryOther','deliveryName','deliveryPhone','pickupOther','pickupName','pickupPhone'];
@@ -26,9 +26,9 @@ function RecipientAvatar({cell,Shared}){
  return <MemberAvatar Shared={Shared} cell={{...cell,personal:true}} photo={url&&loaded===url?photo:undefined} size={48}/>;
 }
 
-function PayerCells({draft,setDraft,scenario,error,other,activeCell}){
+function PayerCells({draft,setDraft,scenario,error,other,activeCell,requireCellSelection}){
  const id=useId(),cells=activeCell?[activeCell]:ownedOrderCells(scenario,draft.guestAccount);
- if(cells.length===1){
+ if(cells.length===1&&(!requireCellSelection||other)){
   const [cell]=cells;
   const label=other?'Ячейка плательщика':'Ваша ячейка';
   return <div className="checkout-payer-summary" role="group" aria-label={label}>
@@ -36,21 +36,21 @@ function PayerCells({draft,setDraft,scenario,error,other,activeCell}){
    <span>{[cell.id,cell.login].filter(Boolean).join(' · ')}</span>
   </div>;
  }
- const selected=checkoutPayerCell(draft,scenario)?.id;
+ const selected=requireCellSelection?currentCellId(draft.payerCell):checkoutPayerCell(draft,scenario)?.id;
  return <fieldset className="checkout-options checkout-payer-options" aria-describedby={error?id:undefined}>
   <legend>{other?'Ячейка плательщика':'Ваша ячейка'}</legend>
   <div className="checkout-option-list">
    {cells.map(cell=><label className="checkout-option checkout-choice" key={cell.id}>
     <input type="radio" name={id} checked={selected===cell.id} aria-invalid={error?true:undefined}
      onChange={()=>setDraft(d=>({...d,payerCell:cell.id,committedRecipient:null}))}/>
-    <strong>{cell.name}</strong><small>ячейка {cell.id} · {cell.login}</small>
+    <strong>{cell.position||cell.name}</strong><small>{['ячейка '+cell.id,cell.login].filter(Boolean).join(' · ')}</small>
    </label>)}
   </div>
   {error&&<p id={id} className="profile-error" role="alert">{error}</p>}
  </fieldset>;
 }
 
-export default function CheckoutRecipient({ownOnly=false,Shared,db,draft,setDraft,scenario,validationError,payerError,onLoadingChange,buyer,deliveryProfile,activeCell}){
+export default function CheckoutRecipient({ownOnly=false,Shared,db,draft,setDraft,scenario,validationError,payerError,onLoadingChange,buyer,deliveryProfile,activeCell,requireCellSelection=false}){
  const id=useId(),recipientMode=draft.forOther?'other':'self';
  const [requestedId,setRequestedId]=useState(draft.recipientLookupRequested?draft.account:''),[result,setResult]=useState(null),[editing,setEditing]=useState(null);
  const inputArea=useRef(null),lastFeedback=useRef(null);
@@ -77,7 +77,7 @@ export default function CheckoutRecipient({ownOnly=false,Shared,db,draft,setDraf
   if(next===recipientMode)return;
   setDraft(d=>{
    const initial=recipientDetails(emptyCheckout(deliveryProfile));
-   return {...d,...(d.recipientDetails?.[next]||initial),forOther:next==='other',recipientChosen:true,payerCell:'',committedRecipient:null,recipientDetails:{...d.recipientDetails,[recipientMode]:recipientDetails(d)}};
+   return {...d,...(d.recipientDetails?.[next]||initial),forOther:next==='other',recipientChosen:true,payerCell:requireCellSelection?d.payerCell:'',committedRecipient:null,recipientDetails:{...d.recipientDetails,[recipientMode]:recipientDetails(d)}};
   });
  };
  const editRecipient=()=>{
@@ -140,7 +140,7 @@ export default function CheckoutRecipient({ownOnly=false,Shared,db,draft,setDraf
      <div inert={!feedback} aria-hidden={!feedback}>{feedback||lastFeedback.current}</div>
     </div>
    </div>}
-   {(recipientMode==='self'||(draft.forOther&&draft.recipientCell))&&<PayerCells {...{draft,setDraft,scenario,activeCell}} error={payerError} other={draft.forOther}/>}
+   {(recipientMode==='self'||(draft.forOther&&draft.recipientCell))&&<PayerCells {...{draft,setDraft,scenario,activeCell,requireCellSelection}} error={payerError} other={draft.forOther}/>}
   </div>
  </div>;
 }

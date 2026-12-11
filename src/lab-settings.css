@@ -11,4 +11,6 @@
   width:max-content;max-width:calc(100% - 32px);box-sizing:border-box;margin:0 auto;
   transform:none;pointer-events:none
  }
+ .cart-modal-dialog>.auth-toast{inset: auto 16px calc(env(safe-area-inset-bottom,0px) + 12px)}
+ .auth-toast>button{pointer-events:auto}
 }

@@ -47,7 +47,7 @@
  .cabinet.marketplace .cab-header:has(.cab-title) .cab-top-actions{flex:0 0 auto;flex-wrap:nowrap;gap:var(--tree-xs);margin-left:auto}
  .marketplace-mobile-home{display:flex}
  .cabinet.marketplace .cab-top-actions :is(.cab-account-cart,.cab-wishlist-trigger){display:inline-flex}
- .cabinet.marketplace .cab-header .cab-top-actions :is(button[data-button-kind="icon"],.cab-avatar,.market-progress>button):not(.cab-popover button){
+ .cabinet.marketplace .cab-header .cab-top-actions :is(button[data-button-kind="icon"],.cab-avatar):not(.cab-popover button){
   width:var(--profile-px-40,40px)!important;height:var(--profile-px-40,40px)!important;
   min-width:var(--profile-px-40,40px)!important;min-height:var(--profile-px-40,40px)!important;
  }
