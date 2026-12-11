@@ -59,7 +59,9 @@
 .pd-overview-legs .genealogy-stat-people { margin:0 }
 .pd-overview-legs .leg-value-label { display:block;color:var(--lab-muted);font-size:var(--overview-label);font-weight:400 }
 
-.pd-starter ol { display:grid;gap:var(--ov-sm);padding-inline-start:var(--ov-md) }
+.pd-starter ol { display:grid;gap:var(--ov-lg);margin:0 0 var(--ov-lg);padding-inline-start:var(--ov-lg) }
+.pd-starter li {padding-inline-start:var(--ov-xs)}
+.pd-starter li p {margin:0;color:var(--lab-muted)}
 .pd-starter li strong { margin-block-end:var(--ov-xs);display:block }
 .pd-recent-orders .pd-overview-list button { grid-template-columns:minmax(0,1fr) auto;align-items:baseline;min-height:44px }
 .pd-recent-orders .pd-overview-list small { grid-column:1/-1 }

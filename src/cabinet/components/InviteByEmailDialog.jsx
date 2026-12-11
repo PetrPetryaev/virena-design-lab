@@ -65,8 +65,7 @@ export default function InviteByEmailDialog({Shared,db,sponsor,side,onClose,onIn
     {field('name','Имя участника',name,setName,'Text')}
     {field('email','Email',email,setEmail,'Email')}
     <div className="referral-language"><span>Язык приглашения</span><LanguageSelector {...{Shared,db}} label="Язык приглашения" value={language} onChange={setLanguage} options={languages}/></div>
-    <div className="participant-invite-placement"><strong>{side==='R'?'Правая нога':'Левая нога'}</strong><p>{forecast||'Место определится в момент первой покупки.'}</p></div>
-    <p>Участник появится в дереве после первой покупки.</p>
+    <div className="participant-invite-placement"><strong>{side==='R'?'Правая нога':'Левая нога'}</strong><p>{forecast||'Место в дереве определится после первой покупки участника.'}</p></div>
     {requestError&&<p className="inv-danger" role="alert">{requestError}</p>}
     <button type="submit" hidden disabled={busy}>Пригласить</button>
    </form>}{children}</div>}

@@ -24,6 +24,11 @@
 .participant-invite-sponsor>div:last-child {display:grid;gap:var(--tree-xs,4px);overflow-wrap:anywhere}
 .participant-invite-sponsor span,.participant-invite-sponsor small,.participant-invite-placement p {color:var(--lab-muted);font-size:var(--tree-caption)}
 .participant-invite-placement {display:grid;gap:var(--tree-xs,4px)}
+.participant-invite-placement p {margin:0}
+.participant-invite-dialog .inv-email-form {gap:var(--tree-lg)}
+.participant-invite-dialog .referral-language {padding-block:var(--tree-sm);border-block:var(--tree-line) solid var(--lab-line)}
+.participant-invite-dialog .inv-links-page {padding:var(--tree-lg) 0 0}
+.participant-invite-dialog .inv-links-page>h3 {margin-bottom:var(--tree-sm)}
 .participant-invite-dialog .participant-heading h2:focus,.tree-confirm-dialog .participant-heading h2:focus {outline:none}
 .participant-invite-dialog .checkout-choice:has(input:focus-visible) {outline:2px solid var(--lab-link);outline-offset:2px}
 

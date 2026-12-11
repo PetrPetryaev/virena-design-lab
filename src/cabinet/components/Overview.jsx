@@ -121,7 +121,7 @@ export function OverviewCards({intent='',layout,version='cover',ordersScenario='
    <li><strong>Сохраните свой аккаунт</strong><p>Оплатите годовую активность или сделайте первую покупку в течение {newcomerDemo.activationWindowDays} дней после регистрации.</p></li>
    <li><strong>Получите партнёрский статус</strong><p>Статус зависит от суммы покупок. Первый доступен от 369 €.</p></li>
   </ol>
-  <div className="pd-overview-actions">{button('Оплатить активность',()=>navigate('shop','activity'),'Primary')}{button('Открыть каталог',()=>navigate('shop'))}</div>
+  <div className="pd-overview-actions">{button('Оплатить активность',()=>navigate('shop','activity'))}{button('Открыть каталог',()=>navigate('shop'))}</div>
  </ProfileCard>;
  const benefits=<ProfileCard title="Возможности партнёрства" className="pd-overview-card">
   <p>Партнёры могут приглашать участников и получать вознаграждения по маркетинг-плану.</p>

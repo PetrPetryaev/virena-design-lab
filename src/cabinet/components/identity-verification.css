@@ -11,7 +11,7 @@
 .identity-editing .identity-file > label,.identity-editing .identity-file .profile-field-label {font-size:var(--type-body);line-height:22px;font-weight:600;color:var(--lab-ink)}
 .identity-editing .identity-hint {font-size:var(--type-label);line-height:20px;color:var(--lab-muted)}
 .identity-editing .profile-request-dropzone {min-height:104px}
-.identity-file [role="alert"] { color: var(--danger-text, currentColor); }
+.identity-verification .identity-file [role="alert"] { color: var(--lab-error); font-size:var(--type-caption); margin:0; }
 .identity-status-title {display:grid;gap:16px;text-align:start}
 .identity-dialog .participant-scroll {padding:8px var(--identity-inset) 20px}
 .identity-dialog .participant-actions {padding-inline:var(--identity-inset)}
